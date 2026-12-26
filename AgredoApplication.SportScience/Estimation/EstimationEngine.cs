@@ -6,7 +6,7 @@ namespace AgredoApplication.SportScience.Estimation;
 /// <summary>Picks the best method per metric for what is known about a person.</summary>
 public sealed class EstimationEngine(IEnumerable<IProfileEstimator> estimators)
 {
-    private readonly IReadOnlyList<IProfileEstimator> estimators = estimators.OrderByDescending(e => e.Priority).ToList();
+    private readonly IReadOnlyList<IProfileEstimator> estimators = estimators.ToList();
 
     public static IReadOnlyList<IProfileEstimator> DefaultEstimators { get; } =
     [
@@ -26,7 +26,10 @@ public sealed class EstimationEngine(IEnumerable<IProfileEstimator> estimators)
 
     public MetricResult Evaluate(Metric metric, BodyProfile profile)
     {
-        var suitable = estimators.Where(e => e.Metric == metric && e.IsSuitableFor(profile)).ToList();
+        var suitable = estimators
+            .Where(e => e.Metric == metric && e.IsSuitableFor(profile))
+            .OrderByDescending(e => e.Priority)
+            .ToList();
         var ready = suitable.FirstOrDefault(e => e.RequiredFields.All(profile.Has));
         if (ready is not null)
         {

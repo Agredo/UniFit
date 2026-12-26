@@ -47,7 +47,7 @@ function Tap($name) {
 
 Shot 'today'
 Tap 'Add target'
-Tap 'Fast'
+Tap 'As fast as possible'
 Shot 'goal'
 Tap 'Save target'
 

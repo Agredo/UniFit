@@ -67,14 +67,16 @@ def tap(text, scroll=True):
 def enter(label, value):
     """Types into the field named by its description."""
     for _ in range(8):
-        boxes = [box for text, description, box in nodes() if label in description and box[3] > box[1]]
+        boxes = [box for text, description, box in nodes() if label in description and box[3] > box[1] and box[3] < 1500]
         if boxes:
             box = boxes[-1]
             adb("shell", "input", "tap", str((box[0] + box[2]) // 2), str((box[1] + box[3]) // 2))
             time.sleep(1)
             adb("shell", "input", "text", value)
-            adb("shell", "input", "keyevent", "111")
             time.sleep(1)
+            if "mInputShown=true" in adb("shell", "dumpsys", "input_method"):
+                adb("shell", "input", "keyevent", "4")  # Closes the keyboard.
+                time.sleep(1)
             return
         adb("shell", "input", "swipe", "540", "1500", "540", "900", "300")
         time.sleep(1)
