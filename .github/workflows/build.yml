@@ -62,6 +62,6 @@ jobs:
       - run: dotnet workload install maui-ios maui-maccatalyst
       # The runners often lag behind the Xcode version that the .NET SDK asks for. The check is only
       # skipped here, a release still needs the matching Xcode.
-      - run: dotnet build UniFit.Maui/UniFit.Maui.csproj -p:MauiTargetFrameworks=net11.0-maccatalyst -p:ValidateXcodeVersion=false
+      - run: dotnet build UniFit.Maui/UniFit.Maui.csproj -p:MauiTargetFrameworks=net11.0-maccatalyst -p:ValidateXcodeVersion=false -p:MtouchLink=SdkOnly
       - if: always()
-        run: dotnet build UniFit.Maui/UniFit.Maui.csproj -p:MauiTargetFrameworks=net11.0-ios -p:ValidateXcodeVersion=false
+        run: dotnet build UniFit.Maui/UniFit.Maui.csproj -p:MauiTargetFrameworks=net11.0-ios -p:ValidateXcodeVersion=false -p:MtouchLink=SdkOnly
