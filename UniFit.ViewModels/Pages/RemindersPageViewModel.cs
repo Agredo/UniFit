@@ -11,6 +11,7 @@ namespace UniFit.ViewModels.Pages;
 public partial class RemindersPageViewModel(
     IReminderService reminders,
     IDisplayTextService texts,
+    ILocalizationService localization,
     ILauncher launcher) : PageViewModel
 {
     [ObservableProperty]
@@ -57,7 +58,7 @@ public partial class RemindersPageViewModel(
     [RelayCommand]
     private Task OpenSettingsAsync() => launcher.OpenAppSettingsAsync();
 
-    private ReminderRow ToRow(Reminder reminder) => new(reminder, texts.Weekdays(), SaveAsync);
+    private ReminderRow ToRow(Reminder reminder) => new(reminder, texts.Weekdays(), localization.Culture.DateTimeFormat.ShortTimePattern, SaveAsync);
 
     private async Task SaveAsync(ReminderRow row)
     {
@@ -75,16 +76,20 @@ public partial class ReminderRow : ObservableObject
 {
     private readonly Func<ReminderRow, Task> save;
 
-    public ReminderRow(Reminder reminder, IReadOnlyList<WeekdayText> weekdays, Func<ReminderRow, Task> save)
+    public ReminderRow(Reminder reminder, IReadOnlyList<WeekdayText> weekdays, string timeFormat, Func<ReminderRow, Task> save)
     {
         this.save = save;
         Reminder = reminder;
+        TimeFormat = timeFormat;
         time = new TimeSpan(reminder.Hour, reminder.Minute, 0);
         isEnabled = reminder.IsEnabled;
         Days = weekdays.Select(day => new ReminderDay(day, reminder.Days.Contains(day.Day))).ToList();
     }
 
     public Reminder Reminder { get; }
+
+    /// <summary>Decides on Windows between a 12 and a 24 hour clock, which does not follow the language by itself.</summary>
+    public string TimeFormat { get; }
 
     public IReadOnlyList<ReminderDay> Days { get; }
 

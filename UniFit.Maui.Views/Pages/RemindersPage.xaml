@@ -29,7 +29,10 @@
                         <Border Style="{StaticResource Card}">
                             <VerticalStackLayout Spacing="12">
                                 <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
-                                    <TimePicker SemanticProperties.Description="{loc:Translate Reminders_Time}" Time="{Binding Time}" />
+                                    <TimePicker
+                                        Format="{Binding TimeFormat}"
+                                        SemanticProperties.Description="{loc:Translate Reminders_Time}"
+                                        Time="{Binding Time}" />
                                     <Switch
                                         Grid.Column="1"
                                         IsToggled="{Binding IsEnabled}"

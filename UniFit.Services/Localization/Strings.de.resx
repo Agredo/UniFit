@@ -748,7 +748,7 @@
     <value>Punkte gibt es fürs Dranbleiben, höchstens 40 am Tag. Mehr als nötig zu trainieren bringt keinen Vorteil.</value>
   </data>
   <data name="Badge_Progress" xml:space="preserve">
-    <value>{0} von {1}, erreicht: {2} von {3}</value>
+    <value>{0} von {1} bis zur nächsten Stufe, Stufe {2} von {3}</value>
   </data>
   <data name="Badge_Complete" xml:space="preserve">
     <value>Vollständig erreicht</value>

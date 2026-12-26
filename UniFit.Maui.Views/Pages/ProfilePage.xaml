@@ -20,24 +20,6 @@
         <VerticalStackLayout Padding="16" MaximumWidthRequest="720" Spacing="16">
             <Label Style="{StaticResource Lead}" Text="{loc:Translate Profile_Intro}" />
 
-            <!--  What can be calculated so far  -->
-            <Border Style="{StaticResource AccentCard}">
-                <VerticalStackLayout Spacing="14">
-                    <Label Style="{StaticResource Overline}" Text="{loc:Translate Profile_Estimates}" />
-                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding Overview.Metrics}" Spacing="14">
-                        <BindableLayout.ItemTemplate>
-                            <DataTemplate x:DataType="cards:MetricCard">
-                                <VerticalStackLayout Spacing="2">
-                                    <Label Style="{StaticResource Secondary}" Text="{Binding Name}" />
-                                    <Label Style="{StaticResource CardTitle}" Text="{Binding Value}" />
-                                    <Label Style="{StaticResource Secondary}" Text="{Binding Note}" />
-                                </VerticalStackLayout>
-                            </DataTemplate>
-                        </BindableLayout.ItemTemplate>
-                    </VerticalStackLayout>
-                </VerticalStackLayout>
-            </Border>
-
             <Border Style="{StaticResource Card}">
                 <VerticalStackLayout Spacing="8">
                     <Label Style="{StaticResource CardTitle}" Text="{loc:Translate Profile_WeeklyTarget}" />
@@ -123,6 +105,25 @@
             </Border>
 
             <Button Command="{Binding SaveCommand}" Text="{loc:Translate Profile_Save}" />
+
+            <!--  What can be calculated so far  -->
+            <Border Style="{StaticResource AccentCard}">
+                <VerticalStackLayout Spacing="14">
+                    <Label Style="{StaticResource Overline}" Text="{loc:Translate Profile_Estimates}" />
+                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding Overview.Metrics}" Spacing="14">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="cards:MetricCard">
+                                <VerticalStackLayout Spacing="2">
+                                    <Label Style="{StaticResource Secondary}" Text="{Binding Name}" />
+                                    <Label Style="{StaticResource CardTitle}" Text="{Binding Value}" />
+                                    <Label Style="{StaticResource Secondary}" Text="{Binding Note}" />
+                                </VerticalStackLayout>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
             <Label Style="{StaticResource Secondary}" Text="{loc:Translate Profile_Note}" />
             <Button
                 Command="{Binding DeleteCommand}"

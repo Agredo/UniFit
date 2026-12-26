@@ -76,6 +76,33 @@ Tap 'Add reminder'
 Shot 'reminders'
 if ((Elements | Where-Object { $_.Current.Name -like '*turned off*' })) { throw 'Windows reports notifications as turned off.' }
 
+# Windows really has the toast, and it shows one with the same link
+$check = @'
+[Windows.UI.Notifications.ToastNotificationManager, Windows.UI.Notifications, ContentType = WindowsRuntime] | Out-Null
+$notifier = [Windows.UI.Notifications.ToastNotificationManager]::CreateToastNotifier('AgredoApplication.UniFit')
+$planned = $notifier.GetScheduledToastNotifications()
+"Planned: $($planned.Count), setting: $($notifier.Setting)"
+if ($planned.Count -eq 0) { exit 1 }
+$planned[0].Content.GetXml()
+$notifier.Show([Windows.UI.Notifications.ToastNotification]::new($planned[0].Content))
+Start-Sleep 3
+$shown = [Windows.UI.Notifications.ToastNotificationManager]::History.GetHistory('AgredoApplication.UniFit').Count
+"Shown: $shown"
+if ($shown -eq 0) { exit 2 }
+'@
+Set-Content toast.ps1 $check
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File toast.ps1
+if ($LASTEXITCODE -ne 0) { throw "The toast check failed with code $LASTEXITCODE." }
+
+# A click on the toast opens this link, which has to bring the minimized window back
+$pattern = $window.GetCurrentPattern([Windows.Automation.WindowPattern]::Pattern)
+$pattern.SetWindowVisualState([Windows.Automation.WindowVisualState]::Minimized)
+Start-Sleep 2
+Start-Process 'unifit:'
+Start-Sleep 8
+"Window after the link: $($pattern.Current.WindowVisualState)"
+if ($pattern.Current.WindowVisualState -eq [Windows.Automation.WindowVisualState]::Minimized) { throw 'The link does not bring the window back.' }
+
 # A second start only brings the first window to the front
 $second = Start-Process $Exe -PassThru
 if (-not $second.WaitForExit(20000)) { throw 'A second instance keeps running.' }

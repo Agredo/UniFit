@@ -748,7 +748,7 @@
     <value>Points reward consistency, with a maximum of 40 per day. Training more than you need gives no advantage.</value>
   </data>
   <data name="Badge_Progress" xml:space="preserve">
-    <value>{0} of {1}, earned: {2} of {3}</value>
+    <value>{0} of {1} to the next tier, tier {2} of {3}</value>
   </data>
   <data name="Badge_Complete" xml:space="preserve">
     <value>All earned</value>

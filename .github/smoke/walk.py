@@ -157,8 +157,8 @@ shot("profile-empty")
 for label, value in (("Year of birth", "1986"), ("Height in cm", "180"), ("Weight in kg", "80")):
     enter(label, value)
 tap("Save and calculate")
-for _ in range(5):
-    adb("shell", "input", "swipe", "540", "500", "540", "1900", "200")
+adb("shell", "input", "swipe", "540", "1700", "540", "700", "300")
+time.sleep(1)
 shot("profile")
 if not find("About 1,580 kcal per day") and not any("kcal per day" in n[0] for n in nodes()):
     sys.exit("The profile gives no estimate.")
