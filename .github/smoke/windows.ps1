@@ -88,9 +88,19 @@ $planned[0].Content.GetXml()
 # The same toast, due in a few seconds
 $notifier.AddToSchedule([Windows.UI.Notifications.ScheduledToastNotification]::new($planned[0].Content, [DateTimeOffset]::Now.AddSeconds(8)))
 Start-Sleep 20
-$shown = @([Windows.UI.Notifications.ToastNotificationManager]::History.GetHistory('AgredoApplication.UniFit') | ForEach-Object { $_ }).Count
+function Shown($id) { @([Windows.UI.Notifications.ToastNotificationManager]::History.GetHistory($id) | ForEach-Object { $_ }).Count }
+$shown = Shown 'AgredoApplication.UniFit'
 "Shown: $shown"
-if ($shown -eq 0) { exit 2 }
+if ($shown -eq 0) {
+    # Does this machine show any toasts at all? PowerShell is a program Windows knows.
+    $known = '{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\WindowsPowerShell\v1.0\powershell.exe'
+    [Windows.UI.Notifications.ToastNotificationManager]::CreateToastNotifier($known).Show([Windows.UI.Notifications.ToastNotification]::new($planned[0].Content))
+    Start-Sleep 5
+    $control = Shown $known
+    "Shown for PowerShell: $control"
+    if ($control -gt 0) { exit 2 }
+    'This machine does not show toasts, so delivery cannot be checked here.'
+}
 '@
 Set-Content toast.ps1 $check
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File toast.ps1

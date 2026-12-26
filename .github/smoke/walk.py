@@ -1,4 +1,5 @@
 """Drives the app through adb. Texts are English, the language of the emulator."""
+from datetime import datetime, timedelta
 import os
 import re
 import subprocess
@@ -185,7 +186,9 @@ if "ReminderReceiver" not in alarms and f"{APP}" not in alarms:
     sys.exit("No alarm is set for the reminder.")
 
 # Let the reminder come due
-stamp = adb("shell", "date", "+%Y%m%d").strip()
+# After 18:00 the next reminder is tomorrow's.
+now = datetime.strptime(adb("shell", "date", "+%Y%m%d%H%M").strip(), "%Y%m%d%H%M")
+stamp = (now + timedelta(days=1 if now.hour >= 18 else 0)).strftime("%Y%m%d")
 adb("root")
 time.sleep(3)
 print(adb("shell", "settings", "put", "global", "auto_time", "0"), adb("shell", "date", f"{stamp[4:]}1759{stamp[:4]}.50"))
