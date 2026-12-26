@@ -20,7 +20,7 @@ public sealed class WorkoutPresenter(
         var step = isResting ? runner.NextStep : runner.Step;
         if (workout is null || step is null)
         {
-            return new WorkoutView(string.Empty, string.Empty, 0, string.Empty, string.Empty, string.Empty, string.Empty, string.Empty, string.Empty, [], [], 0, false, false, false, false, false);
+            return new WorkoutView(string.Empty, string.Empty, 0, string.Empty, string.Empty, string.Empty, string.Empty, string.Empty, string.Empty, [], [], 0, false, false, false, false, false, string.Empty, false);
         }
 
         var exercise = exercises.Get(step.ExerciseId);
@@ -52,6 +52,8 @@ public sealed class WorkoutPresenter(
             ShowStartTimer: runner.Phase == WorkoutPhase.Ready && isTimed,
             ShowStopTimer: runner.Phase == WorkoutPhase.Timing,
             ShowRest: isResting,
+            ShowPause: runner.Phase is WorkoutPhase.Resting or WorkoutPhase.Timing,
+            PauseText: localization[runner.IsPaused ? "Common_Continue" : "Workout_Pause"],
             IsFinished: isFinished);
     }
 

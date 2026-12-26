@@ -4,12 +4,17 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:controls="clr-namespace:UniFit.Maui.Controls;assembly=UniFit.Maui.Controls"
+    xmlns:converter="clr-namespace:UniFit.Maui.Views.Converter"
     xmlns:loc="clr-namespace:UniFit.Maui.Views.Localization"
     xmlns:cards="clr-namespace:UniFit.Services.Presentation;assembly=UniFit.Services"
     xmlns:views="clr-namespace:UniFit.Maui.Views"
     xmlns:vm="clr-namespace:UniFit.ViewModels.Pages;assembly=UniFit.ViewModels"
     Title="{loc:Translate Nav_Progress}"
     x:DataType="vm:ProgressPageViewModel">
+
+    <ContentPage.Resources>
+        <converter:HasTextConverter x:Key="HasText" />
+    </ContentPage.Resources>
 
     <ScrollView>
         <VerticalStackLayout Padding="16" MaximumWidthRequest="720" Spacing="16">
@@ -19,79 +24,197 @@
                 Style="{StaticResource Lead}"
                 Text="{loc:Translate Progress_Empty}" />
 
-            <Grid
-                ColumnDefinitions="*,*"
-                ColumnSpacing="12"
-                RowDefinitions="Auto,Auto"
-                RowSpacing="12">
-                <Border Style="{StaticResource Card}">
-                    <VerticalStackLayout>
-                        <Label Style="{StaticResource Figure}" Text="{Binding Overview.CurrentStreak}" />
-                        <Label Style="{StaticResource Secondary}" Text="{loc:Translate Progress_Streak}" />
-                    </VerticalStackLayout>
-                </Border>
-                <Border Grid.Column="1" Style="{StaticResource Card}">
-                    <VerticalStackLayout>
-                        <Label Style="{StaticResource Figure}" Text="{Binding Overview.BestStreak}" />
-                        <Label Style="{StaticResource Secondary}" Text="{loc:Translate Progress_Best}" />
-                    </VerticalStackLayout>
-                </Border>
-                <Border Grid.Row="1" Style="{StaticResource Card}">
-                    <VerticalStackLayout>
-                        <Label Style="{StaticResource Figure}" Text="{Binding Overview.TotalWorkouts}" />
-                        <Label Style="{StaticResource Secondary}" Text="{loc:Translate Progress_Workouts}" />
-                    </VerticalStackLayout>
-                </Border>
-                <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource Card}">
-                    <VerticalStackLayout>
-                        <Label Style="{StaticResource Figure}" Text="{Binding Overview.TotalMinutes}" />
-                        <Label Style="{StaticResource Secondary}" Text="{loc:Translate Progress_Minutes}" />
-                    </VerticalStackLayout>
-                </Border>
-            </Grid>
-
-            <Label Style="{StaticResource Headline}" Text="{loc:Translate Progress_Weeks}" />
-            <Border Style="{StaticResource Card}">
-                <controls:WeekBarChart
-                    BarColor="{StaticResource AccentDim}"
-                    HighlightColor="{StaticResource Accent}"
-                    LabelColor="{StaticResource TextSecondary}"
-                    Values="{Binding Overview.WorkoutsPerWeek}" />
+            <!--  Level and weekly target  -->
+            <Border Style="{StaticResource AccentCard}">
+                <VerticalStackLayout Spacing="8">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                        <Label Style="{StaticResource Headline}" Text="{Binding Overview.Level.Title}" />
+                        <Label
+                            Grid.Column="1"
+                            Style="{StaticResource Secondary}"
+                            Text="{Binding Overview.Level.PointsText}"
+                            VerticalOptions="Center" />
+                    </Grid>
+                    <ProgressBar Progress="{Binding Overview.Level.Progress}" />
+                    <Label Style="{StaticResource Secondary}" Text="{Binding Overview.Level.NextText}" />
+                    <Label Style="{StaticResource CardTitle}" Text="{Binding Overview.Week.Text}" />
+                    <ProgressBar Progress="{Binding Overview.Week.Progress}" />
+                    <Label Style="{StaticResource Secondary}" Text="{Binding Overview.Week.StreakText}" />
+                    <Button
+                        Command="{Binding OpenBadgesCommand}"
+                        Style="{StaticResource SecondaryButton}"
+                        Text="{loc:Translate Badges_Title}" />
+                </VerticalStackLayout>
             </Border>
 
-            <Label Style="{StaticResource Headline}" Text="{loc:Translate Progress_Goals}" />
-            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Overview.Goals}" Spacing="12">
-                <BindableLayout.ItemTemplate>
-                    <DataTemplate x:DataType="cards:GoalCard">
-                        <Border Style="{StaticResource Card}">
-                            <VerticalStackLayout Spacing="6">
-                                <Label Style="{StaticResource CardTitle}" Text="{Binding Name}" />
-                                <Label Style="{StaticResource Secondary}" Text="{Binding TargetText}" />
-                                <ProgressBar Progress="{Binding Progress}" />
-                                <Label Style="{StaticResource Secondary}" Text="{Binding ProgressText}" />
-                                <Label Style="{StaticResource Secondary}" Text="{Binding ForecastText}" />
-                            </VerticalStackLayout>
-                        </Border>
-                    </DataTemplate>
-                </BindableLayout.ItemTemplate>
+            <VerticalStackLayout IsVisible="{Binding Overview.HasWorkouts}" Spacing="16">
+                <Grid
+                    ColumnDefinitions="*,*"
+                    ColumnSpacing="12"
+                    RowDefinitions="Auto,Auto"
+                    RowSpacing="12">
+                    <Border Style="{StaticResource Card}">
+                        <VerticalStackLayout>
+                            <Label Style="{StaticResource Figure}" Text="{Binding Overview.CurrentStreak}" />
+                            <Label Style="{StaticResource Secondary}" Text="{loc:Translate Progress_Streak}" />
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Column="1" Style="{StaticResource Card}">
+                        <VerticalStackLayout>
+                            <Label Style="{StaticResource Figure}" Text="{Binding Overview.BestStreak}" />
+                            <Label Style="{StaticResource Secondary}" Text="{loc:Translate Progress_Best}" />
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Row="1" Style="{StaticResource Card}">
+                        <VerticalStackLayout>
+                            <Label Style="{StaticResource Figure}" Text="{Binding Overview.TotalWorkouts}" />
+                            <Label Style="{StaticResource Secondary}" Text="{loc:Translate Progress_Workouts}" />
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource Card}">
+                        <VerticalStackLayout>
+                            <Label Style="{StaticResource Figure}" Text="{Binding Overview.TotalMinutes}" />
+                            <Label Style="{StaticResource Secondary}" Text="{loc:Translate Progress_Minutes}" />
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+
+                <Label Style="{StaticResource Headline}" Text="{loc:Translate Progress_Weeks}" />
+                <Border Style="{StaticResource Card}">
+                    <controls:WeekBarChart
+                        BarColor="{StaticResource AccentDim}"
+                        HighlightColor="{StaticResource Accent}"
+                        LabelColor="{StaticResource TextSecondary}"
+                        Values="{Binding Overview.WorkoutsPerWeek}" />
+                </Border>
+
+                <VerticalStackLayout IsVisible="{Binding Overview.HasLoad}" Spacing="16">
+                    <Label Style="{StaticResource Headline}" Text="{loc:Translate Progress_Load}" />
+                    <Border Style="{StaticResource Card}">
+                        <VerticalStackLayout Spacing="12">
+                            <controls:WeekBarChart
+                                BarColor="{StaticResource AccentDim}"
+                                HighlightColor="{StaticResource Accent}"
+                                LabelColor="{StaticResource TextSecondary}"
+                                Values="{Binding Overview.LoadPerWeek}" />
+                            <Label Style="{StaticResource Secondary}" Text="{loc:Translate Progress_LoadText}" />
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
             </VerticalStackLayout>
 
-            <Label Style="{StaticResource Headline}" Text="{loc:Translate Progress_History}" />
-            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Overview.History}" Spacing="12">
-                <BindableLayout.ItemTemplate>
-                    <DataTemplate x:DataType="cards:HistoryRow">
-                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
-                            <VerticalStackLayout>
-                                <Label Text="{Binding Title}" />
-                                <Label Style="{StaticResource Secondary}" Text="{Binding Details}" />
-                            </VerticalStackLayout>
-                            <Label
-                                Grid.Column="1"
-                                Style="{StaticResource Secondary}"
-                                Text="{Binding Date}" />
-                        </Grid>
-                    </DataTemplate>
-                </BindableLayout.ItemTemplate>
+            <!--  Goals  -->
+            <VerticalStackLayout IsVisible="{Binding Overview.HasGoals}" Spacing="16">
+                <Label Style="{StaticResource Headline}" Text="{loc:Translate Progress_Goals}" />
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding Overview.Goals}" Spacing="12">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="cards:GoalProgressCard">
+                            <Border Style="{StaticResource Card}">
+                                <VerticalStackLayout Spacing="6">
+                                    <Label Style="{StaticResource CardTitle}" Text="{Binding Card.Name}" />
+                                    <Label Style="{StaticResource Secondary}" Text="{Binding Card.TargetText}" />
+                                    <ProgressBar Progress="{Binding Card.Progress}" />
+                                    <Label Style="{StaticResource Secondary}" Text="{Binding Card.ProgressText}" />
+                                    <Label Style="{StaticResource Secondary}" Text="{Binding Card.ForecastText}" />
+                                    <controls:LineChart
+                                        IsVisible="{Binding HasChart}"
+                                        LabelColor="{StaticResource TextSecondary}"
+                                        LineColor="{StaticResource Accent}"
+                                        Target="{Binding Target}"
+                                        Values="{Binding Values}" />
+                                    <Label
+                                        IsVisible="{Binding TrendText, Converter={StaticResource HasText}}"
+                                        Style="{StaticResource Secondary}"
+                                        Text="{Binding TrendText}" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+
+            <!--  Last seven days  -->
+            <VerticalStackLayout IsVisible="{Binding Overview.HasWorkouts}" Spacing="16">
+                <Label Style="{StaticResource Headline}" Text="{loc:Translate Progress_LastDays}" />
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Style="{StaticResource CardTitle}" Text="{loc:Translate Guideline_Title}" />
+                        <Label Text="{Binding Overview.Guideline.EnduranceText}" />
+                        <ProgressBar Progress="{Binding Overview.Guideline.EnduranceShare}" />
+                        <Label Text="{Binding Overview.Guideline.StrengthText}" />
+                        <ProgressBar Progress="{Binding Overview.Guideline.StrengthShare}" />
+                        <Label Style="{StaticResource Secondary}" Text="{loc:Translate Guideline_Text}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border IsVisible="{Binding Overview.HasMuscles}" Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Style="{StaticResource CardTitle}" Text="{loc:Translate Progress_Muscles}" />
+                        <VerticalStackLayout BindableLayout.ItemsSource="{Binding Overview.Muscles}" Spacing="10">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="cards:MuscleRow">
+                                    <VerticalStackLayout Spacing="4">
+                                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                            <Label Text="{Binding Name}" />
+                                            <Label
+                                                Grid.Column="1"
+                                                Style="{StaticResource Secondary}"
+                                                Text="{Binding SetsText}" />
+                                        </Grid>
+                                        <ProgressBar Progress="{Binding Progress}" />
+                                    </VerticalStackLayout>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                        <Label Style="{StaticResource Secondary}" Text="{Binding Overview.UntrainedText}" />
+                        <Label Style="{StaticResource Secondary}" Text="{loc:Translate Progress_MusclesText}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Style="{StaticResource CardTitle}" Text="{loc:Translate Progress_EnergyTitle}" />
+                        <Label Text="{Binding Overview.EnergyText}" />
+                        <Button
+                            Command="{Binding OpenProfileCommand}"
+                            HorizontalOptions="Start"
+                            Style="{StaticResource QuietButton}"
+                            Text="{loc:Translate Progress_OpenProfile}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Label Style="{StaticResource Headline}" Text="{loc:Translate Progress_Bests}" />
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding Overview.Bests}" Spacing="12">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="cards:BestRow">
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                <VerticalStackLayout>
+                                    <Label Text="{Binding Name}" />
+                                    <Label Style="{StaticResource Secondary}" Text="{Binding Date}" />
+                                </VerticalStackLayout>
+                                <Label Grid.Column="1" Text="{Binding AmountText}" />
+                            </Grid>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+
+                <Label Style="{StaticResource Headline}" Text="{loc:Translate Progress_History}" />
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding Overview.History}" Spacing="12">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="cards:HistoryRow">
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                <VerticalStackLayout>
+                                    <Label Text="{Binding Title}" />
+                                    <Label Style="{StaticResource Secondary}" Text="{Binding Details}" />
+                                </VerticalStackLayout>
+                                <Label
+                                    Grid.Column="1"
+                                    Style="{StaticResource Secondary}"
+                                    Text="{Binding Date}" />
+                            </Grid>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
             </VerticalStackLayout>
         </VerticalStackLayout>
     </ScrollView>

@@ -32,7 +32,7 @@ public partial class TodayPageViewModel(
     private bool isEmpty;
 
     [ObservableProperty]
-    private string streakText = string.Empty;
+    private WeekTargetCard? week;
 
     public ObservableCollection<GoalCard> Goals { get; } = [];
 
@@ -48,7 +48,7 @@ public partial class TodayPageViewModel(
         Plan = today.Plan;
         HasPlan = today.Plan is not null;
         IsEmpty = today.Goals.Count == 0;
-        StreakText = today.StreakText;
+        Week = today.Week;
 
         // Runs at every start and after every change to the goals.
         await reminders.RefreshAsync();

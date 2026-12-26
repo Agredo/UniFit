@@ -57,14 +57,9 @@ jobs:
       - run: dotnet build UniFit.Maui/UniFit.Maui.csproj -p:MauiTargetFrameworks=net11.0-windows10.0.26100.0 -p:BundleWindowsRuntime=true
       - name: Start the app
         shell: pwsh
-        run: |
-          $exe = Get-ChildItem UniFit.Maui/bin -Recurse -Filter UniFit.Maui.exe | Select-Object -First 1
-          $app = Start-Process $exe.FullName -PassThru
-          Start-Sleep 30
-          $app.Refresh()
-          if ($app.HasExited) {
-            Get-WinEvent -FilterHashtable @{ LogName = 'Application'; StartTime = (Get-Date).AddMinutes(-3) } | Where-Object LevelDisplayName -eq 'Error' | Format-List Message
-            throw "The app ended with code $($app.ExitCode)."
-          }
-          "Window: '$($app.MainWindowTitle)'"
-          if (-not $app.MainWindowTitle) { throw 'The app has no window.' }
+        run: ./.github/smoke/windows.ps1 (Get-ChildItem UniFit.Maui/bin -Recurse -Filter UniFit.Maui.exe | Select-Object -First 1).FullName
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots-windows
+          path: smoke/

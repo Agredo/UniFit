@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<views:AppPage
+    x:Class="UniFit.Maui.Views.Pages.ProfilePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:cards="clr-namespace:UniFit.Services.Presentation;assembly=UniFit.Services"
+    xmlns:controls="clr-namespace:UniFit.Maui.Controls;assembly=UniFit.Maui.Controls"
+    xmlns:converter="clr-namespace:UniFit.Maui.Views.Converter"
+    xmlns:loc="clr-namespace:UniFit.Maui.Views.Localization"
+    xmlns:views="clr-namespace:UniFit.Maui.Views"
+    xmlns:vm="clr-namespace:UniFit.ViewModels.Pages;assembly=UniFit.ViewModels"
+    Title="{loc:Translate Nav_Profile}"
+    x:DataType="vm:ProfilePageViewModel">
+
+    <ContentPage.Resources>
+        <converter:HasTextConverter x:Key="HasText" />
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" MaximumWidthRequest="720" Spacing="16">
+            <Label Style="{StaticResource Lead}" Text="{loc:Translate Profile_Intro}" />
+
+            <!--  What can be calculated so far  -->
+            <Border Style="{StaticResource AccentCard}">
+                <VerticalStackLayout Spacing="14">
+                    <Label Style="{StaticResource Overline}" Text="{loc:Translate Profile_Estimates}" />
+                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding Overview.Metrics}" Spacing="14">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="cards:MetricCard">
+                                <VerticalStackLayout Spacing="2">
+                                    <Label Style="{StaticResource Secondary}" Text="{Binding Name}" />
+                                    <Label Style="{StaticResource CardTitle}" Text="{Binding Value}" />
+                                    <Label Style="{StaticResource Secondary}" Text="{Binding Note}" />
+                                </VerticalStackLayout>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Style="{StaticResource CardTitle}" Text="{loc:Translate Profile_WeeklyTarget}" />
+                    <controls:AmountPicker
+                        ButtonStyle="{StaticResource SecondaryButton}"
+                        Maximum="7"
+                        Minimum="1"
+                        MinusDescription="{loc:Translate Common_Less}"
+                        PlusDescription="{loc:Translate Common_More}"
+                        Value="{Binding WeeklyTarget}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Style="{StaticResource CardTitle}" Text="{loc:Translate Profile_BirthYear}" />
+                    <Entry
+                        Keyboard="Numeric"
+                        Placeholder="{loc:Translate Profile_NoAnswer}"
+                        SemanticProperties.Description="{loc:Translate Profile_BirthYear}"
+                        Text="{Binding BirthYear}" />
+                    <Label Style="{StaticResource CardTitle}" Text="{loc:Translate Profile_Sex}" />
+                    <Picker
+                        ItemDisplayBinding="{Binding Name, x:DataType=cards:FilterOption}"
+                        ItemsSource="{Binding SexOptions}"
+                        SelectedItem="{Binding SelectedSex}"
+                        SemanticProperties.Description="{loc:Translate Profile_Sex}" />
+                    <Label Style="{StaticResource Secondary}" Text="{loc:Translate Profile_SexText}" />
+                    <Label Style="{StaticResource CardTitle}" Text="{loc:Translate Profile_Height}" />
+                    <Entry
+                        Keyboard="Numeric"
+                        Placeholder="{loc:Translate Profile_NoAnswer}"
+                        SemanticProperties.Description="{loc:Translate Profile_Height}"
+                        Text="{Binding Height}" />
+                    <Label Style="{StaticResource CardTitle}" Text="{loc:Translate Profile_Weight}" />
+                    <Entry
+                        Keyboard="Numeric"
+                        Placeholder="{loc:Translate Profile_NoAnswer}"
+                        SemanticProperties.Description="{loc:Translate Profile_Weight}"
+                        Text="{Binding Weight}" />
+                    <controls:LineChart
+                        IsVisible="{Binding Overview.HasWeights}"
+                        LabelColor="{StaticResource TextSecondary}"
+                        LineColor="{StaticResource Accent}"
+                        Values="{Binding Overview.Weights}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Style="{StaticResource CardTitle}" Text="{loc:Translate Profile_Activity}" />
+                    <Picker
+                        ItemDisplayBinding="{Binding Name, x:DataType=cards:FilterOption}"
+                        ItemsSource="{Binding ActivityOptions}"
+                        SelectedItem="{Binding SelectedActivity}"
+                        SemanticProperties.Description="{loc:Translate Profile_Activity}" />
+                    <Label Style="{StaticResource CardTitle}" Text="{loc:Translate Profile_OtherMinutes}" />
+                    <Entry
+                        Keyboard="Numeric"
+                        Placeholder="{loc:Translate Profile_NoAnswer}"
+                        SemanticProperties.Description="{loc:Translate Profile_OtherMinutes}"
+                        Text="{Binding OtherMinutes}" />
+                    <Label Style="{StaticResource Secondary}" Text="{loc:Translate Profile_OtherMinutesText}" />
+                    <Label Style="{StaticResource CardTitle}" Text="{loc:Translate Profile_RestingHeartRate}" />
+                    <Entry
+                        Keyboard="Numeric"
+                        Placeholder="{loc:Translate Profile_NoAnswer}"
+                        SemanticProperties.Description="{loc:Translate Profile_RestingHeartRate}"
+                        Text="{Binding RestingHeartRate}" />
+                    <Label Style="{StaticResource Secondary}" Text="{loc:Translate Profile_RestingHeartRateText}" />
+                    <Label Style="{StaticResource CardTitle}" Text="{loc:Translate Profile_MaximumHeartRate}" />
+                    <Entry
+                        Keyboard="Numeric"
+                        Placeholder="{loc:Translate Profile_NoAnswer}"
+                        SemanticProperties.Description="{loc:Translate Profile_MaximumHeartRate}"
+                        Text="{Binding MaximumHeartRate}" />
+                    <Label Style="{StaticResource Secondary}" Text="{loc:Translate Profile_MaximumHeartRateText}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border IsVisible="{Binding ErrorText, Converter={StaticResource HasText}}" Style="{StaticResource WarningCard}">
+                <Label Text="{Binding ErrorText}" />
+            </Border>
+
+            <Button Command="{Binding SaveCommand}" Text="{loc:Translate Profile_Save}" />
+            <Label Style="{StaticResource Secondary}" Text="{loc:Translate Profile_Note}" />
+            <Button
+                Command="{Binding DeleteCommand}"
+                Style="{StaticResource QuietButton}"
+                Text="{loc:Translate Profile_Delete}" />
+        </VerticalStackLayout>
+    </ScrollView>
+
+</views:AppPage>

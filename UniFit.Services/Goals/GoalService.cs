@@ -30,12 +30,14 @@ public sealed class GoalService(
     public GoalForecast Preview(string exerciseId, int target, int currentMax, GoalPace pace, GoalStyle style) =>
         progression.Forecast(progression.Create(exerciseId, target, currentMax, pace, style, time.Today()));
 
-    public async Task ApplyAsync(Guid goalId, SessionOutcome outcome)
+    public async Task<bool> ApplyAsync(Guid goalId, SessionOutcome outcome)
     {
         if (await repository.FindAsync<Goal>(goalId) is not { } goal)
         {
-            return;
+            return false;
         }
+
+        var wasReached = goal.ReachedDay is not null;
 
         progression.Apply(goal, outcome);
 
@@ -47,6 +49,7 @@ public sealed class GoalService(
         }
 
         await repository.SaveAsync(goal);
+        return !wasReached && goal.ReachedDay is not null;
     }
 
     public async Task RaiseTargetAsync(Guid goalId)

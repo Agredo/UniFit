@@ -18,6 +18,7 @@
   <Folder Name="/Tests/">
     <Project Path="UniFit.Tests/UniFit.Tests.csproj" />
   </Folder>
+  <Project Path="AgredoApplication.SportScience/AgredoApplication.SportScience.csproj" />
   <Project Path="UniFit.Models/UniFit.Models.csproj" />
   <Project Path="UniFit.Motion/UniFit.Motion.csproj" />
   <Project Path="UniFit.Data/UniFit.Data.csproj" />

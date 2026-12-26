@@ -34,6 +34,9 @@ public interface IWorkoutRunner
 
     int ElapsedSeconds { get; }
 
+    /// <summary>True while the clock stands still.</summary>
+    bool IsPaused { get; }
+
     void Start(Workout workout);
     void StartTimer();
 
@@ -45,5 +48,13 @@ public interface IWorkoutRunner
 
     void SkipRest();
     void ExtendRest(int seconds);
+
+    /// <summary>Stops the clock of a break or a timed set. Any other action continues it.</summary>
+    void Pause();
+    void Resume();
+
+    /// <summary>Ends the workout with the sets done so far. Needs at least one.</summary>
+    void FinishEarly();
+
     void Cancel();
 }

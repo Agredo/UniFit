@@ -57,6 +57,39 @@ public class WorkoutRunnerTests
         Assert.Equal(new[] { 25 }, runner.Results);
     }
 
+    [Fact]
+    public void A_pause_stops_the_break_and_does_not_count_as_training()
+    {
+        runner.Start(new Workout("Test", [
+            new WorkoutStep("squat", MeasureUnit.Reps, 10, 30, 1, 2),
+            new WorkoutStep("squat", MeasureUnit.Reps, 10, 0, 2, 2)]));
+        runner.CompleteSet(10);
+        Pass(10);
+        runner.Pause();
+        Pass(600);
+        Assert.Equal((WorkoutPhase.Resting, 20), (runner.Phase, runner.Seconds));
+
+        runner.Resume();
+        Pass(20);
+        runner.CompleteSet(10);
+        Assert.Equal((WorkoutPhase.Finished, 30), (runner.Phase, runner.ElapsedSeconds));
+    }
+
+    [Fact]
+    public void A_workout_can_end_early_with_the_sets_done_so_far()
+    {
+        runner.Start(new Workout("Test", [
+            new WorkoutStep("squat", MeasureUnit.Reps, 10, 30, 1, 2),
+            new WorkoutStep("squat", MeasureUnit.Reps, 10, 0, 2, 2)]));
+        runner.FinishEarly();
+        Assert.Equal(WorkoutPhase.Ready, runner.Phase);
+
+        runner.CompleteSet(8);
+        runner.FinishEarly();
+        Assert.Equal(WorkoutPhase.Finished, runner.Phase);
+        Assert.Equal(new[] { 8 }, runner.Results);
+    }
+
     private void Pass(int seconds)
     {
         time.Now = time.Now.AddSeconds(seconds);

@@ -20,7 +20,7 @@ public sealed class SkiaFigureRenderer : IFigureRenderer
 {
     private const int CirclePoints = 32;
     private const float OutlineWidth = .011f;
-    private const float HiddenDepth = -.035f;
+    private const float HiddenDepth = -.02f;
     private const float FarDepth = -.03f;
 
     private static readonly SKColor Skin = SKColor.Parse("#DCE7E0");

@@ -14,7 +14,13 @@
     <ScrollView>
         <VerticalStackLayout Padding="16" MaximumWidthRequest="720" Spacing="16">
 
-            <Label Style="{StaticResource Lead}" Text="{Binding StreakText}" />
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="6">
+                    <Label Style="{StaticResource CardTitle}" Text="{Binding Week.Text}" />
+                    <ProgressBar Progress="{Binding Week.Progress}" />
+                    <Label Style="{StaticResource Secondary}" Text="{Binding Week.StreakText}" />
+                </VerticalStackLayout>
+            </Border>
 
             <!--  Active plan  -->
             <Border IsVisible="{Binding HasPlan}" Style="{StaticResource AccentCard}">

@@ -20,6 +20,7 @@ public partial class App : Application
         Routing.RegisterRoute(Routes.ExerciseDetail, typeof(ExerciseDetailPage));
         Routing.RegisterRoute(Routes.NewPlan, typeof(NewPlanPage));
         Routing.RegisterRoute(Routes.PlanEditor, typeof(PlanEditorPage));
+        Routing.RegisterRoute(Routes.Badges, typeof(BadgesPage));
         Routing.RegisterRoute(Routes.ExercisePicker, typeof(ExercisePickerPage));
     }
 

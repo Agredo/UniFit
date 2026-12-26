@@ -11,7 +11,7 @@
     Title="{loc:Translate Nav_Exercises}"
     x:DataType="vm:ExercisesPageViewModel">
 
-    <Grid Padding="16,12,16,0" RowDefinitions="Auto,Auto,*" RowSpacing="12">
+    <Grid Padding="16,12,16,0" MaximumWidthRequest="720" RowDefinitions="Auto,Auto,*" RowSpacing="12">
         <SearchBar Placeholder="{loc:Translate Exercises_Search}" Text="{Binding SearchText}" />
 
         <CollectionView
@@ -33,9 +33,6 @@
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="cards:ExerciseCard">
                     <Border MaximumWidthRequest="720" Style="{StaticResource Card}">
-                        <Border.GestureRecognizers>
-                            <TapGestureRecognizer Command="{Binding OpenCommand, Source={RelativeSource AncestorType={x:Type vm:ExercisesPageViewModel}}, x:DataType=vm:ExercisesPageViewModel}" CommandParameter="{Binding .}" />
-                        </Border.GestureRecognizers>
                         <Grid ColumnDefinitions="120,*" ColumnSpacing="12">
                             <figure:ExerciseFigureView
                                 ClipId="{Binding Id}"
@@ -51,6 +48,12 @@
                                 <Label Style="{StaticResource CardTitle}" Text="{Binding Name}" />
                                 <Label Style="{StaticResource Secondary}" Text="{Binding MuscleText}" />
                             </VerticalStackLayout>
+                            <Button
+                                Grid.ColumnSpan="2"
+                                Command="{Binding OpenCommand, Source={RelativeSource AncestorType={x:Type vm:ExercisesPageViewModel}}, x:DataType=vm:ExercisesPageViewModel}"
+                                CommandParameter="{Binding .}"
+                                SemanticProperties.Description="{Binding Name}"
+                                Style="{StaticResource CardButton}" />
                         </Grid>
                     </Border>
                 </DataTemplate>

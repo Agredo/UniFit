@@ -1,5 +1,6 @@
 using AgredoApplication.MVVM.Services.Abstractions.Navigation;
 using AgredoApplication.MVVM.Services.Abstractions.UI;
+using AgredoApplication.SportScience.Estimation;
 using CommunityToolkit.Maui;
 using Microsoft.Extensions.Logging;
 using SkiaSharp.Views.Maui.Controls.Hosting;
@@ -13,12 +14,15 @@ using UniFit.Maui.Views.Pages;
 using UniFit.Motion;
 using UniFit.Services.Exercises;
 using UniFit.Services.Feedback;
+using UniFit.Services.Gamification;
 using UniFit.Services.Goals;
 using UniFit.Services.Localization;
 using UniFit.Services.Plans;
 using UniFit.Services.Presentation;
+using UniFit.Services.Profile;
 using UniFit.Services.Reminders;
 using UniFit.Services.Settings;
+using UniFit.Services.Statistics;
 using UniFit.Services.Time;
 using UniFit.Services.Training;
 using UniFit.ViewModels.Navigation;
@@ -93,10 +97,16 @@ public static class MauiProgram
         services.AddSingleton<IPlanEditorService, PlanEditorService>();
         services.AddSingleton<INotificationScheduler, NotificationScheduler>();
         services.AddSingleton<IReminderService, ReminderService>();
+        services.AddSingleton<IProfileService, ProfileService>();
+        services.AddSingleton<IStatisticsService, StatisticsService>();
+        services.AddSingleton<IGamificationService, GamificationService>();
+        services.AddSingleton(EstimationEngine.CreateDefault());
         services.AddSingleton<ICueService, CueService>();
         services.AddSingleton<IWorkoutRunner, WorkoutRunner>();
         services.AddSingleton<IWorkoutCompletionService, WorkoutCompletionService>();
         services.AddSingleton<ITodayPresenter, TodayPresenter>();
+        services.AddSingleton<IProgressPresenter, ProgressPresenter>();
+        services.AddSingleton<IProfilePresenter, ProfilePresenter>();
         services.AddSingleton<ICatalogPresenter, CatalogPresenter>();
         services.AddSingleton<IWorkoutPresenter, WorkoutPresenter>();
     }
@@ -117,6 +127,8 @@ public static class MauiProgram
         services.AddTransient<ExercisesPage>().AddTransient<ExercisesPageViewModel>();
         services.AddTransient<ExerciseDetailPage>().AddTransient<ExerciseDetailPageViewModel>();
         services.AddTransient<ProgressPage>().AddTransient<ProgressPageViewModel>();
+        services.AddTransient<BadgesPage>().AddTransient<BadgesPageViewModel>();
+        services.AddTransient<ProfilePage>().AddTransient<ProfilePageViewModel>();
         services.AddTransient<SettingsPage>().AddTransient<SettingsPageViewModel>();
         services.AddSingleton<IExercisePicker, ExercisePicker>();
         services.AddTransient<NewPlanPage>().AddTransient<NewPlanPageViewModel>();

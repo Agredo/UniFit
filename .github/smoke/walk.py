@@ -64,6 +64,23 @@ def tap(text, scroll=True):
     sys.exit(f"'{text}' is not on the screen. Visible: {[n[0] or n[1] for n in nodes() if n[0] or n[1]]}")
 
 
+def enter(label, value):
+    """Types into the field named by its description."""
+    for _ in range(8):
+        boxes = [box for text, description, box in nodes() if label in description and box[3] > box[1]]
+        if boxes:
+            box = boxes[-1]
+            adb("shell", "input", "tap", str((box[0] + box[2]) // 2), str((box[1] + box[3]) // 2))
+            time.sleep(1)
+            adb("shell", "input", "text", value)
+            adb("shell", "input", "keyevent", "111")
+            time.sleep(1)
+            return
+        adb("shell", "input", "swipe", "540", "1500", "540", "900", "300")
+        time.sleep(1)
+    sys.exit(f"No field '{label}'. Visible: {[n[0] or n[1] for n in nodes() if n[0] or n[1]]}")
+
+
 def back():
     adb("shell", "input", "keyevent", "4")
     time.sleep(2)
@@ -92,6 +109,8 @@ for _ in range(2):
 tap("Set done")
 shot("finished")
 tap("Just right")
+shot("reward")
+tap("Keep going")
 shot("today-done")
 
 # Exercise details
@@ -119,6 +138,28 @@ tap("Start this plan")
 back()
 tap("Progress")
 shot("progress")
+for part in ("load", "week", "bests"):
+    adb("shell", "input", "swipe", "540", "1700", "540", "500", "400")
+    shot(f"progress-{part}")
+for _ in range(4):
+    adb("shell", "input", "swipe", "540", "500", "540", "1900", "200")
+tap("Badges")
+shot("badges")
+back()
+
+# Details about the user
+adb("shell", "input", "tap", "70", "200")
+time.sleep(2)
+tap("About me", scroll=False)
+shot("profile-empty")
+for label, value in (("Year of birth", "1986"), ("Height in cm", "180"), ("Weight in kg", "80")):
+    enter(label, value)
+tap("Save and calculate")
+for _ in range(5):
+    adb("shell", "input", "swipe", "540", "500", "540", "1900", "200")
+shot("profile")
+if not find("About 1,580 kcal per day") and not any("kcal per day" in n[0] for n in nodes()):
+    sys.exit("The profile gives no estimate.")
 
 # Reminders live in the flyout menu
 adb("shell", "input", "tap", "70", "200")

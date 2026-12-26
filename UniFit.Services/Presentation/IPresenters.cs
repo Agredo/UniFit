@@ -1,5 +1,6 @@
 using UniFit.Models.Exercises;
 using UniFit.Models.Goals;
+using UniFit.Services.Gamification;
 using UniFit.Services.Training;
 
 namespace UniFit.Services.Presentation;
@@ -7,7 +8,24 @@ namespace UniFit.Services.Presentation;
 public interface ITodayPresenter
 {
     Task<TodayOverview> GetTodayAsync();
+    Task<IReadOnlyList<GoalCard>> GetGoalCardsAsync();
+}
+
+public interface IProgressPresenter
+{
     Task<ProgressOverview> GetProgressAsync();
+    Task<IReadOnlyList<BadgeCard>> GetBadgesAsync();
+    RewardText Describe(WorkoutReward reward);
+}
+
+public interface IProfilePresenter
+{
+    IReadOnlyList<FilterOption> SexOptions();
+    IReadOnlyList<FilterOption> ActivityOptions();
+    Task<ProfileOverview> GetAsync();
+
+    /// <returns>What has to be corrected, or null when everything was saved.</returns>
+    Task<string?> SaveAsync(ProfileInput input);
 }
 
 public interface ICatalogPresenter

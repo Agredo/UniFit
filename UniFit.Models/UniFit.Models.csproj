@@ -2,4 +2,7 @@
   <PropertyGroup>
     <TargetFramework>$(ProjectTargetFramework)</TargetFramework>
   </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AgredoApplication.SportScience\AgredoApplication.SportScience.csproj" />
+  </ItemGroup>
 </Project>

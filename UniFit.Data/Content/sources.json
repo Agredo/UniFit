@@ -64,5 +64,104 @@
       "de": "Übersicht zu Übungen für den mittleren Gesäßmuskel, der für eine stabile Hüfte wichtig ist.",
       "en": "Overview of exercises for the gluteus medius, a key muscle for a stable hip."
     }
+  },
+  {
+    "id": "mifflin1990",
+    "title": "A new predictive equation for resting energy expenditure in healthy individuals",
+    "authors": "Mifflin et al.",
+    "year": 1990,
+    "url": "https://doi.org/10.1093/ajcn/51.2.241",
+    "finding": {
+      "de": "Der Energiebedarf in Ruhe lässt sich aus Gewicht, Größe, Alter und Geschlecht abschätzen. Die Formel erklärte 71 % der Unterschiede zwischen 498 Menschen.",
+      "en": "Resting energy need can be estimated from weight, height, age and sex. The equation explained 71% of the differences between 498 people."
+    }
+  },
+  {
+    "id": "tanaka2001",
+    "title": "Age-predicted maximal heart rate revisited",
+    "authors": "Tanaka, Monahan & Seals",
+    "year": 2001,
+    "url": "https://doi.org/10.1016/s0735-1097(00)01054-8",
+    "finding": {
+      "de": "208 minus 0,7 mal Alter beschreibt den Maximalpuls besser als „220 minus Alter“, das ihn bei Älteren unterschätzt.",
+      "en": "208 minus 0.7 times age describes maximum heart rate better than \"220 minus age\", which is too low for older adults."
+    }
+  },
+  {
+    "id": "jackson1990",
+    "title": "Prediction of functional aerobic capacity without exercise testing",
+    "authors": "Jackson et al.",
+    "year": 1990,
+    "url": "https://doi.org/10.1249/00005768-199012000-00021",
+    "finding": {
+      "de": "Die Ausdauerleistung lässt sich ohne Belastungstest aus Alter, Geschlecht, Körpermaßen und Aktivität schätzen, mit einem typischen Fehler von etwa 5,6 ml/kg/min.",
+      "en": "Endurance capacity can be estimated without a test from age, sex, body measurements and activity, with a typical error of about 5.6 ml/kg/min."
+    }
+  },
+  {
+    "id": "uth2004",
+    "title": "Estimation of VO2max from the ratio between HRmax and HRrest",
+    "authors": "Uth et al.",
+    "year": 2004,
+    "url": "https://doi.org/10.1007/s00421-003-0988-y",
+    "finding": {
+      "de": "Bei gut trainierten Männern passt das Verhältnis von Maximal- zu Ruhepuls gut zur Ausdauerleistung. Für andere Gruppen ist das nicht geprüft.",
+      "en": "In well-trained men the ratio of maximum to resting heart rate matches endurance capacity well. It has not been tested for other groups."
+    }
+  },
+  {
+    "id": "compendium2024",
+    "title": "2024 Adult Compendium of Physical Activities: A third update of the energy costs of human activities",
+    "authors": "Herrmann et al.",
+    "year": 2024,
+    "url": "https://doi.org/10.1016/j.jshs.2023.10.010",
+    "finding": {
+      "de": "Sammlung von Energiewerten für 1114 Aktivitäten. UniFit schätzt damit den Verbrauch beim Training.",
+      "en": "Collection of energy values for 1114 activities. UniFit uses it to estimate the energy used in training."
+    }
+  },
+  {
+    "id": "foster2001",
+    "title": "A new approach to monitoring exercise training",
+    "authors": "Foster et al.",
+    "year": 2001,
+    "url": "https://pubmed.ncbi.nlm.nih.gov/11708692/",
+    "finding": {
+      "de": "Gefühlte Anstrengung mal Dauer ist ein brauchbares Maß für die Belastung, auch bei sehr verschiedenen Trainingsarten.",
+      "en": "Perceived effort times duration is a useful measure of training load, even across very different kinds of training."
+    }
+  },
+  {
+    "id": "schoenfeld2017",
+    "title": "Dose-response relationship between weekly resistance training volume and increases in muscle mass",
+    "authors": "Schoenfeld, Ogborn & Krieger",
+    "year": 2017,
+    "url": "https://doi.org/10.1080/02640414.2016.1210197",
+    "finding": {
+      "de": "Mehr Sätze pro Muskel und Woche brachten im Mittel mehr Muskelwachstum. Verglichen wurden unter 5, 5 bis 9 und mindestens 10 Sätze.",
+      "en": "More sets per muscle and week led to more muscle growth on average. The groups were under 5, 5 to 9 and at least 10 sets."
+    }
+  },
+  {
+    "id": "who2020",
+    "title": "World Health Organization 2020 guidelines on physical activity and sedentary behaviour",
+    "authors": "Bull et al.",
+    "year": 2020,
+    "url": "https://doi.org/10.1136/bjsports-2020-102955",
+    "finding": {
+      "de": "Erwachsenen werden 150 bis 300 Minuten mäßige oder 75 bis 150 Minuten anstrengende Bewegung pro Woche empfohlen, dazu regelmäßiges Krafttraining.",
+      "en": "Adults are advised to do 150 to 300 minutes of moderate or 75 to 150 minutes of vigorous activity per week, plus regular strength training."
+    }
+  },
+  {
+    "id": "mazeas2022",
+    "title": "Evaluating the Effectiveness of Gamification on Physical Activity: Systematic Review and Meta-analysis of Randomized Controlled Trials",
+    "authors": "Mazéas et al.",
+    "year": 2022,
+    "url": "https://doi.org/10.2196/26779",
+    "finding": {
+      "de": "Spielelemente erhöhten die Bewegung in 16 Studien leicht bis mittelstark. Nach dem Ende der Studien blieb nur ein kleiner Effekt.",
+      "en": "Game elements increased activity by a small to medium amount in 16 studies. After the studies ended only a small effect remained."
+    }
   }
 ]

@@ -21,6 +21,7 @@ public sealed class WorkoutRunner : IWorkoutRunner
     private DateTimeOffset startedAt;
     private DateTimeOffset phaseStartedAt;
     private DateTimeOffset phaseEndsAt;
+    private DateTimeOffset? pausedAt;
 
     public WorkoutRunner(ITicker ticker, TimeProvider time, ICueService cues)
     {
@@ -37,11 +38,14 @@ public sealed class WorkoutRunner : IWorkoutRunner
     public int StepIndex { get; private set; }
     public int Seconds { get; private set; }
     public int ElapsedSeconds { get; private set; }
+    public bool IsPaused => pausedAt is not null;
     public IReadOnlyList<int> Results => results;
 
     public WorkoutStep? Step => Workout is { } workout && StepIndex < workout.Steps.Count ? workout.Steps[StepIndex] : null;
 
     public WorkoutStep? NextStep => Workout is { } workout && StepIndex + 1 < workout.Steps.Count ? workout.Steps[StepIndex + 1] : null;
+
+    private DateTimeOffset Now => pausedAt ?? time.GetUtcNow();
 
     public void Start(Workout workout)
     {
@@ -51,11 +55,12 @@ public sealed class WorkoutRunner : IWorkoutRunner
         }
 
         ticker.Stop();
+        pausedAt = null;
         results.Clear();
         Workout = workout;
         StepIndex = 0;
         ElapsedSeconds = 0;
-        startedAt = time.GetUtcNow();
+        startedAt = Now;
         Enter(WorkoutPhase.Ready);
         cues.StepStarted(workout.Steps[0]);
     }
@@ -67,7 +72,8 @@ public sealed class WorkoutRunner : IWorkoutRunner
             return;
         }
 
-        phaseStartedAt = time.GetUtcNow();
+        Resume();
+        phaseStartedAt = Now;
         phaseEndsAt = step.IsOpenEnded ? DateTimeOffset.MaxValue : phaseStartedAt.AddSeconds(step.Amount);
         Seconds = step.IsOpenEnded ? 0 : step.Amount;
         Enter(WorkoutPhase.Timing);
@@ -78,6 +84,7 @@ public sealed class WorkoutRunner : IWorkoutRunner
     {
         if (Phase is WorkoutPhase.Ready or WorkoutPhase.Timing)
         {
+            Resume();
             FinishStep(Math.Max(0, amount));
         }
     }
@@ -86,6 +93,7 @@ public sealed class WorkoutRunner : IWorkoutRunner
     {
         if (Phase == WorkoutPhase.Timing)
         {
+            Resume();
             FinishStep(HeldSeconds());
         }
     }
@@ -94,6 +102,7 @@ public sealed class WorkoutRunner : IWorkoutRunner
     {
         if (Phase == WorkoutPhase.Resting)
         {
+            Resume();
             Advance();
         }
     }
@@ -108,9 +117,53 @@ public sealed class WorkoutRunner : IWorkoutRunner
         }
     }
 
+    public void Pause()
+    {
+        if (Phase is WorkoutPhase.Idle or WorkoutPhase.Finished || IsPaused)
+        {
+            return;
+        }
+
+        pausedAt = Now;
+        ticker.Stop();
+        Changed?.Invoke(this, EventArgs.Empty);
+    }
+
+    public void Resume()
+    {
+        if (pausedAt is not { } since)
+        {
+            return;
+        }
+
+        // Everything moves by the length of the pause, so it counts neither as break nor as training.
+        var pause = time.GetUtcNow() - since;
+        pausedAt = null;
+        startedAt += pause;
+        if (Phase is WorkoutPhase.Timing or WorkoutPhase.Resting)
+        {
+            phaseStartedAt += pause;
+            phaseEndsAt = phaseEndsAt == DateTimeOffset.MaxValue ? phaseEndsAt : phaseEndsAt + pause;
+            ticker.Start();
+        }
+
+        Changed?.Invoke(this, EventArgs.Empty);
+    }
+
+    public void FinishEarly()
+    {
+        if (results.Count > 0 && Phase is not (WorkoutPhase.Idle or WorkoutPhase.Finished))
+        {
+            Resume();
+            ticker.Stop();
+            Finish();
+        }
+    }
+
     public void Cancel()
     {
         ticker.Stop();
+        pausedAt = null;
         Workout = null;
         results.Clear();
         StepIndex = 0;
@@ -162,9 +215,7 @@ public sealed class WorkoutRunner : IWorkoutRunner
 
         if (NextStep is null)
         {
-            ElapsedSeconds = (int)(time.GetUtcNow() - startedAt).TotalSeconds;
-            Enter(WorkoutPhase.Finished);
-            cues.WorkoutFinished();
+            Finish();
             return;
         }
 
@@ -175,10 +226,17 @@ public sealed class WorkoutRunner : IWorkoutRunner
             return;
         }
 
-        phaseEndsAt = time.GetUtcNow().AddSeconds(step.RestAfterSeconds);
+        phaseEndsAt = Now.AddSeconds(step.RestAfterSeconds);
         Seconds = step.RestAfterSeconds;
         Enter(WorkoutPhase.Resting);
         ticker.Start();
+    }
+
+    private void Finish()
+    {
+        ElapsedSeconds = (int)(Now - startedAt).TotalSeconds;
+        Enter(WorkoutPhase.Finished);
+        cues.WorkoutFinished();
     }
 
     private void Advance()
@@ -199,7 +257,7 @@ public sealed class WorkoutRunner : IWorkoutRunner
         Changed?.Invoke(this, EventArgs.Empty);
     }
 
-    private int HeldSeconds() => (int)(time.GetUtcNow() - phaseStartedAt).TotalSeconds;
+    private int HeldSeconds() => (int)(Now - phaseStartedAt).TotalSeconds;
 
-    private int RemainingSeconds() => Math.Max(0, (int)Math.Ceiling((phaseEndsAt - time.GetUtcNow()).TotalSeconds));
+    private int RemainingSeconds() => Math.Max(0, (int)Math.Ceiling((phaseEndsAt - Now).TotalSeconds));
 }

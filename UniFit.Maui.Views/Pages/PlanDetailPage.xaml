@@ -64,9 +64,6 @@
                                                 Padding="0,6"
                                                 ColumnDefinitions="88,*"
                                                 ColumnSpacing="12">
-                                                <Grid.GestureRecognizers>
-                                                    <TapGestureRecognizer Command="{Binding OpenExerciseCommand, Source={RelativeSource AncestorType={x:Type vm:PlanDetailPageViewModel}}, x:DataType=vm:PlanDetailPageViewModel}" CommandParameter="{Binding .}" />
-                                                </Grid.GestureRecognizers>
                                                 <figure:ExerciseFigureView
                                                     ClipId="{Binding ExerciseId}"
                                                     HeightRequest="60"
@@ -75,6 +72,13 @@
                                                     <Label Text="{Binding Name}" />
                                                     <Label Style="{StaticResource Secondary}" Text="{Binding AmountText}" />
                                                 </VerticalStackLayout>
+                                                <Button
+                                                    Grid.ColumnSpan="2"
+                                                    Margin="0"
+                                                    Command="{Binding OpenExerciseCommand, Source={RelativeSource AncestorType={x:Type vm:PlanDetailPageViewModel}}, x:DataType=vm:PlanDetailPageViewModel}"
+                                                    CommandParameter="{Binding .}"
+                                                    SemanticProperties.Description="{Binding Name}"
+                                                    Style="{StaticResource CardButton}" />
                                             </Grid>
                                         </DataTemplate>
                                     </BindableLayout.ItemTemplate>

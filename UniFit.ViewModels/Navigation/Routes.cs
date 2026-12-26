@@ -11,10 +11,13 @@ public static class Routes
 
     public const string NewPlan = "NewPlanPage";
     public const string PlanEditor = "PlanEditorPage";
+    public const string Badges = "BadgesPage";
     public const string ExercisePicker = "ExercisePickerPage";
 
     /// <summary>The plans tab; closes everything that was opened above it.</summary>
     public const string PlansRoot = "//plans";
+
+    public const string ProfileRoot = "//profile";
 
     private const string IdParameter = "id";
 

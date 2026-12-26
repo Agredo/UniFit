@@ -16,6 +16,7 @@ public partial class WorkoutPageViewModel : PageViewModel
     private readonly IWorkoutRunner runner;
     private readonly IWorkoutPresenter presenter;
     private readonly IWorkoutCompletionService completion;
+    private readonly IProgressPresenter progress;
     private readonly INavigationService navigation;
     private readonly IDialogService dialogs;
     private readonly ILocalizationService localization;
@@ -24,6 +25,7 @@ public partial class WorkoutPageViewModel : PageViewModel
         IWorkoutRunner runner,
         IWorkoutPresenter presenter,
         IWorkoutCompletionService completion,
+        IProgressPresenter progress,
         INavigationService navigation,
         IDialogService dialogs,
         ILocalizationService localization)
@@ -31,6 +33,7 @@ public partial class WorkoutPageViewModel : PageViewModel
         this.runner = runner;
         this.presenter = presenter;
         this.completion = completion;
+        this.progress = progress;
         this.navigation = navigation;
         this.dialogs = dialogs;
         this.localization = localization;
@@ -80,24 +83,54 @@ public partial class WorkoutPageViewModel : PageViewModel
     private Task FinishHardAsync() => FinishAsync(Effort.Hard);
 
     [RelayCommand]
+    private void TogglePause()
+    {
+        if (runner.IsPaused)
+        {
+            runner.Resume();
+        }
+        else
+        {
+            runner.Pause();
+        }
+    }
+
+    [RelayCommand]
     private async Task CloseAsync()
     {
-        var confirmed = await dialogs.ConfirmAsync(
-            localization["Workout_CancelTitle"],
-            localization["Workout_CancelMessage"],
-            localization["Workout_CancelConfirm"],
-            localization["Common_Continue"]);
-        if (confirmed)
+        // The clock must not run on behind the question.
+        var wasPaused = runner.IsPaused;
+        runner.Pause();
+
+        var save = localization["Workout_SaveSoFar"];
+        var discard = localization["Workout_CancelConfirm"];
+        string[] options = runner.Results.Count > 0 ? [save, discard] : [discard];
+        var choice = await dialogs.ShowActionSheetAsync(localization["Workout_CancelTitle"], localization["Common_Continue"], options);
+        if (choice == save)
+        {
+            runner.FinishEarly();
+        }
+        else if (choice == discard)
         {
             runner.Cancel();
             await navigation.NavigateBack();
+        }
+        else if (!wasPaused)
+        {
+            runner.Resume();
         }
     }
 
     private async Task FinishAsync(Effort effort)
     {
         Disappearing();
-        await completion.CompleteAsync(runner, effort);
+        var reward = await completion.CompleteAsync(runner, effort);
+        if (reward is { IsSpecial: true })
+        {
+            var text = progress.Describe(reward);
+            await dialogs.AlertAsync(text.Title, text.Message, localization["Common_Great"]);
+        }
+
         await navigation.NavigateBack();
     }
 

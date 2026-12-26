@@ -213,15 +213,6 @@
   <data name="Forecast_Range" xml:space="preserve">
     <value>Schätzung: noch {0} bis {1} Wochen</value>
   </data>
-  <data name="Streak_None" xml:space="preserve">
-    <value>Heute ist ein guter Tag zum Anfangen.</value>
-  </data>
-  <data name="Streak_One" xml:space="preserve">
-    <value>1 Tag dabei</value>
-  </data>
-  <data name="Streak_Many" xml:space="preserve">
-    <value>{0} Tage in Folge</value>
-  </data>
   <data name="Today_Goals" xml:space="preserve">
     <value>Tagesziele</value>
   </data>
@@ -435,9 +426,6 @@
   <data name="Workout_CancelTitle" xml:space="preserve">
     <value>Training abbrechen?</value>
   </data>
-  <data name="Workout_CancelMessage" xml:space="preserve">
-    <value>Die bisherigen Sätze werden nicht gespeichert.</value>
-  </data>
   <data name="Workout_CancelConfirm" xml:space="preserve">
     <value>Training abbrechen</value>
   </data>
@@ -472,7 +460,7 @@
     <value>Sprache</value>
   </data>
   <data name="Settings_LanguageDevice" xml:space="preserve">
-    <value>Wie das Gerät</value>
+    <value>System</value>
   </data>
   <data name="Settings_Online" xml:space="preserve">
     <value>Online-Funktionen</value>
@@ -493,7 +481,7 @@
     <value>Sagt Übung und Umfang an.</value>
   </data>
   <data name="Settings_Privacy" xml:space="preserve">
-    <value>Deine Trainingsdaten liegen nur auf diesem Gerät.</value>
+    <value>Deine Trainingsdaten und dein Profil liegen nur auf diesem Gerät.</value>
   </data>
   <data name="Science_Intro" xml:space="preserve">
     <value>Darauf stützt sich UniFit. Prozentwerte und Steigerungen in den Plänen sind vorsichtige Faustregeln, keine Studienergebnisse.</value>
@@ -626,6 +614,354 @@
   </data>
   <data name="Reminders_OpenSettings" xml:space="preserve">
     <value>Einstellungen öffnen</value>
+  </data>
+  <data name="Nav_Profile" xml:space="preserve">
+    <value>Über mich</value>
+  </data>
+  <data name="Common_Great" xml:space="preserve">
+    <value>Weiter so</value>
+  </data>
+  <data name="Common_Selected" xml:space="preserve">
+    <value>✓ Ausgewählt</value>
+  </data>
+  <data name="Workout_Pause" xml:space="preserve">
+    <value>Anhalten</value>
+  </data>
+  <data name="Workout_SaveSoFar" xml:space="preserve">
+    <value>Bisherige Sätze speichern</value>
+  </data>
+  <data name="Week_Target" xml:space="preserve">
+    <value>{0} von {1} Trainingstagen diese Woche</value>
+  </data>
+  <data name="Week_StreakNone" xml:space="preserve">
+    <value>Mit deinem Wochenziel beginnt eine Serie. Ruhetage unterbrechen sie nicht.</value>
+  </data>
+  <data name="Week_StreakOne" xml:space="preserve">
+    <value>1 Woche mit erreichtem Wochenziel</value>
+  </data>
+  <data name="Week_StreakMany" xml:space="preserve">
+    <value>{0} Wochen in Folge das Wochenziel erreicht</value>
+  </data>
+  <data name="Level_Title" xml:space="preserve">
+    <value>Stufe {0}</value>
+  </data>
+  <data name="Level_Points" xml:space="preserve">
+    <value>{0} Punkte</value>
+  </data>
+  <data name="Level_Next" xml:space="preserve">
+    <value>Noch {0} Punkte bis Stufe {1}</value>
+  </data>
+  <data name="Progress_Load" xml:space="preserve">
+    <value>Belastung pro Woche</value>
+  </data>
+  <data name="Progress_LoadText" xml:space="preserve">
+    <value>Anstrengung mal Minuten. Große Sprünge von einer Woche zur nächsten kannst du hier erkennen.</value>
+  </data>
+  <data name="Progress_LastDays" xml:space="preserve">
+    <value>Letzte 7 Tage</value>
+  </data>
+  <data name="Progress_Muscles" xml:space="preserve">
+    <value>Sätze pro Muskel</value>
+  </data>
+  <data name="Progress_MusclesText" xml:space="preserve">
+    <value>In Studien wuchsen Muskeln mit mehr Sätzen pro Woche stärker, tendenziell am meisten ab 10. Gezählt werden Kraftübungen für den Hauptmuskel.</value>
+  </data>
+  <data name="Progress_Untrained" xml:space="preserve">
+    <value>Noch offen: {0}</value>
+  </data>
+  <data name="Progress_Sets" xml:space="preserve">
+    <value>{0} Sätze, {1}</value>
+  </data>
+  <data name="Band_None" xml:space="preserve">
+    <value>keine</value>
+  </data>
+  <data name="Band_Low" xml:space="preserve">
+    <value>wenig</value>
+  </data>
+  <data name="Band_Medium" xml:space="preserve">
+    <value>mittel</value>
+  </data>
+  <data name="Band_High" xml:space="preserve">
+    <value>viel</value>
+  </data>
+  <data name="Progress_EnergyTitle" xml:space="preserve">
+    <value>Energieverbrauch beim Training</value>
+  </data>
+  <data name="Progress_Energy" xml:space="preserve">
+    <value>Etwa {0} kcal, grob geschätzt aus Übungsart, Dauer und deinem Gewicht.</value>
+  </data>
+  <data name="Progress_EnergyMissing" xml:space="preserve">
+    <value>Mit deinem Gewicht kann UniFit den Verbrauch schätzen.</value>
+  </data>
+  <data name="Progress_OpenProfile" xml:space="preserve">
+    <value>Angaben über mich</value>
+  </data>
+  <data name="Progress_Bests" xml:space="preserve">
+    <value>Bestwerte</value>
+  </data>
+  <data name="Guideline_Title" xml:space="preserve">
+    <value>Empfehlung der WHO</value>
+  </data>
+  <data name="Guideline_Endurance" xml:space="preserve">
+    <value>Ausdauer: {0} von {1} Minuten</value>
+  </data>
+  <data name="Guideline_Strength" xml:space="preserve">
+    <value>Kraft: {0} von {1} Tagen</value>
+  </data>
+  <data name="Guideline_Text" xml:space="preserve">
+    <value>Anstrengende Cardio-Minuten zählen doppelt. Bewegung außerhalb von UniFit kannst du unter „Über mich“ eintragen.</value>
+  </data>
+  <data name="Trend_TooFew" xml:space="preserve">
+    <value>Ab vier Maximaltests rechnet UniFit hier zusätzlich mit deinen eigenen Ergebnissen.</value>
+  </data>
+  <data name="Trend_Weeks" xml:space="preserve">
+    <value>Nach deinen Tests: noch etwa {0} bis {1} Wochen.</value>
+  </data>
+  <data name="Trend_Unclear" xml:space="preserve">
+    <value>Deine Tests zeigen noch keinen klaren Trend zum Ziel.</value>
+  </data>
+  <data name="History_Partial" xml:space="preserve">
+    <value>{0}, vorzeitig beendet</value>
+  </data>
+  <data name="Reward_Title" xml:space="preserve">
+    <value>Stark gemacht</value>
+  </data>
+  <data name="Reward_Level" xml:space="preserve">
+    <value>Stufe {0} erreicht</value>
+  </data>
+  <data name="Reward_Week" xml:space="preserve">
+    <value>Wochenziel erreicht</value>
+  </data>
+  <data name="Reward_Best" xml:space="preserve">
+    <value>Neuer Bestwert, {0}: {1}</value>
+  </data>
+  <data name="Reward_Badge" xml:space="preserve">
+    <value>Auszeichnung „{0}“, {1} von {2}</value>
+  </data>
+  <data name="Reward_Points" xml:space="preserve">
+    <value>+{0} Punkte</value>
+  </data>
+  <data name="Badges_Title" xml:space="preserve">
+    <value>Auszeichnungen</value>
+  </data>
+  <data name="Badges_Intro" xml:space="preserve">
+    <value>Punkte gibt es fürs Dranbleiben, höchstens 40 am Tag. Mehr als nötig zu trainieren bringt keinen Vorteil.</value>
+  </data>
+  <data name="Badge_Progress" xml:space="preserve">
+    <value>{0} von {1}, erreicht: {2} von {3}</value>
+  </data>
+  <data name="Badge_Complete" xml:space="preserve">
+    <value>Vollständig erreicht</value>
+  </data>
+  <data name="Badge_Workouts" xml:space="preserve">
+    <value>Dranbleiber</value>
+  </data>
+  <data name="BadgeText_Workouts" xml:space="preserve">
+    <value>Gespeicherte Trainings</value>
+  </data>
+  <data name="Badge_Weeks" xml:space="preserve">
+    <value>Feste Gewohnheit</value>
+  </data>
+  <data name="BadgeText_Weeks" xml:space="preserve">
+    <value>Wochen in Folge mit erreichtem Wochenziel</value>
+  </data>
+  <data name="Badge_Reps" xml:space="preserve">
+    <value>Zählwerk</value>
+  </data>
+  <data name="BadgeText_Reps" xml:space="preserve">
+    <value>Wiederholungen insgesamt</value>
+  </data>
+  <data name="Badge_HoldMinutes" xml:space="preserve">
+    <value>Standfest</value>
+  </data>
+  <data name="BadgeText_HoldMinutes" xml:space="preserve">
+    <value>Minuten in Halteübungen und Übungen auf Zeit</value>
+  </data>
+  <data name="Badge_Variety" xml:space="preserve">
+    <value>Entdecker</value>
+  </data>
+  <data name="BadgeText_Variety" xml:space="preserve">
+    <value>Verschiedene Übungen</value>
+  </data>
+  <data name="Badge_Balance" xml:space="preserve">
+    <value>Rundum fit</value>
+  </data>
+  <data name="BadgeText_Balance" xml:space="preserve">
+    <value>Trainingsbereiche in einer Woche, etwa Oberkörper, Beine und Yoga</value>
+  </data>
+  <data name="Badge_Goals" xml:space="preserve">
+    <value>Zielstrebig</value>
+  </data>
+  <data name="BadgeText_Goals" xml:space="preserve">
+    <value>Erreichte Ziele</value>
+  </data>
+  <data name="Badge_Comeback" xml:space="preserve">
+    <value>Wieder da</value>
+  </data>
+  <data name="BadgeText_Comeback" xml:space="preserve">
+    <value>Nach mindestens zwei Wochen Pause wieder angefangen</value>
+  </data>
+  <data name="Profile_Intro" xml:space="preserve">
+    <value>Alles hier ist freiwillig. Je mehr du angibst, desto mehr kann UniFit schätzen.</value>
+  </data>
+  <data name="Profile_Estimates" xml:space="preserve">
+    <value>Das lässt sich schätzen</value>
+  </data>
+  <data name="Profile_WeeklyTarget" xml:space="preserve">
+    <value>Trainingstage pro Woche</value>
+  </data>
+  <data name="Profile_NoAnswer" xml:space="preserve">
+    <value>Keine Angabe</value>
+  </data>
+  <data name="Profile_BirthYear" xml:space="preserve">
+    <value>Geburtsjahr</value>
+  </data>
+  <data name="Profile_Sex" xml:space="preserve">
+    <value>Biologisches Geschlecht</value>
+  </data>
+  <data name="Profile_SexText" xml:space="preserve">
+    <value>Die Formeln wurden nur für diese beiden Gruppen entwickelt.</value>
+  </data>
+  <data name="Sex_Female" xml:space="preserve">
+    <value>Weiblich</value>
+  </data>
+  <data name="Sex_Male" xml:space="preserve">
+    <value>Männlich</value>
+  </data>
+  <data name="Profile_Height" xml:space="preserve">
+    <value>Größe in cm</value>
+  </data>
+  <data name="Profile_Weight" xml:space="preserve">
+    <value>Gewicht in kg</value>
+  </data>
+  <data name="Profile_Activity" xml:space="preserve">
+    <value>Bewegung im letzten Monat</value>
+  </data>
+  <data name="Activity_AvoidsActivity" xml:space="preserve">
+    <value>Ich vermeide Anstrengung</value>
+  </data>
+  <data name="Activity_WalksForPleasure" xml:space="preserve">
+    <value>Ich gehe zu Fuß, selten außer Atem</value>
+  </data>
+  <data name="Activity_ModerateUpToOneHour" xml:space="preserve">
+    <value>Leichte Aktivität, bis 1 Stunde pro Woche</value>
+  </data>
+  <data name="Activity_ModerateOverOneHour" xml:space="preserve">
+    <value>Leichte Aktivität, über 1 Stunde pro Woche</value>
+  </data>
+  <data name="Activity_VigorousUnderHalfHour" xml:space="preserve">
+    <value>Ausdauersport, unter 30 Minuten pro Woche</value>
+  </data>
+  <data name="Activity_VigorousUpToOneHour" xml:space="preserve">
+    <value>Ausdauersport, 30 bis 60 Minuten pro Woche</value>
+  </data>
+  <data name="Activity_VigorousUpToThreeHours" xml:space="preserve">
+    <value>Ausdauersport, 1 bis 3 Stunden pro Woche</value>
+  </data>
+  <data name="Activity_VigorousOverThreeHours" xml:space="preserve">
+    <value>Ausdauersport, über 3 Stunden pro Woche</value>
+  </data>
+  <data name="Profile_OtherMinutes" xml:space="preserve">
+    <value>Ausdauer außerhalb von UniFit in Minuten pro Woche</value>
+  </data>
+  <data name="Profile_OtherMinutesText" xml:space="preserve">
+    <value>Zum Beispiel zügiges Gehen oder Radfahren. Anstrengende Minuten doppelt eintragen.</value>
+  </data>
+  <data name="Profile_RestingHeartRate" xml:space="preserve">
+    <value>Ruhepuls</value>
+  </data>
+  <data name="Profile_RestingHeartRateText" xml:space="preserve">
+    <value>Am besten morgens im Liegen gemessen.</value>
+  </data>
+  <data name="Profile_MaximumHeartRate" xml:space="preserve">
+    <value>Gemessener Maximalpuls</value>
+  </data>
+  <data name="Profile_MaximumHeartRateText" xml:space="preserve">
+    <value>Nur eintragen, wenn er wirklich gemessen wurde.</value>
+  </data>
+  <data name="Profile_Save" xml:space="preserve">
+    <value>Speichern und berechnen</value>
+  </data>
+  <data name="Profile_Note" xml:space="preserve">
+    <value>Die Werte sind Durchschnitte gesunder Erwachsener und keine medizinische Auskunft. Deine Angaben bleiben auf diesem Gerät.</value>
+  </data>
+  <data name="Profile_Delete" xml:space="preserve">
+    <value>Meine Angaben löschen</value>
+  </data>
+  <data name="Profile_DeleteTitle" xml:space="preserve">
+    <value>Angaben löschen?</value>
+  </data>
+  <data name="Profile_DeleteMessage" xml:space="preserve">
+    <value>Dein Profil und der Gewichtsverlauf werden gelöscht. Trainings und Ziele bleiben.</value>
+  </data>
+  <data name="Profile_OutOfRange" xml:space="preserve">
+    <value>{0}: bitte eine Zahl von {1} bis {2}.</value>
+  </data>
+  <data name="Field_Age" xml:space="preserve">
+    <value>Geburtsjahr</value>
+  </data>
+  <data name="Field_Sex" xml:space="preserve">
+    <value>Geschlecht</value>
+  </data>
+  <data name="Field_Height" xml:space="preserve">
+    <value>Größe</value>
+  </data>
+  <data name="Field_Weight" xml:space="preserve">
+    <value>Gewicht</value>
+  </data>
+  <data name="Field_RestingHeartRate" xml:space="preserve">
+    <value>Ruhepuls</value>
+  </data>
+  <data name="Field_MaximumHeartRate" xml:space="preserve">
+    <value>Maximalpuls</value>
+  </data>
+  <data name="Field_Activity" xml:space="preserve">
+    <value>Bewegung im letzten Monat</value>
+  </data>
+  <data name="Metric_Open" xml:space="preserve">
+    <value>Noch offen</value>
+  </data>
+  <data name="Metric_Missing" xml:space="preserve">
+    <value>Dafür fehlt: {0}</value>
+  </data>
+  <data name="Metric_Unsuitable" xml:space="preserve">
+    <value>Für dich gibt es hier keine passende Formel. Sie gelten nur für Erwachsene.</value>
+  </data>
+  <data name="Metric_resting_energy" xml:space="preserve">
+    <value>Energiebedarf in Ruhe</value>
+  </data>
+  <data name="Metric_maximum_heart_rate" xml:space="preserve">
+    <value>Maximalpuls</value>
+  </data>
+  <data name="Metric_vo2max" xml:space="preserve">
+    <value>Ausdauerleistung (VO2max)</value>
+  </data>
+  <data name="MetricValue_resting_energy" xml:space="preserve">
+    <value>Etwa {0} kcal pro Tag</value>
+  </data>
+  <data name="MetricValue_maximum_heart_rate" xml:space="preserve">
+    <value>Etwa {0} Schläge pro Minute</value>
+  </data>
+  <data name="MetricRange_vo2max" xml:space="preserve">
+    <value>{0} bis {1} ml/kg/min</value>
+  </data>
+  <data name="Method_mifflin" xml:space="preserve">
+    <value>Formel von Mifflin und Kollegen (1990) aus Gewicht, Größe, Alter und Geschlecht.</value>
+  </data>
+  <data name="Method_mifflin_weight" xml:space="preserve">
+    <value>Grobe Formel von Mifflin und Kollegen (1990) nur aus dem Gewicht. Mit Größe, Alter und Geschlecht wird es genauer.</value>
+  </data>
+  <data name="Method_measured" xml:space="preserve">
+    <value>Dein gemessener Wert.</value>
+  </data>
+  <data name="Method_tanaka" xml:space="preserve">
+    <value>Formel von Tanaka und Kollegen (2001) aus dem Alter. Einzelne Menschen weichen deutlich davon ab.</value>
+  </data>
+  <data name="Method_jackson_bmi" xml:space="preserve">
+    <value>Schätzung ohne Test nach Jackson und Kollegen (1990). Etwa zwei von drei Menschen liegen in diesem Bereich.</value>
+  </data>
+  <data name="Method_heart_rate_ratio" xml:space="preserve">
+    <value>Aus Ruhe- und Maximalpuls nach Uth und Kollegen (2004), geprüft an gut trainierten Männern.</value>
   </data>
   <data name="Science_Open" xml:space="preserve">
     <value>Quelle öffnen</value>

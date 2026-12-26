@@ -10,7 +10,8 @@ public interface IGoalService
     Task<IReadOnlyList<GoalDay>> GetTodayAsync();
     Task CreateAsync(string exerciseId, int target, int currentMax, GoalPace pace, GoalStyle style);
     GoalForecast Preview(string exerciseId, int target, int currentMax, GoalPace pace, GoalStyle style);
-    Task ApplyAsync(Guid goalId, SessionOutcome outcome);
+    /// <returns>True when this session reached the goal.</returns>
+    Task<bool> ApplyAsync(Guid goalId, SessionOutcome outcome);
     Task RaiseTargetAsync(Guid goalId);
     int SuggestNextTarget(Goal goal);
     Task DeleteAsync(Guid goalId);

@@ -1,4 +1,5 @@
 using UniFit.Models.Exercises;
+using UniFit.Models.Goals;
 
 namespace UniFit.Models.Training;
 
@@ -11,6 +12,19 @@ public sealed class WorkoutRecord : IEntity
     public int DurationSeconds { get; set; }
     public Guid? GoalId { get; set; }
     public string? PlanId { get; set; }
+
+    /// <summary>How it felt. Null in workouts saved before this was recorded.</summary>
+    public Effort? Effort { get; set; }
+
+    /// <summary>True when the workout was ended early.</summary>
+    public bool IsPartial { get; set; }
+
+    /// <summary>True when this workout reached its goal. Stays true when the goal is raised or deleted later.</summary>
+    public bool ReachedGoal { get; set; }
+
+    /// <summary>The weekly target at that time, so changing it later does not rewrite the past. 0 in older records.</summary>
+    public int WeeklyTarget { get; set; }
+
     public List<SetRecord> Sets { get; set; } = [];
 }
 

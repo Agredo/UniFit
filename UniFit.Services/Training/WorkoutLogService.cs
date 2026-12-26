@@ -66,8 +66,7 @@ public sealed class WorkoutLogService(IRepository repository, TimeProvider time)
 
     private static int[] PerWeek(IReadOnlyList<WorkoutRecord> records, DateOnly today, int weeks)
     {
-        var monday = today.DayNumber - (((int)today.DayOfWeek + DaysPerWeek - 1) % DaysPerWeek);
-        var firstMonday = monday - ((weeks - 1) * DaysPerWeek);
+        var firstMonday = today.MondayNumber() - ((weeks - 1) * DaysPerWeek);
         var result = new int[weeks];
         foreach (var record in records.Where(record => record.Day >= firstMonday && record.Day <= today.DayNumber))
         {

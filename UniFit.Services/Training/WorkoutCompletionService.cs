@@ -1,8 +1,11 @@
 using UniFit.Models.Goals;
 using UniFit.Models.Training;
+using UniFit.Services.Gamification;
 using UniFit.Services.Goals;
 using UniFit.Services.Plans;
+using UniFit.Services.Profile;
 using UniFit.Services.Reminders;
+using UniFit.Services.Statistics;
 using UniFit.Services.Time;
 
 namespace UniFit.Services.Training;
@@ -12,15 +15,20 @@ public sealed class WorkoutCompletionService(
     IGoalService goals,
     IPlanService plans,
     IReminderService reminders,
+    IProfileService profiles,
+    IStatisticsService statistics,
+    IGamificationService gamification,
     TimeProvider time) : IWorkoutCompletionService
 {
-    public async Task CompleteAsync(IWorkoutRunner runner, Effort effort)
+    public async Task<WorkoutReward?> CompleteAsync(IWorkoutRunner runner, Effort effort)
     {
         if (runner.Workout is not { } workout || runner.Phase != WorkoutPhase.Finished)
         {
-            return;
+            return null;
         }
 
+        var earlier = await log.GetAllAsync();
+        var statusBefore = await gamification.GetStatusAsync();
         var record = new WorkoutRecord
         {
             Day = time.Today().DayNumber,
@@ -28,6 +36,9 @@ public sealed class WorkoutCompletionService(
             DurationSeconds = runner.ElapsedSeconds,
             GoalId = workout.GoalId,
             PlanId = workout.PlanId,
+            Effort = effort,
+            IsPartial = runner.Results.Count < workout.Steps.Count,
+            WeeklyTarget = (await profiles.GetAsync()).WeeklyTarget,
             Sets = workout.Steps.Zip(runner.Results, (step, done) => new SetRecord
             {
                 ExerciseId = step.ExerciseId,
@@ -39,13 +50,19 @@ public sealed class WorkoutCompletionService(
 
         await log.AddAsync(record);
 
-        if (workout is { GoalId: { } goalId, Kind: { } kind })
+        // A workout that was ended early counts for the statistics. It says nothing reliable about
+        // the current level, so goals and plans stay where they are.
+        if (!record.IsPartial && workout is { GoalId: { } goalId, Kind: { } kind })
         {
             var outcome = new SessionOutcome(kind, workout.Steps[0].ExerciseId, workout.Steps[0].Amount, runner.Results.ToList(), effort, time.Today());
-            await goals.ApplyAsync(goalId, outcome);
+            if (await goals.ApplyAsync(goalId, outcome))
+            {
+                record.ReachedGoal = true;
+                await log.AddAsync(record);
+            }
         }
 
-        if (workout.PlanId is { } planId)
+        if (!record.IsPartial && workout.PlanId is { } planId)
         {
             await plans.WorkoutCompletedAsync(planId);
         }
@@ -54,5 +71,6 @@ public sealed class WorkoutCompletionService(
         runner.Cancel();
 
         await reminders.RefreshAsync();
+        return gamification.Compare(statusBefore, await gamification.GetStatusAsync(), statistics.FindNewBests(earlier, record));
     }
 }

@@ -1,5 +1,7 @@
+using System.Runtime.InteropServices;
 using System.Security;
 using Microsoft.Win32;
+using Microsoft.Windows.AppLifecycle;
 using UniFit.Services.Reminders;
 using Windows.Data.Xml.Dom;
 using Windows.UI.Notifications;
@@ -14,13 +16,24 @@ public sealed class NotificationScheduler : INotificationScheduler
 {
     private const string AppId = "AgredoApplication.UniFit";
     private const string AppName = "UniFit";
+    private const string LinkScheme = "unifit";
 
     private ToastNotifier? notifier;
 
     public Task<bool> RequestPermissionAsync()
     {
         // Windows never asks. The user can only turn toasts off in the system settings.
-        var setting = GetNotifier().Setting;
+        NotificationSetting setting;
+        try
+        {
+            setting = GetNotifier().Setting;
+        }
+        catch (COMException)
+        {
+            // Windows does not know the app until its first toast was scheduled. Nothing is turned off then.
+            return Task.FromResult(true);
+        }
+
         return Task.FromResult(setting is not (NotificationSetting.DisabledForApplication or NotificationSetting.DisabledForUser or NotificationSetting.DisabledByGroupPolicy));
     }
 
@@ -36,7 +49,7 @@ public sealed class NotificationScheduler : INotificationScheduler
         {
             var content = new XmlDocument();
             content.LoadXml(
-                $"""<toast><visual><binding template="ToastGeneric"><text>{SecurityElement.Escape(notification.Title)}</text><text>{SecurityElement.Escape(notification.Text)}</text></binding></visual></toast>""");
+                $"""<toast activationType="protocol" launch="{LinkScheme}:"><visual><binding template="ToastGeneric"><text>{SecurityElement.Escape(notification.Title)}</text><text>{SecurityElement.Escape(notification.Text)}</text></binding></visual></toast>""");
             target.AddToSchedule(new ScheduledToastNotification(content, new DateTimeOffset(notification.At)));
         }
 
@@ -59,6 +72,9 @@ public sealed class NotificationScheduler : INotificationScheduler
         {
             key.SetValue("DisplayName", AppName);
         }
+
+        // A click on the toast opens this link and with it the app.
+        ActivationRegistrationManager.RegisterForProtocolActivation(LinkScheme, string.Empty, AppName, string.Empty);
 
         return notifier = ToastNotificationManager.CreateToastNotifier(AppId);
     }

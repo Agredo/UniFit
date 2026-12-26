@@ -99,6 +99,12 @@
                 Style="{StaticResource SecondaryButton}"
                 Text="{loc:Translate Workout_StopTimer}" />
 
+            <Button
+                Command="{Binding TogglePauseCommand}"
+                IsVisible="{Binding View.ShowPause}"
+                Style="{StaticResource QuietButton}"
+                Text="{Binding View.PauseText}" />
+
             <!--  Break  -->
             <Grid
                 ColumnDefinitions="*,*"

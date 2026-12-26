@@ -1,6 +1,6 @@
 using UniFit.Models.Goals;
-using UniFit.Models.Training;
 using UniFit.Services.Exercises;
+using UniFit.Services.Gamification;
 using UniFit.Services.Goals;
 using UniFit.Services.Localization;
 using UniFit.Services.Plans;
@@ -12,45 +12,17 @@ public sealed class TodayPresenter(
     IGoalService goals,
     IPlanService plans,
     IWorkoutFactory workouts,
-    IWorkoutLogService log,
+    IGamificationService gamification,
     IExerciseService exercises,
     IDisplayTextService texts,
     ILocalizationService localization) : ITodayPresenter
 {
-    private const int ChartWeeks = 8;
-    private const int HistoryLength = 20;
-
     public async Task<TodayOverview> GetTodayAsync()
     {
-        var stats = await log.GetStatsAsync(1);
-        return new TodayOverview(
-            await GoalCardsAsync(),
-            await ActivePlanAsync(),
-            stats.CurrentStreak switch
-            {
-                0 => localization["Streak_None"],
-                1 => localization["Streak_One"],
-                _ => localization.Format("Streak_Many", stats.CurrentStreak),
-            });
+        return new TodayOverview(await GetGoalCardsAsync(), await ActivePlanAsync(), WeekTargetText.Of(await gamification.GetStatusAsync(), localization));
     }
 
-    public async Task<ProgressOverview> GetProgressAsync()
-    {
-        var stats = await log.GetStatsAsync(ChartWeeks);
-        var history = new List<HistoryRow>();
-        var planNames = (await plans.GetPlansAsync()).ToDictionary(plan => plan.Id, plan => localization.Pick(plan.Name) ?? plan.Id);
-        history.AddRange((await log.GetAllAsync()).Take(HistoryLength).Select(record => ToHistoryRow(record, planNames)));
-        return new ProgressOverview(
-            stats.CurrentStreak,
-            stats.BestStreak,
-            stats.TotalWorkouts,
-            stats.TotalMinutes,
-            stats.WorkoutsPerWeek,
-            await GoalCardsAsync(),
-            history);
-    }
-
-    private async Task<IReadOnlyList<GoalCard>> GoalCardsAsync() =>
+    public async Task<IReadOnlyList<GoalCard>> GetGoalCardsAsync() =>
         (await goals.GetTodayAsync()).Select(ToCard).ToList();
 
     private GoalCard ToCard(GoalDay day)
@@ -97,18 +69,5 @@ public sealed class TodayPresenter(
             Math.Clamp(day.State.CompletedWorkouts / (double)total, 0, 1),
             day.IsCompleted,
             day.Next);
-    }
-
-    private HistoryRow ToHistoryRow(WorkoutRecord record, Dictionary<string, string> planNames)
-    {
-        var names = record.Sets.Select(set => set.ExerciseId).Distinct().Select(exercises.NameOf).ToList();
-        var title = record.PlanId is { } planId && planNames.TryGetValue(planId, out var planName)
-            ? planName
-            : string.Join(", ", names);
-        var first = record.Sets.FirstOrDefault();
-        var details = names.Count == 1 && first is not null
-            ? texts.Amount(record.Sets.Sum(set => set.Done), first.Unit)
-            : localization.Format("History_Exercises", names.Count, texts.Clock(record.DurationSeconds));
-        return new HistoryRow(DateOnly.FromDayNumber(record.Day).ToString("d", localization.Culture), title, details);
     }
 }

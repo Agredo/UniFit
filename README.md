@@ -2,7 +2,7 @@
 
 Fitness-App ohne Geräte mit **.NET 11** und **.NET MAUI**. Du setzt dir ein Tagesziel wie „50 Situps am Stück“, UniFit plant den Weg dorthin und passt ihn nach jedem Training an. Alle Daten bleiben auf dem Gerät.
 
-> Stand 0.1: Tagesziele, 44 animierte Übungen, 16 fertige und eigene Pläne, Erinnerungen. Die Ernährung folgt.
+> Stand 0.1: Tagesziele, 44 animierte Übungen, 16 fertige und eigene Pläne, Erinnerungen, Profil, Statistik und Auszeichnungen. Die Ernährung folgt.
 
 ## Architektur
 
@@ -16,6 +16,7 @@ UniFit.Services        → Trainingslogik, Trainingsablauf, Texte, Einstellungen
 UniFit.Data            → LiteDB und eingebaute Inhalte (JSON)
 UniFit.Motion          → Bewegungsdaten und Skelett in 3D, ohne UI-Abhängigkeit
 UniFit.Models          → Domänen-Modelle
+AgredoApplication.SportScience → Sportwissenschaftliche Formeln, wiederverwendbar und ohne Abhängigkeiten
 UniFit.Tests           → xUnit v3
 ```
 
@@ -26,7 +27,7 @@ Paketversionen stehen zentral in `Directory.Build.props`.
 ```bash
 dotnet workload install maui
 dotnet test --project UniFit.Tests/UniFit.Tests.csproj
-dotnet build UniFit.Maui/UniFit.Maui.csproj -f net11.0-windows10.0.26100.0 -t:Run
+dotnet run --project UniFit.Maui/UniFit.Maui.csproj -f net11.0-windows10.0.26100.0 -p:BundleWindowsRuntime=true
 dotnet build UniFit.Maui/UniFit.Maui.csproj -f net11.0-android -t:Run
 ```
 
@@ -65,6 +66,25 @@ Alle Regeln stehen in `ProgressionService`.
 - `PlanEditorService` hält den Entwurf. Eingebaute Pläne werden beim Bearbeiten kopiert.
 - Eigene Pläne liegen als `UserPlan` in LiteDB und laufen über denselben Code wie die eingebauten.
 
+## Profil und Statistik
+
+Alle Angaben unter „Über mich“ sind freiwillig. `AgredoApplication.SportScience` rechnet mit dem, was da ist, und nennt sonst die fehlenden Angaben. Das Paket kennt UniFit nicht, Aufbau und Erweiterung stehen in seinem [README](AgredoApplication.SportScience/README.md).
+
+| Klasse in `UniFit.Services` | Aufgabe |
+|---|---|
+| `ProfileService` | Angaben und Gewichtsverlauf in LiteDB |
+| `StatisticsService` | wendet die Formeln auf die gespeicherten Trainings an |
+| `ExerciseEffort` | ordnet Übungen und Antworten den Tabellenwerten zu |
+
+Zwei Zuordnungen in `ExerciseEffort` sind eigene Festlegungen und stammen nicht aus Studien: welcher MET-Wert für welche Übungsart gilt und welche Zahl hinter „Leicht“, „Genau richtig“ und „Sehr schwer“ steht.
+
+## Punkte und Auszeichnungen
+
+- Beides wird jedes Mal aus dem Trainingsverlauf berechnet. Gespeichert wird nur der Verlauf.
+- Punkte sind pro Tag begrenzt, damit sich zu viel Training nicht lohnt.
+- Die Serie zählt Wochen mit erreichtem Wochenziel. Ruhetage unterbrechen sie nicht.
+- Eine neue Auszeichnung ist ein Eintrag in `Achievements.All` und zwei Texte.
+
 ## Erinnerungen
 
 `ReminderService` plant bis zu 60 einzelne Benachrichtigungen im Voraus. Bei jedem Öffnen der Startseite und nach jedem Training plant er neu. So entfällt die Erinnerung, wenn für heute alles erledigt ist.
@@ -73,14 +93,14 @@ Alle Regeln stehen in `ProgressionService`.
 |---|---|---|
 | Android | `AlarmManager`, übersteht Neustart und Zeitumstellung | kann einige Minuten später kommen |
 | iOS, Mac | `UNUserNotificationCenter` | höchstens 64 geplante pro App |
-| Windows | geplante Toasts | ein Klick auf den Toast öffnet die App noch nicht |
+| Windows | geplante Toasts | keine bekannt |
 
 Wird die App lange nicht geöffnet, enden die Erinnerungen, sobald die geplanten aufgebraucht sind.
 
 ## Automatische Prüfungen
 
 - `build.yml`: Tests sowie Builds für Android und Windows. iOS und Mac werden nur kompiliert, weil die GitHub-Rechner nicht immer das passende Xcode haben.
-- `smoke.yml`: startet die App im Android-Emulator, klickt sich durch Ziel, Training, Plan und Erinnerung und speichert Screenshots. Unter Windows wird nur der Start geprüft.
+- `smoke.yml`: startet die App im Android-Emulator, klickt sich durch Ziel, Training, Plan und Erinnerung und speichert Screenshots. Unter Windows bedient `windows.ps1` Ziel und Erinnerung über die Bedienungshilfen und prüft den zweiten Start.
 
 ## Inhalte erweitern
 

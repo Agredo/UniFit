@@ -51,6 +51,11 @@
 
     <!--  Menu only  -->
     <ShellContent
+        Title="{loc:Translate Nav_Profile}"
+        ContentTemplate="{DataTemplate pages:ProfilePage}"
+        Icon="profile.png"
+        Route="profile" />
+    <ShellContent
         Title="{loc:Translate Nav_Reminders}"
         ContentTemplate="{DataTemplate pages:RemindersPage}"
         Icon="reminders.png"

@@ -4,6 +4,7 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:controls="clr-namespace:UniFit.Maui.Controls;assembly=UniFit.Maui.Controls"
+    xmlns:converter="clr-namespace:UniFit.Maui.Views.Converter"
     xmlns:figure="clr-namespace:UniFit.Maui.Controls.Figure;assembly=UniFit.Maui.Controls"
     xmlns:loc="clr-namespace:UniFit.Maui.Views.Localization"
     xmlns:cards="clr-namespace:UniFit.Services.Presentation;assembly=UniFit.Services"
@@ -11,6 +12,10 @@
     xmlns:vm="clr-namespace:UniFit.ViewModels.Pages;assembly=UniFit.ViewModels"
     Title="{loc:Translate GoalEditor_Title}"
     x:DataType="vm:GoalEditorPageViewModel">
+
+    <ContentPage.Resources>
+        <converter:InvertConverter x:Key="Invert" />
+    </ContentPage.Resources>
 
     <ScrollView>
         <VerticalStackLayout Padding="16" MaximumWidthRequest="720" Spacing="16">
@@ -55,33 +60,47 @@
             <Label Style="{StaticResource Headline}" Text="{loc:Translate GoalEditor_Pace}" />
 
             <Border Style="{StaticResource ChoiceCard}">
-                <Border.GestureRecognizers>
-                    <TapGestureRecognizer Command="{Binding ChooseReliableCommand}" />
-                </Border.GestureRecognizers>
                 <Border.Triggers>
                     <DataTrigger Binding="{Binding IsFast}" TargetType="Border" Value="False">
                         <Setter Property="Stroke" Value="{StaticResource Accent}" />
                     </DataTrigger>
                 </Border.Triggers>
-                <VerticalStackLayout Spacing="4">
-                    <Label Style="{StaticResource CardTitle}" Text="{loc:Translate GoalEditor_Reliable}" />
-                    <Label Style="{StaticResource Secondary}" Text="{loc:Translate GoalEditor_ReliableText}" />
-                </VerticalStackLayout>
+                <Grid>
+                    <VerticalStackLayout Spacing="4">
+                        <Label Style="{StaticResource CardTitle}" Text="{loc:Translate GoalEditor_Reliable}" />
+                        <Label Style="{StaticResource Secondary}" Text="{loc:Translate GoalEditor_ReliableText}" />
+                        <Label
+                            IsVisible="{Binding IsFast, Converter={StaticResource Invert}}"
+                            Style="{StaticResource Overline}"
+                            Text="{loc:Translate Common_Selected}" />
+                    </VerticalStackLayout>
+                    <Button
+                        Command="{Binding ChooseReliableCommand}"
+                        SemanticProperties.Description="{loc:Translate GoalEditor_Reliable}"
+                        Style="{StaticResource CardButton}" />
+                </Grid>
             </Border>
 
             <Border Style="{StaticResource ChoiceCard}">
-                <Border.GestureRecognizers>
-                    <TapGestureRecognizer Command="{Binding ChooseFastCommand}" />
-                </Border.GestureRecognizers>
                 <Border.Triggers>
                     <DataTrigger Binding="{Binding IsFast}" TargetType="Border" Value="True">
                         <Setter Property="Stroke" Value="{StaticResource Accent}" />
                     </DataTrigger>
                 </Border.Triggers>
-                <VerticalStackLayout Spacing="4">
-                    <Label Style="{StaticResource CardTitle}" Text="{loc:Translate GoalEditor_Fast}" />
-                    <Label Style="{StaticResource Secondary}" Text="{loc:Translate GoalEditor_FastText}" />
-                </VerticalStackLayout>
+                <Grid>
+                    <VerticalStackLayout Spacing="4">
+                        <Label Style="{StaticResource CardTitle}" Text="{loc:Translate GoalEditor_Fast}" />
+                        <Label Style="{StaticResource Secondary}" Text="{loc:Translate GoalEditor_FastText}" />
+                        <Label
+                            IsVisible="{Binding IsFast}"
+                            Style="{StaticResource Overline}"
+                            Text="{loc:Translate Common_Selected}" />
+                    </VerticalStackLayout>
+                    <Button
+                        Command="{Binding ChooseFastCommand}"
+                        SemanticProperties.Description="{loc:Translate GoalEditor_Fast}"
+                        Style="{StaticResource CardButton}" />
+                </Grid>
             </Border>
 
             <Border Style="{StaticResource Card}">

@@ -25,7 +25,7 @@ public sealed record GoalCard(
 
 public sealed record ActivePlanCard(string PlanId, string Name, string WeekText, string NextName, string NextText, double Progress, bool IsCompleted, Workout Workout);
 
-public sealed record TodayOverview(IReadOnlyList<GoalCard> Goals, ActivePlanCard? Plan, string StreakText);
+public sealed record TodayOverview(IReadOnlyList<GoalCard> Goals, ActivePlanCard? Plan, WeekTargetCard Week);
 
 public sealed record ExerciseCard(
     string Id,
@@ -65,17 +65,6 @@ public sealed record PlanDetail(PlanCard Card, IReadOnlyList<PlanWorkoutCard> Wo
 /// <summary>One entry of a filter bar. <see cref="Key"/> is null for "all".</summary>
 public sealed record FilterOption(string? Key, string Name);
 
-public sealed record HistoryRow(string Date, string Title, string Details);
-
-public sealed record ProgressOverview(
-    int CurrentStreak,
-    int BestStreak,
-    int TotalWorkouts,
-    int TotalMinutes,
-    IReadOnlyList<int> WorkoutsPerWeek,
-    IReadOnlyList<GoalCard> Goals,
-    IReadOnlyList<HistoryRow> History);
-
 public sealed record WorkoutView(
     string Title,
     string StepText,
@@ -93,6 +82,8 @@ public sealed record WorkoutView(
     bool ShowStartTimer,
     bool ShowStopTimer,
     bool ShowRest,
+    bool ShowPause,
+    string PauseText,
     bool IsFinished)
 {
     public bool IsRunning => !IsFinished;

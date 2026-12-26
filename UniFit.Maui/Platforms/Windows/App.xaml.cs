@@ -1,23 +1,45 @@
-// To learn more about WinUI, the WinUI project structure,
-// and more about our project templates, see: http://aka.ms/winui-project-info.
+using Microsoft.UI.Windowing;
+using Microsoft.Windows.AppLifecycle;
 
-namespace UniFit.Maui.WinUI
+namespace UniFit.Maui.WinUI;
+
+public partial class App : MauiWinUIApplication
 {
-    /// <summary>
-    /// Provides application-specific behavior to supplement the default Application class.
-    /// </summary>
-    public partial class App : MauiWinUIApplication
+    private const string InstanceKey = "UniFit";
+    private static readonly TimeSpan RedirectTimeout = TimeSpan.FromSeconds(5);
+
+    public App()
     {
-        /// <summary>
-        /// Initializes the singleton application object.  This is the first line of authored code
-        /// executed, and as such is the logical equivalent of main() or WinMain().
-        /// </summary>
-        public App()
+        // The database belongs to one process, so a second start only shows the window that is already open.
+        var first = AppInstance.FindOrRegisterForKey(InstanceKey);
+        if (!first.IsCurrent)
         {
-            this.InitializeComponent();
+            var arguments = AppInstance.GetCurrent().GetActivatedEventArgs();
+            Task.Run(() => first.RedirectActivationToAsync(arguments).AsTask()).Wait(RedirectTimeout);
+            Environment.Exit(0);
         }
 
-        protected override MauiApp CreateMauiApp() => MauiProgram.CreateMauiApp();
+        first.Activated += (_, _) => ShowWindow();
+        InitializeComponent();
     }
 
+    protected override MauiApp CreateMauiApp() => MauiProgram.CreateMauiApp();
+
+    private static void ShowWindow()
+    {
+        if (IPlatformApplication.Current?.Application.Windows.FirstOrDefault()?.Handler?.PlatformView is not Microsoft.UI.Xaml.Window window)
+        {
+            return;
+        }
+
+        window.DispatcherQueue.TryEnqueue(() =>
+        {
+            if (window.AppWindow.Presenter is OverlappedPresenter { State: OverlappedPresenterState.Minimized } presenter)
+            {
+                presenter.Restore();
+            }
+
+            window.Activate();
+        });
+    }
 }

@@ -16,7 +16,7 @@
         <converter:HasTextConverter x:Key="HasText" />
     </ContentPage.Resources>
 
-    <Grid Padding="16,12,16,0" RowDefinitions="Auto,Auto,*" RowSpacing="12">
+    <Grid Padding="16,12,16,0" MaximumWidthRequest="720" RowDefinitions="Auto,Auto,*" RowSpacing="12">
         <CollectionView
             HeightRequest="48"
             ItemTemplate="{StaticResource FilterChip}"
@@ -38,9 +38,6 @@
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="cards:PlanCard">
                     <Border MaximumWidthRequest="720" Style="{StaticResource Card}">
-                        <Border.GestureRecognizers>
-                            <TapGestureRecognizer Command="{Binding OpenCommand, Source={RelativeSource AncestorType={x:Type vm:PlansPageViewModel}}, x:DataType=vm:PlansPageViewModel}" CommandParameter="{Binding .}" />
-                        </Border.GestureRecognizers>
                         <Grid ColumnDefinitions="*,110" ColumnSpacing="12">
                             <VerticalStackLayout Spacing="4">
                                 <Label
@@ -56,6 +53,12 @@
                                 ClipId="{Binding CoverExerciseId}"
                                 HeightRequest="90"
                                 IsStill="True" />
+                            <Button
+                                Grid.ColumnSpan="2"
+                                Command="{Binding OpenCommand, Source={RelativeSource AncestorType={x:Type vm:PlansPageViewModel}}, x:DataType=vm:PlansPageViewModel}"
+                                CommandParameter="{Binding .}"
+                                SemanticProperties.Description="{Binding Name}"
+                                Style="{StaticResource CardButton}" />
                         </Grid>
                     </Border>
                 </DataTemplate>
