@@ -8,8 +8,18 @@ public sealed record ActivePlanDay(TrainingPlan Plan, ActivePlan State, Workout 
 
 public interface IPlanService
 {
-    IReadOnlyList<TrainingPlan> GetPlans(PlanCategory? category);
-    TrainingPlan? Find(string id);
+    /// <summary>Own plans first, then the built-in ones from easy to hard.</summary>
+    Task<IReadOnlyList<TrainingPlan>> GetPlansAsync();
+
+    Task<TrainingPlan?> FindAsync(string id);
+    bool IsUserPlan(string id);
+
+    /// <summary>Creates the plan when it has no id yet, otherwise replaces it. Returns the id.</summary>
+    Task<string> SaveUserPlanAsync(TrainingPlan plan);
+
+    /// <summary>Also ends the plan when it is the active one.</summary>
+    Task DeleteUserPlanAsync(string id);
+
     Task<ActivePlanDay?> GetActiveAsync();
     Task ActivateAsync(string planId);
     Task DeactivateAsync();

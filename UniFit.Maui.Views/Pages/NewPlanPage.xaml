@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<views:AppPage
+    x:Class="UniFit.Maui.Views.Pages.NewPlanPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:controls="clr-namespace:UniFit.Maui.Controls;assembly=UniFit.Maui.Controls"
+    xmlns:loc="clr-namespace:UniFit.Maui.Views.Localization"
+    xmlns:views="clr-namespace:UniFit.Maui.Views"
+    xmlns:vm="clr-namespace:UniFit.ViewModels.Pages;assembly=UniFit.ViewModels"
+    Title="{loc:Translate NewPlan_Title}"
+    x:DataType="vm:NewPlanPageViewModel">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" MaximumWidthRequest="720" Spacing="16">
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Style="{StaticResource CardTitle}" Text="{loc:Translate NewPlan_Focus}" />
+                    <Picker
+                        ItemDisplayBinding="{Binding Name, x:DataType=vm:FocusOption}"
+                        ItemsSource="{Binding FocusOptions}"
+                        SelectedItem="{Binding SelectedFocus}"
+                        SemanticProperties.Description="{loc:Translate NewPlan_Focus}" />
+                    <Label Style="{StaticResource CardTitle}" Text="{loc:Translate NewPlan_Level}" />
+                    <Picker
+                        ItemDisplayBinding="{Binding Name, x:DataType=vm:LevelOption}"
+                        ItemsSource="{Binding LevelOptions}"
+                        SelectedItem="{Binding SelectedLevel}"
+                        SemanticProperties.Description="{loc:Translate NewPlan_Level}" />
+                    <Label Style="{StaticResource CardTitle}" Text="{loc:Translate Editor_Days}" />
+                    <controls:AmountPicker
+                        ButtonStyle="{StaticResource SecondaryButton}"
+                        Maximum="7"
+                        Minimum="1"
+                        MinusDescription="{loc:Translate Common_Less}"
+                        PlusDescription="{loc:Translate Common_More}"
+                        Value="{Binding DaysPerWeek}" />
+                    <Label Style="{StaticResource CardTitle}" Text="{loc:Translate NewPlan_Minutes}" />
+                    <controls:AmountPicker
+                        ButtonStyle="{StaticResource SecondaryButton}"
+                        Maximum="60"
+                        Minimum="5"
+                        MinusDescription="{loc:Translate Common_Less}"
+                        PlusDescription="{loc:Translate Common_More}"
+                        Step="5"
+                        Value="{Binding Minutes}" />
+                </VerticalStackLayout>
+            </Border>
+            <Button Command="{Binding SuggestCommand}" Text="{loc:Translate NewPlan_Suggest}" />
+            <Label Style="{StaticResource Secondary}" Text="{loc:Translate NewPlan_SuggestText}" />
+            <Button
+                Command="{Binding StartEmptyCommand}"
+                Style="{StaticResource SecondaryButton}"
+                Text="{loc:Translate NewPlan_Empty}" />
+        </VerticalStackLayout>
+    </ScrollView>
+
+</views:AppPage>

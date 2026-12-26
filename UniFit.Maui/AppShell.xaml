@@ -51,6 +51,11 @@
 
     <!--  Menu only  -->
     <ShellContent
+        Title="{loc:Translate Nav_Reminders}"
+        ContentTemplate="{DataTemplate pages:RemindersPage}"
+        Icon="reminders.png"
+        Route="reminders" />
+    <ShellContent
         Title="{loc:Translate Nav_Science}"
         ContentTemplate="{DataTemplate pages:SciencePage}"
         Icon="science.png"

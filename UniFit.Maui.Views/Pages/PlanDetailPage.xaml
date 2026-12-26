@@ -25,6 +25,25 @@
                 IsVisible="{Binding CanDeactivate}"
                 Style="{StaticResource SecondaryButton}"
                 Text="{loc:Translate Plan_Deactivate}" />
+            <Button
+                Command="{Binding EditCommand}"
+                IsVisible="{Binding IsBuiltIn}"
+                Style="{StaticResource SecondaryButton}"
+                Text="{loc:Translate Plan_Copy}" />
+            <Grid
+                ColumnDefinitions="*,*"
+                ColumnSpacing="12"
+                IsVisible="{Binding IsOwn}">
+                <Button
+                    Command="{Binding EditCommand}"
+                    Style="{StaticResource SecondaryButton}"
+                    Text="{loc:Translate Plan_Edit}" />
+                <Button
+                    Grid.Column="1"
+                    Command="{Binding DeleteCommand}"
+                    Style="{StaticResource QuietButton}"
+                    Text="{loc:Translate Common_Delete}" />
+            </Grid>
 
             <VerticalStackLayout BindableLayout.ItemsSource="{Binding Detail.Workouts}" Spacing="16">
                 <BindableLayout.ItemTemplate>

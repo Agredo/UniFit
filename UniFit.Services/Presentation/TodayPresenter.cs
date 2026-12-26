@@ -37,7 +37,9 @@ public sealed class TodayPresenter(
     public async Task<ProgressOverview> GetProgressAsync()
     {
         var stats = await log.GetStatsAsync(ChartWeeks);
-        var history = (await log.GetAllAsync()).Take(HistoryLength).Select(ToHistoryRow).ToList();
+        var history = new List<HistoryRow>();
+        var planNames = (await plans.GetPlansAsync()).ToDictionary(plan => plan.Id, plan => localization.Pick(plan.Name) ?? plan.Id);
+        history.AddRange((await log.GetAllAsync()).Take(HistoryLength).Select(record => ToHistoryRow(record, planNames)));
         return new ProgressOverview(
             stats.CurrentStreak,
             stats.BestStreak,
@@ -97,11 +99,11 @@ public sealed class TodayPresenter(
             day.Next);
     }
 
-    private HistoryRow ToHistoryRow(WorkoutRecord record)
+    private HistoryRow ToHistoryRow(WorkoutRecord record, Dictionary<string, string> planNames)
     {
         var names = record.Sets.Select(set => set.ExerciseId).Distinct().Select(exercises.NameOf).ToList();
-        var title = record.PlanId is { } planId && plans.Find(planId) is { } plan
-            ? localization.Pick(plan.Name) ?? planId
+        var title = record.PlanId is { } planId && planNames.TryGetValue(planId, out var planName)
+            ? planName
             : string.Join(", ", names);
         var first = record.Sets.FirstOrDefault();
         var details = names.Count == 1 && first is not null

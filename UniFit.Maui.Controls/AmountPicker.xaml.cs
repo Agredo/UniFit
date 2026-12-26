@@ -5,12 +5,13 @@ namespace UniFit.Maui.Controls;
 /// <summary>Large minus and plus buttons around a number. Easy to hit with sweaty hands.</summary>
 public partial class AmountPicker : ContentView
 {
-    private const int MaximumValue = 999;
+    private const int DefaultMaximum = 999;
 
     public AmountPicker()
     {
         InitializeComponent();
         Step = 1;
+        Maximum = DefaultMaximum;
         Update();
     }
 
@@ -19,6 +20,9 @@ public partial class AmountPicker : ContentView
 
     [BindableProperty]
     public partial int Minimum { get; set; }
+
+    [BindableProperty]
+    public partial int Maximum { get; set; }
 
     [BindableProperty]
     public partial int Step { get; set; }
@@ -41,7 +45,7 @@ public partial class AmountPicker : ContentView
 
     private void OnMinusClicked(object? sender, EventArgs e) => Value = Math.Max(Minimum, Value - Step);
 
-    private void OnPlusClicked(object? sender, EventArgs e) => Value = Math.Min(MaximumValue, Value + Step);
+    private void OnPlusClicked(object? sender, EventArgs e) => Value = Math.Min(Maximum, Value + Step);
 
     private void Update()
     {

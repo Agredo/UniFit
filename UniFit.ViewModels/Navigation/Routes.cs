@@ -9,6 +9,13 @@ public static class Routes
     public const string PlanDetail = "PlanDetailPage";
     public const string ExerciseDetail = "ExerciseDetailPage";
 
+    public const string NewPlan = "NewPlanPage";
+    public const string PlanEditor = "PlanEditorPage";
+    public const string ExercisePicker = "ExercisePickerPage";
+
+    /// <summary>The plans tab; closes everything that was opened above it.</summary>
+    public const string PlansRoot = "//plans";
+
     private const string IdParameter = "id";
 
     public static Task GoToAsync(this INavigationService navigation, string route) =>

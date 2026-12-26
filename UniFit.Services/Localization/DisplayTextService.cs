@@ -46,5 +46,20 @@ public sealed class DisplayTextService(ILocalizationService localization) : IDis
             : localization.Format("Forecast_Range", forecast.MinWeeks, forecast.MaxWeeks);
     }
 
+    public string UnitName(Exercise exercise)
+    {
+        var unit = localization[exercise.Measure == MeasureUnit.Seconds ? "Unit_SecondsName" : "Unit_RepsName"];
+        return exercise.PerSide ? localization.Format("Unit_PerSide", unit) : unit;
+    }
+
+    public IReadOnlyList<WeekdayText> Weekdays()
+    {
+        var format = localization.Culture.DateTimeFormat;
+        return Enumerable.Range(0, 7)
+            .Select(offset => (DayOfWeek)(((int)format.FirstDayOfWeek + offset) % 7))
+            .Select(day => new WeekdayText(day, format.GetAbbreviatedDayName(day), format.GetDayName(day)))
+            .ToList();
+    }
+
     public string Clock(int seconds) => $"{seconds / 60}:{seconds % 60:00}";
 }
