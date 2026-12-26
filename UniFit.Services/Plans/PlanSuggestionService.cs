@@ -42,6 +42,9 @@ public sealed class PlanSuggestionService(
     private static readonly Slot Pilates = e => e.Category == ExerciseCategory.Pilates;
     private static readonly Slot Mobility = e => e.Rating.Mobility >= GoodMobility;
 
+    /// <summary>Beginners have fewer exercises per muscle group. Empty slots are filled from here.</summary>
+    private static readonly Slot[] Fallback = [Abs, Back, Glutes, Quads, Push];
+
     public TrainingPlan Suggest(PlanWish wish)
     {
         ArgumentOutOfRangeException.ThrowIfLessThan(wish.DaysPerWeek, 1);
@@ -64,8 +67,13 @@ public sealed class PlanSuggestionService(
         {
             var workout = new PlanWorkout { RestSeconds = RestFor(wish, isCalm) };
             workout.Name[LocalizationService.AnyLanguage] = localization.Format("Editor_WorkoutName", day + 1);
-            foreach (var slot in days[day])
+            foreach (var slot in days[day].Concat(Fallback))
             {
+                if (workout.Items.Count >= days[day].Length)
+                {
+                    break;
+                }
+
                 if (Choose(slot, plan.Level, used, workout) is { } exercise)
                 {
                     used.Add(exercise.Id);
@@ -83,7 +91,7 @@ public sealed class PlanSuggestionService(
     /// <summary>From four strength days on, upper and lower body alternate so that muscles get a day off.</summary>
     private static IReadOnlyList<Slot[]> SlotsFor(PlanWish wish) => wish.Focus switch
     {
-        PlanCategory.Strength when wish.DaysPerWeek >= SplitFromDays => [[Push, Abs, Push, Back, Push, Obliques], [Quads, Glutes, Quads, Glutes, Hips, Hips]],
+        PlanCategory.Strength when wish.DaysPerWeek >= SplitFromDays => [[Push, Abs, Push, Back, Abs], [Quads, Glutes, Hips, Glutes, Hips]],
         PlanCategory.Strength => [[Push, Quads, Abs, Glutes, Back, Push], [Quads, Push, Glutes, Obliques, Back, Hips]],
         PlanCategory.Core => [[Abs, Obliques, Back, Abs, Glutes], [Abs, Back, Obliques, Abs, Glutes]],
         PlanCategory.Legs => [[Quads, Glutes, Hips, Glutes, Abs], [Glutes, Quads, Hips, Quads, Obliques]],
