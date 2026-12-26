@@ -80,13 +80,15 @@ if ((Elements | Where-Object { $_.Current.Name -like '*turned off*' })) { throw 
 $check = @'
 [Windows.UI.Notifications.ToastNotificationManager, Windows.UI.Notifications, ContentType = WindowsRuntime] | Out-Null
 $notifier = [Windows.UI.Notifications.ToastNotificationManager]::CreateToastNotifier('AgredoApplication.UniFit')
-$planned = $notifier.GetScheduledToastNotifications()
-"Planned: $($planned.Count), setting: $($notifier.Setting)"
+$planned = @($notifier.GetScheduledToastNotifications() | ForEach-Object { $_ })
+"Planned: $($planned.Count)"
 if ($planned.Count -eq 0) { exit 1 }
 $planned[0].Content.GetXml()
-$notifier.Show([Windows.UI.Notifications.ToastNotification]::new($planned[0].Content))
-Start-Sleep 3
-$shown = [Windows.UI.Notifications.ToastNotificationManager]::History.GetHistory('AgredoApplication.UniFit').Count
+
+# The same toast, due in a few seconds
+$notifier.AddToSchedule([Windows.UI.Notifications.ScheduledToastNotification]::new($planned[0].Content, [DateTimeOffset]::Now.AddSeconds(8)))
+Start-Sleep 20
+$shown = @([Windows.UI.Notifications.ToastNotificationManager]::History.GetHistory('AgredoApplication.UniFit') | ForEach-Object { $_ }).Count
 "Shown: $shown"
 if ($shown -eq 0) { exit 2 }
 '@
