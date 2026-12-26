@@ -36,6 +36,9 @@ public interface ICatalogPresenter
     ExerciseDetail Exercise(string id);
     MeasureUnit UnitOf(string exerciseId);
 
+    /// <summary>True when something the exercise needs was not entered as equipment.</summary>
+    Task<bool> IsMissingEquipmentAsync(string exerciseId);
+
     IReadOnlyList<FilterOption> PlanFilters();
     Task<IReadOnlyList<PlanCard>> PlansAsync(string? filterKey);
     Task<PlanDetail?> PlanAsync(string id);

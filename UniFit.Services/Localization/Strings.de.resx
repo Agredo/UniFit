@@ -969,6 +969,117 @@
   <data name="Method_heart_rate_ratio" xml:space="preserve">
     <value>Aus Ruhe- und Maximalpuls nach Uth und Kollegen (2004), geprüft an gut trainierten Männern.</value>
   </data>
+  <data name="Nav_Equipment" xml:space="preserve">
+    <value>Ausrüstung</value>
+  </data>
+  <data name="Equipment_Intro" xml:space="preserve">
+    <value>Trag ein, was du zu Hause hast. UniFit rechnet nur mit Gewichten, die du wirklich zusammenstellen kannst.</value>
+  </data>
+  <data name="Equipment_Type" xml:space="preserve">
+    <value>Was möchtest du eintragen?</value>
+  </data>
+  <data name="Equipment_ChooseType" xml:space="preserve">
+    <value>Bitte wähle zuerst aus, was du eintragen möchtest.</value>
+  </data>
+  <data name="Equipment_Weight" xml:space="preserve">
+    <value>Gewicht in kg</value>
+  </data>
+  <data name="Equipment_WeightText" xml:space="preserve">
+    <value>Gewicht von einem Stück. Bei Stangen und Griffen ohne Scheiben. Scheiben nur eintragen, wenn sie auf deine Stangen passen.</value>
+  </data>
+  <data name="Equipment_Count" xml:space="preserve">
+    <value>Anzahl</value>
+  </data>
+  <data name="Equipment_Add" xml:space="preserve">
+    <value>Hinzufügen</value>
+  </data>
+  <data name="Equipment_Empty" xml:space="preserve">
+    <value>Noch keine Gewichte eingetragen.</value>
+  </data>
+  <data name="Equipment_Pieces" xml:space="preserve">
+    <value>{0} Stück, je {1}</value>
+  </data>
+  <data name="Equipment_Range" xml:space="preserve">
+    <value>{0} Gewichte von {1} bis {2}</value>
+  </data>
+  <data name="Equipment_Safety" xml:space="preserve">
+    <value>Prüfe vor jedem Satz, ob die Verschlüsse fest sitzen. Schwere Sätze über dem Körper trainierst du besser nicht allein.</value>
+  </data>
+  <data name="Equipment_Needs" xml:space="preserve">
+    <value>Braucht: {0}</value>
+  </data>
+  <data name="Equipment_Enter" xml:space="preserve">
+    <value>Ausrüstung eintragen</value>
+  </data>
+  <data name="Equipment_Dumbbell" xml:space="preserve">
+    <value>Kurzhantel mit festem Gewicht</value>
+  </data>
+  <data name="Equipment_DumbbellHandle" xml:space="preserve">
+    <value>Kurzhantelstange ohne Scheiben</value>
+  </data>
+  <data name="Equipment_Barbell" xml:space="preserve">
+    <value>Langhantelstange</value>
+  </data>
+  <data name="Equipment_CurlBar" xml:space="preserve">
+    <value>SZ-Stange</value>
+  </data>
+  <data name="Equipment_Plate" xml:space="preserve">
+    <value>Hantelscheibe</value>
+  </data>
+  <data name="Equipment_Kettlebell" xml:space="preserve">
+    <value>Kettlebell</value>
+  </data>
+  <data name="Equipment_Bench" xml:space="preserve">
+    <value>Hantelbank</value>
+  </data>
+  <data name="Equipment_Rack" xml:space="preserve">
+    <value>Ablage für die Langhantel</value>
+  </data>
+  <data name="Equipment_PullUpBar" xml:space="preserve">
+    <value>Klimmzugstange</value>
+  </data>
+  <data name="Load_Single" xml:space="preserve">
+    <value>Kurzhantel oder Kettlebell</value>
+  </data>
+  <data name="Load_Pair" xml:space="preserve">
+    <value>Zwei gleiche Kurzhanteln</value>
+  </data>
+  <data name="Load_Barbell" xml:space="preserve">
+    <value>Langhantel</value>
+  </data>
+  <data name="Load_CurlBar" xml:space="preserve">
+    <value>SZ-Stange</value>
+  </data>
+  <data name="Load_Kettlebell" xml:space="preserve">
+    <value>Kettlebell</value>
+  </data>
+  <data name="Filter_Weights" xml:space="preserve">
+    <value>Mit Gewichten</value>
+  </data>
+  <data name="Filter_NoEquipment" xml:space="preserve">
+    <value>Ohne Geräte</value>
+  </data>
+  <data name="Exercise_Train" xml:space="preserve">
+    <value>Jetzt trainieren: 3 Sätze</value>
+  </data>
+  <data name="Amount_WithWeight" xml:space="preserve">
+    <value>{0} mit {1}</value>
+  </data>
+  <data name="Workout_Plates" xml:space="preserve">
+    <value>Auf jede Seite: {0}</value>
+  </data>
+  <data name="NewPlan_UseWeights" xml:space="preserve">
+    <value>Meine Gewichte verwenden</value>
+  </data>
+  <data name="Progress_Volume" xml:space="preserve">
+    <value>Bewegtes Gewicht: {0} kg</value>
+  </data>
+  <data name="Badge_Volume" xml:space="preserve">
+    <value>Schwerarbeit</value>
+  </data>
+  <data name="BadgeText_Volume" xml:space="preserve">
+    <value>Bewegte Kilogramm insgesamt</value>
+  </data>
   <data name="Science_Open" xml:space="preserve">
     <value>Quelle öffnen</value>
   </data>

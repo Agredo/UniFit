@@ -37,7 +37,8 @@ public readonly record struct ViewBounds(float MinX, float MaxX, float MinY, flo
         var bounds = new ViewBounds(float.MaxValue, float.MinValue, 0, float.MinValue);
         for (var i = 0; i < Samples; i++)
         {
-            foreach (var joint in PoseSolver.Solve(ClipSampler.Sample(clip, i / (float)Samples), clip).Joints)
+            var pose = PoseSolver.Solve(ClipSampler.Sample(clip, i / (float)Samples), clip);
+            foreach (var joint in pose.Joints.Concat(WeightRig.Place(clip, pose).SelectMany(part => new[] { part.Start, part.End })))
             {
                 var p = camera.Project(joint);
                 bounds = new ViewBounds(

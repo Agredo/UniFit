@@ -17,6 +17,8 @@ public static class Routes
     /// <summary>The plans tab; closes everything that was opened above it.</summary>
     public const string PlansRoot = "//plans";
 
+    public const string EquipmentRoot = "//equipment";
+
     public const string ProfileRoot = "//profile";
 
     private const string IdParameter = "id";

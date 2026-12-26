@@ -920,5 +920,271 @@
         ]
       }
     ]
+  },
+  {
+    "id": "dumbbell-start",
+    "category": "strength",
+    "level": 2,
+    "weeks": 8,
+    "daysPerWeek": 3,
+    "weeklyIncreasePercent": 5,
+    "name": {
+      "de": "Kurzhanteln für zu Hause",
+      "en": "Dumbbells at home"
+    },
+    "summary": {
+      "de": "Ganzkörpertraining mit zwei Kurzhanteln, ohne Bank. Die App steigert erst die Wiederholungen, dann das Gewicht.",
+      "en": "Full-body training with two dumbbells, no bench needed. The app raises repetitions first, then the weight."
+    },
+    "workouts": [
+      {
+        "name": {
+          "de": "Einheit A",
+          "en": "Session A"
+        },
+        "rounds": 3,
+        "restSeconds": 75,
+        "items": [
+          {
+            "exerciseId": "goblet-squat",
+            "amount": 8
+          },
+          {
+            "exerciseId": "floor-press",
+            "amount": 8
+          },
+          {
+            "exerciseId": "one-arm-row",
+            "amount": 8
+          },
+          {
+            "exerciseId": "romanian-deadlift",
+            "amount": 8
+          },
+          {
+            "exerciseId": "plank",
+            "amount": 30
+          }
+        ]
+      },
+      {
+        "name": {
+          "de": "Einheit B",
+          "en": "Session B"
+        },
+        "rounds": 3,
+        "restSeconds": 75,
+        "items": [
+          {
+            "exerciseId": "dumbbell-lunge",
+            "amount": 8
+          },
+          {
+            "exerciseId": "shoulder-press",
+            "amount": 8
+          },
+          {
+            "exerciseId": "one-arm-row",
+            "amount": 8
+          },
+          {
+            "exerciseId": "dumbbell-calf-raise",
+            "amount": 12
+          },
+          {
+            "exerciseId": "biceps-curl",
+            "amount": 8
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dumbbell-split",
+    "category": "strength",
+    "level": 3,
+    "weeks": 8,
+    "daysPerWeek": 4,
+    "weeklyIncreasePercent": 5,
+    "name": {
+      "de": "Kurzhanteln und Bank",
+      "en": "Dumbbells and bench"
+    },
+    "summary": {
+      "de": "Vier Tage im Wechsel für Oberkörper und Beine, mit Kurzhanteln und Hantelbank.",
+      "en": "Four days alternating upper body and legs, with dumbbells and a bench."
+    },
+    "workouts": [
+      {
+        "name": {
+          "de": "Oberkörper",
+          "en": "Upper body"
+        },
+        "rounds": 3,
+        "restSeconds": 90,
+        "items": [
+          {
+            "exerciseId": "dumbbell-bench-press",
+            "amount": 8
+          },
+          {
+            "exerciseId": "one-arm-row",
+            "amount": 8
+          },
+          {
+            "exerciseId": "shoulder-press",
+            "amount": 8
+          },
+          {
+            "exerciseId": "rear-delt-raise",
+            "amount": 10
+          },
+          {
+            "exerciseId": "hammer-curl",
+            "amount": 8
+          },
+          {
+            "exerciseId": "overhead-triceps",
+            "amount": 8
+          }
+        ]
+      },
+      {
+        "name": {
+          "de": "Beine",
+          "en": "Legs"
+        },
+        "rounds": 3,
+        "restSeconds": 90,
+        "items": [
+          {
+            "exerciseId": "bulgarian-split-squat",
+            "amount": 8
+          },
+          {
+            "exerciseId": "romanian-deadlift",
+            "amount": 8
+          },
+          {
+            "exerciseId": "hip-thrust",
+            "amount": 10
+          },
+          {
+            "exerciseId": "goblet-squat",
+            "amount": 8
+          },
+          {
+            "exerciseId": "dumbbell-calf-raise",
+            "amount": 12
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "barbell-basics",
+    "category": "strength",
+    "level": 3,
+    "weeks": 10,
+    "daysPerWeek": 3,
+    "weeklyIncreasePercent": 5,
+    "name": {
+      "de": "Langhantel-Grundübungen",
+      "en": "Barbell basics"
+    },
+    "summary": {
+      "de": "Wenige große Übungen mit langen Pausen. Braucht Langhantel, Bank und Ablage.",
+      "en": "A few big lifts with long breaks. Needs a barbell, bench and rack."
+    },
+    "workouts": [
+      {
+        "name": {
+          "de": "Einheit A",
+          "en": "Session A"
+        },
+        "rounds": 3,
+        "restSeconds": 150,
+        "items": [
+          {
+            "exerciseId": "barbell-squat",
+            "amount": 6
+          },
+          {
+            "exerciseId": "bench-press",
+            "amount": 6
+          },
+          {
+            "exerciseId": "barbell-row",
+            "amount": 6
+          }
+        ]
+      },
+      {
+        "name": {
+          "de": "Einheit B",
+          "en": "Session B"
+        },
+        "rounds": 3,
+        "restSeconds": 150,
+        "items": [
+          {
+            "exerciseId": "deadlift",
+            "amount": 5
+          },
+          {
+            "exerciseId": "overhead-press",
+            "amount": 6
+          },
+          {
+            "exerciseId": "goblet-squat",
+            "amount": 8
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kettlebell-compact",
+    "category": "strength",
+    "level": 2,
+    "weeks": 6,
+    "daysPerWeek": 3,
+    "weeklyIncreasePercent": 5,
+    "name": {
+      "de": "Kettlebell kompakt",
+      "en": "Compact kettlebell"
+    },
+    "summary": {
+      "de": "Kurze, kräftige Einheiten mit einer einzigen Kettlebell.",
+      "en": "Short, powerful sessions with a single kettlebell."
+    },
+    "workouts": [
+      {
+        "name": {
+          "de": "Kettlebell",
+          "en": "Kettlebell"
+        },
+        "rounds": 4,
+        "restSeconds": 60,
+        "items": [
+          {
+            "exerciseId": "kettlebell-swing",
+            "amount": 12
+          },
+          {
+            "exerciseId": "goblet-squat",
+            "amount": 8
+          },
+          {
+            "exerciseId": "one-arm-row",
+            "amount": 8
+          },
+          {
+            "exerciseId": "weighted-twist",
+            "amount": 16
+          }
+        ]
+      }
+    ]
   }
 ]

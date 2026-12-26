@@ -19,7 +19,7 @@ public sealed class ExerciseService(IContentCatalog content, ILocalizationServic
     public IReadOnlyList<Exercise> GoalCandidates =>
         content.Exercises
             .Where(e => e.Category is ExerciseCategory.UpperBody or ExerciseCategory.Core or ExerciseCategory.Legs or ExerciseCategory.Cardio)
-            .Where(e => !e.PerSide)
+            .Where(e => !e.PerSide && e.Load == LoadKind.None)
             .OrderByDescending(e => Classics.Contains(e.Id))
             .ThenBy(e => Array.IndexOf(Classics, e.Id))
             .ThenBy(e => localization.Pick(e.Name), StringComparer.Create(localization.Culture, ignoreCase: true))

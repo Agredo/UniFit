@@ -2060,5 +2060,1549 @@
     "easier": "dead-bug",
     "harder": null,
     "sources": []
+  },
+  {
+    "id": "goblet-squat",
+    "category": "legs",
+    "level": 1,
+    "measure": "reps",
+    "perSide": false,
+    "load": "single",
+    "needs": [],
+    "primaryMuscles": [
+      "quads",
+      "glutes"
+    ],
+    "secondaryMuscles": [
+      "adductors",
+      "abs",
+      "upperBack"
+    ],
+    "rating": {
+      "strength": 4,
+      "cardio": 2,
+      "mobility": 2
+    },
+    "name": {
+      "de": "Goblet Squat",
+      "en": "Goblet squat"
+    },
+    "summary": {
+      "de": "Kniebeuge mit einem Gewicht vor der Brust. Das Gewicht hilft dir, aufrecht zu bleiben, deshalb ist sie ideal zum Einstieg.",
+      "en": "A squat with one weight in front of the chest. The weight helps you stay upright, so it is ideal to start with."
+    },
+    "steps": {
+      "de": [
+        "Gewicht senkrecht mit beiden Händen dicht vor der Brust halten.",
+        "Hüfte nach hinten und unten schieben, die Ellbogen zeigen nach unten.",
+        "Über den ganzen Fuß hochdrücken."
+      ],
+      "en": [
+        "Hold the weight upright with both hands close to your chest.",
+        "Push the hips back and down, elbows pointing down.",
+        "Drive up through the whole foot."
+      ]
+    },
+    "mistake": {
+      "de": "Das Gewicht wandert nach vorn. Dicht am Körper halten.",
+      "en": "The weight drifts forward. Keep it close to the body."
+    },
+    "easier": "squat",
+    "harder": "barbell-squat",
+    "sources": [
+      "acsm2026"
+    ]
+  },
+  {
+    "id": "barbell-squat",
+    "category": "legs",
+    "level": 3,
+    "measure": "reps",
+    "perSide": false,
+    "load": "barbell",
+    "needs": [
+      "rack"
+    ],
+    "primaryMuscles": [
+      "quads",
+      "glutes"
+    ],
+    "secondaryMuscles": [
+      "hamstrings",
+      "lowerBack",
+      "adductors"
+    ],
+    "rating": {
+      "strength": 5,
+      "cardio": 2,
+      "mobility": 2
+    },
+    "name": {
+      "de": "Kniebeuge mit Langhantel",
+      "en": "Barbell squat"
+    },
+    "summary": {
+      "de": "Die Grundübung für schwere Beinarbeit. Die Ablage macht den sicheren Start und das Ablegen möglich.",
+      "en": "The basic exercise for heavy leg work. The rack makes a safe start and finish possible."
+    },
+    "steps": {
+      "de": [
+        "Stange aus der Ablage auf den oberen Rücken nehmen, nicht auf den Nacken.",
+        "Bauch anspannen, Hüfte nach hinten und unten schieben.",
+        "Kräftig hochdrücken und am Ende sicher in die Ablage zurückstellen."
+      ],
+      "en": [
+        "Take the bar from the rack onto your upper back, not onto the neck.",
+        "Brace, then push the hips back and down.",
+        "Drive up strongly and return the bar safely to the rack at the end."
+      ]
+    },
+    "mistake": {
+      "de": "Der Rücken wird rund. Weniger Gewicht nehmen und die Spannung halten.",
+      "en": "The back rounds. Use less weight and keep the tension."
+    },
+    "easier": "goblet-squat",
+    "harder": null,
+    "sources": [
+      "acsm2026"
+    ]
+  },
+  {
+    "id": "dumbbell-lunge",
+    "category": "legs",
+    "level": 2,
+    "measure": "reps",
+    "perSide": false,
+    "load": "pair",
+    "needs": [],
+    "primaryMuscles": [
+      "quads",
+      "glutes"
+    ],
+    "secondaryMuscles": [
+      "hamstrings",
+      "adductors",
+      "forearms"
+    ],
+    "rating": {
+      "strength": 4,
+      "cardio": 2,
+      "mobility": 2
+    },
+    "name": {
+      "de": "Ausfallschritt mit Kurzhanteln",
+      "en": "Dumbbell lunge"
+    },
+    "summary": {
+      "de": "Trainiert jedes Bein für sich und fordert mit den Gewichten auch den Griff.",
+      "en": "Trains each leg on its own, and the weights challenge your grip as well."
+    },
+    "steps": {
+      "de": [
+        "Hanteln seitlich hängen lassen und aufrecht stehen.",
+        "Großen Schritt zurück, hinteres Knie bis knapp über den Boden senken.",
+        "Über den vorderen Fuß zurück in den Stand, Seite wechseln."
+      ],
+      "en": [
+        "Let the dumbbells hang at your sides and stand tall.",
+        "Take a big step back and lower the back knee to just above the floor.",
+        "Push through the front foot to stand, switch sides."
+      ]
+    },
+    "mistake": {
+      "de": "Die Hanteln schwingen mit. Arme ruhig hängen lassen.",
+      "en": "The dumbbells swing along. Let the arms hang still."
+    },
+    "easier": "reverse-lunge",
+    "harder": "bulgarian-split-squat",
+    "sources": [
+      "acsm2026"
+    ]
+  },
+  {
+    "id": "bulgarian-split-squat",
+    "category": "legs",
+    "level": 3,
+    "measure": "reps",
+    "perSide": true,
+    "load": "pair",
+    "needs": [
+      "bench"
+    ],
+    "primaryMuscles": [
+      "quads",
+      "glutes"
+    ],
+    "secondaryMuscles": [
+      "hamstrings",
+      "adductors"
+    ],
+    "rating": {
+      "strength": 5,
+      "cardio": 2,
+      "mobility": 3
+    },
+    "name": {
+      "de": "Bulgarische Kniebeuge",
+      "en": "Bulgarian split squat"
+    },
+    "summary": {
+      "de": "Einbeinige Kniebeuge mit erhöhtem hinteren Fuß. Fordert schon mit wenig Gewicht viel.",
+      "en": "A single-leg squat with the back foot raised. It is demanding even with little weight."
+    },
+    "steps": {
+      "de": [
+        "Hinteren Fußrücken auf die Bank legen, vorderen Fuß weit genug nach vorn stellen.",
+        "Senkrecht nach unten sinken, bis das vordere Bein gut gebeugt ist.",
+        "Über den vorderen Fuß hochdrücken."
+      ],
+      "en": [
+        "Rest the top of the back foot on the bench, front foot far enough forward.",
+        "Sink straight down until the front leg is well bent.",
+        "Drive up through the front foot."
+      ]
+    },
+    "mistake": {
+      "de": "Der vordere Fuß steht zu nah an der Bank. Einen Schritt weiter nach vorn.",
+      "en": "The front foot is too close to the bench. Move it one step further forward."
+    },
+    "easier": "dumbbell-lunge",
+    "harder": null,
+    "sources": [
+      "acsm2026"
+    ]
+  },
+  {
+    "id": "romanian-deadlift",
+    "category": "legs",
+    "level": 2,
+    "measure": "reps",
+    "perSide": false,
+    "load": "pair",
+    "needs": [],
+    "primaryMuscles": [
+      "hamstrings",
+      "glutes"
+    ],
+    "secondaryMuscles": [
+      "lowerBack",
+      "forearms",
+      "upperBack"
+    ],
+    "rating": {
+      "strength": 4,
+      "cardio": 1,
+      "mobility": 3
+    },
+    "name": {
+      "de": "Rumänisches Kreuzheben",
+      "en": "Romanian deadlift"
+    },
+    "summary": {
+      "de": "Beugen aus der Hüfte bei fast gestreckten Knien. Trifft vor allem die Rückseite der Beine.",
+      "en": "Bending from the hips with almost straight knees. It mainly hits the back of the legs."
+    },
+    "steps": {
+      "de": [
+        "Hanteln vor den Oberschenkeln halten, Knie leicht beugen.",
+        "Hüfte weit nach hinten schieben, Hanteln dicht an den Beinen nach unten führen.",
+        "Hüfte nach vorn bringen, bis du wieder aufrecht stehst."
+      ],
+      "en": [
+        "Hold the dumbbells in front of your thighs, knees slightly bent.",
+        "Push the hips far back and guide the dumbbells down close to the legs.",
+        "Bring the hips forward until you stand tall again."
+      ]
+    },
+    "mistake": {
+      "de": "Der Rücken wird rund. Nur so tief gehen, wie er gerade bleibt.",
+      "en": "The back rounds. Only go as low as it stays straight."
+    },
+    "easier": null,
+    "harder": "deadlift",
+    "sources": [
+      "acsm2026"
+    ]
+  },
+  {
+    "id": "deadlift",
+    "category": "legs",
+    "level": 3,
+    "measure": "reps",
+    "perSide": false,
+    "load": "barbell",
+    "needs": [],
+    "primaryMuscles": [
+      "glutes",
+      "hamstrings",
+      "lowerBack"
+    ],
+    "secondaryMuscles": [
+      "quads",
+      "upperBack",
+      "forearms"
+    ],
+    "rating": {
+      "strength": 5,
+      "cardio": 2,
+      "mobility": 2
+    },
+    "name": {
+      "de": "Kreuzheben",
+      "en": "Deadlift"
+    },
+    "summary": {
+      "de": "Hebt das Gewicht vom Boden und trainiert die ganze Rückseite des Körpers.",
+      "en": "Lifts the weight off the floor and trains the whole back of the body."
+    },
+    "steps": {
+      "de": [
+        "Hüftbreit an die Stange stellen, die Stange liegt über der Fußmitte.",
+        "Greifen, Rücken gerade machen und Spannung aufbauen.",
+        "Boden wegdrücken und die Stange dicht am Körper hochführen, bis du aufrecht stehst."
+      ],
+      "en": [
+        "Stand hip width at the bar with the bar over the middle of your feet.",
+        "Grip it, straighten your back and build tension.",
+        "Push the floor away and keep the bar close until you stand tall."
+      ]
+    },
+    "mistake": {
+      "de": "Die Hüfte schießt zuerst hoch. Hüfte und Schultern gleichzeitig heben.",
+      "en": "The hips shoot up first. Raise hips and shoulders together."
+    },
+    "easier": "romanian-deadlift",
+    "harder": null,
+    "sources": [
+      "acsm2026"
+    ]
+  },
+  {
+    "id": "hip-thrust",
+    "category": "legs",
+    "level": 2,
+    "measure": "reps",
+    "perSide": false,
+    "load": "single",
+    "needs": [
+      "bench"
+    ],
+    "primaryMuscles": [
+      "glutes"
+    ],
+    "secondaryMuscles": [
+      "hamstrings",
+      "quads",
+      "abs"
+    ],
+    "rating": {
+      "strength": 4,
+      "cardio": 1,
+      "mobility": 1
+    },
+    "name": {
+      "de": "Hip Thrust",
+      "en": "Hip thrust"
+    },
+    "summary": {
+      "de": "Hüftheben mit den Schultern auf der Bank. Belastet das Gesäß am stärksten, wenn die Hüfte oben ist.",
+      "en": "Hip raises with the shoulders on a bench. The glutes work hardest when the hips are up."
+    },
+    "steps": {
+      "de": [
+        "Schulterblätter an die Bankkante legen, Gewicht auf die Hüfte und mit den Händen festhalten.",
+        "Hüfte heben, bis Knie, Hüfte und Schultern eine Linie bilden.",
+        "Kurz halten und langsam senken."
+      ],
+      "en": [
+        "Place your shoulder blades on the edge of the bench, weight on the hips, held with your hands.",
+        "Lift until knees, hips and shoulders form a line.",
+        "Pause and lower slowly."
+      ]
+    },
+    "mistake": {
+      "de": "Hohlkreuz am höchsten Punkt. Rippen unten lassen.",
+      "en": "Arching the back at the top. Keep the ribs down."
+    },
+    "easier": "glute-bridge",
+    "harder": null,
+    "sources": [
+      "acsm2026"
+    ]
+  },
+  {
+    "id": "dumbbell-calf-raise",
+    "category": "legs",
+    "level": 1,
+    "measure": "reps",
+    "perSide": false,
+    "load": "pair",
+    "needs": [],
+    "primaryMuscles": [
+      "calves"
+    ],
+    "secondaryMuscles": [
+      "forearms"
+    ],
+    "rating": {
+      "strength": 3,
+      "cardio": 1,
+      "mobility": 1
+    },
+    "name": {
+      "de": "Wadenheben mit Kurzhanteln",
+      "en": "Dumbbell calf raise"
+    },
+    "summary": {
+      "de": "Mehr Last für die Waden, wenn das eigene Gewicht nicht mehr reicht.",
+      "en": "More load for the calves when your own weight is no longer enough."
+    },
+    "steps": {
+      "de": [
+        "Hüftbreit stehen, Hanteln seitlich hängen lassen.",
+        "Langsam auf die Fußballen heben.",
+        "Kurz oben halten und langsam senken."
+      ],
+      "en": [
+        "Stand hip width and let the dumbbells hang at your sides.",
+        "Rise slowly onto the balls of your feet.",
+        "Pause at the top and lower slowly."
+      ]
+    },
+    "mistake": {
+      "de": "Schwung statt Kraft. Langsam senken.",
+      "en": "Using momentum. Lower slowly."
+    },
+    "easier": "calf-raise",
+    "harder": null,
+    "sources": [
+      "acsm2026"
+    ]
+  },
+  {
+    "id": "bench-press",
+    "category": "upperBody",
+    "level": 3,
+    "measure": "reps",
+    "perSide": false,
+    "load": "barbell",
+    "needs": [
+      "bench",
+      "rack"
+    ],
+    "primaryMuscles": [
+      "chest",
+      "triceps"
+    ],
+    "secondaryMuscles": [
+      "shoulders"
+    ],
+    "rating": {
+      "strength": 5,
+      "cardio": 1,
+      "mobility": 1
+    },
+    "name": {
+      "de": "Bankdrücken",
+      "en": "Bench press"
+    },
+    "summary": {
+      "de": "Der Klassiker für Brust und Trizeps. Trainiere schwere Sätze nicht allein, oder nutze Sicherheitsablagen.",
+      "en": "The classic for chest and triceps. Do not train heavy sets alone, or use safety stands."
+    },
+    "steps": {
+      "de": [
+        "Füße fest aufstellen, Schulterblätter zusammenziehen, Stange aus der Ablage nehmen.",
+        "Kontrolliert zur unteren Brust senken, Ellbogen schräg zum Körper.",
+        "Hochdrücken, bis die Arme fast gestreckt sind."
+      ],
+      "en": [
+        "Plant your feet, pull the shoulder blades together and take the bar from the rack.",
+        "Lower with control to the lower chest, elbows at an angle.",
+        "Press up until the arms are almost straight."
+      ]
+    },
+    "mistake": {
+      "de": "Der Daumen liegt nicht um die Stange. Immer fest umgreifen.",
+      "en": "The thumb is not around the bar. Always grip it fully."
+    },
+    "easier": "dumbbell-bench-press",
+    "harder": null,
+    "sources": [
+      "acsm2026"
+    ]
+  },
+  {
+    "id": "dumbbell-bench-press",
+    "category": "upperBody",
+    "level": 2,
+    "measure": "reps",
+    "perSide": false,
+    "load": "pair",
+    "needs": [
+      "bench"
+    ],
+    "primaryMuscles": [
+      "chest",
+      "triceps"
+    ],
+    "secondaryMuscles": [
+      "shoulders"
+    ],
+    "rating": {
+      "strength": 4,
+      "cardio": 1,
+      "mobility": 2
+    },
+    "name": {
+      "de": "Bankdrücken mit Kurzhanteln",
+      "en": "Dumbbell bench press"
+    },
+    "summary": {
+      "de": "Beide Arme arbeiten für sich. Du kommst ohne Ablage aus und kannst die Hanteln seitlich absetzen.",
+      "en": "Each arm works on its own. You need no rack and can put the dumbbells down at the sides."
+    },
+    "steps": {
+      "de": [
+        "Mit den Hanteln auf den Oberschenkeln hinsetzen und zurücklegen.",
+        "Hanteln neben der Brust senken, Unterarme bleiben senkrecht.",
+        "Nach oben drücken, bis die Arme fast gestreckt sind."
+      ],
+      "en": [
+        "Sit down with the dumbbells on your thighs and lie back.",
+        "Lower them beside your chest, forearms stay vertical.",
+        "Press up until the arms are almost straight."
+      ]
+    },
+    "mistake": {
+      "de": "Die Ellbogen stehen weit zur Seite ab. Etwas näher zum Körper führen.",
+      "en": "Elbows flare far out. Bring them a little closer to the body."
+    },
+    "easier": "floor-press",
+    "harder": "bench-press",
+    "sources": [
+      "acsm2026"
+    ]
+  },
+  {
+    "id": "floor-press",
+    "category": "upperBody",
+    "level": 1,
+    "measure": "reps",
+    "perSide": false,
+    "load": "pair",
+    "needs": [],
+    "primaryMuscles": [
+      "chest",
+      "triceps"
+    ],
+    "secondaryMuscles": [
+      "shoulders"
+    ],
+    "rating": {
+      "strength": 4,
+      "cardio": 1,
+      "mobility": 1
+    },
+    "name": {
+      "de": "Bodendrücken",
+      "en": "Floor press"
+    },
+    "summary": {
+      "de": "Bankdrücken ohne Bank. Der Boden begrenzt den Weg und schont die Schultern.",
+      "en": "Bench press without a bench. The floor limits the range and is easy on the shoulders."
+    },
+    "steps": {
+      "de": [
+        "Rückenlage, Füße aufstellen, Hanteln über der Brust halten.",
+        "Senken, bis die Oberarme den Boden leicht berühren.",
+        "Kurz halten und hochdrücken."
+      ],
+      "en": [
+        "Lie on your back, feet planted, dumbbells above the chest.",
+        "Lower until the upper arms lightly touch the floor.",
+        "Pause and press up."
+      ]
+    },
+    "mistake": {
+      "de": "Die Ellbogen fallen auf den Boden. Sanft ablegen.",
+      "en": "Elbows drop onto the floor. Set them down gently."
+    },
+    "easier": "knee-pushup",
+    "harder": "dumbbell-bench-press",
+    "sources": [
+      "acsm2026"
+    ]
+  },
+  {
+    "id": "dumbbell-fly",
+    "category": "upperBody",
+    "level": 2,
+    "measure": "reps",
+    "perSide": false,
+    "load": "pair",
+    "needs": [
+      "bench"
+    ],
+    "primaryMuscles": [
+      "chest"
+    ],
+    "secondaryMuscles": [
+      "shoulders",
+      "biceps"
+    ],
+    "rating": {
+      "strength": 3,
+      "cardio": 1,
+      "mobility": 3
+    },
+    "name": {
+      "de": "Fliegende",
+      "en": "Dumbbell fly"
+    },
+    "summary": {
+      "de": "Weiter Bogen für die Brust, fast ohne Hilfe des Trizeps. Leichtes Gewicht reicht.",
+      "en": "A wide arc for the chest with almost no help from the triceps. A light weight is enough."
+    },
+    "steps": {
+      "de": [
+        "Hanteln mit leicht gebeugten Armen über der Brust halten.",
+        "In einem weiten Bogen seitlich senken, bis du eine leichte Dehnung spürst.",
+        "Im gleichen Bogen wieder zusammenführen."
+      ],
+      "en": [
+        "Hold the dumbbells above the chest with slightly bent arms.",
+        "Lower them to the sides in a wide arc until you feel a light stretch.",
+        "Bring them together along the same arc."
+      ]
+    },
+    "mistake": {
+      "de": "Zu schwer gewählt, die Arme beugen sich zum Drücken. Leichter anfangen.",
+      "en": "Too heavy, so the arms bend into a press. Start lighter."
+    },
+    "easier": null,
+    "harder": null,
+    "sources": [
+      "acsm2026"
+    ]
+  },
+  {
+    "id": "shoulder-press",
+    "category": "upperBody",
+    "level": 2,
+    "measure": "reps",
+    "perSide": false,
+    "load": "pair",
+    "needs": [],
+    "primaryMuscles": [
+      "shoulders",
+      "triceps"
+    ],
+    "secondaryMuscles": [
+      "upperBack",
+      "abs"
+    ],
+    "rating": {
+      "strength": 4,
+      "cardio": 1,
+      "mobility": 2
+    },
+    "name": {
+      "de": "Schulterdrücken",
+      "en": "Shoulder press"
+    },
+    "summary": {
+      "de": "Drückt die Gewichte über den Kopf und fordert dabei auch den Rumpf.",
+      "en": "Presses the weights overhead and challenges your core as well."
+    },
+    "steps": {
+      "de": [
+        "Hanteln auf Schulterhöhe halten, Bauch und Gesäß anspannen.",
+        "Nach oben drücken, bis die Arme fast gestreckt sind.",
+        "Kontrolliert zurück auf Schulterhöhe senken."
+      ],
+      "en": [
+        "Hold the dumbbells at shoulder height, brace abs and glutes.",
+        "Press up until the arms are almost straight.",
+        "Lower with control to shoulder height."
+      ]
+    },
+    "mistake": {
+      "de": "Der Rücken geht ins Hohlkreuz. Rippen unten lassen oder leichter werden.",
+      "en": "The lower back arches. Keep the ribs down or go lighter."
+    },
+    "easier": "pike-pushup",
+    "harder": "overhead-press",
+    "sources": [
+      "acsm2026"
+    ]
+  },
+  {
+    "id": "overhead-press",
+    "category": "upperBody",
+    "level": 3,
+    "measure": "reps",
+    "perSide": false,
+    "load": "barbell",
+    "needs": [],
+    "primaryMuscles": [
+      "shoulders",
+      "triceps"
+    ],
+    "secondaryMuscles": [
+      "upperBack",
+      "abs"
+    ],
+    "rating": {
+      "strength": 5,
+      "cardio": 1,
+      "mobility": 2
+    },
+    "name": {
+      "de": "Schulterdrücken mit Langhantel",
+      "en": "Overhead press"
+    },
+    "summary": {
+      "de": "Überkopfdrücken im Stand. Der ganze Körper hält die Spannung.",
+      "en": "Pressing overhead while standing. The whole body keeps the tension."
+    },
+    "steps": {
+      "de": [
+        "Stange auf Höhe der Schlüsselbeine greifen, etwas breiter als die Schultern.",
+        "Kopf leicht zurück und die Stange gerade nach oben drücken.",
+        "Oben den Kopf wieder unter die Stange bringen, dann langsam senken."
+      ],
+      "en": [
+        "Hold the bar at collarbone height, slightly wider than the shoulders.",
+        "Move the head back a little and press the bar straight up.",
+        "Bring the head back under the bar at the top, then lower slowly."
+      ]
+    },
+    "mistake": {
+      "de": "Mit den Beinen nachhelfen. Knie bleiben gestreckt.",
+      "en": "Helping with the legs. Keep the knees straight."
+    },
+    "easier": "shoulder-press",
+    "harder": null,
+    "sources": [
+      "acsm2026"
+    ]
+  },
+  {
+    "id": "lateral-raise",
+    "category": "upperBody",
+    "level": 1,
+    "measure": "reps",
+    "perSide": false,
+    "load": "pair",
+    "needs": [],
+    "primaryMuscles": [
+      "shoulders"
+    ],
+    "secondaryMuscles": [
+      "upperBack"
+    ],
+    "rating": {
+      "strength": 3,
+      "cardio": 1,
+      "mobility": 1
+    },
+    "name": {
+      "de": "Seitheben",
+      "en": "Lateral raise"
+    },
+    "summary": {
+      "de": "Isoliert die seitliche Schulter. Schon kleine Gewichte sind hier schwer.",
+      "en": "Isolates the side of the shoulders. Even small weights are heavy here."
+    },
+    "steps": {
+      "de": [
+        "Hanteln seitlich hängen lassen, Ellbogen leicht gebeugt.",
+        "Arme seitlich bis auf Schulterhöhe heben.",
+        "Langsam senken."
+      ],
+      "en": [
+        "Let the dumbbells hang at your sides, elbows slightly bent.",
+        "Raise the arms sideways to shoulder height.",
+        "Lower slowly."
+      ]
+    },
+    "mistake": {
+      "de": "Schwung aus dem Oberkörper. Leichter werden und ruhig stehen.",
+      "en": "Swinging the torso. Go lighter and stand still."
+    },
+    "easier": null,
+    "harder": null,
+    "sources": [
+      "acsm2026"
+    ]
+  },
+  {
+    "id": "rear-delt-raise",
+    "category": "upperBody",
+    "level": 2,
+    "measure": "reps",
+    "perSide": false,
+    "load": "pair",
+    "needs": [],
+    "primaryMuscles": [
+      "upperBack",
+      "shoulders"
+    ],
+    "secondaryMuscles": [
+      "lowerBack"
+    ],
+    "rating": {
+      "strength": 3,
+      "cardio": 1,
+      "mobility": 2
+    },
+    "name": {
+      "de": "Vorgebeugtes Seitheben",
+      "en": "Rear delt raise"
+    },
+    "summary": {
+      "de": "Für die hintere Schulter und den oberen Rücken, ein guter Ausgleich zum Drücken.",
+      "en": "For the back of the shoulders and the upper back, a good balance to pressing."
+    },
+    "steps": {
+      "de": [
+        "Mit geradem Rücken weit vorbeugen, Hanteln hängen lassen.",
+        "Arme seitlich heben, bis sie etwa waagerecht sind.",
+        "Langsam senken, ohne zu schwingen."
+      ],
+      "en": [
+        "Bend far forward with a straight back, dumbbells hanging.",
+        "Raise the arms sideways until they are roughly horizontal.",
+        "Lower slowly without swinging."
+      ]
+    },
+    "mistake": {
+      "de": "Der Oberkörper richtet sich auf. Vorgebeugt bleiben.",
+      "en": "The torso rises. Stay bent over."
+    },
+    "easier": "lateral-raise",
+    "harder": null,
+    "sources": [
+      "acsm2026"
+    ]
+  },
+  {
+    "id": "one-arm-row",
+    "category": "upperBody",
+    "level": 1,
+    "measure": "reps",
+    "perSide": true,
+    "load": "single",
+    "needs": [],
+    "primaryMuscles": [
+      "lats",
+      "upperBack"
+    ],
+    "secondaryMuscles": [
+      "biceps",
+      "lowerBack",
+      "forearms"
+    ],
+    "rating": {
+      "strength": 4,
+      "cardio": 1,
+      "mobility": 1
+    },
+    "name": {
+      "de": "Einarmiges Rudern",
+      "en": "One-arm row"
+    },
+    "summary": {
+      "de": "Die freie Hand stützt sich auf Bank oder Stuhl und entlastet den Rücken. Ideal, um das Ziehen zu lernen.",
+      "en": "The free hand rests on a bench or chair and takes load off the back. Ideal to learn pulling."
+    },
+    "steps": {
+      "de": [
+        "Eine Hand abstützen, Rücken gerade halten, Hantel hängen lassen.",
+        "Ellbogen dicht am Körper nach hinten oben ziehen.",
+        "Langsam ablassen, bis der Arm gestreckt ist."
+      ],
+      "en": [
+        "Support yourself with one hand, back straight, dumbbell hanging.",
+        "Pull the elbow back and up close to the body.",
+        "Lower slowly until the arm is straight."
+      ]
+    },
+    "mistake": {
+      "de": "Der Oberkörper dreht sich mit. Schultern waagerecht halten.",
+      "en": "The torso rotates. Keep the shoulders level."
+    },
+    "easier": null,
+    "harder": "barbell-row",
+    "sources": [
+      "acsm2026"
+    ]
+  },
+  {
+    "id": "barbell-row",
+    "category": "upperBody",
+    "level": 3,
+    "measure": "reps",
+    "perSide": false,
+    "load": "barbell",
+    "needs": [],
+    "primaryMuscles": [
+      "lats",
+      "upperBack"
+    ],
+    "secondaryMuscles": [
+      "biceps",
+      "lowerBack",
+      "hamstrings"
+    ],
+    "rating": {
+      "strength": 5,
+      "cardio": 1,
+      "mobility": 1
+    },
+    "name": {
+      "de": "Vorgebeugtes Rudern",
+      "en": "Barbell row"
+    },
+    "summary": {
+      "de": "Zieht die Langhantel zum Bauch und kräftigt den ganzen Rücken.",
+      "en": "Pulls the bar to the stomach and strengthens the whole back."
+    },
+    "steps": {
+      "de": [
+        "Mit geradem Rücken vorbeugen, Stange hängt unter den Schultern.",
+        "Stange zum Bauchnabel ziehen, Schulterblätter zusammen.",
+        "Kontrolliert ablassen."
+      ],
+      "en": [
+        "Bend forward with a straight back, bar hanging below the shoulders.",
+        "Pull the bar to your navel and squeeze the shoulder blades.",
+        "Lower with control."
+      ]
+    },
+    "mistake": {
+      "de": "Bei jeder Wiederholung aufrichten. Winkel der Hüfte halten.",
+      "en": "Standing up with every rep. Keep the hip angle."
+    },
+    "easier": "one-arm-row",
+    "harder": null,
+    "sources": [
+      "acsm2026"
+    ]
+  },
+  {
+    "id": "pullover",
+    "category": "upperBody",
+    "level": 2,
+    "measure": "reps",
+    "perSide": false,
+    "load": "single",
+    "needs": [
+      "bench"
+    ],
+    "primaryMuscles": [
+      "lats",
+      "chest"
+    ],
+    "secondaryMuscles": [
+      "triceps",
+      "abs"
+    ],
+    "rating": {
+      "strength": 3,
+      "cardio": 1,
+      "mobility": 3
+    },
+    "name": {
+      "de": "Überzüge",
+      "en": "Pullover"
+    },
+    "summary": {
+      "de": "Führt ein Gewicht im Bogen hinter den Kopf. Trainiert den breiten Rückenmuskel und die Brust.",
+      "en": "Moves a weight in an arc behind the head. Trains the lats and the chest."
+    },
+    "steps": {
+      "de": [
+        "Auf der Bank liegen, eine Hantel mit beiden Händen sicher über der Brust halten.",
+        "Mit leicht gebeugten Armen langsam hinter den Kopf senken.",
+        "Im gleichen Bogen zurückführen."
+      ],
+      "en": [
+        "Lie on the bench and hold one dumbbell securely with both hands above the chest.",
+        "Lower it slowly behind the head with slightly bent arms.",
+        "Return along the same arc."
+      ]
+    },
+    "mistake": {
+      "de": "Hohlkreuz beim Senken. Nur so weit gehen, wie der Rücken liegen bleibt.",
+      "en": "Arching while lowering. Only go as far as the back stays down."
+    },
+    "easier": null,
+    "harder": null,
+    "sources": [
+      "acsm2026"
+    ]
+  },
+  {
+    "id": "pull-up",
+    "category": "upperBody",
+    "level": 3,
+    "measure": "reps",
+    "perSide": false,
+    "load": "none",
+    "needs": [
+      "pullUpBar"
+    ],
+    "primaryMuscles": [
+      "lats",
+      "upperBack"
+    ],
+    "secondaryMuscles": [
+      "biceps",
+      "forearms",
+      "abs"
+    ],
+    "rating": {
+      "strength": 5,
+      "cardio": 2,
+      "mobility": 1
+    },
+    "name": {
+      "de": "Klimmzug",
+      "en": "Pull-up"
+    },
+    "summary": {
+      "de": "Zieht das ganze Körpergewicht nach oben, Handflächen zeigen nach vorn.",
+      "en": "Pulls your whole body weight up, palms facing away."
+    },
+    "steps": {
+      "de": [
+        "Etwas breiter als die Schultern greifen und hängen.",
+        "Schulterblätter nach unten ziehen, dann das Kinn über die Stange bringen.",
+        "Langsam ablassen, bis die Arme gestreckt sind."
+      ],
+      "en": [
+        "Grip slightly wider than the shoulders and hang.",
+        "Pull the shoulder blades down, then bring the chin over the bar.",
+        "Lower slowly until the arms are straight."
+      ]
+    },
+    "mistake": {
+      "de": "Mit den Beinen schwingen. Ruhig ziehen und lieber weniger schaffen.",
+      "en": "Swinging the legs. Pull calmly and do fewer instead."
+    },
+    "easier": "chin-up",
+    "harder": null,
+    "sources": [
+      "acsm2026"
+    ]
+  },
+  {
+    "id": "chin-up",
+    "category": "upperBody",
+    "level": 3,
+    "measure": "reps",
+    "perSide": false,
+    "load": "none",
+    "needs": [
+      "pullUpBar"
+    ],
+    "primaryMuscles": [
+      "lats",
+      "biceps"
+    ],
+    "secondaryMuscles": [
+      "upperBack",
+      "forearms",
+      "abs"
+    ],
+    "rating": {
+      "strength": 5,
+      "cardio": 2,
+      "mobility": 1
+    },
+    "name": {
+      "de": "Klimmzug im Untergriff",
+      "en": "Chin-up"
+    },
+    "summary": {
+      "de": "Handflächen zeigen zu dir. Der Bizeps hilft mehr mit, deshalb fällt er vielen leichter.",
+      "en": "Palms face you. The biceps helps more, so many people find it easier."
+    },
+    "steps": {
+      "de": [
+        "Schulterbreit mit den Handflächen zu dir greifen.",
+        "Ellbogen nach unten ziehen, bis das Kinn über der Stange ist.",
+        "Langsam ablassen, bis die Arme gestreckt sind."
+      ],
+      "en": [
+        "Grip at shoulder width with the palms facing you.",
+        "Pull the elbows down until the chin is over the bar.",
+        "Lower slowly until the arms are straight."
+      ]
+    },
+    "mistake": {
+      "de": "Nur halb ablassen. Jede Wiederholung beginnt mit gestreckten Armen.",
+      "en": "Lowering only halfway. Start every rep with straight arms."
+    },
+    "easier": null,
+    "harder": "pull-up",
+    "sources": [
+      "acsm2026"
+    ]
+  },
+  {
+    "id": "biceps-curl",
+    "category": "upperBody",
+    "level": 1,
+    "measure": "reps",
+    "perSide": false,
+    "load": "pair",
+    "needs": [],
+    "primaryMuscles": [
+      "biceps"
+    ],
+    "secondaryMuscles": [
+      "forearms"
+    ],
+    "rating": {
+      "strength": 3,
+      "cardio": 1,
+      "mobility": 1
+    },
+    "name": {
+      "de": "Bizepscurl",
+      "en": "Biceps curl"
+    },
+    "summary": {
+      "de": "Die einfachste Übung für den Bizeps.",
+      "en": "The simplest exercise for the biceps."
+    },
+    "steps": {
+      "de": [
+        "Hanteln hängen lassen, Handflächen zeigen nach vorn.",
+        "Unterarme beugen, die Ellbogen bleiben am Körper.",
+        "Langsam senken, bis die Arme gestreckt sind."
+      ],
+      "en": [
+        "Let the dumbbells hang, palms facing forward.",
+        "Bend the forearms, elbows stay at the body.",
+        "Lower slowly until the arms are straight."
+      ]
+    },
+    "mistake": {
+      "de": "Die Ellbogen wandern nach vorn. Am Körper lassen.",
+      "en": "Elbows drift forward. Keep them at your sides."
+    },
+    "easier": null,
+    "harder": "curl-bar-curl",
+    "sources": [
+      "acsm2026"
+    ]
+  },
+  {
+    "id": "hammer-curl",
+    "category": "upperBody",
+    "level": 1,
+    "measure": "reps",
+    "perSide": false,
+    "load": "pair",
+    "needs": [],
+    "primaryMuscles": [
+      "biceps",
+      "forearms"
+    ],
+    "secondaryMuscles": [],
+    "rating": {
+      "strength": 3,
+      "cardio": 1,
+      "mobility": 1
+    },
+    "name": {
+      "de": "Hammercurl",
+      "en": "Hammer curl"
+    },
+    "summary": {
+      "de": "Die Handflächen zeigen zueinander. Dadurch arbeiten Unterarme und Armbeuger stärker mit.",
+      "en": "Palms face each other, so the forearms work harder."
+    },
+    "steps": {
+      "de": [
+        "Hanteln seitlich halten, Handflächen zueinander.",
+        "Unterarme beugen, ohne die Hände zu drehen.",
+        "Langsam senken."
+      ],
+      "en": [
+        "Hold the dumbbells at your sides, palms facing each other.",
+        "Bend the forearms without turning the hands.",
+        "Lower slowly."
+      ]
+    },
+    "mistake": {
+      "de": "Schwung aus der Hüfte. Aufrecht und ruhig stehen.",
+      "en": "Swinging from the hips. Stand tall and still."
+    },
+    "easier": null,
+    "harder": null,
+    "sources": [
+      "acsm2026"
+    ]
+  },
+  {
+    "id": "curl-bar-curl",
+    "category": "upperBody",
+    "level": 2,
+    "measure": "reps",
+    "perSide": false,
+    "load": "curlBar",
+    "needs": [],
+    "primaryMuscles": [
+      "biceps"
+    ],
+    "secondaryMuscles": [
+      "forearms"
+    ],
+    "rating": {
+      "strength": 4,
+      "cardio": 1,
+      "mobility": 1
+    },
+    "name": {
+      "de": "SZ-Curl",
+      "en": "EZ-bar curl"
+    },
+    "summary": {
+      "de": "Die gebogene Stange ist für viele angenehmer für die Handgelenke als eine gerade.",
+      "en": "Many people find the angled bar easier on the wrists than a straight one."
+    },
+    "steps": {
+      "de": [
+        "Stange an den schrägen Stellen greifen, Arme gestreckt.",
+        "Zur Brust beugen, die Ellbogen bleiben am Körper.",
+        "Langsam senken."
+      ],
+      "en": [
+        "Grip the bar at the angled parts, arms straight.",
+        "Curl it to the chest, elbows stay at the body.",
+        "Lower slowly."
+      ]
+    },
+    "mistake": {
+      "de": "Zurücklehnen, um das Gewicht zu heben. Leichter werden.",
+      "en": "Leaning back to lift the weight. Go lighter."
+    },
+    "easier": "biceps-curl",
+    "harder": null,
+    "sources": [
+      "acsm2026"
+    ]
+  },
+  {
+    "id": "overhead-triceps",
+    "category": "upperBody",
+    "level": 1,
+    "measure": "reps",
+    "perSide": false,
+    "load": "single",
+    "needs": [],
+    "primaryMuscles": [
+      "triceps"
+    ],
+    "secondaryMuscles": [
+      "shoulders",
+      "abs"
+    ],
+    "rating": {
+      "strength": 3,
+      "cardio": 1,
+      "mobility": 2
+    },
+    "name": {
+      "de": "Trizepsdrücken über Kopf",
+      "en": "Overhead triceps extension"
+    },
+    "summary": {
+      "de": "Streckt die Arme über dem Kopf und trainiert den Trizeps in gedehnter Stellung.",
+      "en": "Straightens the arms overhead and trains the triceps in a stretched position."
+    },
+    "steps": {
+      "de": [
+        "Eine Hantel mit beiden Händen über den Kopf halten.",
+        "Hinter dem Kopf senken, die Oberarme bleiben senkrecht.",
+        "Arme wieder strecken."
+      ],
+      "en": [
+        "Hold one dumbbell overhead with both hands.",
+        "Lower it behind the head, upper arms stay vertical.",
+        "Straighten the arms again."
+      ]
+    },
+    "mistake": {
+      "de": "Die Ellbogen fallen weit nach außen. Nach vorn zeigen lassen.",
+      "en": "Elbows flare far out. Point them forward."
+    },
+    "easier": null,
+    "harder": "skullcrusher",
+    "sources": [
+      "acsm2026"
+    ]
+  },
+  {
+    "id": "skullcrusher",
+    "category": "upperBody",
+    "level": 2,
+    "measure": "reps",
+    "perSide": false,
+    "load": "curlBar",
+    "needs": [
+      "bench"
+    ],
+    "primaryMuscles": [
+      "triceps"
+    ],
+    "secondaryMuscles": [
+      "forearms"
+    ],
+    "rating": {
+      "strength": 4,
+      "cardio": 1,
+      "mobility": 1
+    },
+    "name": {
+      "de": "Stirndrücken",
+      "en": "Skull crusher"
+    },
+    "summary": {
+      "de": "Trizepsübung im Liegen mit der SZ-Stange. Fang leicht an, die Stange bewegt sich nah am Kopf.",
+      "en": "A lying triceps exercise with the EZ bar. Start light, the bar moves close to your head."
+    },
+    "steps": {
+      "de": [
+        "Auf der Bank liegen, Stange über den Schultern halten.",
+        "Nur die Unterarme beugen und die Stange langsam hinter die Stirn senken.",
+        "Arme wieder strecken."
+      ],
+      "en": [
+        "Lie on the bench, bar above the shoulders.",
+        "Bend only the forearms and lower the bar slowly behind the forehead.",
+        "Straighten the arms again."
+      ]
+    },
+    "mistake": {
+      "de": "Die Oberarme bewegen sich mit. Nur im Ellbogen beugen.",
+      "en": "The upper arms move along. Bend only at the elbows."
+    },
+    "easier": "overhead-triceps",
+    "harder": null,
+    "sources": [
+      "acsm2026"
+    ]
+  },
+  {
+    "id": "kettlebell-swing",
+    "category": "legs",
+    "level": 2,
+    "measure": "reps",
+    "perSide": false,
+    "load": "kettlebell",
+    "needs": [],
+    "primaryMuscles": [
+      "glutes",
+      "hamstrings"
+    ],
+    "secondaryMuscles": [
+      "lowerBack",
+      "shoulders",
+      "abs"
+    ],
+    "rating": {
+      "strength": 4,
+      "cardio": 4,
+      "mobility": 2
+    },
+    "name": {
+      "de": "Kettlebell Swing",
+      "en": "Kettlebell swing"
+    },
+    "summary": {
+      "de": "Schwungvolle Hüftstreckung für Kraft, Tempo und Puls. Die Kraft kommt aus der Hüfte, nicht aus den Armen.",
+      "en": "A dynamic hip extension for strength, speed and heart rate. The power comes from the hips, not the arms."
+    },
+    "steps": {
+      "de": [
+        "Kettlebell mit beiden Händen zwischen die Beine schwingen, Rücken gerade.",
+        "Hüfte kräftig nach vorn strecken, die Kettlebell schwingt bis auf Brusthöhe.",
+        "Zurückschwingen lassen und die Hüfte wieder nach hinten schieben."
+      ],
+      "en": [
+        "Swing the kettlebell between your legs with both hands, back straight.",
+        "Snap the hips forward, the kettlebell swings up to chest height.",
+        "Let it swing back and push the hips back again."
+      ]
+    },
+    "mistake": {
+      "de": "Eine Kniebeuge daraus machen. Hüfte nach hinten statt nach unten.",
+      "en": "Turning it into a squat. Hips go back, not down."
+    },
+    "easier": "romanian-deadlift",
+    "harder": null,
+    "sources": [
+      "acsm2026"
+    ]
+  },
+  {
+    "id": "farmer-carry",
+    "category": "core",
+    "level": 1,
+    "measure": "seconds",
+    "perSide": false,
+    "load": "pair",
+    "needs": [],
+    "primaryMuscles": [
+      "forearms",
+      "obliques"
+    ],
+    "secondaryMuscles": [
+      "upperBack",
+      "abs",
+      "calves"
+    ],
+    "rating": {
+      "strength": 4,
+      "cardio": 2,
+      "mobility": 1
+    },
+    "name": {
+      "de": "Koffertragen",
+      "en": "Farmer’s carry"
+    },
+    "summary": {
+      "de": "Schwere Gewichte tragen. Trainiert Griff, Rumpf und Haltung.",
+      "en": "Carrying heavy weights. Trains grip, core and posture."
+    },
+    "steps": {
+      "de": [
+        "Hanteln mit geradem Rücken aufheben und aufrecht hinstellen.",
+        "Mit kurzen, ruhigen Schritten gehen, Schultern bleiben unten.",
+        "Zum Ende sicher mit gebeugten Knien abstellen."
+      ],
+      "en": [
+        "Pick up the dumbbells with a straight back and stand tall.",
+        "Walk with short, calm steps, shoulders stay down.",
+        "Set them down safely with bent knees at the end."
+      ]
+    },
+    "mistake": {
+      "de": "Die Schultern hängen nach vorn. Brust aufrichten.",
+      "en": "Shoulders slump forward. Lift the chest."
+    },
+    "easier": null,
+    "harder": null,
+    "sources": [
+      "acsm2026"
+    ]
+  },
+  {
+    "id": "weighted-twist",
+    "category": "core",
+    "level": 2,
+    "measure": "reps",
+    "perSide": false,
+    "load": "single",
+    "needs": [],
+    "primaryMuscles": [
+      "obliques",
+      "abs"
+    ],
+    "secondaryMuscles": [
+      "hipFlexors"
+    ],
+    "rating": {
+      "strength": 3,
+      "cardio": 1,
+      "mobility": 2
+    },
+    "name": {
+      "de": "Russian Twist mit Gewicht",
+      "en": "Weighted Russian twist"
+    },
+    "summary": {
+      "de": "Drehung im Sitzen mit einem Gewicht in den Händen.",
+      "en": "A seated rotation with a weight in your hands."
+    },
+    "steps": {
+      "de": [
+        "Hinsetzen, Oberkörper leicht zurücklehnen, Gewicht vor der Brust halten.",
+        "Den Brustkorb langsam zu einer Seite drehen.",
+        "Über die Mitte zur anderen Seite drehen."
+      ],
+      "en": [
+        "Sit down, lean back slightly and hold the weight in front of your chest.",
+        "Rotate the rib cage slowly to one side.",
+        "Move through the middle to the other side."
+      ]
+    },
+    "mistake": {
+      "de": "Nur die Arme bewegen sich. Den Brustkorb mitdrehen.",
+      "en": "Only the arms move. Rotate the rib cage too."
+    },
+    "easier": "russian-twist",
+    "harder": null,
+    "sources": [
+      "acsm2026"
+    ]
+  },
+  {
+    "id": "thruster",
+    "category": "legs",
+    "level": 3,
+    "measure": "reps",
+    "perSide": false,
+    "load": "pair",
+    "needs": [],
+    "primaryMuscles": [
+      "quads",
+      "shoulders"
+    ],
+    "secondaryMuscles": [
+      "glutes",
+      "triceps",
+      "abs"
+    ],
+    "rating": {
+      "strength": 4,
+      "cardio": 4,
+      "mobility": 2
+    },
+    "name": {
+      "de": "Thruster",
+      "en": "Thruster"
+    },
+    "summary": {
+      "de": "Kniebeuge und Schulterdrücken in einem Zug. Viel Arbeit in kurzer Zeit.",
+      "en": "Squat and shoulder press in one move. Lots of work in little time."
+    },
+    "steps": {
+      "de": [
+        "Hanteln auf den Schultern halten und in die Kniebeuge gehen.",
+        "Kräftig hochkommen und den Schwung mitnehmen.",
+        "Hanteln über den Kopf drücken und zurück auf die Schultern senken."
+      ],
+      "en": [
+        "Hold the dumbbells at your shoulders and squat down.",
+        "Drive up strongly and use the momentum.",
+        "Press the dumbbells overhead and lower them back to the shoulders."
+      ]
+    },
+    "mistake": {
+      "de": "Zu früh drücken. Erst die Beine strecken, dann drücken.",
+      "en": "Pressing too early. Straighten the legs first, then press."
+    },
+    "easier": "goblet-squat",
+    "harder": null,
+    "sources": [
+      "acsm2026"
+    ]
   }
 ]

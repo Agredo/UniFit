@@ -45,6 +45,7 @@ public sealed class WorkoutCompletionService(
                 Unit = step.Unit,
                 Prescribed = step.IsOpenEnded ? 0 : step.Amount,
                 Done = done,
+                Kilograms = step.Kilograms,
             }).ToList(),
         };
 

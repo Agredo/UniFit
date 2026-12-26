@@ -1,5 +1,6 @@
 using UniFit.Models.Exercises;
 using UniFit.Models.Plans;
+using UniFit.Services.Equipment;
 using UniFit.Services.Exercises;
 using UniFit.Services.Localization;
 
@@ -9,6 +10,7 @@ public sealed class PlanEditorService(
     IPlanService plans,
     IPlanSuggestionService suggestions,
     IExerciseService exercises,
+    IEquipmentService equipment,
     ILocalizationService localization) : IPlanEditorService
 {
     private const int DefaultIncreasePercent = 5;
@@ -33,10 +35,10 @@ public sealed class PlanEditorService(
         };
     }
 
-    public void StartFromSuggestion(PlanWish wish)
+    public async Task StartFromSuggestionAsync(PlanWish wish)
     {
         derivesCategory = false;
-        Draft = suggestions.Suggest(wish);
+        Draft = suggestions.Suggest(wish, await equipment.GetInventoryAsync());
     }
 
     public async Task StartFromPlanAsync(string planId)
@@ -72,7 +74,12 @@ public sealed class PlanEditorService(
     public PlanItem CreateItem(string exerciseId) => new()
     {
         ExerciseId = exerciseId,
-        Amount = exercises.Get(exerciseId).Measure == MeasureUnit.Seconds ? 30 : 10,
+        Amount = exercises.Get(exerciseId) switch
+        {
+            { Measure: MeasureUnit.Seconds } => 30,
+            { Load: not LoadKind.None } => 8,
+            _ => 10,
+        },
     };
 
     public bool CanSave(IEnumerable<PlanWorkout> workouts) => workouts.Any(workout => workout.Items.Count > 0);

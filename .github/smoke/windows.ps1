@@ -71,7 +71,7 @@ Shot 'goal'
 Tap 'Save target'
 
 # A reminder: this used to crash
-OpenMenu 5
+OpenMenu 6
 Tap 'Add reminder'
 Shot 'reminders'
 if ((Elements | Where-Object { $_.Current.Name -like '*turned off*' })) { throw 'Windows reports notifications as turned off.' }

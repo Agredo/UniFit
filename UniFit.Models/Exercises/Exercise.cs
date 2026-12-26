@@ -1,3 +1,5 @@
+using UniFit.Models.Equipment;
+
 namespace UniFit.Models.Exercises;
 
 /// <summary>
@@ -16,6 +18,12 @@ public sealed class Exercise
 
     /// <summary>True when each side is trained on its own.</summary>
     public bool PerSide { get; set; }
+
+    /// <summary>What is held. <see cref="LoadKind.None"/> for exercises with the own body weight.</summary>
+    public LoadKind Load { get; set; }
+
+    /// <summary>What else has to be there, for example a bench.</summary>
+    public List<EquipmentType> Needs { get; set; } = [];
 
     public List<Muscle> PrimaryMuscles { get; set; } = [];
     public List<Muscle> SecondaryMuscles { get; set; } = [];

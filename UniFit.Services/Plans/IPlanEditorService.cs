@@ -11,7 +11,7 @@ public interface IPlanEditorService
     bool IsExisting { get; }
 
     void StartEmpty();
-    void StartFromSuggestion(PlanWish wish);
+    Task StartFromSuggestionAsync(PlanWish wish);
 
     /// <summary>Own plans are changed in place, built-in plans are copied.</summary>
     Task StartFromPlanAsync(string planId);

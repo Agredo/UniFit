@@ -1,6 +1,7 @@
 using UniFit.Data.Content;
 using UniFit.Models.Exercises;
 using UniFit.Models.Plans;
+using UniFit.Services.Equipment;
 using UniFit.Services.Exercises;
 using UniFit.Services.Localization;
 using UniFit.Services.Plans;
@@ -25,7 +26,7 @@ public class PlanTests
         workouts = new WorkoutFactory(exercises, localization);
         plans = new PlanService(content, new MemoryRepository(), workouts, new FakeTime());
         suggestions = new PlanSuggestionService(content, workouts, plans, new DisplayTextService(localization), localization);
-        editor = new PlanEditorService(plans, suggestions, exercises, localization);
+        editor = new PlanEditorService(plans, suggestions, exercises, new EquipmentService(new MemoryRepository()), localization);
     }
 
     [Fact]
@@ -40,7 +41,7 @@ public class PlanTests
                     foreach (var minutes in new[] { 5, 10, 20, 45 })
                     {
                         var wish = new PlanWish(focus, level, days, minutes);
-                        Check(wish, suggestions.Suggest(wish));
+                        Check(wish, suggestions.Suggest(wish, Inventory.Empty));
                     }
                 }
             }
@@ -78,7 +79,7 @@ public class PlanTests
     [Fact]
     public async Task A_suggested_plan_keeps_its_category()
     {
-        editor.StartFromSuggestion(new PlanWish(PlanCategory.Strength, 1, 3, 20));
+        await editor.StartFromSuggestionAsync(new PlanWish(PlanCategory.Strength, 1, 3, 20));
         var id = await editor.SaveAsync("Strong", 6, 3, increaseWeekly: true, editor.Draft.Workouts);
         Assert.Equal(PlanCategory.Strength, (await plans.FindAsync(id))!.Category);
     }

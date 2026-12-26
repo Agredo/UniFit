@@ -1,3 +1,4 @@
+using AgredoApplication.SportScience.Equipment;
 using UniFit.Models.Exercises;
 using UniFit.Models.Goals;
 using UniFit.Models.Plans;
@@ -8,6 +9,28 @@ public sealed class DisplayTextService(ILocalizationService localization) : IDis
 {
     public string Amount(int amount, MeasureUnit unit) =>
         localization.Format(unit == MeasureUnit.Seconds ? "Unit_Seconds" : amount == 1 ? "Unit_Rep" : "Unit_Reps", amount);
+
+    public string Kilograms(double kilograms) => $"{kilograms.ToString("0.##", localization.Culture)} kg";
+
+    public string Weight(double kilograms, LoadKind load) =>
+        load == LoadKind.Pair ? $"2 × {Kilograms(kilograms)}" : Kilograms(kilograms);
+
+    public string AmountWithWeight(int amount, MeasureUnit unit, double? kilograms, LoadKind load) =>
+        kilograms is { } weight ? localization.Format("Amount_WithWeight", Amount(amount, unit), Weight(weight, load)) : Amount(amount, unit);
+
+    public string Plates(LoadOption option) =>
+        option.Plates.Count == 0
+            ? string.Empty
+            : localization.Format("Workout_Plates", string.Join(" + ", option.Plates.Select(plate => $"{plate.PerSide} × {Kilograms(plate.Kilograms)}")));
+
+    public string Load(LoadKind load) => localization[$"Load_{load}"];
+
+    public string Needs(IEnumerable<Exercise> exercises)
+    {
+        var all = exercises.ToList();
+        return string.Join(", ", all.Where(e => e.Load != LoadKind.None).Select(e => e.Load).Distinct().Order().Select(Load)
+            .Concat(all.SelectMany(e => e.Needs).Distinct().Order().Select(type => localization[$"Equipment_{type}"])));
+    }
 
     public string Muscles(IEnumerable<Muscle> muscles) =>
         string.Join(", ", muscles.Select(muscle => localization[$"Muscle_{muscle}"]));

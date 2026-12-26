@@ -12,6 +12,7 @@ using UniFit.Maui.Services.Reminders;
 using UniFit.Maui.Services.Time;
 using UniFit.Maui.Views.Pages;
 using UniFit.Motion;
+using UniFit.Services.Equipment;
 using UniFit.Services.Exercises;
 using UniFit.Services.Feedback;
 using UniFit.Services.Gamification;
@@ -103,9 +104,12 @@ public static class MauiProgram
         services.AddSingleton(EstimationEngine.CreateDefault());
         services.AddSingleton<ICueService, CueService>();
         services.AddSingleton<IWorkoutRunner, WorkoutRunner>();
+        services.AddSingleton<IEquipmentService, EquipmentService>();
+        services.AddSingleton<IWorkoutStarter, WorkoutStarter>();
         services.AddSingleton<IWorkoutCompletionService, WorkoutCompletionService>();
         services.AddSingleton<ITodayPresenter, TodayPresenter>();
         services.AddSingleton<IProgressPresenter, ProgressPresenter>();
+        services.AddSingleton<IEquipmentPresenter, EquipmentPresenter>();
         services.AddSingleton<IProfilePresenter, ProfilePresenter>();
         services.AddSingleton<ICatalogPresenter, CatalogPresenter>();
         services.AddSingleton<IWorkoutPresenter, WorkoutPresenter>();
@@ -128,6 +132,7 @@ public static class MauiProgram
         services.AddTransient<ExerciseDetailPage>().AddTransient<ExerciseDetailPageViewModel>();
         services.AddTransient<ProgressPage>().AddTransient<ProgressPageViewModel>();
         services.AddTransient<BadgesPage>().AddTransient<BadgesPageViewModel>();
+        services.AddTransient<EquipmentPage>().AddTransient<EquipmentPageViewModel>();
         services.AddTransient<ProfilePage>().AddTransient<ProfilePageViewModel>();
         services.AddTransient<SettingsPage>().AddTransient<SettingsPageViewModel>();
         services.AddSingleton<IExercisePicker, ExercisePicker>();

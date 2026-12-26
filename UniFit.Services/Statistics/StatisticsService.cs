@@ -34,6 +34,7 @@ public sealed class StatisticsService(
             LoadPerWeek(records, today, weeks),
             GuidelineOf(lastDays, otherMinutes),
             weight is { } kilograms ? lastDays.Sum(record => EnergyOf(record, kilograms)) : null,
+            lastDays.SelectMany(record => record.Sets).Sum(set => ExerciseEffort.VolumeOf(set, exercises.Get(set.ExerciseId))),
             BestsOf(records));
     }
 
@@ -57,7 +58,7 @@ public sealed class StatisticsService(
     public IReadOnlyList<PersonalBest> FindNewBests(IReadOnlyList<WorkoutRecord> earlier, WorkoutRecord workout)
     {
         var before = BestsOf(earlier).ToDictionary(best => best.ExerciseId);
-        return BestsOf([workout]).Where(best => before.TryGetValue(best.ExerciseId, out var old) && best.Amount > old.Amount).ToList();
+        return BestsOf([workout]).Where(best => before.TryGetValue(best.ExerciseId, out var old) && (best.Kilograms ?? 0, best.Amount).CompareTo((old.Kilograms ?? 0, old.Amount)) > 0).ToList();
     }
 
     private List<MuscleVolume> MusclesOf(IEnumerable<WorkoutRecord> records)
@@ -118,8 +119,8 @@ public sealed class StatisticsService(
         records.SelectMany(record => record.Sets.Select(set => (record.Day, Set: set)))
             .Where(entry => entry.Set.Done > 0)
             .GroupBy(entry => entry.Set.ExerciseId)
-            .Select(group => group.OrderByDescending(entry => entry.Set.Done).ThenBy(entry => entry.Day).First())
-            .Select(best => new PersonalBest(best.Set.ExerciseId, best.Set.Unit, best.Set.Done, DateOnly.FromDayNumber(best.Day)))
+            .Select(group => group.OrderByDescending(entry => entry.Set.Kilograms ?? 0).ThenByDescending(entry => entry.Set.Done).ThenBy(entry => entry.Day).First())
+            .Select(best => new PersonalBest(best.Set.ExerciseId, best.Set.Unit, best.Set.Done, DateOnly.FromDayNumber(best.Day), best.Set.Kilograms))
             .OrderByDescending(best => best.Day)
             .ToList();
 

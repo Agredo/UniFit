@@ -2,7 +2,7 @@
 
 Fitness-App ohne Geräte mit **.NET 11** und **.NET MAUI**. Du setzt dir ein Tagesziel wie „50 Situps am Stück“, UniFit plant den Weg dorthin und passt ihn nach jedem Training an. Alle Daten bleiben auf dem Gerät.
 
-> Stand 0.1: Tagesziele, 44 animierte Übungen, 16 fertige und eigene Pläne, Erinnerungen, Profil, Statistik und Auszeichnungen. Die Ernährung folgt.
+> Stand 0.1: Tagesziele, 44 animierte Übungen, 20 fertige und eigene Pläne, Training mit Hanteln und Kettlebells, Erinnerungen, Profil, Statistik und Auszeichnungen. Die Ernährung folgt.
 
 ## Architektur
 
@@ -65,6 +65,22 @@ Alle Regeln stehen in `ProgressionService`.
 - `PlanSuggestionService` stellt aus Schwerpunkt, Niveau, Tagen und Minuten einen Plan zusammen. Ab vier Krafttagen wechseln sich Ober- und Unterkörper ab.
 - `PlanEditorService` hält den Entwurf. Eingebaute Pläne werden beim Bearbeiten kopiert.
 - Eigene Pläne liegen als `UserPlan` in LiteDB und laufen über denselben Code wie die eingebauten.
+
+## Hanteln und Gewichte
+
+Unter „Ausrüstung“ trägt man ein, was zu Hause liegt: Hanteln, Stangen und Scheiben mit Gewicht und Anzahl, dazu Bank, Ablage und Klimmzugstange.
+
+| Klasse | Aufgabe |
+|---|---|
+| `PlateCalculator` (SportScience) | findet alle Gewichte, die sich gleichmäßig auflegen lassen |
+| `Inventory` | welche Gewichte und Übungen mit der Ausrüstung gehen |
+| `LoadProgression` | erst mehr Wiederholungen, dann das nächste vorhandene Gewicht |
+| `WorkoutStarter` | setzt beim Start Gewicht und Umfang aus der letzten Einheit |
+| `WeightRig` (Motion) | legt die Gewichte in die Hände der Figur, unabhängig vom Zeichnen |
+
+- Ist der Sprung zum nächsten Gewicht größer als 20 %, verlangt UniFit vorher mehr Wiederholungen. Das ist eine eigene Festlegung.
+- Eine neue Übung mit Gewicht braucht in `exercises.json` `load` und bei Bedarf `needs`, in `animations.json` `held`.
+- Kniebeuge und Bankdrücken mit der Langhantel setzen eine Ablage voraus.
 
 ## Profil und Statistik
 

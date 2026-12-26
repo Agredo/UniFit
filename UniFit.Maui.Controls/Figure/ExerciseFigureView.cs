@@ -124,12 +124,14 @@ public partial class ExerciseFigureView : ContentView
         }
 
         var phase = IsStill ? StillPhase : (Environment.TickCount64 - startedAt) / 1000f / clip.Duration;
+        var pose = PoseSolver.Solve(ClipSampler.Sample(clip, phase), clip);
         renderer.Render(new FigureFrame(
-            PoseSolver.Solve(ClipSampler.Sample(clip, phase), clip),
+            pose,
             camera,
             bounds,
             new MuscleHighlight(PrimaryMuscles ?? [], SecondaryMuscles ?? []),
             catalog.MuscleShapes,
-            clip.Props));
+            clip.Props,
+            WeightRig.Place(clip, pose)));
     }
 }

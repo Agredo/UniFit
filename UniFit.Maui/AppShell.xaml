@@ -51,6 +51,11 @@
 
     <!--  Menu only  -->
     <ShellContent
+        Title="{loc:Translate Nav_Equipment}"
+        ContentTemplate="{DataTemplate pages:EquipmentPage}"
+        Icon="equipment.png"
+        Route="equipment" />
+    <ShellContent
         Title="{loc:Translate Nav_Profile}"
         ContentTemplate="{DataTemplate pages:ProfilePage}"
         Icon="profile.png"

@@ -969,6 +969,117 @@
   <data name="Method_heart_rate_ratio" xml:space="preserve">
     <value>From resting and maximum heart rate by Uth et al. (2004), tested with well-trained men.</value>
   </data>
+  <data name="Nav_Equipment" xml:space="preserve">
+    <value>Equipment</value>
+  </data>
+  <data name="Equipment_Intro" xml:space="preserve">
+    <value>Enter what you have at home. UniFit only uses weights you can really put together.</value>
+  </data>
+  <data name="Equipment_Type" xml:space="preserve">
+    <value>What do you want to add?</value>
+  </data>
+  <data name="Equipment_ChooseType" xml:space="preserve">
+    <value>Please choose what you want to add first.</value>
+  </data>
+  <data name="Equipment_Weight" xml:space="preserve">
+    <value>Weight in kg</value>
+  </data>
+  <data name="Equipment_WeightText" xml:space="preserve">
+    <value>Weight of one piece. For bars and handles without plates. Only add plates that fit your bars.</value>
+  </data>
+  <data name="Equipment_Count" xml:space="preserve">
+    <value>Number</value>
+  </data>
+  <data name="Equipment_Add" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="Equipment_Empty" xml:space="preserve">
+    <value>No weights added yet.</value>
+  </data>
+  <data name="Equipment_Pieces" xml:space="preserve">
+    <value>{0} pieces, {1} each</value>
+  </data>
+  <data name="Equipment_Range" xml:space="preserve">
+    <value>{0} weights from {1} to {2}</value>
+  </data>
+  <data name="Equipment_Safety" xml:space="preserve">
+    <value>Check before every set that the collars are tight. Better not train heavy sets above your body alone.</value>
+  </data>
+  <data name="Equipment_Needs" xml:space="preserve">
+    <value>Needs: {0}</value>
+  </data>
+  <data name="Equipment_Enter" xml:space="preserve">
+    <value>Enter equipment</value>
+  </data>
+  <data name="Equipment_Dumbbell" xml:space="preserve">
+    <value>Fixed dumbbell</value>
+  </data>
+  <data name="Equipment_DumbbellHandle" xml:space="preserve">
+    <value>Dumbbell handle without plates</value>
+  </data>
+  <data name="Equipment_Barbell" xml:space="preserve">
+    <value>Barbell</value>
+  </data>
+  <data name="Equipment_CurlBar" xml:space="preserve">
+    <value>EZ bar</value>
+  </data>
+  <data name="Equipment_Plate" xml:space="preserve">
+    <value>Weight plate</value>
+  </data>
+  <data name="Equipment_Kettlebell" xml:space="preserve">
+    <value>Kettlebell</value>
+  </data>
+  <data name="Equipment_Bench" xml:space="preserve">
+    <value>Weight bench</value>
+  </data>
+  <data name="Equipment_Rack" xml:space="preserve">
+    <value>Barbell rack</value>
+  </data>
+  <data name="Equipment_PullUpBar" xml:space="preserve">
+    <value>Pull-up bar</value>
+  </data>
+  <data name="Load_Single" xml:space="preserve">
+    <value>Dumbbell or kettlebell</value>
+  </data>
+  <data name="Load_Pair" xml:space="preserve">
+    <value>Two equal dumbbells</value>
+  </data>
+  <data name="Load_Barbell" xml:space="preserve">
+    <value>Barbell</value>
+  </data>
+  <data name="Load_CurlBar" xml:space="preserve">
+    <value>EZ bar</value>
+  </data>
+  <data name="Load_Kettlebell" xml:space="preserve">
+    <value>Kettlebell</value>
+  </data>
+  <data name="Filter_Weights" xml:space="preserve">
+    <value>With weights</value>
+  </data>
+  <data name="Filter_NoEquipment" xml:space="preserve">
+    <value>No equipment</value>
+  </data>
+  <data name="Exercise_Train" xml:space="preserve">
+    <value>Train now: 3 sets</value>
+  </data>
+  <data name="Amount_WithWeight" xml:space="preserve">
+    <value>{0} with {1}</value>
+  </data>
+  <data name="Workout_Plates" xml:space="preserve">
+    <value>On each side: {0}</value>
+  </data>
+  <data name="NewPlan_UseWeights" xml:space="preserve">
+    <value>Use my weights</value>
+  </data>
+  <data name="Progress_Volume" xml:space="preserve">
+    <value>Weight moved: {0} kg</value>
+  </data>
+  <data name="Badge_Volume" xml:space="preserve">
+    <value>Heavy lifting</value>
+  </data>
+  <data name="BadgeText_Volume" xml:space="preserve">
+    <value>Kilograms moved in total</value>
+  </data>
   <data name="Science_Open" xml:space="preserve">
     <value>Open source</value>
   </data>

@@ -166,6 +166,9 @@
                                 </DataTemplate>
                             </BindableLayout.ItemTemplate>
                         </VerticalStackLayout>
+                        <Label
+                            IsVisible="{Binding Overview.VolumeText, Converter={StaticResource HasText}}"
+                            Text="{Binding Overview.VolumeText}" />
                         <Label Style="{StaticResource Secondary}" Text="{Binding Overview.UntrainedText}" />
                         <Label Style="{StaticResource Secondary}" Text="{loc:Translate Progress_MusclesText}" />
                     </VerticalStackLayout>

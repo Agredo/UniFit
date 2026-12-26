@@ -101,8 +101,7 @@ public sealed class ProfilePresenter(
             return null;
         }
 
-        // Both decimal signs are accepted, whatever the language of the app is.
-        if (double.TryParse(text.Trim().Replace(',', '.'), NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out var value) && value >= minimum && value <= maximum)
+        if (NumberInput.TryParse(text, minimum, maximum, out var value))
         {
             return value;
         }

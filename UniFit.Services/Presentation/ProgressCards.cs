@@ -32,6 +32,7 @@ public sealed record ProgressOverview(
     string UntrainedText,
     GuidelineCard Guideline,
     string EnergyText,
+    string VolumeText,
     IReadOnlyList<BestRow> Bests,
     IReadOnlyList<HistoryRow> History)
 {

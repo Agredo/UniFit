@@ -8,4 +8,5 @@ public sealed class UserPlan : IEntity
 }
 
 /// <summary>What a suggested plan should look like.</summary>
-public sealed record PlanWish(PlanCategory Focus, int Level, int DaysPerWeek, int MinutesPerWorkout);
+/// <param name=\"UseWeights\">Prefers exercises with the weights at home.</param>
+public sealed record PlanWish(PlanCategory Focus, int Level, int DaysPerWeek, int MinutesPerWorkout, bool UseWeights = false);

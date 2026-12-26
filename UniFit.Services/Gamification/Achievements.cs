@@ -1,4 +1,5 @@
 using UniFit.Models.Exercises;
+using UniFit.Services.Statistics;
 
 namespace UniFit.Services.Gamification;
 
@@ -11,6 +12,7 @@ public static class Achievements
         new("Workouts", [1, 10, 50, 100, 250], context => context.Records.Count),
         new("Weeks", [2, 4, 12, 26, 52], context => context.BestWeekStreak),
         new("Reps", [100, 1000, 5000, 20000], context => Total(context, MeasureUnit.Reps)),
+        new("Volume", [1000, 10000, 100000, 500000], context => (int)context.Records.SelectMany(record => record.Sets).Sum(set => ExerciseEffort.VolumeOf(set, context.Catalog.Get(set.ExerciseId)))),
         new("HoldMinutes", [5, 30, 120, 300], context => Total(context, MeasureUnit.Seconds) / 60),
         new("Variety", [5, 15, 30], context => context.Records.SelectMany(r => r.Sets).Where(s => s.Done > 0).Select(s => s.ExerciseId).Distinct().Count()),
         new("Balance", [3, 5, 6], MostCategoriesInOneWeek),

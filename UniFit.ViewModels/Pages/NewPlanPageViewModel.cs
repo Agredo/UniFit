@@ -4,6 +4,7 @@ using CommunityToolkit.Mvvm.Input;
 using UniFit.Models.Plans;
 using UniFit.Services.Localization;
 using UniFit.Services.Plans;
+using UniFit.Services.Presentation;
 using UniFit.ViewModels.Navigation;
 
 namespace UniFit.ViewModels.Pages;
@@ -16,11 +17,13 @@ public sealed record LevelOption(int Level, string Name);
 public partial class NewPlanPageViewModel : PageViewModel
 {
     private readonly IPlanEditorService editor;
+    private readonly IEquipmentPresenter equipment;
     private readonly INavigationService navigation;
 
-    public NewPlanPageViewModel(IPlanEditorService editor, IDisplayTextService texts, INavigationService navigation)
+    public NewPlanPageViewModel(IPlanEditorService editor, IDisplayTextService texts, IEquipmentPresenter equipment, INavigationService navigation)
     {
         this.editor = editor;
+        this.equipment = equipment;
         this.navigation = navigation;
         FocusOptions = Enum.GetValues<PlanCategory>().Select(category => new FocusOption(category, texts.Category(category))).ToList();
         LevelOptions = Enumerable.Range(1, 3).Select(level => new LevelOption(level, texts.Level(level))).ToList();
@@ -44,11 +47,23 @@ public partial class NewPlanPageViewModel : PageViewModel
     [ObservableProperty]
     private int minutes = 20;
 
-    [RelayCommand]
-    private Task SuggestAsync()
+    [ObservableProperty]
+    private bool useWeights;
+
+    [ObservableProperty]
+    private bool hasWeights;
+
+    public override async Task AppearingAsync()
     {
-        editor.StartFromSuggestion(new PlanWish(SelectedFocus.Category, SelectedLevel.Level, DaysPerWeek, Minutes));
-        return navigation.GoToAsync(Routes.PlanEditor);
+        HasWeights = (await equipment.GetAsync()).Loads.Count > 0;
+        UseWeights = HasWeights;
+    }
+
+    [RelayCommand]
+    private async Task SuggestAsync()
+    {
+        await editor.StartFromSuggestionAsync(new PlanWish(SelectedFocus.Category, SelectedLevel.Level, DaysPerWeek, Minutes, UseWeights));
+        await navigation.GoToAsync(Routes.PlanEditor);
     }
 
     [RelayCommand]

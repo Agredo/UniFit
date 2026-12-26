@@ -48,6 +48,21 @@ public partial class WorkoutPageViewModel : PageViewModel
     [ObservableProperty]
     private int amount;
 
+    /// <summary>Only replaced when the exercise changes, so an open list does not close every second.</summary>
+    [ObservableProperty]
+    private IReadOnlyList<WeightChoice> weights = [];
+
+    [ObservableProperty]
+    private WeightChoice? selectedWeight;
+
+    partial void OnSelectedWeightChanged(WeightChoice? value)
+    {
+        if (value is not null)
+        {
+            runner.SetWeight(value.Kilograms);
+        }
+    }
+
     public override Task AppearingAsync()
     {
         runner.Changed -= OnRunnerChanged;
@@ -140,6 +155,18 @@ public partial class WorkoutPageViewModel : PageViewModel
     {
         var previous = View;
         View = presenter.Describe(runner);
+        if (View.ShowWeight && !Weights.SequenceEqual(View.Weights))
+        {
+            // Without a selection in between, the old choice would be written to the new exercise.
+            SelectedWeight = null;
+            Weights = View.Weights;
+        }
+
+        if (View.ShowWeight)
+        {
+            SelectedWeight = Weights.FirstOrDefault(weight => weight.Kilograms == View.Kilograms);
+        }
+
         if (View.ShowAmount && (!previous.ShowAmount || previous.StepText != View.StepText))
         {
             Amount = View.SuggestedAmount;

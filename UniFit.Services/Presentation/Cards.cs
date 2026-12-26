@@ -52,18 +52,23 @@ public sealed record ExerciseDetail(
     int Mobility,
     ExerciseCard? Easier,
     ExerciseCard? Harder,
-    IReadOnlyList<SourceCard> Sources);
+    IReadOnlyList<SourceCard> Sources,
+    string NeedsText,
+    bool HasWeight);
 
-public sealed record PlanCard(string Id, string Name, string Summary, string Category, string Facts, string CoverExerciseId, bool IsActive, bool IsOwn);
+public sealed record PlanCard(string Id, string Name, string Summary, string Category, string Facts, string CoverExerciseId, bool IsActive, bool IsOwn, string NeedsText);
 
 public sealed record PlanExerciseRow(string ExerciseId, string Name, string AmountText);
 
 public sealed record PlanWorkoutCard(string Name, string Facts, IReadOnlyList<PlanExerciseRow> Exercises, Workout Workout);
 
-public sealed record PlanDetail(PlanCard Card, IReadOnlyList<PlanWorkoutCard> Workouts);
+public sealed record PlanDetail(PlanCard Card, IReadOnlyList<PlanWorkoutCard> Workouts, bool IsMissingEquipment);
 
 /// <summary>One entry of a filter bar. <see cref="Key"/> is null for "all".</summary>
 public sealed record FilterOption(string? Key, string Name);
+
+/// <summary>A weight that can be picked during a workout.</summary>
+public sealed record WeightChoice(double Kilograms, string Text);
 
 public sealed record WorkoutView(
     string Title,
@@ -84,7 +89,11 @@ public sealed record WorkoutView(
     bool ShowRest,
     bool ShowPause,
     string PauseText,
-    bool IsFinished)
+    bool IsFinished,
+    IReadOnlyList<WeightChoice> Weights,
+    double? Kilograms,
+    string PlateText)
 {
+    public bool ShowWeight => Weights.Count > 0;
     public bool IsRunning => !IsFinished;
 }

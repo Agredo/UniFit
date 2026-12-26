@@ -3,6 +3,7 @@
     x:Class="UniFit.Maui.Views.Pages.WorkoutPage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:cards="clr-namespace:UniFit.Services.Presentation;assembly=UniFit.Services"
     xmlns:controls="clr-namespace:UniFit.Maui.Controls;assembly=UniFit.Maui.Controls"
     xmlns:converter="clr-namespace:UniFit.Maui.Views.Converter"
     xmlns:figure="clr-namespace:UniFit.Maui.Controls.Figure;assembly=UniFit.Maui.Controls"
@@ -73,6 +74,23 @@
                 IsVisible="{Binding View.Hint, Converter={StaticResource HasText}}"
                 Style="{StaticResource Secondary}"
                 Text="{Binding View.Hint}" />
+
+            <!--  Weight, also during the break so there is time to change plates  -->
+            <VerticalStackLayout IsVisible="{Binding View.ShowWeight}" Spacing="2">
+                <Picker
+                    HorizontalOptions="Center"
+                    HorizontalTextAlignment="Center"
+                    ItemDisplayBinding="{Binding Text, x:DataType=cards:WeightChoice}"
+                    ItemsSource="{Binding Weights}"
+                    MinimumWidthRequest="180"
+                    SelectedItem="{Binding SelectedWeight}"
+                    SemanticProperties.Description="{loc:Translate Equipment_Weight}" />
+                <Label
+                    HorizontalTextAlignment="Center"
+                    IsVisible="{Binding View.PlateText, Converter={StaticResource HasText}}"
+                    Style="{StaticResource Secondary}"
+                    Text="{Binding View.PlateText}" />
+            </VerticalStackLayout>
 
             <!--  Repetitions  -->
             <VerticalStackLayout IsVisible="{Binding View.ShowAmount}" Spacing="10">

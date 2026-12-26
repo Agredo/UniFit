@@ -158,6 +158,33 @@ tap("Badges")
 shot("badges")
 back()
 
+# Weights at home, then an exercise that uses them
+adb("shell", "input", "tap", "70", "200")
+time.sleep(2)
+tap("Equipment", scroll=False)
+enter("Weight in kg", "10")
+tap("Add")
+for _ in range(4):
+    adb("shell", "input", "swipe", "540", "500", "540", "1900", "200")
+shot("equipment")
+adb("shell", "input", "swipe", "540", "1700", "540", "500", "400")
+time.sleep(1)
+shot("equipment-weights")
+adb("shell", "input", "tap", "70", "200")
+time.sleep(2)
+tap("Exercises", scroll=False)
+tap("With weights", scroll=False)
+shot("exercises-weights")
+tap("Goblet squat")
+shot("goblet-squat")
+tap("Train now: 3 sets")
+shot("workout-weight")
+if not find("10 kg"):
+    sys.exit("The workout has no weight.")
+tap("Close", scroll=False)
+tap("Stop workout", scroll=False)
+back()
+
 # Details about the user
 adb("shell", "input", "tap", "70", "200")
 time.sleep(2)

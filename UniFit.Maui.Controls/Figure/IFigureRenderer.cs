@@ -19,7 +19,8 @@ public sealed record FigureFrame(
     ViewBounds Bounds,
     MuscleHighlight Highlight,
     IReadOnlyList<MuscleShape> MuscleShapes,
-    IReadOnlyList<MotionProp> Props);
+    IReadOnlyList<MotionProp> Props,
+    IReadOnlyList<WeightPart> Weights);
 
 /// <summary>
 /// Draws the training figure into a MAUI view. This is the only seam between the exercise motions and

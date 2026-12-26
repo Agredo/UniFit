@@ -17,7 +17,7 @@ public partial class PlanDetailPageViewModel : PageViewModel
     private readonly IPlanEditorService editor;
     private readonly IDialogService dialogs;
     private readonly ILocalizationService localization;
-    private readonly IWorkoutRunner runner;
+    private readonly IWorkoutStarter starter;
     private readonly INavigationService navigation;
     private readonly string planId;
 
@@ -25,7 +25,7 @@ public partial class PlanDetailPageViewModel : PageViewModel
         ICatalogPresenter catalog,
         IPlanService plans,
         IPlanEditorService editor,
-        IWorkoutRunner runner,
+        IWorkoutStarter starter,
         INavigationService navigation,
         IDialogService dialogs,
         ILocalizationService localization)
@@ -35,7 +35,7 @@ public partial class PlanDetailPageViewModel : PageViewModel
         this.editor = editor;
         this.dialogs = dialogs;
         this.localization = localization;
-        this.runner = runner;
+        this.starter = starter;
         this.navigation = navigation;
         planId = navigation.GetId();
     }
@@ -102,11 +102,14 @@ public partial class PlanDetailPageViewModel : PageViewModel
     }
 
     [RelayCommand]
-    private Task StartAsync(PlanWorkoutCard card)
+    private async Task StartAsync(PlanWorkoutCard card)
     {
-        runner.Start(card.Workout);
-        return navigation.GoToAsync(Routes.Workout);
+        await starter.StartAsync(card.Workout);
+        await navigation.GoToAsync(Routes.Workout);
     }
+
+    [RelayCommand]
+    private Task OpenEquipmentAsync() => navigation.GoToAsync(Routes.EquipmentRoot);
 
     [RelayCommand]
     private Task OpenExerciseAsync(PlanExerciseRow row) => navigation.GoToAsync(Routes.ExerciseDetail, row.ExerciseId);

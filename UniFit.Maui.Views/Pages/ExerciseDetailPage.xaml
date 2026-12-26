@@ -4,6 +4,7 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:controls="clr-namespace:UniFit.Maui.Controls;assembly=UniFit.Maui.Controls"
+    xmlns:converter="clr-namespace:UniFit.Maui.Views.Converter"
     xmlns:figure="clr-namespace:UniFit.Maui.Controls.Figure;assembly=UniFit.Maui.Controls"
     xmlns:loc="clr-namespace:UniFit.Maui.Views.Localization"
     xmlns:cards="clr-namespace:UniFit.Services.Presentation;assembly=UniFit.Services"
@@ -11,6 +12,10 @@
     xmlns:vm="clr-namespace:UniFit.ViewModels.Pages;assembly=UniFit.ViewModels"
     Title="{Binding Detail.Card.Name}"
     x:DataType="vm:ExerciseDetailPageViewModel">
+
+    <ContentPage.Resources>
+        <converter:HasTextConverter x:Key="HasText" />
+    </ContentPage.Resources>
 
     <ScrollView>
         <VerticalStackLayout Padding="16" MaximumWidthRequest="720" Spacing="16">
@@ -22,6 +27,19 @@
                 SecondaryMuscles="{Binding Detail.Card.SecondaryMuscles}" />
             <Label Style="{StaticResource Overline}" Text="{Binding Detail.Card.Level}" />
             <Label Style="{StaticResource Lead}" Text="{Binding Detail.Summary}" />
+            <Label
+                IsVisible="{Binding Detail.NeedsText, Converter={StaticResource HasText}}"
+                Style="{StaticResource Secondary}"
+                Text="{Binding Detail.NeedsText}" />
+            <Button
+                Command="{Binding OpenEquipmentCommand}"
+                IsVisible="{Binding IsMissingEquipment}"
+                Style="{StaticResource SecondaryButton}"
+                Text="{loc:Translate Equipment_Enter}" />
+            <Button
+                Command="{Binding TrainCommand}"
+                IsVisible="{Binding Detail.HasWeight}"
+                Text="{loc:Translate Exercise_Train}" />
 
             <Label Style="{StaticResource Headline}" Text="{loc:Translate Exercise_Steps}" />
             <VerticalStackLayout BindableLayout.ItemsSource="{Binding Detail.Steps}" Spacing="10">

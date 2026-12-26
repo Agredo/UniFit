@@ -27,14 +27,23 @@ public sealed class MotionClip
     public EffectorSpace HandSpace { get; set; }
     public EffectorSpace FootSpace { get; set; }
     public List<MotionProp> Props { get; set; } = [];
+
+    /// <summary>Weights in the hands, or null.</summary>
+    public HeldWeight? Held { get; set; }
+
     public List<PoseKey> Keys { get; set; } = [];
 }
 
-/// <summary>Scenery that belongs to the exercise. Currently only "wall" at <see cref="X"/>.</summary>
+/// <summary>
+/// Scenery that belongs to the exercise: a "wall" at <see cref="X"/>, a pull-up "bar" at X and Y, or a
+/// "bench" that starts at X, is Y high and <see cref="Length"/> long.
+/// </summary>
 public sealed class MotionProp
 {
     public string Type { get; set; } = string.Empty;
     public float X { get; set; }
+    public float Y { get; set; }
+    public float Length { get; set; }
 }
 
 /// <summary>

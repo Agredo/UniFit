@@ -53,7 +53,8 @@ public sealed class ProgressPresenter(
             insights.EnergyKcal is { } energy
                 ? localization.Format("Progress_Energy", (Math.Round(energy / 10) * 10).ToString("N0", localization.Culture))
                 : localization["Progress_EnergyMissing"],
-            insights.Bests.Take(BestsLength).Select(best => new BestRow(exercises.NameOf(best.ExerciseId), texts.Amount(best.Amount, best.Unit), DateText(best.Day))).ToList(),
+            insights.VolumeKilograms > 0 ? localization.Format("Progress_Volume", Math.Round(insights.VolumeKilograms).ToString("N0", localization.Culture)) : string.Empty,
+            insights.Bests.Take(BestsLength).Select(best => new BestRow(exercises.NameOf(best.ExerciseId), BestText(best), DateText(best.Day))).ToList(),
             (await log.GetAllAsync()).Take(HistoryLength).Select(record => ToRow(record, planNames)).ToList());
     }
 
@@ -80,7 +81,7 @@ public sealed class ProgressPresenter(
             lines.Add(localization["Reward_Week"]);
         }
 
-        lines.AddRange(reward.Bests.Select(best => localization.Format("Reward_Best", exercises.NameOf(best.ExerciseId), texts.Amount(best.Amount, best.Unit))));
+        lines.AddRange(reward.Bests.Select(best => localization.Format("Reward_Best", exercises.NameOf(best.ExerciseId), BestText(best))));
         lines.AddRange(reward.Achievements.Select(state => localization.Format("Reward_Badge", localization[$"Badge_{state.Id}"], state.Tier, state.Tiers.Count)));
         if (reward.Points > 0)
         {
@@ -124,6 +125,9 @@ public sealed class ProgressPresenter(
             ? localization.Format("Trend_Weeks", Math.Max(1, (int)Math.Floor(weeks.Fast)), Math.Max(2, (int)Math.Ceiling(weeks.Slow)))
             : localization["Trend_Unclear"];
     }
+
+    private string BestText(PersonalBest best) =>
+        texts.AmountWithWeight(best.Amount, best.Unit, best.Kilograms, exercises.Get(best.ExerciseId).Load);
 
     private MuscleRow ToRow(MuscleVolume volume) => new(
         texts.Muscles([volume.Muscle]),

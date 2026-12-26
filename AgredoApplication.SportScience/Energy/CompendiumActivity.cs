@@ -10,6 +10,8 @@ public static class Compendium
     public static readonly CompendiumActivity CalisthenicsModerate = new("02022", 3.8);
     public static readonly CompendiumActivity CalisthenicsVigorous = new("02020", 7.5);
     public static readonly CompendiumActivity BodyWeightHighIntensity = new("02057", 6.5);
+    /// <summary>Multiple exercises with 8 to 15 repetitions.</summary>
+    public static readonly CompendiumActivity WeightTraining = new("02054", 3.5);
     public static readonly CompendiumActivity PilatesMat = new("02103", 1.8);
 
     /// <summary>Workout videos such as yoga and stretching, light effort.</summary>

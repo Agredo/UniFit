@@ -1,5 +1,6 @@
 using UniFit.Models.Exercises;
 using UniFit.Models.Plans;
+using UniFit.Services.Equipment;
 using UniFit.Services.Exercises;
 using UniFit.Services.Localization;
 using UniFit.Services.Plans;
@@ -11,16 +12,26 @@ public sealed class CatalogPresenter(
     IExerciseService exercises,
     IPlanService plans,
     IWorkoutFactory workouts,
+    IEquipmentService equipment,
     IDisplayTextService texts,
     ILocalizationService localization) : ICatalogPresenter
 {
     private const string OwnPlansKey = "own";
+    private const string NoEquipmentKey = "none";
+    private const string WeightsKey = "weights";
 
     public IReadOnlyList<FilterOption> ExerciseFilters() =>
-        [new FilterOption(null, localization["Filter_All"]), .. Enum.GetValues<ExerciseCategory>().Select(c => new FilterOption(c.ToString(), texts.Category(c)))];
+        [new FilterOption(null, localization["Filter_All"]), new FilterOption(WeightsKey, localization["Filter_Weights"]), new FilterOption(NoEquipmentKey, localization["Filter_NoEquipment"]), .. Enum.GetValues<ExerciseCategory>().Select(c => new FilterOption(c.ToString(), texts.Category(c)))];
 
     public IReadOnlyList<ExerciseCard> Exercises(string? text, string? filterKey) =>
-        exercises.Search(text, Enum.TryParse<ExerciseCategory>(filterKey, out var category) ? category : null).Select(ToCard).ToList();
+        exercises.Search(text, Enum.TryParse<ExerciseCategory>(filterKey, out var category) ? category : null)
+            .Where(exercise => filterKey switch
+            {
+                WeightsKey => exercise.Load != LoadKind.None,
+                NoEquipmentKey => exercise.Load == LoadKind.None && exercise.Needs.Count == 0,
+                _ => true,
+            })
+            .Select(ToCard).ToList();
 
     public IReadOnlyList<ExerciseCard> GoalCandidates() => exercises.GoalCandidates.Select(ToCard).ToList();
 
@@ -41,8 +52,13 @@ public sealed class CatalogPresenter(
             exercise.Rating.Mobility,
             exercise.Easier is { } easier ? ToCard(exercises.Get(easier)) : null,
             exercise.Harder is { } harder ? ToCard(exercises.Get(harder)) : null,
-            exercises.SourcesOf(exercise).Select(ToCard).ToList());
+            exercises.SourcesOf(exercise).Select(ToCard).ToList(),
+            NeedsText([exercise]),
+            exercise.Load != LoadKind.None);
     }
+
+    public async Task<bool> IsMissingEquipmentAsync(string exerciseId) =>
+        !(await equipment.GetInventoryAsync()).CanDo(exercises.Get(exerciseId));
 
     public IReadOnlyList<FilterOption> PlanFilters() =>
         [new FilterOption(null, localization["Filter_All"]), new FilterOption(OwnPlansKey, localization["Filter_OwnPlans"]), .. Enum.GetValues<PlanCategory>().Select(c => new FilterOption(c.ToString(), texts.Category(c)))];
@@ -68,7 +84,8 @@ public sealed class CatalogPresenter(
         var week = isActive ? active!.Week - 1 : 0;
         return new PlanDetail(
             ToCard(plan, isActive),
-            plan.Workouts.Select(workout => ToCard(plan, workout, week)).ToList());
+            plan.Workouts.Select(workout => ToCard(plan, workout, week)).ToList(),
+            !ExercisesOf(plan).All((await equipment.GetInventoryAsync()).CanDo));
     }
 
     public IReadOnlyList<SourceCard> Sources() => exercises.AllSources.Select(ToCard).ToList();
@@ -98,7 +115,14 @@ public sealed class CatalogPresenter(
         localization.Format("Plan_Facts", texts.Level(plan.Level), plan.Weeks, plan.DaysPerWeek),
         plan.Workouts[0].Items[0].ExerciseId,
         isActive,
-        plans.IsUserPlan(plan.Id));
+        plans.IsUserPlan(plan.Id),
+        NeedsText(ExercisesOf(plan)));
+
+    private IReadOnlyList<Exercise> ExercisesOf(TrainingPlan plan) =>
+        plan.Workouts.SelectMany(workout => workout.Items).Select(item => exercises.Get(item.ExerciseId)).Distinct().ToList();
+
+    private string NeedsText(IReadOnlyList<Exercise> used) =>
+        texts.Needs(used) is { Length: > 0 } needs ? localization.Format("Equipment_Needs", needs) : string.Empty;
 
     private ExerciseCard ToCard(Exercise exercise) => new(
         exercise.Id,

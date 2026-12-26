@@ -43,6 +43,19 @@
                         PlusDescription="{loc:Translate Common_More}"
                         Step="5"
                         Value="{Binding Minutes}" />
+                    <Grid
+                        ColumnDefinitions="*,Auto"
+                        ColumnSpacing="12"
+                        IsVisible="{Binding HasWeights}">
+                        <Label
+                            Style="{StaticResource CardTitle}"
+                            Text="{loc:Translate NewPlan_UseWeights}"
+                            VerticalOptions="Center" />
+                        <Switch
+                            Grid.Column="1"
+                            IsToggled="{Binding UseWeights}"
+                            SemanticProperties.Description="{loc:Translate NewPlan_UseWeights}" />
+                    </Grid>
                 </VerticalStackLayout>
             </Border>
             <Button Command="{Binding SuggestCommand}" Text="{loc:Translate NewPlan_Suggest}" />

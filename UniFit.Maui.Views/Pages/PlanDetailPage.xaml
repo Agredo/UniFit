@@ -21,6 +21,15 @@
             <Label Style="{StaticResource Overline}" Text="{Binding Detail.Card.Category}" />
             <Label IsVisible="{Binding Detail.Card.Summary, Converter={StaticResource HasText}}" Style="{StaticResource Lead}" Text="{Binding Detail.Card.Summary}" />
             <Label Style="{StaticResource Secondary}" Text="{Binding Detail.Card.Facts}" />
+            <Label
+                IsVisible="{Binding Detail.Card.NeedsText, Converter={StaticResource HasText}}"
+                Style="{StaticResource Secondary}"
+                Text="{Binding Detail.Card.NeedsText}" />
+            <Button
+                Command="{Binding OpenEquipmentCommand}"
+                IsVisible="{Binding Detail.IsMissingEquipment}"
+                Style="{StaticResource SecondaryButton}"
+                Text="{loc:Translate Equipment_Enter}" />
             <Button
                 Command="{Binding ActivateCommand}"
                 IsVisible="{Binding CanActivate}"

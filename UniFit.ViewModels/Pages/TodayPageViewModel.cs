@@ -17,7 +17,7 @@ public partial class TodayPageViewModel(
     ITodayPresenter presenter,
     IGoalService goals,
     IReminderService reminders,
-    IWorkoutRunner runner,
+    IWorkoutStarter starter,
     INavigationService navigation,
     IDialogService dialogs,
     ILocalizationService localization) : PageViewModel
@@ -91,14 +91,14 @@ public partial class TodayPageViewModel(
         }
     }
 
-    private Task StartAsync(Workout? workout)
+    private async Task StartAsync(Workout? workout)
     {
         if (workout is null)
         {
-            return Task.CompletedTask;
+            return;
         }
 
-        runner.Start(workout);
-        return navigation.GoToAsync(Routes.Workout);
+        await starter.StartAsync(workout);
+        await navigation.GoToAsync(Routes.Workout);
     }
 }

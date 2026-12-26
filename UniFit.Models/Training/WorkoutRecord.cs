@@ -34,4 +34,7 @@ public sealed class SetRecord
     public MeasureUnit Unit { get; set; }
     public int Prescribed { get; set; }
     public int Done { get; set; }
+
+    /// <summary>Weight of one implement; a pair of dumbbells counts twice. Null without a weight.</summary>
+    public double? Kilograms { get; set; }
 }

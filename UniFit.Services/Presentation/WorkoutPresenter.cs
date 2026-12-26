@@ -20,7 +20,7 @@ public sealed class WorkoutPresenter(
         var step = isResting ? runner.NextStep : runner.Step;
         if (workout is null || step is null)
         {
-            return new WorkoutView(string.Empty, string.Empty, 0, string.Empty, string.Empty, string.Empty, string.Empty, string.Empty, string.Empty, [], [], 0, false, false, false, false, false, string.Empty, false);
+            return new WorkoutView(string.Empty, string.Empty, 0, string.Empty, string.Empty, string.Empty, string.Empty, string.Empty, string.Empty, [], [], 0, false, false, false, false, false, string.Empty, false, [], null, string.Empty);
         }
 
         var exercise = exercises.Get(step.ExerciseId);
@@ -54,8 +54,18 @@ public sealed class WorkoutPresenter(
             ShowRest: isResting,
             ShowPause: runner.Phase is WorkoutPhase.Resting or WorkoutPhase.Timing,
             PauseText: localization[runner.IsPaused ? "Common_Continue" : "Workout_Pause"],
-            IsFinished: isFinished);
+            IsFinished: isFinished,
+            Weights: isFinished || runner.Phase == WorkoutPhase.Timing ? [] : WeightsOf(workout, exercise),
+            Kilograms: step.Kilograms,
+            PlateText: workout.Loads.TryGetValue(exercise.Id, out var options) && options.FirstOrDefault(option => option.Kilograms == step.Kilograms) is { } chosen
+                ? texts.Plates(chosen)
+                : string.Empty);
     }
+
+    private IReadOnlyList<WeightChoice> WeightsOf(Workout workout, Exercise exercise) =>
+        workout.Loads.TryGetValue(exercise.Id, out var options)
+            ? options.Select(option => new WeightChoice(option.Kilograms, texts.Weight(option.Kilograms, exercise.Load))).ToList()
+            : [];
 
     private string SetText(WorkoutStep step)
     {

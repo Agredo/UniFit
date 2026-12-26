@@ -46,6 +46,9 @@ public interface IWorkoutRunner
     /// <summary>Ends a timed set early; the seconds held so far count.</summary>
     void StopTimer();
 
+    /// <summary>Changes the weight for the sets of this exercise that are still open.</summary>
+    void SetWeight(double kilograms);
+
     void SkipRest();
     void ExtendRest(int seconds);
 

@@ -22,6 +22,11 @@ public sealed class SkiaFigureRenderer : IFigureRenderer
     private const float OutlineWidth = .011f;
     private const float HiddenDepth = -.02f;
     private const float FarDepth = -.03f;
+    private const float BenchHalfWidth = .14f;
+    private const float BenchThickness = .05f;
+    private const float BenchLegInset = .08f;
+    private const float PullUpBarHalf = .6f;
+    private const float RodWidth = .03f;
 
     private static readonly SKColor Skin = SKColor.Parse("#DCE7E0");
     private static readonly SKColor SkinFar = SKColor.Parse("#8FA398");
@@ -32,6 +37,9 @@ public sealed class SkiaFigureRenderer : IFigureRenderer
     private static readonly SKColor Hair = SKColor.Parse("#4A3B33");
     private static readonly SKColor Outline = SKColor.Parse("#121A14");
     private static readonly SKColor Floor = SKColor.Parse("#2A382E");
+    private static readonly SKColor Furniture = SKColor.Parse("#3A4A40");
+    private static readonly SKColor Metal = SKColor.Parse("#9AA8A0");
+    private static readonly SKColor Iron = SKColor.Parse("#5C6B62");
     private static readonly SKColor PrimaryMuscle = SKColor.Parse("#EBFF5A5F");
     private static readonly SKColor SecondaryMuscle = SKColor.Parse("#EBFFB04D");
 
@@ -111,9 +119,21 @@ public sealed class SkiaFigureRenderer : IFigureRenderer
             AddLeg(layers, Joint.HipR, Joint.KneeR, Joint.AnkleR, Joint.ToeR, Segment.ThighR, Segment.ShinR);
             AddLeg(layers, Joint.HipL, Joint.KneeL, Joint.AnkleL, Joint.ToeL, Segment.ThighL, Segment.ShinL);
 
+            // Weights lie either in front of the body or behind it, never in between.
+            var weights = frame.Weights.OrderBy(part => Depth(part.Center)).ToList();
+            foreach (var part in weights.Where(part => !IsInFront(part)))
+            {
+                PaintWeight(part);
+            }
+
             foreach (var layer in layers.OrderBy(layer => layer.Depth))
             {
                 layer.Paint();
+            }
+
+            foreach (var part in weights.Where(IsInFront))
+            {
+                PaintWeight(part);
             }
         }
 
@@ -129,6 +149,72 @@ public sealed class SkiaFigureRenderer : IFigureRenderer
                 var x = ToScreen(frame.Camera.Project(new Vector3(wall.X, 0, 0))).X;
                 canvas.DrawLine(x, 0, x, floorY, owner.stroke);
             }
+
+            foreach (var bar in frame.Props.Where(prop => prop.Type == "bar"))
+            {
+                PaintRod(new Vector3(bar.X, bar.Y, -PullUpBarHalf), new Vector3(bar.X, bar.Y, PullUpBarHalf), Metal);
+            }
+
+            foreach (var bench in frame.Props.Where(prop => prop.Type == "bench"))
+            {
+                PaintBench(bench);
+            }
+        }
+
+        private void PaintBench(MotionProp bench)
+        {
+            foreach (var x in new[] { bench.X + BenchLegInset, bench.X + bench.Length - BenchLegInset })
+            {
+                foreach (var z in new[] { -.1f, .1f })
+                {
+                    PaintRod(new Vector3(x, 0, z), new Vector3(x, bench.Y, z), Furniture);
+                }
+            }
+
+            var corners =
+                from x in new[] { bench.X, bench.X + bench.Length }
+                from y in new[] { bench.Y - BenchThickness, bench.Y }
+                from z in new[] { -BenchHalfWidth, BenchHalfWidth }
+                select new Circle(frame.Camera.Project(new Vector3(x, y, z)), .012f);
+            using var seat = HullOf(corners.ToArray());
+            Fill(seat, Furniture);
+        }
+
+        private void PaintRod(Vector3 from, Vector3 to, SKColor color)
+        {
+            owner.stroke.Color = color;
+            owner.stroke.StrokeWidth = RodWidth * scale;
+            canvas.DrawLine(ToScreen(frame.Camera.Project(from)), ToScreen(frame.Camera.Project(to)), owner.stroke);
+        }
+
+        private bool IsInFront(WeightPart part) => Depth(part.Center) > middleDepth - .02f;
+
+        private void PaintWeight(WeightPart part)
+        {
+            Circle[] circles = part.Kind == WeightPartKind.Disc
+                ? RimOf(part)
+                : [new Circle(frame.Camera.Project(part.Start), part.Radius), new Circle(frame.Camera.Project(part.End), part.Radius)];
+            using var path = HullOf(circles);
+            Fill(path, part.Kind == WeightPartKind.Rod ? Metal : Iron);
+            Stroke(path);
+        }
+
+        private Circle[] RimOf(WeightPart disc)
+        {
+            const int Points = 20;
+            var axis = Vector3.Normalize(disc.End - disc.Start);
+            var first = Vector3.Normalize(Vector3.Cross(axis, MathF.Abs(axis.Y) < .9f ? Vector3.UnitY : Vector3.UnitX));
+            var second = Vector3.Cross(axis, first);
+            var rim = new Circle[Points * 2];
+            for (var i = 0; i < Points; i++)
+            {
+                var (sin, cos) = MathF.SinCos(i * 2 * MathF.PI / Points);
+                var offset = ((first * cos) + (second * sin)) * disc.Radius;
+                rim[i] = new Circle(frame.Camera.Project(disc.Start + offset), .004f);
+                rim[Points + i] = new Circle(frame.Camera.Project(disc.End + offset), .004f);
+            }
+
+            return rim;
         }
 
         private void AddArm(List<Layer> layers, Joint shoulder, Joint elbow, Joint wrist, Joint tip, Segment upper, Segment fore)
@@ -265,7 +351,9 @@ public sealed class SkiaFigureRenderer : IFigureRenderer
             _ => (MuscleAnchor.Thorax, 0),
         };
 
-        private float Depth(Joint joint) => frame.Camera.Project(pose[joint]).Z;
+        private float Depth(Joint joint) => Depth(pose[joint]);
+
+        private float Depth(Vector3 point) => frame.Camera.Project(point).Z;
 
         private Circle At(Joint joint, float radius) => new(frame.Camera.Project(pose[joint]), radius);
 

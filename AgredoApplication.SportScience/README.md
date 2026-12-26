@@ -8,6 +8,7 @@ Sportwissenschaftliche Berechnungen ohne Abhängigkeiten. Jedes Ergebnis nennt s
 | `Evidence` | Quellen |
 | `Estimation` | Schätzwerte aus dem Profil, erweiterbar über `IProfileEstimator` |
 | `Energy` | MET-Werte und Energieverbrauch von Aktivitäten |
+| `Equipment` | auflegbare Gewichte aus Stange und Scheiben |
 | `Load` | Trainingsbelastung aus Anstrengung und Dauer |
 | `Volume` | Sätze pro Muskel und Woche |
 | `Guidelines` | Vergleich mit der WHO-Empfehlung |

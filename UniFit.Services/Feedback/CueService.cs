@@ -19,7 +19,7 @@ public sealed class CueService(
     public void StepStarted(WorkoutStep step) =>
         Speak(step.IsOpenEnded
             ? $"{exercises.NameOf(step.ExerciseId)}. {localization["Prescription_Test"]}"
-            : $"{exercises.NameOf(step.ExerciseId)}. {texts.Amount(step.Amount, step.Unit)}");
+            : $"{exercises.NameOf(step.ExerciseId)}. {texts.AmountWithWeight(step.Amount, step.Unit, step.Kilograms, exercises.Get(step.ExerciseId).Load)}");
 
     public void CountdownTick() => Vibrate(strong: false);
 

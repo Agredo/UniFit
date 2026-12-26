@@ -98,6 +98,23 @@ public sealed class WorkoutRunner : IWorkoutRunner
         }
     }
 
+    public void SetWeight(double kilograms)
+    {
+        // During a break the finished set keeps its weight.
+        var first = Phase == WorkoutPhase.Resting ? StepIndex + 1 : StepIndex;
+        if (Phase == WorkoutPhase.Finished || Workout is not { } workout || first >= workout.Steps.Count || workout.Steps[first].Kilograms == kilograms)
+        {
+            return;
+        }
+
+        var exerciseId = workout.Steps[first].ExerciseId;
+        Workout = workout with
+        {
+            Steps = workout.Steps.Select((step, index) => index >= first && step.ExerciseId == exerciseId ? step with { Kilograms = kilograms } : step).ToList(),
+        };
+        Changed?.Invoke(this, EventArgs.Empty);
+    }
+
     public void SkipRest()
     {
         if (Phase == WorkoutPhase.Resting)
