@@ -430,10 +430,10 @@
     <value>Training abbrechen</value>
   </data>
   <data name="Progress_Streak" xml:space="preserve">
-    <value>Aktuelle Serie</value>
+    <value>Tage in Folge</value>
   </data>
   <data name="Progress_Best" xml:space="preserve">
-    <value>Längste Serie</value>
+    <value>Rekord in Tagen</value>
   </data>
   <data name="Progress_Workouts" xml:space="preserve">
     <value>Trainings</value>

@@ -430,10 +430,10 @@
     <value>Stop workout</value>
   </data>
   <data name="Progress_Streak" xml:space="preserve">
-    <value>Current streak</value>
+    <value>Days in a row</value>
   </data>
   <data name="Progress_Best" xml:space="preserve">
-    <value>Longest streak</value>
+    <value>Record in days</value>
   </data>
   <data name="Progress_Workouts" xml:space="preserve">
     <value>Workouts</value>

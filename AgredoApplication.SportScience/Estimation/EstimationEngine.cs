@@ -36,8 +36,11 @@ public sealed class EstimationEngine(IEnumerable<IProfileEstimator> estimators)
             return new MetricResult(metric, ready.Calculate(profile), []);
         }
 
-        // Name the shortest way to a result.
+        // Name the shortest way to a result. Suitable methods are sorted by priority; on a tie the simpler
+        // one is named, for example the age instead of a measured maximum heart rate.
         var missing = suitable
+            .AsEnumerable()
+            .Reverse()
             .Select(e => e.RequiredFields.Where(field => !profile.Has(field)).ToList())
             .OrderBy(fields => fields.Count)
             .FirstOrDefault() ?? [];

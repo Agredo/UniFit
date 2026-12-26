@@ -46,6 +46,8 @@ public class SportScienceTests
         var open = engine.Evaluate(Metrics.Vo2Max, new BodyProfile { Age = 40, Sex = Sex.Female, HeightCm = 170 });
         Assert.Null(open.Estimate);
         Assert.Equal(new[] { ProfileField.Weight, ProfileField.Activity }, open.MissingFields);
+
+        Assert.Equal(new[] { ProfileField.Age }, engine.Evaluate(Metrics.MaximumHeartRate, new BodyProfile()).MissingFields);
     }
 
     [Fact]
