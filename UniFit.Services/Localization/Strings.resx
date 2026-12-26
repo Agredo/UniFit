@@ -723,6 +723,12 @@
   <data name="History_Partial" xml:space="preserve">
     <value>{0}, ended early</value>
   </data>
+  <data name="History_DeleteTitle" xml:space="preserve">
+    <value>Delete workout?</value>
+  </data>
+  <data name="History_DeleteMessage" xml:space="preserve">
+    <value>"{0}" from {1} will be removed from history, statistics, points and badges. The state of your targets and plans does not change.</value>
+  </data>
   <data name="Reward_Title" xml:space="preserve">
     <value>Well done</value>
   </data>

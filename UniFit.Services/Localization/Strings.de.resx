@@ -723,6 +723,12 @@
   <data name="History_Partial" xml:space="preserve">
     <value>{0}, vorzeitig beendet</value>
   </data>
+  <data name="History_DeleteTitle" xml:space="preserve">
+    <value>Training löschen?</value>
+  </data>
+  <data name="History_DeleteMessage" xml:space="preserve">
+    <value>„{0}“ vom {1} wird aus Verlauf, Statistik, Punkten und Auszeichnungen entfernt. Der Stand deiner Ziele und Pläne ändert sich nicht.</value>
+  </data>
   <data name="Reward_Title" xml:space="preserve">
     <value>Stark gemacht</value>
   </data>

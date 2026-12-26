@@ -202,7 +202,7 @@
                 <VerticalStackLayout BindableLayout.ItemsSource="{Binding Overview.History}" Spacing="12">
                     <BindableLayout.ItemTemplate>
                         <DataTemplate x:DataType="cards:HistoryRow">
-                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="12">
                                 <VerticalStackLayout>
                                     <Label Text="{Binding Title}" />
                                     <Label Style="{StaticResource Secondary}" Text="{Binding Details}" />
@@ -210,7 +210,14 @@
                                 <Label
                                     Grid.Column="1"
                                     Style="{StaticResource Secondary}"
-                                    Text="{Binding Date}" />
+                                    Text="{Binding Date}"
+                                    VerticalOptions="Center" />
+                                <Button
+                                    Grid.Column="2"
+                                    Command="{Binding DeleteWorkoutCommand, Source={RelativeSource AncestorType={x:Type vm:ProgressPageViewModel}}, x:DataType=vm:ProgressPageViewModel}"
+                                    CommandParameter="{Binding .}"
+                                    Style="{StaticResource QuietButton}"
+                                    Text="{loc:Translate Common_Delete}" />
                             </Grid>
                         </DataTemplate>
                     </BindableLayout.ItemTemplate>

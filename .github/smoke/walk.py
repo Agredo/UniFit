@@ -145,6 +145,14 @@ for part in ("load", "week", "bests"):
     adb("shell", "input", "swipe", "540", "1700", "540", "500", "400")
     shot(f"progress-{part}")
 for _ in range(4):
+    adb("shell", "input", "swipe", "540", "1700", "540", "500", "400")
+time.sleep(1)
+tap("Delete", scroll=False)
+shot("delete-workout")
+if not find("Delete workout?"):
+    sys.exit("The question before deleting is missing.")
+tap("Cancel", scroll=False)
+for _ in range(9):
     adb("shell", "input", "swipe", "540", "500", "540", "1900", "200")
 tap("Badges")
 shot("badges")

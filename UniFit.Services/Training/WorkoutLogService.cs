@@ -10,6 +10,8 @@ public sealed class WorkoutLogService(IRepository repository, TimeProvider time)
 
     public Task AddAsync(WorkoutRecord record) => repository.SaveAsync(record);
 
+    public Task DeleteAsync(Guid id) => repository.DeleteAsync<WorkoutRecord>(id);
+
     public async Task<IReadOnlyList<WorkoutRecord>> GetAllAsync() =>
         (await repository.GetAllAsync<WorkoutRecord>()).OrderByDescending(r => r.FinishedAtUnixSeconds).ToList();
 

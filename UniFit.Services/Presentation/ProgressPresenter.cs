@@ -146,7 +146,7 @@ public sealed class ProgressPresenter(
         var details = names.Count == 1 && first is not null
             ? texts.Amount(record.Sets.Sum(set => set.Done), first.Unit)
             : localization.Format("History_Exercises", names.Count, texts.Clock(record.DurationSeconds));
-        return new HistoryRow(DateText(DateOnly.FromDayNumber(record.Day)), title, record.IsPartial ? localization.Format("History_Partial", details) : details);
+        return new HistoryRow(record.Id, DateText(DateOnly.FromDayNumber(record.Day)), title, record.IsPartial ? localization.Format("History_Partial", details) : details);
     }
 
     private string DateText(DateOnly day) => day.ToString("d", localization.Culture);

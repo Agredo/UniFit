@@ -8,6 +8,9 @@ public interface IWorkoutLogService
 {
     Task AddAsync(WorkoutRecord record);
 
+    /// <summary>Removes a workout. Statistics, points and badges follow by themselves, goals and plans keep their state.</summary>
+    Task DeleteAsync(Guid id);
+
     /// <summary>All workouts, newest first.</summary>
     Task<IReadOnlyList<WorkoutRecord>> GetAllAsync();
 

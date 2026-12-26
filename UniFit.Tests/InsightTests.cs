@@ -101,6 +101,19 @@ public class InsightTests
     }
 
     [Fact]
+    public async Task A_deleted_workout_leaves_no_points_badges_or_records()
+    {
+        await Add(Today - 1, Effort.Right, 600, ("squat", 20));
+        var wrong = await Add(Today, Effort.Right, 600, ("squat", 500));
+        await log.DeleteAsync(wrong.Id);
+
+        var status = await gamification.GetStatusAsync();
+        Assert.Equal(20, status.Points);
+        Assert.Equal(0, status.Achievements.Single(state => state.Id == "Reps").Tier);
+        Assert.Equal(20, Assert.Single((await statistics.GetInsightsAsync(1)).Bests).Amount);
+    }
+
+    [Fact]
     public async Task Only_maximum_tests_feed_the_trend_of_a_goal()
     {
         var goal = Guid.NewGuid();

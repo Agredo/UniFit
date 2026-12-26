@@ -16,7 +16,7 @@ public sealed record GuidelineCard(string EnduranceText, double EnduranceShare, 
 
 public sealed record BestRow(string Name, string AmountText, string Date);
 
-public sealed record HistoryRow(string Date, string Title, string Details);
+public sealed record HistoryRow(Guid Id, string Date, string Title, string Details);
 
 public sealed record ProgressOverview(
     int CurrentStreak,
