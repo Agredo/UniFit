@@ -2,6 +2,12 @@
 param([string]$Exe)
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes, System.Windows.Forms, System.Drawing
+Add-Type -Name Mouse -Namespace Win32 -MemberDefinition @'
+[DllImport("user32.dll")] public static extern bool SetProcessDPIAware();
+[DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y);
+[DllImport("user32.dll")] public static extern void mouse_event(uint flags, uint x, uint y, uint data, System.UIntPtr extra);
+'@
+[Win32.Mouse]::SetProcessDPIAware() | Out-Null
 New-Item smoke -ItemType Directory -Force | Out-Null
 $script:shots = 0
 
@@ -45,6 +51,19 @@ function Tap($name) {
     throw "'$name' cannot be used. Visible: $((Elements | ForEach-Object { $_.Current.Name } | Where-Object { $_ } | Select-Object -Unique) -join ' | ')"
 }
 
+# MAUI gives the menu entries no names of their own, so they are clicked by position.
+function OpenMenu($index) {
+    Tap 'Open Navigation'
+    Shot 'menu'
+    $entries = @(Elements | Where-Object { $_.Current.Name -like '*ShellFlyoutItemView' -and $_.Current.ControlType -eq [Windows.Automation.ControlType]::ListItem })
+    "Menu entries: $($entries.Count)"
+    $box = $entries[$index].Current.BoundingRectangle
+    [Win32.Mouse]::SetCursorPos($box.X + ($box.Width / 2), $box.Y + ($box.Height / 2)) | Out-Null
+    [Win32.Mouse]::mouse_event(2, 0, 0, 0, [UIntPtr]::Zero)
+    [Win32.Mouse]::mouse_event(4, 0, 0, 0, [UIntPtr]::Zero)
+    Start-Sleep 4
+}
+
 Shot 'today'
 Tap 'Add target'
 Tap 'As fast as possible'
@@ -52,9 +71,7 @@ Shot 'goal'
 Tap 'Save target'
 
 # A reminder: this used to crash
-Tap 'Open Navigation'
-Shot 'menu'
-Tap 'Reminders'
+OpenMenu 5
 Tap 'Add reminder'
 Shot 'reminders'
 if ((Elements | Where-Object { $_.Current.Name -like '*turned off*' })) { throw 'Windows reports notifications as turned off.' }
