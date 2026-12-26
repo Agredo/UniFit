@@ -65,13 +65,6 @@ def tap(text, scroll=True):
     sys.exit(f"'{text}' is not on the screen. Visible: {[n[0] or n[1] for n in nodes() if n[0] or n[1]]}")
 
 
-def skip_rest():
-    """On a slow emulator the rest can be over before it is skipped."""
-    if find("Set done"):
-        return
-    tap("Skip rest")
-
-
 def enter(label, value):
     """Types into the field named by its description."""
     for _ in range(8):
@@ -112,11 +105,11 @@ tap("Start")
 shot("workout")
 tap("Set done")
 shot("rest")
-skip_rest()
-for _ in range(2):
-    tap("Set done")
-    skip_rest()
-tap("Set done")
+# On a slow emulator a rest can be over before it is skipped, so press whatever is there.
+for _ in range(20):
+    if find("Just right"):
+        break
+    tap("Skip rest" if find("Skip rest") else "Set done")
 shot("finished")
 tap("Just right")
 shot("reward")

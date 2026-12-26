@@ -17,27 +17,20 @@ public sealed class NotificationScheduler : INotificationScheduler
     private const string AppId = "AgredoApplication.UniFit";
     private const string AppName = "UniFit";
     private const string LinkScheme = "unifit";
+    private static readonly TimeSpan IntroductionTimeout = TimeSpan.FromSeconds(3);
+    private static readonly TimeSpan IntroductionStep = TimeSpan.FromMilliseconds(50);
 
     private ToastNotifier? notifier;
 
-    public Task<bool> RequestPermissionAsync()
+    public async Task<bool> RequestPermissionAsync()
     {
         // Windows never asks. The user can only turn toasts off in the system settings.
-        NotificationSetting setting;
-        try
-        {
-            setting = GetNotifier().Setting;
-        }
-        catch (COMException)
-        {
-            // Windows does not know the app until its first toast was scheduled. Nothing is turned off then.
-            return Task.FromResult(true);
-        }
-
-        return Task.FromResult(setting is not (NotificationSetting.DisabledForApplication or NotificationSetting.DisabledForUser or NotificationSetting.DisabledByGroupPolicy));
+        var target = GetNotifier();
+        await IntroduceAsync(target);
+        return ReadSetting(target) is not (NotificationSetting.DisabledForApplication or NotificationSetting.DisabledForUser or NotificationSetting.DisabledByGroupPolicy);
     }
 
-    public Task ReplaceAllAsync(IReadOnlyList<ScheduledNotification> notifications)
+    public async Task ReplaceAllAsync(IReadOnlyList<ScheduledNotification> notifications)
     {
         var target = GetNotifier();
         foreach (var planned in target.GetScheduledToastNotifications())
@@ -45,15 +38,57 @@ public sealed class NotificationScheduler : INotificationScheduler
             target.RemoveFromSchedule(planned);
         }
 
-        foreach (var notification in notifications)
+        if (notifications.Count == 0)
         {
-            var content = new XmlDocument();
-            content.LoadXml(
-                $"""<toast activationType="protocol" launch="{LinkScheme}:"><visual><binding template="ToastGeneric"><text>{SecurityElement.Escape(notification.Title)}</text><text>{SecurityElement.Escape(notification.Text)}</text></binding></visual></toast>""");
-            target.AddToSchedule(new ScheduledToastNotification(content, new DateTimeOffset(notification.At)));
+            return;
         }
 
-        return Task.CompletedTask;
+        await IntroduceAsync(target);
+        foreach (var notification in notifications)
+        {
+            target.AddToSchedule(new ScheduledToastNotification(CreateContent(notification.Title, notification.Text), new DateTimeOffset(notification.At)));
+        }
+    }
+
+    /// <summary>
+    /// Windows only gets to know an unpackaged app when it shows a toast. Planned toasts of an unknown
+    /// app are dropped without an error, so a silent one goes first and is removed right away.
+    /// </summary>
+    private static async Task IntroduceAsync(ToastNotifier target)
+    {
+        if (ReadSetting(target) is not null)
+        {
+            return;
+        }
+
+        target.Show(new ToastNotification(CreateContent(AppName, string.Empty)) { SuppressPopup = true });
+        for (var waited = TimeSpan.Zero; waited < IntroductionTimeout && ReadSetting(target) is null; waited += IntroductionStep)
+        {
+            await Task.Delay(IntroductionStep);
+        }
+
+        ToastNotificationManager.History.Clear(AppId);
+    }
+
+    /// <returns>Null while Windows does not know the app.</returns>
+    private static NotificationSetting? ReadSetting(ToastNotifier target)
+    {
+        try
+        {
+            return target.Setting;
+        }
+        catch (COMException)
+        {
+            return null;
+        }
+    }
+
+    private static XmlDocument CreateContent(string title, string text)
+    {
+        var content = new XmlDocument();
+        content.LoadXml(
+            $"""<toast activationType="protocol" launch="{LinkScheme}:"><visual><binding template="ToastGeneric"><text>{SecurityElement.Escape(title)}</text><text>{SecurityElement.Escape(text)}</text></binding></visual></toast>""");
+        return content;
     }
 
     private ToastNotifier GetNotifier()
