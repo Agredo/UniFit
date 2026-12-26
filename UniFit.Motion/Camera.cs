@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using System.Numerics;
 
 namespace UniFit.Motion;
@@ -25,7 +26,13 @@ public readonly record struct ViewBounds(float MinX, float MaxX, float MinY, flo
     private const float Margin = .14f;
     private const int Samples = 24;
 
-    public static ViewBounds Of(MotionClip clip, Camera camera)
+    private static readonly ConcurrentDictionary<(string, Camera), ViewBounds> Cache = new();
+
+    /// <summary>Cached, because every list entry asks for it again while scrolling.</summary>
+    public static ViewBounds Of(MotionClip clip, Camera camera) =>
+        Cache.GetOrAdd((clip.Id, camera), static (_, state) => Measure(state.clip, state.camera), (clip, camera));
+
+    private static ViewBounds Measure(MotionClip clip, Camera camera)
     {
         var bounds = new ViewBounds(float.MaxValue, float.MinValue, 0, float.MinValue);
         for (var i = 0; i < Samples; i++)

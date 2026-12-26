@@ -396,6 +396,9 @@
   <data name="Workout_Rest" xml:space="preserve">
     <value>Pause. Gleich geht es hiermit weiter.</value>
   </data>
+  <data name="Workout_Mistake" xml:space="preserve">
+    <value>Häufiger Fehler: {0}</value>
+  </data>
   <data name="Workout_HowMany" xml:space="preserve">
     <value>Wie viele waren es?</value>
   </data>

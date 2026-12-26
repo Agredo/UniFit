@@ -35,6 +35,7 @@ def find(text):
 
 def shot(name):
     global shots
+    time.sleep(4)  # The emulator needs a while to draw a new page.
     shots += 1
     with open(f"{OUT}/{shots:02}-{name}.png", "wb") as file:
         file.write(adb("exec-out", "screencap", "-p", binary=True))

@@ -13,20 +13,31 @@ public sealed class PlanEditorService(
 {
     private const int DefaultIncreasePercent = 5;
 
+    // A suggested or copied plan already has a category. Only an empty one gets it from its exercises.
+    private bool derivesCategory;
+
     public TrainingPlan Draft { get; private set; } = new();
 
     public bool IsExisting => plans.IsUserPlan(Draft.Id);
 
-    public void StartEmpty() => Draft = new TrainingPlan
+    public void StartEmpty()
     {
-        Name = { [LocalizationService.AnyLanguage] = localization["Editor_DefaultName"] },
-        Weeks = 6,
-        DaysPerWeek = 3,
-        WeeklyIncreasePercent = DefaultIncreasePercent,
-        Workouts = [CreateWorkout(1)],
-    };
+        derivesCategory = true;
+        Draft = new TrainingPlan
+        {
+            Name = { [LocalizationService.AnyLanguage] = localization["Editor_DefaultName"] },
+            Weeks = 6,
+            DaysPerWeek = 3,
+            WeeklyIncreasePercent = DefaultIncreasePercent,
+            Workouts = [CreateWorkout(1)],
+        };
+    }
 
-    public void StartFromSuggestion(PlanWish wish) => Draft = suggestions.Suggest(wish);
+    public void StartFromSuggestion(PlanWish wish)
+    {
+        derivesCategory = false;
+        Draft = suggestions.Suggest(wish);
+    }
 
     public async Task StartFromPlanAsync(string planId)
     {
@@ -36,12 +47,14 @@ public sealed class PlanEditorService(
             return;
         }
 
+        derivesCategory = false;
         var isOwn = plans.IsUserPlan(planId);
         var name = localization.Pick(source.Name) ?? planId;
         Draft = new TrainingPlan
         {
             Id = isOwn ? source.Id : string.Empty,
             Name = { [LocalizationService.AnyLanguage] = isOwn ? name : localization.Format("Editor_CopyName", name) },
+            Category = source.Category,
             Weeks = source.Weeks,
             DaysPerWeek = source.DaysPerWeek,
             WeeklyIncreasePercent = source.WeeklyIncreasePercent,
@@ -79,10 +92,13 @@ public sealed class PlanEditorService(
         Draft.WeeklyIncreasePercent = increaseWeekly ? Math.Max(Draft.WeeklyIncreasePercent, DefaultIncreasePercent) : 0;
         Draft.Workouts = filled;
         Draft.Level = used.Max(exercise => exercise.Level);
-        Draft.Category = used
-            .GroupBy(exercise => CategoryOf(exercise.Category))
-            .OrderByDescending(group => group.Count())
-            .First().Key;
+        if (derivesCategory)
+        {
+            Draft.Category = used
+                .GroupBy(exercise => CategoryOf(exercise.Category))
+                .OrderByDescending(group => group.Count())
+                .First().Key;
+        }
 
         return await plans.SaveUserPlanAsync(Draft);
     }

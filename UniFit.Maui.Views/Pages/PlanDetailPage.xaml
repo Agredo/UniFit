@@ -3,6 +3,7 @@
     x:Class="UniFit.Maui.Views.Pages.PlanDetailPage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:converter="clr-namespace:UniFit.Maui.Views.Converter"
     xmlns:figure="clr-namespace:UniFit.Maui.Controls.Figure;assembly=UniFit.Maui.Controls"
     xmlns:loc="clr-namespace:UniFit.Maui.Views.Localization"
     xmlns:cards="clr-namespace:UniFit.Services.Presentation;assembly=UniFit.Services"
@@ -11,10 +12,14 @@
     Title="{Binding Detail.Card.Name}"
     x:DataType="vm:PlanDetailPageViewModel">
 
+    <ContentPage.Resources>
+        <converter:HasTextConverter x:Key="HasText" />
+    </ContentPage.Resources>
+
     <ScrollView>
         <VerticalStackLayout Padding="16" MaximumWidthRequest="720" Spacing="16">
             <Label Style="{StaticResource Overline}" Text="{Binding Detail.Card.Category}" />
-            <Label Style="{StaticResource Lead}" Text="{Binding Detail.Card.Summary}" />
+            <Label IsVisible="{Binding Detail.Card.Summary, Converter={StaticResource HasText}}" Style="{StaticResource Lead}" Text="{Binding Detail.Card.Summary}" />
             <Label Style="{StaticResource Secondary}" Text="{Binding Detail.Card.Facts}" />
             <Button
                 Command="{Binding ActivateCommand}"

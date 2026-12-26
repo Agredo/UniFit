@@ -76,6 +76,14 @@ public class PlanTests
     }
 
     [Fact]
+    public async Task A_suggested_plan_keeps_its_category()
+    {
+        editor.StartFromSuggestion(new PlanWish(PlanCategory.Strength, 1, 3, 20));
+        var id = await editor.SaveAsync("Strong", 6, 3, increaseWeekly: true, editor.Draft.Workouts);
+        Assert.Equal(PlanCategory.Strength, (await plans.FindAsync(id))!.Category);
+    }
+
+    [Fact]
     public async Task Copying_a_built_in_plan_leaves_the_original_alone()
     {
         var original = content.Plans[0];

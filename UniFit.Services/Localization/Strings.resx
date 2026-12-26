@@ -396,6 +396,9 @@
   <data name="Workout_Rest" xml:space="preserve">
     <value>Rest. This one comes next.</value>
   </data>
+  <data name="Workout_Mistake" xml:space="preserve">
+    <value>Common mistake: {0}</value>
+  </data>
   <data name="Workout_HowMany" xml:space="preserve">
     <value>How many did you do?</value>
   </data>

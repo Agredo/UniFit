@@ -66,3 +66,27 @@ jobs:
                   print(text[i:i + 3000])
               print('ENDSHEET')
           P
+
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - run: dotnet workload install maui-windows
+      - run: dotnet build UniFit.Maui/UniFit.Maui.csproj -p:MauiTargetFrameworks=net11.0-windows10.0.26100.0 -p:WindowsAppSDKSelfContained=true
+      - name: Start the app
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem UniFit.Maui/bin -Recurse -Filter UniFit.Maui.exe | Select-Object -First 1
+          $app = Start-Process $exe.FullName -PassThru
+          Start-Sleep 30
+          $app.Refresh()
+          if ($app.HasExited) {
+            Get-WinEvent -FilterHashtable @{ LogName = 'Application'; StartTime = (Get-Date).AddMinutes(-3) } | Where-Object LevelDisplayName -eq 'Error' | Format-List Message
+            throw "The app ended with code $($app.ExitCode)."
+          }
+          "Window: '$($app.MainWindowTitle)'"
+          if (-not $app.MainWindowTitle) { throw 'The app has no window.' }
