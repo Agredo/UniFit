@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>$(ProjectTargetFramework)</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Content\*.json" LogicalName="UniFit.Content.%(Filename)%(Extension)" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="LiteDB" Version="$(LiteDBVersion)" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\UniFit.Models\UniFit.Models.csproj" />
+    <ProjectReference Include="..\UniFit.Motion\UniFit.Motion.csproj" />
+  </ItemGroup>
+</Project>

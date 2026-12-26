@@ -1,0 +1,205 @@
+using UniFit.Models.Exercises;
+using UniFit.Models.Training;
+using UniFit.Services.Feedback;
+using UniFit.Services.Time;
+
+namespace UniFit.Services.Training;
+
+/// <summary>
+/// State machine of a running workout. Times are measured against the clock instead of counting
+/// ticks, so a countdown stays right when the app was in the background.
+/// </summary>
+public sealed class WorkoutRunner : IWorkoutRunner
+{
+    private const int CountdownCueSeconds = 3;
+
+    private readonly ITicker ticker;
+    private readonly TimeProvider time;
+    private readonly ICueService cues;
+    private readonly List<int> results = [];
+
+    private DateTimeOffset startedAt;
+    private DateTimeOffset phaseStartedAt;
+    private DateTimeOffset phaseEndsAt;
+
+    public WorkoutRunner(ITicker ticker, TimeProvider time, ICueService cues)
+    {
+        this.ticker = ticker;
+        this.time = time;
+        this.cues = cues;
+        ticker.Tick += OnTick;
+    }
+
+    public event EventHandler? Changed;
+
+    public Workout? Workout { get; private set; }
+    public WorkoutPhase Phase { get; private set; }
+    public int StepIndex { get; private set; }
+    public int Seconds { get; private set; }
+    public int ElapsedSeconds { get; private set; }
+    public IReadOnlyList<int> Results => results;
+
+    public WorkoutStep? Step => Workout is { } workout && StepIndex < workout.Steps.Count ? workout.Steps[StepIndex] : null;
+
+    public WorkoutStep? NextStep => Workout is { } workout && StepIndex + 1 < workout.Steps.Count ? workout.Steps[StepIndex + 1] : null;
+
+    public void Start(Workout workout)
+    {
+        if (workout.Steps.Count == 0)
+        {
+            throw new ArgumentException("A workout needs at least one step.", nameof(workout));
+        }
+
+        ticker.Stop();
+        results.Clear();
+        Workout = workout;
+        StepIndex = 0;
+        ElapsedSeconds = 0;
+        startedAt = time.GetUtcNow();
+        Enter(WorkoutPhase.Ready);
+        cues.StepStarted(workout.Steps[0]);
+    }
+
+    public void StartTimer()
+    {
+        if (Phase != WorkoutPhase.Ready || Step is not { Unit: MeasureUnit.Seconds } step)
+        {
+            return;
+        }
+
+        phaseStartedAt = time.GetUtcNow();
+        phaseEndsAt = step.IsOpenEnded ? DateTimeOffset.MaxValue : phaseStartedAt.AddSeconds(step.Amount);
+        Seconds = step.IsOpenEnded ? 0 : step.Amount;
+        Enter(WorkoutPhase.Timing);
+        ticker.Start();
+    }
+
+    public void CompleteSet(int amount)
+    {
+        if (Phase is WorkoutPhase.Ready or WorkoutPhase.Timing)
+        {
+            FinishStep(Math.Max(0, amount));
+        }
+    }
+
+    public void StopTimer()
+    {
+        if (Phase == WorkoutPhase.Timing)
+        {
+            FinishStep(HeldSeconds());
+        }
+    }
+
+    public void SkipRest()
+    {
+        if (Phase == WorkoutPhase.Resting)
+        {
+            Advance();
+        }
+    }
+
+    public void ExtendRest(int seconds)
+    {
+        if (Phase == WorkoutPhase.Resting)
+        {
+            phaseEndsAt = phaseEndsAt.AddSeconds(seconds);
+            Seconds = RemainingSeconds();
+            Changed?.Invoke(this, EventArgs.Empty);
+        }
+    }
+
+    public void Cancel()
+    {
+        ticker.Stop();
+        Workout = null;
+        results.Clear();
+        StepIndex = 0;
+        Enter(WorkoutPhase.Idle);
+    }
+
+    private void OnTick(object? sender, EventArgs e)
+    {
+        if (Phase is not (WorkoutPhase.Timing or WorkoutPhase.Resting) || Step is not { } step)
+        {
+            return;
+        }
+
+        var openEnded = Phase == WorkoutPhase.Timing && step.IsOpenEnded;
+        var seconds = openEnded ? HeldSeconds() : RemainingSeconds();
+        if (seconds == Seconds)
+        {
+            return;
+        }
+
+        Seconds = seconds;
+        if (!openEnded && seconds is > 0 and <= CountdownCueSeconds)
+        {
+            cues.CountdownTick();
+        }
+
+        if (!openEnded && seconds == 0)
+        {
+            if (Phase == WorkoutPhase.Timing)
+            {
+                FinishStep(step.Amount);
+            }
+            else
+            {
+                Advance();
+            }
+
+            return;
+        }
+
+        Changed?.Invoke(this, EventArgs.Empty);
+    }
+
+    private void FinishStep(int amount)
+    {
+        ticker.Stop();
+        var step = Step!;
+        results.Add(amount);
+
+        if (NextStep is null)
+        {
+            ElapsedSeconds = (int)(time.GetUtcNow() - startedAt).TotalSeconds;
+            Enter(WorkoutPhase.Finished);
+            cues.WorkoutFinished();
+            return;
+        }
+
+        cues.SetFinished();
+        if (step.RestAfterSeconds <= 0)
+        {
+            Advance();
+            return;
+        }
+
+        phaseEndsAt = time.GetUtcNow().AddSeconds(step.RestAfterSeconds);
+        Seconds = step.RestAfterSeconds;
+        Enter(WorkoutPhase.Resting);
+        ticker.Start();
+    }
+
+    private void Advance()
+    {
+        ticker.Stop();
+        StepIndex++;
+        Seconds = 0;
+        Enter(WorkoutPhase.Ready);
+        cues.StepStarted(Step!);
+
+        // The break already was the countdown, so a timed set starts by itself.
+        StartTimer();
+    }
+
+    private void Enter(WorkoutPhase phase)
+    {
+        Phase = phase;
+        Changed?.Invoke(this, EventArgs.Empty);
+    }
+
+    private int HeldSeconds() => (int)(time.GetUtcNow() - phaseStartedAt).TotalSeconds;
+
+    private int RemainingSeconds() => Math.Max(0, (int)Math.Ceiling((phaseEndsAt - time.GetUtcNow()).TotalSeconds));
+}

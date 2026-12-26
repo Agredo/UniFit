@@ -1,0 +1,20 @@
+[
+  {"muscle": "chest", "segment": "thorax", "start": 0.72, "end": 0.72, "front": 0.085, "lateralStart": 0.035, "lateralEnd": 0.1, "radius": 0.048},
+  {"muscle": "abs", "segment": "lumbar", "start": 0.15, "end": 1.0, "front": 0.075, "lateralStart": 0, "lateralEnd": 0, "radius": 0.045},
+  {"muscle": "abs", "segment": "thorax", "start": 0, "end": 0.35, "front": 0.085, "lateralStart": 0, "lateralEnd": 0, "radius": 0.045},
+  {"muscle": "obliques", "segment": "lumbar", "start": 0.35, "end": 1.1, "front": 0.02, "lateralStart": 0.085, "lateralEnd": 0.085, "radius": 0.036},
+  {"muscle": "lats", "segment": "thorax", "start": 0.05, "end": 0.6, "front": -0.045, "lateralStart": 0.085, "lateralEnd": 0.1, "radius": 0.05},
+  {"muscle": "upperBack", "segment": "thorax", "start": 0.7, "end": 1.0, "front": -0.085, "lateralStart": 0.05, "lateralEnd": 0.05, "radius": 0.045},
+  {"muscle": "lowerBack", "segment": "lumbar", "start": 0.1, "end": 1.0, "front": -0.075, "lateralStart": 0.03, "lateralEnd": 0.03, "radius": 0.036},
+  {"muscle": "glutes", "segment": "lumbar", "start": -0.2, "end": 0.15, "front": -0.085, "lateralStart": 0.06, "lateralEnd": 0.06, "radius": 0.066},
+  {"muscle": "shoulders", "segment": "upper", "start": 0, "end": 0.2, "front": 0, "lateralStart": 0, "lateralEnd": 0, "radius": 0.056},
+  {"muscle": "biceps", "segment": "upper", "start": 0.35, "end": 0.8, "front": 0.022, "lateralStart": 0, "lateralEnd": 0, "radius": 0.034},
+  {"muscle": "triceps", "segment": "upper", "start": 0.3, "end": 0.8, "front": -0.022, "lateralStart": 0, "lateralEnd": 0, "radius": 0.034},
+  {"muscle": "forearms", "segment": "fore", "start": 0.08, "end": 0.6, "front": 0, "lateralStart": 0, "lateralEnd": 0, "radius": 0.033},
+  {"muscle": "quads", "segment": "thigh", "start": 0.2, "end": 0.85, "front": 0.03, "lateralStart": 0, "lateralEnd": 0, "radius": 0.046},
+  {"muscle": "hamstrings", "segment": "thigh", "start": 0.2, "end": 0.88, "front": -0.034, "lateralStart": 0, "lateralEnd": 0, "radius": 0.042},
+  {"muscle": "adductors", "segment": "thigh", "start": 0.1, "end": 0.6, "front": 0, "lateralStart": -0.045, "lateralEnd": -0.03, "radius": 0.036},
+  {"muscle": "abductors", "segment": "thigh", "start": -0.05, "end": 0.2, "front": -0.01, "lateralStart": 0.055, "lateralEnd": 0.055, "radius": 0.045},
+  {"muscle": "hipFlexors", "segment": "thigh", "start": 0, "end": 0.18, "front": 0.05, "lateralStart": 0, "lateralEnd": 0, "radius": 0.044},
+  {"muscle": "calves", "segment": "shin", "start": 0.1, "end": 0.5, "front": -0.026, "lateralStart": 0, "lateralEnd": 0, "radius": 0.036}
+]

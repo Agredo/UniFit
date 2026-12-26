@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<views:AppPage
+    x:Class="UniFit.Maui.Views.Pages.GoalEditorPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:controls="clr-namespace:UniFit.Maui.Controls;assembly=UniFit.Maui.Controls"
+    xmlns:figure="clr-namespace:UniFit.Maui.Controls.Figure;assembly=UniFit.Maui.Controls"
+    xmlns:loc="clr-namespace:UniFit.Maui.Views.Localization"
+    xmlns:cards="clr-namespace:UniFit.Services.Presentation;assembly=UniFit.Services"
+    xmlns:views="clr-namespace:UniFit.Maui.Views"
+    xmlns:vm="clr-namespace:UniFit.ViewModels.Pages;assembly=UniFit.ViewModels"
+    Title="{loc:Translate GoalEditor_Title}"
+    x:DataType="vm:GoalEditorPageViewModel">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" MaximumWidthRequest="720" Spacing="16">
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="8">
+                    <figure:ExerciseFigureView
+                        ClipId="{Binding SelectedExercise.Id}"
+                        HeightRequest="180"
+                        PrimaryMuscles="{Binding SelectedExercise.PrimaryMuscles}"
+                        SecondaryMuscles="{Binding SelectedExercise.SecondaryMuscles}" />
+                    <Picker
+                        Title="{loc:Translate GoalEditor_Exercise}"
+                        ItemDisplayBinding="{Binding Name, x:DataType=cards:ExerciseCard}"
+                        ItemsSource="{Binding Exercises}"
+                        SelectedItem="{Binding SelectedExercise}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Style="{StaticResource CardTitle}" Text="{loc:Translate GoalEditor_Target}" />
+                    <controls:AmountPicker
+                        ButtonStyle="{StaticResource SecondaryButton}"
+                        DisplayText="{Binding TargetText}"
+                        Minimum="5"
+                        MinusDescription="{loc:Translate Common_Less}"
+                        PlusDescription="{loc:Translate Common_More}"
+                        Step="5"
+                        Value="{Binding Target}" />
+                    <Label Style="{StaticResource CardTitle}" Text="{loc:Translate GoalEditor_Current}" />
+                    <controls:AmountPicker
+                        ButtonStyle="{StaticResource SecondaryButton}"
+                        DisplayText="{Binding CurrentMaxText}"
+                        MinusDescription="{loc:Translate Common_Less}"
+                        PlusDescription="{loc:Translate Common_More}"
+                        Value="{Binding CurrentMax}" />
+                    <Label Style="{StaticResource Secondary}" Text="{loc:Translate GoalEditor_CurrentHint}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Style="{StaticResource Headline}" Text="{loc:Translate GoalEditor_Pace}" />
+
+            <Border Style="{StaticResource ChoiceCard}">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding ChooseReliableCommand}" />
+                </Border.GestureRecognizers>
+                <Border.Triggers>
+                    <DataTrigger Binding="{Binding IsFast}" TargetType="Border" Value="False">
+                        <Setter Property="Stroke" Value="{StaticResource Accent}" />
+                    </DataTrigger>
+                </Border.Triggers>
+                <VerticalStackLayout Spacing="4">
+                    <Label Style="{StaticResource CardTitle}" Text="{loc:Translate GoalEditor_Reliable}" />
+                    <Label Style="{StaticResource Secondary}" Text="{loc:Translate GoalEditor_ReliableText}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource ChoiceCard}">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding ChooseFastCommand}" />
+                </Border.GestureRecognizers>
+                <Border.Triggers>
+                    <DataTrigger Binding="{Binding IsFast}" TargetType="Border" Value="True">
+                        <Setter Property="Stroke" Value="{StaticResource Accent}" />
+                    </DataTrigger>
+                </Border.Triggers>
+                <VerticalStackLayout Spacing="4">
+                    <Label Style="{StaticResource CardTitle}" Text="{loc:Translate GoalEditor_Fast}" />
+                    <Label Style="{StaticResource Secondary}" Text="{loc:Translate GoalEditor_FastText}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Style="{StaticResource CardTitle}" Text="{loc:Translate GoalEditor_Spread}" />
+                        <Label Style="{StaticResource Secondary}" Text="{loc:Translate GoalEditor_SpreadText}" />
+                    </VerticalStackLayout>
+                    <Switch
+                        Grid.Column="1"
+                        IsToggled="{Binding IsDistributed}"
+                        SemanticProperties.Description="{loc:Translate GoalEditor_Spread}"
+                        VerticalOptions="Center" />
+                </Grid>
+            </Border>
+
+            <Label Style="{StaticResource Lead}" Text="{Binding ForecastText}" />
+            <Button Command="{Binding SaveCommand}" Text="{loc:Translate GoalEditor_Save}" />
+            <Label Style="{StaticResource Secondary}" Text="{loc:Translate GoalEditor_Safety}" />
+        </VerticalStackLayout>
+    </ScrollView>
+
+</views:AppPage>

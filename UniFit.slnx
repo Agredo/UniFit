@@ -1,0 +1,26 @@
+<Solution>
+  <Folder Name="/Build/">
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Build.targets" />
+    <File Path="projects.props" />
+    <File Path="global.json" />
+    <File Path="NuGet.config" />
+    <File Path="README.md" />
+  </Folder>
+  <Folder Name="/UI/">
+    <Project Path="UniFit.Maui.Controls/UniFit.Maui.Controls.csproj" />
+    <Project Path="UniFit.Maui.Services/UniFit.Maui.Services.csproj" />
+    <Project Path="UniFit.Maui.Views/UniFit.Maui.Views.csproj" />
+    <Project Path="UniFit.Maui/UniFit.Maui.csproj">
+      <Deploy Solution="Debug|*" />
+    </Project>
+  </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="UniFit.Tests/UniFit.Tests.csproj" />
+  </Folder>
+  <Project Path="UniFit.Models/UniFit.Models.csproj" />
+  <Project Path="UniFit.Motion/UniFit.Motion.csproj" />
+  <Project Path="UniFit.Data/UniFit.Data.csproj" />
+  <Project Path="UniFit.Services/UniFit.Services.csproj" />
+  <Project Path="UniFit.ViewModels/UniFit.ViewModels.csproj" />
+</Solution>

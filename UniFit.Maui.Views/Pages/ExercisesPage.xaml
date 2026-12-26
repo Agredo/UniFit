@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<views:AppPage
+    x:Class="UniFit.Maui.Views.Pages.ExercisesPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:figure="clr-namespace:UniFit.Maui.Controls.Figure;assembly=UniFit.Maui.Controls"
+    xmlns:loc="clr-namespace:UniFit.Maui.Views.Localization"
+    xmlns:cards="clr-namespace:UniFit.Services.Presentation;assembly=UniFit.Services"
+    xmlns:views="clr-namespace:UniFit.Maui.Views"
+    xmlns:vm="clr-namespace:UniFit.ViewModels.Pages;assembly=UniFit.ViewModels"
+    Title="{loc:Translate Nav_Exercises}"
+    x:DataType="vm:ExercisesPageViewModel">
+
+    <Grid Padding="16,12,16,0" RowDefinitions="Auto,Auto,*" RowSpacing="12">
+        <SearchBar Placeholder="{loc:Translate Exercises_Search}" Text="{Binding SearchText}" />
+
+        <CollectionView
+            Grid.Row="1"
+            HeightRequest="48"
+            ItemTemplate="{StaticResource FilterChip}"
+            ItemsLayout="{StaticResource ChipLayout}"
+            ItemsSource="{Binding Filters}"
+            SelectedItem="{Binding SelectedFilter}"
+            SelectionMode="Single" />
+
+        <CollectionView Grid.Row="2" ItemsSource="{Binding Exercises}">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout ItemSpacing="12" Orientation="Vertical" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.EmptyView>
+                <Label Style="{StaticResource Secondary}" Text="{loc:Translate Exercises_None}" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="cards:ExerciseCard">
+                    <Border MaximumWidthRequest="720" Style="{StaticResource Card}">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding OpenCommand, Source={RelativeSource AncestorType={x:Type vm:ExercisesPageViewModel}}, x:DataType=vm:ExercisesPageViewModel}" CommandParameter="{Binding .}" />
+                        </Border.GestureRecognizers>
+                        <Grid ColumnDefinitions="120,*" ColumnSpacing="12">
+                            <figure:ExerciseFigureView
+                                ClipId="{Binding Id}"
+                                HeightRequest="84"
+                                IsStill="True"
+                                PrimaryMuscles="{Binding PrimaryMuscles}"
+                                SecondaryMuscles="{Binding SecondaryMuscles}" />
+                            <VerticalStackLayout
+                                Grid.Column="1"
+                                Spacing="2"
+                                VerticalOptions="Center">
+                                <Label Style="{StaticResource Overline}" Text="{Binding Level}" />
+                                <Label Style="{StaticResource CardTitle}" Text="{Binding Name}" />
+                                <Label Style="{StaticResource Secondary}" Text="{Binding MuscleText}" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+
+</views:AppPage>

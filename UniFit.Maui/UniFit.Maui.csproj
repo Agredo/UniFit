@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFrameworks>$(MauiTargetFrameworks)</TargetFrameworks>
+		<OutputType>Exe</OutputType>
+		<RootNamespace>UniFit.Maui</RootNamespace>
+		<UseMaui>true</UseMaui>
+		<SingleProject>true</SingleProject>
+
+		<ApplicationTitle>UniFit</ApplicationTitle>
+		<ApplicationId>com.agredoapplication.unifit</ApplicationId>
+		<ApplicationDisplayVersion>0.1</ApplicationDisplayVersion>
+		<ApplicationVersion>1</ApplicationVersion>
+		<DefaultLanguage>en-US</DefaultLanguage>
+
+		<WindowsPackageType>None</WindowsPackageType>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#0C120E" />
+		<MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#0C120E" BaseSize="128,128" />
+		<MauiImage Include="Resources\Images\*" BaseSize="24,24" />
+		<MauiFont Include="Resources\Fonts\*" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
+		<PackageReference Include="CommunityToolkit.Maui" Version="$(MauiCommunityToolkitVersion)" />
+		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="$(MicrosoftExtensionsLoggingDebugVersion)" />
+		<PackageReference Include="AgredoApplication.MVVM.Services.Maui" Version="$(AgredoMvvmServicesMauiVersion)" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\UniFit.Maui.Views\UniFit.Maui.Views.csproj" />
+		<ProjectReference Include="..\UniFit.Maui.Controls\UniFit.Maui.Controls.csproj" />
+		<ProjectReference Include="..\UniFit.Maui.Services\UniFit.Maui.Services.csproj" />
+		<ProjectReference Include="..\UniFit.ViewModels\UniFit.ViewModels.csproj" />
+		<ProjectReference Include="..\UniFit.Services\UniFit.Services.csproj" />
+		<ProjectReference Include="..\UniFit.Data\UniFit.Data.csproj" />
+	</ItemGroup>
+
+</Project>

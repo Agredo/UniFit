@@ -1,0 +1,50 @@
+using UniFit.Models.Exercises;
+using UniFit.Models.Goals;
+using UniFit.Models.Plans;
+
+namespace UniFit.Services.Localization;
+
+public sealed class DisplayTextService(ILocalizationService localization) : IDisplayTextService
+{
+    public string Amount(int amount, MeasureUnit unit) =>
+        localization.Format(unit == MeasureUnit.Seconds ? "Unit_Seconds" : amount == 1 ? "Unit_Rep" : "Unit_Reps", amount);
+
+    public string Muscles(IEnumerable<Muscle> muscles) =>
+        string.Join(", ", muscles.Select(muscle => localization[$"Muscle_{muscle}"]));
+
+    public string Category(ExerciseCategory category) => localization[$"Category_{category}"];
+
+    public string Category(PlanCategory category) => localization[$"Category_{category}"];
+
+    public string Level(int level) => localization[$"Level_{Math.Clamp(level, 1, 3)}"];
+
+    public string DayTitle(DayKind kind) => localization[$"Day_{kind}"];
+
+    public string DayHint(DayKind kind) => localization[$"DayHint_{kind}"];
+
+    public string Prescription(Prescription prescription)
+    {
+        var amount = Amount(prescription.Amount, prescription.Unit);
+        return prescription.Kind switch
+        {
+            DayKind.Test => localization["Prescription_Test"],
+            DayKind.Spread => localization.Format("Prescription_Spread", amount, prescription.DayTotal),
+            _ when prescription.Sets == 1 => localization.Format("Prescription_OneSet", amount),
+            _ => localization.Format("Prescription_Sets", prescription.Sets, amount),
+        };
+    }
+
+    public string Forecast(GoalForecast forecast)
+    {
+        if (forecast.IsReached)
+        {
+            return localization["Forecast_Reached"];
+        }
+
+        return forecast.MinWeeks == forecast.MaxWeeks
+            ? localization.Format("Forecast_Weeks", forecast.MaxWeeks)
+            : localization.Format("Forecast_Range", forecast.MinWeeks, forecast.MaxWeeks);
+    }
+
+    public string Clock(int seconds) => $"{seconds / 60}:{seconds % 60:00}";
+}

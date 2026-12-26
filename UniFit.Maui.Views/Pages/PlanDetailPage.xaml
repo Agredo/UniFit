@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<views:AppPage
+    x:Class="UniFit.Maui.Views.Pages.PlanDetailPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:figure="clr-namespace:UniFit.Maui.Controls.Figure;assembly=UniFit.Maui.Controls"
+    xmlns:loc="clr-namespace:UniFit.Maui.Views.Localization"
+    xmlns:cards="clr-namespace:UniFit.Services.Presentation;assembly=UniFit.Services"
+    xmlns:views="clr-namespace:UniFit.Maui.Views"
+    xmlns:vm="clr-namespace:UniFit.ViewModels.Pages;assembly=UniFit.ViewModels"
+    Title="{Binding Detail.Card.Name}"
+    x:DataType="vm:PlanDetailPageViewModel">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" MaximumWidthRequest="720" Spacing="16">
+            <Label Style="{StaticResource Overline}" Text="{Binding Detail.Card.Category}" />
+            <Label Style="{StaticResource Lead}" Text="{Binding Detail.Card.Summary}" />
+            <Label Style="{StaticResource Secondary}" Text="{Binding Detail.Card.Facts}" />
+            <Button
+                Command="{Binding ActivateCommand}"
+                IsVisible="{Binding CanActivate}"
+                Text="{loc:Translate Plan_Activate}" />
+            <Button
+                Command="{Binding DeactivateCommand}"
+                IsVisible="{Binding CanDeactivate}"
+                Style="{StaticResource SecondaryButton}"
+                Text="{loc:Translate Plan_Deactivate}" />
+
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Detail.Workouts}" Spacing="16">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="cards:PlanWorkoutCard">
+                        <Border Style="{StaticResource Card}">
+                            <VerticalStackLayout Spacing="8">
+                                <Label Style="{StaticResource CardTitle}" Text="{Binding Name}" />
+                                <Label Style="{StaticResource Secondary}" Text="{Binding Facts}" />
+                                <VerticalStackLayout BindableLayout.ItemsSource="{Binding Exercises}">
+                                    <BindableLayout.ItemTemplate>
+                                        <DataTemplate x:DataType="cards:PlanExerciseRow">
+                                            <Grid
+                                                Padding="0,6"
+                                                ColumnDefinitions="88,*"
+                                                ColumnSpacing="12">
+                                                <Grid.GestureRecognizers>
+                                                    <TapGestureRecognizer Command="{Binding OpenExerciseCommand, Source={RelativeSource AncestorType={x:Type vm:PlanDetailPageViewModel}}, x:DataType=vm:PlanDetailPageViewModel}" CommandParameter="{Binding .}" />
+                                                </Grid.GestureRecognizers>
+                                                <figure:ExerciseFigureView
+                                                    ClipId="{Binding ExerciseId}"
+                                                    HeightRequest="60"
+                                                    IsStill="True" />
+                                                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                                    <Label Text="{Binding Name}" />
+                                                    <Label Style="{StaticResource Secondary}" Text="{Binding AmountText}" />
+                                                </VerticalStackLayout>
+                                            </Grid>
+                                        </DataTemplate>
+                                    </BindableLayout.ItemTemplate>
+                                </VerticalStackLayout>
+                                <Button
+                                    Command="{Binding StartCommand, Source={RelativeSource AncestorType={x:Type vm:PlanDetailPageViewModel}}, x:DataType=vm:PlanDetailPageViewModel}"
+                                    CommandParameter="{Binding .}"
+                                    Style="{StaticResource SecondaryButton}"
+                                    Text="{loc:Translate Plan_StartOnce}" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</views:AppPage>

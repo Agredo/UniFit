@@ -1,0 +1,49 @@
+using UniFit.Models.Training;
+
+namespace UniFit.Services.Training;
+
+public enum WorkoutPhase
+{
+    Idle,
+
+    /// <summary>Waiting for the user: repetitions are done now, a timed set can be started.</summary>
+    Ready,
+
+    /// <summary>A timed set is running.</summary>
+    Timing,
+    Resting,
+    Finished,
+}
+
+/// <summary>Leads through one workout at a time: sets, countdowns and breaks.</summary>
+public interface IWorkoutRunner
+{
+    event EventHandler? Changed;
+
+    Workout? Workout { get; }
+    WorkoutPhase Phase { get; }
+    int StepIndex { get; }
+    WorkoutStep? Step { get; }
+    WorkoutStep? NextStep { get; }
+
+    /// <summary>Remaining seconds, or elapsed seconds in an open-ended timed set.</summary>
+    int Seconds { get; }
+
+    /// <summary>What was done per step so far.</summary>
+    IReadOnlyList<int> Results { get; }
+
+    int ElapsedSeconds { get; }
+
+    void Start(Workout workout);
+    void StartTimer();
+
+    /// <summary>Finishes a repetition set with the amount the user really did.</summary>
+    void CompleteSet(int amount);
+
+    /// <summary>Ends a timed set early; the seconds held so far count.</summary>
+    void StopTimer();
+
+    void SkipRest();
+    void ExtendRest(int seconds);
+    void Cancel();
+}

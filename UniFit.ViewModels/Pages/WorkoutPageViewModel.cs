@@ -1,0 +1,115 @@
+using AgredoApplication.MVVM.Services.Abstractions.Navigation;
+using AgredoApplication.MVVM.Services.Abstractions.UI;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using UniFit.Models.Goals;
+using UniFit.Services.Localization;
+using UniFit.Services.Presentation;
+using UniFit.Services.Training;
+
+namespace UniFit.ViewModels.Pages;
+
+public partial class WorkoutPageViewModel : PageViewModel
+{
+    private const int ExtraRestSeconds = 15;
+
+    private readonly IWorkoutRunner runner;
+    private readonly IWorkoutPresenter presenter;
+    private readonly IWorkoutCompletionService completion;
+    private readonly INavigationService navigation;
+    private readonly IDialogService dialogs;
+    private readonly ILocalizationService localization;
+
+    public WorkoutPageViewModel(
+        IWorkoutRunner runner,
+        IWorkoutPresenter presenter,
+        IWorkoutCompletionService completion,
+        INavigationService navigation,
+        IDialogService dialogs,
+        ILocalizationService localization)
+    {
+        this.runner = runner;
+        this.presenter = presenter;
+        this.completion = completion;
+        this.navigation = navigation;
+        this.dialogs = dialogs;
+        this.localization = localization;
+        view = presenter.Describe(runner);
+        amount = view.SuggestedAmount;
+    }
+
+    [ObservableProperty]
+    private WorkoutView view;
+
+    /// <summary>Repetitions the user reports for the current set.</summary>
+    [ObservableProperty]
+    private int amount;
+
+    public override Task AppearingAsync()
+    {
+        runner.Changed -= OnRunnerChanged;
+        runner.Changed += OnRunnerChanged;
+        Show();
+        return Task.CompletedTask;
+    }
+
+    public override void Disappearing() => runner.Changed -= OnRunnerChanged;
+
+    [RelayCommand]
+    private void CompleteSet() => runner.CompleteSet(Amount);
+
+    [RelayCommand]
+    private void StartTimer() => runner.StartTimer();
+
+    [RelayCommand]
+    private void StopTimer() => runner.StopTimer();
+
+    [RelayCommand]
+    private void SkipRest() => runner.SkipRest();
+
+    [RelayCommand]
+    private void ExtendRest() => runner.ExtendRest(ExtraRestSeconds);
+
+    [RelayCommand]
+    private Task FinishEasyAsync() => FinishAsync(Effort.Easy);
+
+    [RelayCommand]
+    private Task FinishRightAsync() => FinishAsync(Effort.Right);
+
+    [RelayCommand]
+    private Task FinishHardAsync() => FinishAsync(Effort.Hard);
+
+    [RelayCommand]
+    private async Task CloseAsync()
+    {
+        var confirmed = await dialogs.ConfirmAsync(
+            localization["Workout_CancelTitle"],
+            localization["Workout_CancelMessage"],
+            localization["Workout_CancelConfirm"],
+            localization["Common_Continue"]);
+        if (confirmed)
+        {
+            runner.Cancel();
+            await navigation.NavigateBack();
+        }
+    }
+
+    private async Task FinishAsync(Effort effort)
+    {
+        Disappearing();
+        await completion.CompleteAsync(runner, effort);
+        await navigation.NavigateBack();
+    }
+
+    private void OnRunnerChanged(object? sender, EventArgs e) => Show();
+
+    private void Show()
+    {
+        var previous = View;
+        View = presenter.Describe(runner);
+        if (View.ShowAmount && (!previous.ShowAmount || previous.StepText != View.StepText))
+        {
+            Amount = View.SuggestedAmount;
+        }
+    }
+}

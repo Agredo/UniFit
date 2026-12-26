@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="UniFit.Maui.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:loc="clr-namespace:UniFit.Maui.Views.Localization;assembly=UniFit.Maui.Views"
+    xmlns:pages="clr-namespace:UniFit.Maui.Views.Pages;assembly=UniFit.Maui.Views"
+    Title="UniFit"
+    FlyoutBackgroundColor="{StaticResource SurfaceAlt}"
+    Shell.FlyoutBehavior="Flyout">
+
+    <Shell.FlyoutHeader>
+        <Label
+            Padding="20,32,20,16"
+            Style="{StaticResource Headline}"
+            Text="{loc:Translate App_Name}" />
+    </Shell.FlyoutHeader>
+
+    <Shell.ItemTemplate>
+        <DataTemplate x:DataType="BaseShellItem">
+            <Grid Padding="20,14" ColumnDefinitions="28,*" ColumnSpacing="16">
+                <Image HeightRequest="24" Source="{Binding FlyoutIcon}" WidthRequest="24" />
+                <Label Grid.Column="1" Text="{Binding Title}" VerticalOptions="Center" />
+            </Grid>
+        </DataTemplate>
+    </Shell.ItemTemplate>
+
+    <!--  Bottom tabs, also listed in the menu  -->
+    <FlyoutItem FlyoutDisplayOptions="AsMultipleItems">
+        <ShellContent
+            Title="{loc:Translate Nav_Today}"
+            ContentTemplate="{DataTemplate pages:TodayPage}"
+            Icon="today.png"
+            Route="today" />
+        <ShellContent
+            Title="{loc:Translate Nav_Plans}"
+            ContentTemplate="{DataTemplate pages:PlansPage}"
+            Icon="plans.png"
+            Route="plans" />
+        <ShellContent
+            Title="{loc:Translate Nav_Exercises}"
+            ContentTemplate="{DataTemplate pages:ExercisesPage}"
+            Icon="exercises.png"
+            Route="exercises" />
+        <ShellContent
+            Title="{loc:Translate Nav_Progress}"
+            ContentTemplate="{DataTemplate pages:ProgressPage}"
+            Icon="progress.png"
+            Route="progress" />
+    </FlyoutItem>
+
+    <!--  Menu only  -->
+    <ShellContent
+        Title="{loc:Translate Nav_Science}"
+        ContentTemplate="{DataTemplate pages:SciencePage}"
+        Icon="science.png"
+        Route="science" />
+    <ShellContent
+        Title="{loc:Translate Nav_Settings}"
+        ContentTemplate="{DataTemplate pages:SettingsPage}"
+        Icon="settings.png"
+        Route="settings" />
+
+</Shell>

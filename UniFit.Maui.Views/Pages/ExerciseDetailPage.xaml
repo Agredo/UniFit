@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<views:AppPage
+    x:Class="UniFit.Maui.Views.Pages.ExerciseDetailPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:controls="clr-namespace:UniFit.Maui.Controls;assembly=UniFit.Maui.Controls"
+    xmlns:figure="clr-namespace:UniFit.Maui.Controls.Figure;assembly=UniFit.Maui.Controls"
+    xmlns:loc="clr-namespace:UniFit.Maui.Views.Localization"
+    xmlns:cards="clr-namespace:UniFit.Services.Presentation;assembly=UniFit.Services"
+    xmlns:views="clr-namespace:UniFit.Maui.Views"
+    xmlns:vm="clr-namespace:UniFit.ViewModels.Pages;assembly=UniFit.ViewModels"
+    Title="{Binding Detail.Card.Name}"
+    x:DataType="vm:ExerciseDetailPageViewModel">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" MaximumWidthRequest="720" Spacing="16">
+
+            <figure:ExerciseFigureView
+                ClipId="{Binding Detail.Card.Id}"
+                HeightRequest="260"
+                PrimaryMuscles="{Binding Detail.Card.PrimaryMuscles}"
+                SecondaryMuscles="{Binding Detail.Card.SecondaryMuscles}" />
+            <Label Style="{StaticResource Overline}" Text="{Binding Detail.Card.Level}" />
+            <Label Style="{StaticResource Lead}" Text="{Binding Detail.Summary}" />
+
+            <Label Style="{StaticResource Headline}" Text="{loc:Translate Exercise_Steps}" />
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Detail.Steps}" Spacing="10">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="cards:NumberedText">
+                        <Grid ColumnDefinitions="28,*" ColumnSpacing="8">
+                            <Label Style="{StaticResource StepNumber}" Text="{Binding Number}" />
+                            <Label Grid.Column="1" Text="{Binding Text}" />
+                        </Grid>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+            <Border Style="{StaticResource WarningCard}">
+                <VerticalStackLayout Spacing="4">
+                    <Label Style="{StaticResource WarningTitle}" Text="{loc:Translate Exercise_Mistake}" />
+                    <Label Text="{Binding Detail.Mistake}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Style="{StaticResource Headline}" Text="{loc:Translate Exercise_Muscles}" />
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="8">
+                    <figure:MuscleMapView
+                        HeightRequest="260"
+                        PrimaryMuscles="{Binding Detail.Card.PrimaryMuscles}"
+                        SecondaryMuscles="{Binding Detail.Card.SecondaryMuscles}" />
+                    <VerticalStackLayout IsVisible="{Binding HasPrimary}">
+                        <Label Style="{StaticResource PrimaryMuscleTitle}" Text="{loc:Translate Exercise_Primary}" />
+                        <Label Text="{Binding Detail.PrimaryText}" />
+                    </VerticalStackLayout>
+                    <Label Style="{StaticResource WarningTitle}" Text="{loc:Translate Exercise_Secondary}" />
+                    <Label Text="{Binding Detail.SecondaryText}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Style="{StaticResource Headline}" Text="{loc:Translate Exercise_Rating}" />
+            <Border Style="{StaticResource Card}">
+                <Grid
+                    ColumnDefinitions="*,Auto"
+                    RowDefinitions="Auto,Auto,Auto,Auto"
+                    RowSpacing="10">
+                    <Label Text="{loc:Translate Exercise_Strength}" />
+                    <controls:RatingBar
+                        Grid.Column="1"
+                        FillColor="{StaticResource Accent}"
+                        TrackColor="{StaticResource CardStroke}"
+                        Value="{Binding Detail.Strength}" />
+                    <Label Grid.Row="1" Text="{loc:Translate Exercise_Cardio}" />
+                    <controls:RatingBar
+                        Grid.Row="1"
+                        Grid.Column="1"
+                        FillColor="{StaticResource Accent}"
+                        TrackColor="{StaticResource CardStroke}"
+                        Value="{Binding Detail.Cardio}" />
+                    <Label Grid.Row="2" Text="{loc:Translate Exercise_Mobility}" />
+                    <controls:RatingBar
+                        Grid.Row="2"
+                        Grid.Column="1"
+                        FillColor="{StaticResource Accent}"
+                        TrackColor="{StaticResource CardStroke}"
+                        Value="{Binding Detail.Mobility}" />
+                    <Label
+                        Grid.Row="3"
+                        Grid.ColumnSpan="2"
+                        Style="{StaticResource Secondary}"
+                        Text="{loc:Translate Exercise_RatingNote}" />
+                </Grid>
+            </Border>
+
+            <Button
+                Command="{Binding CreateGoalCommand}"
+                IsVisible="{Binding CanCreateGoal}"
+                Text="{loc:Translate Exercise_CreateGoal}" />
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <VerticalStackLayout IsVisible="{Binding HasEasier}" Spacing="4">
+                    <Label Style="{StaticResource Overline}" Text="{loc:Translate Exercise_Easier}" />
+                    <Button
+                        Command="{Binding ShowCommand}"
+                        CommandParameter="{Binding Detail.Easier}"
+                        Style="{StaticResource SecondaryButton}"
+                        Text="{Binding Detail.Easier.Name}" />
+                </VerticalStackLayout>
+                <VerticalStackLayout
+                    Grid.Column="1"
+                    IsVisible="{Binding HasHarder}"
+                    Spacing="4">
+                    <Label Style="{StaticResource Overline}" Text="{loc:Translate Exercise_Harder}" />
+                    <Button
+                        Command="{Binding ShowCommand}"
+                        CommandParameter="{Binding Detail.Harder}"
+                        Style="{StaticResource SecondaryButton}"
+                        Text="{Binding Detail.Harder.Name}" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <VerticalStackLayout IsVisible="{Binding HasSources}" Spacing="12">
+                <Label Style="{StaticResource Headline}" Text="{loc:Translate Exercise_Sources}" />
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding Detail.Sources}" Spacing="12">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="cards:SourceCard">
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="{Binding Finding}" />
+                                <Label Style="{StaticResource Secondary}" Text="{Binding Byline}" />
+                            </VerticalStackLayout>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</views:AppPage>

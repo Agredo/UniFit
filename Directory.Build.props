@@ -1,0 +1,41 @@
+<Project>
+	<Import Project="projects.props" Condition="Exists('projects.props')" />
+
+	<PropertyGroup>
+		<MauiTargetFrameworks>net11.0-android;net11.0-ios;net11.0-maccatalyst</MauiTargetFrameworks>
+		<MauiTargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">$(MauiTargetFrameworks);net11.0-windows10.0.26100.0</MauiTargetFrameworks>
+
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">16.0</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">15.0</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">24.0</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</SupportedOSPlatformVersion>
+		<TargetPlatformMinVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</TargetPlatformMinVersion>
+
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+
+		<!-- Central package versions -->
+		<MauiVersion>11.0.10</MauiVersion>
+		<MauiCommunityToolkitVersion>17.0.0</MauiCommunityToolkitVersion>
+		<CommunityToolkitMvvmVersion>8.4.2</CommunityToolkitMvvmVersion>
+		<MicrosoftExtensionsLoggingDebugVersion>11.0.0</MicrosoftExtensionsLoggingDebugVersion>
+		<LiteDBVersion>6.0.0-prerelease.355</LiteDBVersion>
+		<SkiaSharpVersion>3.119.4</SkiaSharpVersion>
+		<AgredoMvvmServicesVersion>1.2.0</AgredoMvvmServicesVersion>
+		<AgredoMvvmServicesMauiVersion>1.3.0</AgredoMvvmServicesMauiVersion>
+
+		<PublishReadyToRun>false</PublishReadyToRun>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="$([MSBuild]::IsOSPlatform('windows'))
+					And '$(PlatformTarget)' == ''
+					And $([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">
+		<PlatformTarget Condition="$([System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture) == 'Arm64'">arm64</PlatformTarget>
+		<PlatformTarget Condition="'$(PlatformTarget)' == ''">x64</PlatformTarget>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(UseMaui)' != 'true'
+					And $([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) != 'windows'">
+		<IsRidAgnostic>true</IsRidAgnostic>
+	</PropertyGroup>
+</Project>

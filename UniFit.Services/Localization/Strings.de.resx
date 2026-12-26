@@ -1,0 +1,501 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="App_Name" xml:space="preserve">
+    <value>UniFit</value>
+  </data>
+  <data name="Nav_Today" xml:space="preserve">
+    <value>Heute</value>
+  </data>
+  <data name="Nav_Plans" xml:space="preserve">
+    <value>Pläne</value>
+  </data>
+  <data name="Nav_Exercises" xml:space="preserve">
+    <value>Übungen</value>
+  </data>
+  <data name="Nav_Progress" xml:space="preserve">
+    <value>Fortschritt</value>
+  </data>
+  <data name="Nav_Settings" xml:space="preserve">
+    <value>Einstellungen</value>
+  </data>
+  <data name="Nav_Science" xml:space="preserve">
+    <value>Wissenschaft</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Abbrechen</value>
+  </data>
+  <data name="Common_Continue" xml:space="preserve">
+    <value>Weitermachen</value>
+  </data>
+  <data name="Common_Delete" xml:space="preserve">
+    <value>Löschen</value>
+  </data>
+  <data name="Common_Start" xml:space="preserve">
+    <value>Starten</value>
+  </data>
+  <data name="Common_Less" xml:space="preserve">
+    <value>Weniger</value>
+  </data>
+  <data name="Common_More" xml:space="preserve">
+    <value>Mehr</value>
+  </data>
+  <data name="Common_Close" xml:space="preserve">
+    <value>Schließen</value>
+  </data>
+  <data name="Filter_All" xml:space="preserve">
+    <value>Alle</value>
+  </data>
+  <data name="Unit_Rep" xml:space="preserve">
+    <value>{0} Wiederholung</value>
+  </data>
+  <data name="Unit_Reps" xml:space="preserve">
+    <value>{0} Wiederholungen</value>
+  </data>
+  <data name="Unit_Seconds" xml:space="preserve">
+    <value>{0} Sekunden</value>
+  </data>
+  <data name="Unit_PerSide" xml:space="preserve">
+    <value>{0} pro Seite</value>
+  </data>
+  <data name="Level_1" xml:space="preserve">
+    <value>Einsteiger</value>
+  </data>
+  <data name="Level_2" xml:space="preserve">
+    <value>Mittel</value>
+  </data>
+  <data name="Level_3" xml:space="preserve">
+    <value>Fortgeschritten</value>
+  </data>
+  <data name="Category_UpperBody" xml:space="preserve">
+    <value>Oberkörper</value>
+  </data>
+  <data name="Category_Core" xml:space="preserve">
+    <value>Bauch und Rumpf</value>
+  </data>
+  <data name="Category_Legs" xml:space="preserve">
+    <value>Beine und Po</value>
+  </data>
+  <data name="Category_Cardio" xml:space="preserve">
+    <value>Cardio</value>
+  </data>
+  <data name="Category_Yoga" xml:space="preserve">
+    <value>Yoga</value>
+  </data>
+  <data name="Category_Pilates" xml:space="preserve">
+    <value>Pilates</value>
+  </data>
+  <data name="Category_Strength" xml:space="preserve">
+    <value>Kraft</value>
+  </data>
+  <data name="Category_Mobility" xml:space="preserve">
+    <value>Beweglichkeit</value>
+  </data>
+  <data name="Muscle_Chest" xml:space="preserve">
+    <value>Brust</value>
+  </data>
+  <data name="Muscle_Shoulders" xml:space="preserve">
+    <value>Schultern</value>
+  </data>
+  <data name="Muscle_Biceps" xml:space="preserve">
+    <value>Bizeps</value>
+  </data>
+  <data name="Muscle_Triceps" xml:space="preserve">
+    <value>Trizeps</value>
+  </data>
+  <data name="Muscle_Forearms" xml:space="preserve">
+    <value>Unterarme</value>
+  </data>
+  <data name="Muscle_UpperBack" xml:space="preserve">
+    <value>Oberer Rücken</value>
+  </data>
+  <data name="Muscle_Lats" xml:space="preserve">
+    <value>Breiter Rückenmuskel</value>
+  </data>
+  <data name="Muscle_LowerBack" xml:space="preserve">
+    <value>Unterer Rücken</value>
+  </data>
+  <data name="Muscle_Abs" xml:space="preserve">
+    <value>Gerade Bauchmuskeln</value>
+  </data>
+  <data name="Muscle_Obliques" xml:space="preserve">
+    <value>Schräge Bauchmuskeln</value>
+  </data>
+  <data name="Muscle_HipFlexors" xml:space="preserve">
+    <value>Hüftbeuger</value>
+  </data>
+  <data name="Muscle_Glutes" xml:space="preserve">
+    <value>Gesäß</value>
+  </data>
+  <data name="Muscle_Quads" xml:space="preserve">
+    <value>Vordere Oberschenkel</value>
+  </data>
+  <data name="Muscle_Hamstrings" xml:space="preserve">
+    <value>Hintere Oberschenkel</value>
+  </data>
+  <data name="Muscle_Adductors" xml:space="preserve">
+    <value>Innere Oberschenkel</value>
+  </data>
+  <data name="Muscle_Abductors" xml:space="preserve">
+    <value>Äußere Hüfte</value>
+  </data>
+  <data name="Muscle_Calves" xml:space="preserve">
+    <value>Waden</value>
+  </data>
+  <data name="Day_Test" xml:space="preserve">
+    <value>Test</value>
+  </data>
+  <data name="Day_Build" xml:space="preserve">
+    <value>Aufbau</value>
+  </data>
+  <data name="Day_Light" xml:space="preserve">
+    <value>Leichter Tag</value>
+  </data>
+  <data name="Day_Spread" xml:space="preserve">
+    <value>Über den Tag</value>
+  </data>
+  <data name="Day_Maintain" xml:space="preserve">
+    <value>Halten</value>
+  </data>
+  <data name="Day_Done" xml:space="preserve">
+    <value>Erledigt</value>
+  </data>
+  <data name="DayHint_Test" xml:space="preserve">
+    <value>So viele saubere Wiederholungen oder Sekunden wie möglich. Hör auf, sobald die Haltung nachlässt.</value>
+  </data>
+  <data name="DayHint_Build" xml:space="preserve">
+    <value>Die Sätze enden, bevor du ganz erschöpft bist. Das ist Absicht.</value>
+  </data>
+  <data name="DayHint_Light" xml:space="preserve">
+    <value>Kurz und leicht, damit sich die Muskeln erholen und die Gewohnheit bleibt.</value>
+  </data>
+  <data name="DayHint_Spread" xml:space="preserve">
+    <value>Kleine Sätze mit langen Pausen dazwischen.</value>
+  </data>
+  <data name="DayHint_Maintain" xml:space="preserve">
+    <value>Ziel erreicht. Ein Satz am Tag hält dein Niveau.</value>
+  </data>
+  <data name="DayHint_Done" xml:space="preserve">
+    <value>Für heute ist alles geschafft.</value>
+  </data>
+  <data name="Prescription_Test" xml:space="preserve">
+    <value>Teste dein Maximum</value>
+  </data>
+  <data name="Prescription_Spread" xml:space="preserve">
+    <value>Jetzt {0}, heute insgesamt {1}</value>
+  </data>
+  <data name="Prescription_OneSet" xml:space="preserve">
+    <value>1 Satz mit {0}</value>
+  </data>
+  <data name="Prescription_Sets" xml:space="preserve">
+    <value>{0} Sätze mit je {1}</value>
+  </data>
+  <data name="Prescription_Done" xml:space="preserve">
+    <value>Heute erledigt</value>
+  </data>
+  <data name="Forecast_Reached" xml:space="preserve">
+    <value>Ziel erreicht</value>
+  </data>
+  <data name="Forecast_Weeks" xml:space="preserve">
+    <value>Schätzung: noch etwa {0} Wochen</value>
+  </data>
+  <data name="Forecast_Range" xml:space="preserve">
+    <value>Schätzung: noch {0} bis {1} Wochen</value>
+  </data>
+  <data name="Streak_None" xml:space="preserve">
+    <value>Heute ist ein guter Tag zum Anfangen.</value>
+  </data>
+  <data name="Streak_One" xml:space="preserve">
+    <value>1 Tag dabei</value>
+  </data>
+  <data name="Streak_Many" xml:space="preserve">
+    <value>{0} Tage in Folge</value>
+  </data>
+  <data name="Today_Goals" xml:space="preserve">
+    <value>Tagesziele</value>
+  </data>
+  <data name="Today_AddGoal" xml:space="preserve">
+    <value>Ziel hinzufügen</value>
+  </data>
+  <data name="Today_EmptyTitle" xml:space="preserve">
+    <value>Setz dir dein erstes Ziel</value>
+  </data>
+  <data name="Today_EmptyText" xml:space="preserve">
+    <value>Zum Beispiel 50 Situps am Stück. UniFit plant dir den Weg dorthin.</value>
+  </data>
+  <data name="Goal_TargetSingle" xml:space="preserve">
+    <value>Ziel: {0} am Stück</value>
+  </data>
+  <data name="Goal_TargetSpread" xml:space="preserve">
+    <value>Ziel: {0} über den Tag verteilt</value>
+  </data>
+  <data name="Goal_Best" xml:space="preserve">
+    <value>Bester Satz: {0}</value>
+  </data>
+  <data name="Goal_Variation" xml:space="preserve">
+    <value>Du trainierst gerade „{0}“, bis die Kraft für die volle Übung reicht.</value>
+  </data>
+  <data name="Goal_Raise" xml:space="preserve">
+    <value>Ziel auf {0} erhöhen</value>
+  </data>
+  <data name="Goal_DeleteTitle" xml:space="preserve">
+    <value>Ziel löschen?</value>
+  </data>
+  <data name="Goal_DeleteMessage" xml:space="preserve">
+    <value>Das Ziel „{0}“ wird entfernt. Deine Trainings bleiben gespeichert.</value>
+  </data>
+  <data name="GoalEditor_Title" xml:space="preserve">
+    <value>Neues Ziel</value>
+  </data>
+  <data name="GoalEditor_Exercise" xml:space="preserve">
+    <value>Übung</value>
+  </data>
+  <data name="GoalEditor_Target" xml:space="preserve">
+    <value>Was möchtest du schaffen?</value>
+  </data>
+  <data name="GoalEditor_Current" xml:space="preserve">
+    <value>Was schaffst du heute sauber am Stück?</value>
+  </data>
+  <data name="GoalEditor_CurrentHint" xml:space="preserve">
+    <value>Eine Schätzung reicht. UniFit passt den Plan nach jedem Training an.</value>
+  </data>
+  <data name="GoalEditor_Pace" xml:space="preserve">
+    <value>Wie möchtest du trainieren?</value>
+  </data>
+  <data name="GoalEditor_Reliable" xml:space="preserve">
+    <value>Höchste Erfolgsaussicht</value>
+  </data>
+  <data name="GoalEditor_ReliableText" xml:space="preserve">
+    <value>Moderate Sätze und leichte Tage dazwischen. Gut durchzuhalten.</value>
+  </data>
+  <data name="GoalEditor_Fast" xml:space="preserve">
+    <value>Möglichst schnell</value>
+  </data>
+  <data name="GoalEditor_FastText" xml:space="preserve">
+    <value>Mehr Sätze, näher an deinem Maximum. Fordernder.</value>
+  </data>
+  <data name="GoalEditor_Spread" xml:space="preserve">
+    <value>Über den Tag verteilen</value>
+  </data>
+  <data name="GoalEditor_SpreadText" xml:space="preserve">
+    <value>Statt am Stück zählt die Summe des Tages.</value>
+  </data>
+  <data name="GoalEditor_Save" xml:space="preserve">
+    <value>Ziel speichern</value>
+  </data>
+  <data name="GoalEditor_Safety" xml:space="preserve">
+    <value>Bei Schmerzen, Vorerkrankungen oder in der Schwangerschaft bitte vorher ärztlich abklären.</value>
+  </data>
+  <data name="Plan_Week" xml:space="preserve">
+    <value>Woche {0} von {1}</value>
+  </data>
+  <data name="Plan_Minutes" xml:space="preserve">
+    <value>Etwa {0} Minuten</value>
+  </data>
+  <data name="Plan_DoneToday" xml:space="preserve">
+    <value>Heute schon trainiert</value>
+  </data>
+  <data name="Plan_Completed" xml:space="preserve">
+    <value>Plan geschafft</value>
+  </data>
+  <data name="Plan_Rounds" xml:space="preserve">
+    <value>Runden: {0} · etwa {1} Min.</value>
+  </data>
+  <data name="Plan_Facts" xml:space="preserve">
+    <value>{0} · {1} Wochen · {2}× pro Woche</value>
+  </data>
+  <data name="Plan_Active" xml:space="preserve">
+    <value>Dein aktueller Plan</value>
+  </data>
+  <data name="Plan_Activate" xml:space="preserve">
+    <value>Plan starten</value>
+  </data>
+  <data name="Plan_Deactivate" xml:space="preserve">
+    <value>Plan beenden</value>
+  </data>
+  <data name="Plan_StartOnce" xml:space="preserve">
+    <value>Dieses Training starten</value>
+  </data>
+  <data name="Exercises_Search" xml:space="preserve">
+    <value>Übung suchen</value>
+  </data>
+  <data name="Exercises_None" xml:space="preserve">
+    <value>Keine passende Übung gefunden.</value>
+  </data>
+  <data name="Exercise_Steps" xml:space="preserve">
+    <value>So geht’s</value>
+  </data>
+  <data name="Exercise_Mistake" xml:space="preserve">
+    <value>Häufiger Fehler</value>
+  </data>
+  <data name="Exercise_Muscles" xml:space="preserve">
+    <value>Muskeln</value>
+  </data>
+  <data name="Exercise_Primary" xml:space="preserve">
+    <value>Hauptsächlich</value>
+  </data>
+  <data name="Exercise_Secondary" xml:space="preserve">
+    <value>Unterstützend</value>
+  </data>
+  <data name="Exercise_Rating" xml:space="preserve">
+    <value>Wirkung</value>
+  </data>
+  <data name="Exercise_RatingNote" xml:space="preserve">
+    <value>Einordnung der UniFit-Redaktion von 0 bis 5, kein Messwert.</value>
+  </data>
+  <data name="Exercise_Strength" xml:space="preserve">
+    <value>Kraft</value>
+  </data>
+  <data name="Exercise_Cardio" xml:space="preserve">
+    <value>Ausdauer</value>
+  </data>
+  <data name="Exercise_Mobility" xml:space="preserve">
+    <value>Beweglichkeit</value>
+  </data>
+  <data name="Exercise_Easier" xml:space="preserve">
+    <value>Leichter</value>
+  </data>
+  <data name="Exercise_Harder" xml:space="preserve">
+    <value>Schwerer</value>
+  </data>
+  <data name="Exercise_Sources" xml:space="preserve">
+    <value>Studien dazu</value>
+  </data>
+  <data name="Exercise_CreateGoal" xml:space="preserve">
+    <value>Als Tagesziel festlegen</value>
+  </data>
+  <data name="Workout_Step" xml:space="preserve">
+    <value>{0} von {1}</value>
+  </data>
+  <data name="Workout_Set" xml:space="preserve">
+    <value>Satz {0} von {1}</value>
+  </data>
+  <data name="Workout_Side1" xml:space="preserve">
+    <value>erste Seite</value>
+  </data>
+  <data name="Workout_Side2" xml:space="preserve">
+    <value>zweite Seite</value>
+  </data>
+  <data name="Workout_Max" xml:space="preserve">
+    <value>Maximum</value>
+  </data>
+  <data name="Workout_Next" xml:space="preserve">
+    <value>Danach: {0}</value>
+  </data>
+  <data name="Workout_Rest" xml:space="preserve">
+    <value>Pause. Gleich geht es hiermit weiter.</value>
+  </data>
+  <data name="Workout_HowMany" xml:space="preserve">
+    <value>Wie viele waren es?</value>
+  </data>
+  <data name="Workout_SetDone" xml:space="preserve">
+    <value>Satz geschafft</value>
+  </data>
+  <data name="Workout_StartTimer" xml:space="preserve">
+    <value>Zeit starten</value>
+  </data>
+  <data name="Workout_StopTimer" xml:space="preserve">
+    <value>Beenden</value>
+  </data>
+  <data name="Workout_SkipRest" xml:space="preserve">
+    <value>Pause überspringen</value>
+  </data>
+  <data name="Workout_ExtendRest" xml:space="preserve">
+    <value>+15 Sekunden</value>
+  </data>
+  <data name="Workout_Finished" xml:space="preserve">
+    <value>Training geschafft</value>
+  </data>
+  <data name="Workout_EffortQuestion" xml:space="preserve">
+    <value>Wie hat es sich angefühlt? Danach richtet sich dein nächstes Training.</value>
+  </data>
+  <data name="Workout_Easy" xml:space="preserve">
+    <value>Leicht</value>
+  </data>
+  <data name="Workout_Right" xml:space="preserve">
+    <value>Genau richtig</value>
+  </data>
+  <data name="Workout_Hard" xml:space="preserve">
+    <value>Sehr schwer</value>
+  </data>
+  <data name="Workout_CancelTitle" xml:space="preserve">
+    <value>Training abbrechen?</value>
+  </data>
+  <data name="Workout_CancelMessage" xml:space="preserve">
+    <value>Die bisherigen Sätze werden nicht gespeichert.</value>
+  </data>
+  <data name="Workout_CancelConfirm" xml:space="preserve">
+    <value>Training abbrechen</value>
+  </data>
+  <data name="Progress_Streak" xml:space="preserve">
+    <value>Aktuelle Serie</value>
+  </data>
+  <data name="Progress_Best" xml:space="preserve">
+    <value>Längste Serie</value>
+  </data>
+  <data name="Progress_Workouts" xml:space="preserve">
+    <value>Trainings</value>
+  </data>
+  <data name="Progress_Minutes" xml:space="preserve">
+    <value>Minuten</value>
+  </data>
+  <data name="Progress_Weeks" xml:space="preserve">
+    <value>Trainings pro Woche</value>
+  </data>
+  <data name="Progress_Goals" xml:space="preserve">
+    <value>Ziele</value>
+  </data>
+  <data name="Progress_History" xml:space="preserve">
+    <value>Letzte Trainings</value>
+  </data>
+  <data name="Progress_Empty" xml:space="preserve">
+    <value>Nach deinem ersten Training siehst du hier deine Entwicklung.</value>
+  </data>
+  <data name="History_Exercises" xml:space="preserve">
+    <value>{0} Übungen · {1} Min.</value>
+  </data>
+  <data name="Settings_Language" xml:space="preserve">
+    <value>Sprache</value>
+  </data>
+  <data name="Settings_LanguageDevice" xml:space="preserve">
+    <value>Wie das Gerät</value>
+  </data>
+  <data name="Settings_Online" xml:space="preserve">
+    <value>Online-Funktionen</value>
+  </data>
+  <data name="Settings_OnlineText" xml:space="preserve">
+    <value>Aus bedeutet: UniFit ruft selbst keine Daten aus dem Internet ab. Gebraucht wird der Schalter für die Lebensmittelsuche, die mit der Ernährung kommt.</value>
+  </data>
+  <data name="Settings_Haptics" xml:space="preserve">
+    <value>Vibration</value>
+  </data>
+  <data name="Settings_HapticsText" xml:space="preserve">
+    <value>Kurzes Signal am Ende von Sätzen und Pausen.</value>
+  </data>
+  <data name="Settings_Voice" xml:space="preserve">
+    <value>Sprachansagen</value>
+  </data>
+  <data name="Settings_VoiceText" xml:space="preserve">
+    <value>Sagt Übung und Umfang an.</value>
+  </data>
+  <data name="Settings_Privacy" xml:space="preserve">
+    <value>Deine Trainingsdaten liegen nur auf diesem Gerät.</value>
+  </data>
+  <data name="Science_Intro" xml:space="preserve">
+    <value>Darauf stützt sich UniFit. Prozentwerte und Steigerungen in den Plänen sind vorsichtige Faustregeln, keine Studienergebnisse.</value>
+  </data>
+  <data name="Science_Open" xml:space="preserve">
+    <value>Quelle öffnen</value>
+  </data>
+</root>

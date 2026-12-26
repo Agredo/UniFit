@@ -1,0 +1,9 @@
+**/bin/
+**/obj/
+**/.vs
+*.user
+*.vsidx
+*.keystore
+*.pfx
+*.key
+/dist/

@@ -1,0 +1,2064 @@
+[
+  {
+    "id": "pushup",
+    "category": "upperBody",
+    "level": 2,
+    "measure": "reps",
+    "perSide": false,
+    "primaryMuscles": [
+      "chest",
+      "triceps"
+    ],
+    "secondaryMuscles": [
+      "shoulders",
+      "abs"
+    ],
+    "rating": {
+      "strength": 4,
+      "cardio": 2,
+      "mobility": 1
+    },
+    "name": {
+      "de": "Liegestütze",
+      "en": "Push-up"
+    },
+    "summary": {
+      "de": "Der Klassiker für Brust, Trizeps und vordere Schulter. Der Rumpf hält den Körper dabei gerade.",
+      "en": "The classic for chest, triceps and front shoulders, while your core keeps the body straight."
+    },
+    "steps": {
+      "de": [
+        "Hände etwas breiter als schulterbreit unter die Schultern setzen, Körper bildet eine Linie.",
+        "Brust kontrolliert senken, Ellbogen zeigen schräg nach hinten.",
+        "Hochdrücken, bis die Arme fast gestreckt sind."
+      ],
+      "en": [
+        "Place hands under the shoulders, slightly wider than shoulder width, body in one line.",
+        "Lower the chest with control, elbows pointing back at an angle.",
+        "Press up until the arms are almost straight."
+      ]
+    },
+    "mistake": {
+      "de": "Die Hüfte hängt durch. Bauch und Po fest anspannen.",
+      "en": "Hips sag. Brace your abs and glutes."
+    },
+    "easier": "knee-pushup",
+    "harder": "diamond-pushup",
+    "sources": [
+      "kikuchi2017",
+      "calatayud2015"
+    ]
+  },
+  {
+    "id": "knee-pushup",
+    "category": "upperBody",
+    "level": 1,
+    "measure": "reps",
+    "perSide": false,
+    "primaryMuscles": [
+      "chest",
+      "triceps"
+    ],
+    "secondaryMuscles": [
+      "shoulders",
+      "abs"
+    ],
+    "rating": {
+      "strength": 3,
+      "cardio": 1,
+      "mobility": 1
+    },
+    "name": {
+      "de": "Liegestütze auf den Knien",
+      "en": "Knee push-up"
+    },
+    "summary": {
+      "de": "Weniger Last als die volle Liegestütze, aber dieselbe Bewegung. Ideal als Einstieg.",
+      "en": "Less load than a full push-up but the same movement. An ideal starting point."
+    },
+    "steps": {
+      "de": [
+        "Knie aufsetzen, Körper von Knie bis Kopf gerade halten.",
+        "Brust zwischen den Händen senken.",
+        "Gleichmäßig hochdrücken."
+      ],
+      "en": [
+        "Kneel and keep a straight line from knees to head.",
+        "Lower the chest between your hands.",
+        "Press up smoothly."
+      ]
+    },
+    "mistake": {
+      "de": "Der Po schiebt sich nach hinten. Die Linie von Knie bis Schulter halten.",
+      "en": "Hips drift back. Keep the line from knees to shoulders."
+    },
+    "easier": "wall-pushup",
+    "harder": "pushup",
+    "sources": [
+      "kikuchi2017"
+    ]
+  },
+  {
+    "id": "wall-pushup",
+    "category": "upperBody",
+    "level": 1,
+    "measure": "reps",
+    "perSide": false,
+    "primaryMuscles": [
+      "chest",
+      "triceps"
+    ],
+    "secondaryMuscles": [
+      "shoulders"
+    ],
+    "rating": {
+      "strength": 1,
+      "cardio": 1,
+      "mobility": 1
+    },
+    "name": {
+      "de": "Liegestütze an der Wand",
+      "en": "Wall push-up"
+    },
+    "summary": {
+      "de": "Die sanfteste Variante, gut zum Lernen der Bewegung.",
+      "en": "The gentlest variation, great for learning the movement."
+    },
+    "steps": {
+      "de": [
+        "Eine Armlänge vor die Wand stellen, Hände auf Brusthöhe.",
+        "Körper gerade zur Wand senken.",
+        "Wieder wegdrücken."
+      ],
+      "en": [
+        "Stand an arm’s length from the wall, hands at chest height.",
+        "Lower the straight body towards the wall.",
+        "Push away again."
+      ]
+    },
+    "mistake": {
+      "de": "Nur der Kopf geht nach vorn. Den ganzen Körper bewegen.",
+      "en": "Only the head moves forward. Move the whole body."
+    },
+    "easier": null,
+    "harder": "knee-pushup",
+    "sources": []
+  },
+  {
+    "id": "wide-pushup",
+    "category": "upperBody",
+    "level": 2,
+    "measure": "reps",
+    "perSide": false,
+    "primaryMuscles": [
+      "chest"
+    ],
+    "secondaryMuscles": [
+      "triceps",
+      "shoulders",
+      "abs"
+    ],
+    "rating": {
+      "strength": 4,
+      "cardio": 2,
+      "mobility": 1
+    },
+    "name": {
+      "de": "Breite Liegestütze",
+      "en": "Wide push-up"
+    },
+    "summary": {
+      "de": "Der breitere Griff verkürzt den Weg der Ellbogen und lässt die Brust viel arbeiten.",
+      "en": "The wider grip shortens the elbow path and keeps the chest working hard."
+    },
+    "steps": {
+      "de": [
+        "Hände deutlich breiter als die Schultern aufsetzen.",
+        "Brust senken, bis die Oberarme etwa waagerecht sind.",
+        "Kräftig hochdrücken."
+      ],
+      "en": [
+        "Place hands clearly wider than the shoulders.",
+        "Lower until the upper arms are roughly horizontal.",
+        "Press up strongly."
+      ]
+    },
+    "mistake": {
+      "de": "Die Schultern ziehen zu den Ohren. Schulterblätter tief halten.",
+      "en": "Shoulders creep to the ears. Keep the shoulder blades down."
+    },
+    "easier": "knee-pushup",
+    "harder": "diamond-pushup",
+    "sources": []
+  },
+  {
+    "id": "diamond-pushup",
+    "category": "upperBody",
+    "level": 3,
+    "measure": "reps",
+    "perSide": false,
+    "primaryMuscles": [
+      "triceps",
+      "chest"
+    ],
+    "secondaryMuscles": [
+      "shoulders",
+      "abs"
+    ],
+    "rating": {
+      "strength": 5,
+      "cardio": 2,
+      "mobility": 1
+    },
+    "name": {
+      "de": "Enge Liegestütze",
+      "en": "Diamond push-up"
+    },
+    "summary": {
+      "de": "Die Hände liegen eng unter der Brust. Der Trizeps übernimmt mehr Arbeit.",
+      "en": "Hands sit close together under the chest, so the triceps does more of the work."
+    },
+    "steps": {
+      "de": [
+        "Hände unter der Brust eng zusammensetzen.",
+        "Ellbogen nah am Körper führen und senken.",
+        "Bis fast zur Streckung hochdrücken."
+      ],
+      "en": [
+        "Place hands close together under the chest.",
+        "Lower with elbows close to the body.",
+        "Press up until almost straight."
+      ]
+    },
+    "mistake": {
+      "de": "Die Ellbogen fallen nach außen. Eng am Körper führen.",
+      "en": "Elbows flare out. Keep them close to the body."
+    },
+    "easier": "pushup",
+    "harder": null,
+    "sources": []
+  },
+  {
+    "id": "pike-pushup",
+    "category": "upperBody",
+    "level": 3,
+    "measure": "reps",
+    "perSide": false,
+    "primaryMuscles": [
+      "shoulders",
+      "triceps"
+    ],
+    "secondaryMuscles": [
+      "chest",
+      "upperBack"
+    ],
+    "rating": {
+      "strength": 4,
+      "cardio": 1,
+      "mobility": 2
+    },
+    "name": {
+      "de": "Pike-Liegestütze",
+      "en": "Pike push-up"
+    },
+    "summary": {
+      "de": "Mit hoher Hüfte wandert die Last auf die Schultern.",
+      "en": "With the hips high, the load moves to the shoulders."
+    },
+    "steps": {
+      "de": [
+        "Hüfte hoch schieben, der Körper bildet ein umgedrehtes V.",
+        "Kopf in Richtung Boden vor die Hände senken.",
+        "Über die Schultern hochdrücken."
+      ],
+      "en": [
+        "Push the hips up into an inverted V.",
+        "Lower the head towards the floor in front of the hands.",
+        "Press up through the shoulders."
+      ]
+    },
+    "mistake": {
+      "de": "Die Hüfte sinkt und es wird eine normale Liegestütze.",
+      "en": "Hips drop and it turns into a regular push-up."
+    },
+    "easier": "pushup",
+    "harder": null,
+    "sources": []
+  },
+  {
+    "id": "squat",
+    "category": "legs",
+    "level": 1,
+    "measure": "reps",
+    "perSide": false,
+    "primaryMuscles": [
+      "quads",
+      "glutes"
+    ],
+    "secondaryMuscles": [
+      "hamstrings",
+      "lowerBack",
+      "calves"
+    ],
+    "rating": {
+      "strength": 3,
+      "cardio": 2,
+      "mobility": 2
+    },
+    "name": {
+      "de": "Kniebeuge",
+      "en": "Squat"
+    },
+    "summary": {
+      "de": "Grundübung für Oberschenkel und Gesäß, die du im Alltag ständig brauchst.",
+      "en": "A basic exercise for thighs and glutes that you use in daily life all the time."
+    },
+    "steps": {
+      "de": [
+        "Füße etwa schulterbreit, Zehen leicht nach außen.",
+        "Hüfte nach hinten und unten schieben, Brust bleibt aufrecht.",
+        "Über den ganzen Fuß hochdrücken."
+      ],
+      "en": [
+        "Feet about shoulder width, toes slightly out.",
+        "Push the hips back and down, chest stays up.",
+        "Drive up through the whole foot."
+      ]
+    },
+    "mistake": {
+      "de": "Die Knie kippen nach innen. In Richtung der Zehen führen.",
+      "en": "Knees cave in. Track them over the toes."
+    },
+    "easier": null,
+    "harder": "jump-squat",
+    "sources": []
+  },
+  {
+    "id": "jump-squat",
+    "category": "legs",
+    "level": 3,
+    "measure": "reps",
+    "perSide": false,
+    "primaryMuscles": [
+      "quads",
+      "glutes"
+    ],
+    "secondaryMuscles": [
+      "calves",
+      "hamstrings"
+    ],
+    "rating": {
+      "strength": 4,
+      "cardio": 4,
+      "mobility": 1
+    },
+    "name": {
+      "de": "Sprungkniebeuge",
+      "en": "Jump squat"
+    },
+    "summary": {
+      "de": "Explosive Kniebeuge für Schnellkraft und Puls.",
+      "en": "An explosive squat for power and heart rate."
+    },
+    "steps": {
+      "de": [
+        "In die Kniebeuge gehen.",
+        "Kräftig nach oben abspringen.",
+        "Weich auf dem ganzen Fuß landen und direkt weitermachen."
+      ],
+      "en": [
+        "Drop into a squat.",
+        "Jump up powerfully.",
+        "Land softly on the whole foot and continue."
+      ]
+    },
+    "mistake": {
+      "de": "Harte Landung mit gestreckten Knien. Leise landen.",
+      "en": "Landing hard on straight knees. Land quietly."
+    },
+    "easier": "squat",
+    "harder": null,
+    "sources": []
+  },
+  {
+    "id": "wall-sit",
+    "category": "legs",
+    "level": 2,
+    "measure": "seconds",
+    "perSide": false,
+    "primaryMuscles": [
+      "quads"
+    ],
+    "secondaryMuscles": [
+      "glutes",
+      "calves"
+    ],
+    "rating": {
+      "strength": 3,
+      "cardio": 1,
+      "mobility": 0
+    },
+    "name": {
+      "de": "Wandsitzen",
+      "en": "Wall sit"
+    },
+    "summary": {
+      "de": "Statisches Halten für ausdauernde Oberschenkel.",
+      "en": "A static hold for enduring thighs."
+    },
+    "steps": {
+      "de": [
+        "Rücken flach an die Wand lehnen.",
+        "Rutschen, bis Knie und Hüfte etwa 90 Grad haben.",
+        "Position halten und ruhig atmen."
+      ],
+      "en": [
+        "Lean your back flat against the wall.",
+        "Slide down until knees and hips are at about 90 degrees.",
+        "Hold and breathe calmly."
+      ]
+    },
+    "mistake": {
+      "de": "Die Hände stützen auf den Knien. Arme locker lassen.",
+      "en": "Pushing on the knees with the hands. Keep arms relaxed."
+    },
+    "easier": null,
+    "harder": null,
+    "sources": []
+  },
+  {
+    "id": "reverse-lunge",
+    "category": "legs",
+    "level": 2,
+    "measure": "reps",
+    "perSide": false,
+    "primaryMuscles": [
+      "quads",
+      "glutes"
+    ],
+    "secondaryMuscles": [
+      "hamstrings",
+      "adductors",
+      "calves"
+    ],
+    "rating": {
+      "strength": 4,
+      "cardio": 2,
+      "mobility": 2
+    },
+    "name": {
+      "de": "Ausfallschritt rückwärts",
+      "en": "Reverse lunge"
+    },
+    "summary": {
+      "de": "Trainiert jedes Bein einzeln und fordert das Gleichgewicht.",
+      "en": "Trains each leg on its own and challenges your balance."
+    },
+    "steps": {
+      "de": [
+        "Aufrecht stehen, einen großen Schritt zurück machen.",
+        "Hinteres Knie bis knapp über den Boden senken.",
+        "Über den vorderen Fuß zurück in den Stand, Seite wechseln."
+      ],
+      "en": [
+        "Stand tall and take a big step back.",
+        "Lower the back knee to just above the floor.",
+        "Push through the front foot to stand, switch sides."
+      ]
+    },
+    "mistake": {
+      "de": "Der Oberkörper kippt nach vorn. Aufrecht bleiben.",
+      "en": "The torso tips forward. Stay upright."
+    },
+    "easier": "squat",
+    "harder": null,
+    "sources": []
+  },
+  {
+    "id": "calf-raise",
+    "category": "legs",
+    "level": 1,
+    "measure": "reps",
+    "perSide": false,
+    "primaryMuscles": [
+      "calves"
+    ],
+    "secondaryMuscles": [],
+    "rating": {
+      "strength": 2,
+      "cardio": 1,
+      "mobility": 1
+    },
+    "name": {
+      "de": "Wadenheben",
+      "en": "Calf raise"
+    },
+    "summary": {
+      "de": "Einfache Übung für Waden und Sprunggelenk.",
+      "en": "A simple exercise for calves and ankles."
+    },
+    "steps": {
+      "de": [
+        "Hüftbreit stehen.",
+        "Langsam auf die Fußballen heben.",
+        "Kurz oben halten und langsam senken."
+      ],
+      "en": [
+        "Stand hip width.",
+        "Rise slowly onto the balls of your feet.",
+        "Pause at the top and lower slowly."
+      ]
+    },
+    "mistake": {
+      "de": "Schwung statt Kraft. Langsam senken.",
+      "en": "Using momentum. Lower slowly."
+    },
+    "easier": null,
+    "harder": null,
+    "sources": []
+  },
+  {
+    "id": "glute-bridge",
+    "category": "legs",
+    "level": 1,
+    "measure": "reps",
+    "perSide": false,
+    "primaryMuscles": [
+      "glutes"
+    ],
+    "secondaryMuscles": [
+      "hamstrings",
+      "lowerBack"
+    ],
+    "rating": {
+      "strength": 2,
+      "cardio": 1,
+      "mobility": 1
+    },
+    "name": {
+      "de": "Brücke",
+      "en": "Glute bridge"
+    },
+    "summary": {
+      "de": "Kräftigt Gesäß und hintere Oberschenkel, ohne die Knie stark zu belasten.",
+      "en": "Strengthens glutes and hamstrings without much stress on the knees."
+    },
+    "steps": {
+      "de": [
+        "Rückenlage, Füße nah am Gesäß aufstellen.",
+        "Gesäß anspannen und Hüfte heben, bis Knie, Hüfte und Schulter eine Linie bilden.",
+        "Kurz halten und langsam ablegen."
+      ],
+      "en": [
+        "Lie on your back, feet close to your glutes.",
+        "Squeeze the glutes and lift until knees, hips and shoulders form a line.",
+        "Pause and lower slowly."
+      ]
+    },
+    "mistake": {
+      "de": "Hohlkreuz am höchsten Punkt. Rippen unten lassen.",
+      "en": "Arching the back at the top. Keep the ribs down."
+    },
+    "easier": null,
+    "harder": "single-leg-bridge",
+    "sources": []
+  },
+  {
+    "id": "single-leg-bridge",
+    "category": "legs",
+    "level": 3,
+    "measure": "reps",
+    "perSide": true,
+    "primaryMuscles": [
+      "glutes"
+    ],
+    "secondaryMuscles": [
+      "hamstrings",
+      "lowerBack",
+      "abs"
+    ],
+    "rating": {
+      "strength": 4,
+      "cardio": 1,
+      "mobility": 1
+    },
+    "name": {
+      "de": "Einbeinige Brücke",
+      "en": "Single-leg bridge"
+    },
+    "summary": {
+      "de": "Doppelte Last auf einer Seite, dazu Arbeit gegen das Verdrehen.",
+      "en": "Double load on one side plus work against rotation."
+    },
+    "steps": {
+      "de": [
+        "Wie bei der Brücke starten, ein Bein strecken.",
+        "Hüfte mit dem Standbein heben.",
+        "Becken waagerecht halten, langsam senken."
+      ],
+      "en": [
+        "Start as in the bridge and extend one leg.",
+        "Lift the hips with the standing leg.",
+        "Keep the pelvis level and lower slowly."
+      ]
+    },
+    "mistake": {
+      "de": "Das Becken kippt zur freien Seite.",
+      "en": "The pelvis drops on the free side."
+    },
+    "easier": "glute-bridge",
+    "harder": null,
+    "sources": []
+  },
+  {
+    "id": "donkey-kick",
+    "category": "legs",
+    "level": 1,
+    "measure": "reps",
+    "perSide": true,
+    "primaryMuscles": [
+      "glutes"
+    ],
+    "secondaryMuscles": [
+      "hamstrings",
+      "lowerBack",
+      "abs"
+    ],
+    "rating": {
+      "strength": 2,
+      "cardio": 1,
+      "mobility": 1
+    },
+    "name": {
+      "de": "Beinheben im Vierfüßlerstand",
+      "en": "Donkey kick"
+    },
+    "summary": {
+      "de": "Isoliert das Gesäß bei ruhigem Rumpf.",
+      "en": "Isolates the glutes with a quiet core."
+    },
+    "steps": {
+      "de": [
+        "In den Vierfüßlerstand gehen.",
+        "Ein Bein gebeugt nach hinten oben drücken, Fußsohle zur Decke.",
+        "Langsam zurückführen."
+      ],
+      "en": [
+        "Start on hands and knees.",
+        "Press one bent leg back and up, sole to the ceiling.",
+        "Return slowly."
+      ]
+    },
+    "mistake": {
+      "de": "Der Rücken fällt ins Hohlkreuz. Bewegung nur aus der Hüfte.",
+      "en": "The lower back arches. Move only from the hip."
+    },
+    "easier": null,
+    "harder": null,
+    "sources": []
+  },
+  {
+    "id": "side-leg-raise",
+    "category": "legs",
+    "level": 1,
+    "measure": "reps",
+    "perSide": true,
+    "primaryMuscles": [
+      "abductors"
+    ],
+    "secondaryMuscles": [
+      "glutes",
+      "obliques"
+    ],
+    "rating": {
+      "strength": 2,
+      "cardio": 1,
+      "mobility": 1
+    },
+    "name": {
+      "de": "Seitliches Beinheben",
+      "en": "Side-lying leg raise"
+    },
+    "summary": {
+      "de": "Für die seitliche Hüfte, die das Becken beim Gehen stabil hält.",
+      "en": "For the outer hip that keeps your pelvis stable when you walk."
+    },
+    "steps": {
+      "de": [
+        "Auf die Seite legen, Körper in einer Linie.",
+        "Oberes Bein gestreckt heben.",
+        "Langsam senken, ohne abzulegen."
+      ],
+      "en": [
+        "Lie on your side, body in one line.",
+        "Raise the straight top leg.",
+        "Lower slowly without resting it."
+      ]
+    },
+    "mistake": {
+      "de": "Die Hüfte rollt nach hinten.",
+      "en": "The hip rolls backwards."
+    },
+    "easier": null,
+    "harder": null,
+    "sources": [
+      "stastny2016"
+    ]
+  },
+  {
+    "id": "situp",
+    "category": "core",
+    "level": 2,
+    "measure": "reps",
+    "perSide": false,
+    "primaryMuscles": [
+      "abs"
+    ],
+    "secondaryMuscles": [
+      "hipFlexors",
+      "obliques"
+    ],
+    "rating": {
+      "strength": 3,
+      "cardio": 1,
+      "mobility": 1
+    },
+    "name": {
+      "de": "Situps",
+      "en": "Sit-up"
+    },
+    "summary": {
+      "de": "Volles Aufrichten aus der Rückenlage. Neben dem Bauch arbeiten auch die Hüftbeuger.",
+      "en": "A full rise from lying. Besides the abs, the hip flexors work too."
+    },
+    "steps": {
+      "de": [
+        "Rückenlage, Füße aufstellen, Hände leicht an die Schläfen.",
+        "Wirbel für Wirbel aufrollen.",
+        "Ebenso langsam wieder abrollen."
+      ],
+      "en": [
+        "Lie on your back, feet planted, hands lightly at the temples.",
+        "Roll up one vertebra at a time.",
+        "Roll down just as slowly."
+      ]
+    },
+    "mistake": {
+      "de": "Am Kopf ziehen. Die Hände liegen nur locker an.",
+      "en": "Pulling on the head. Hands only rest there."
+    },
+    "easier": "crunch",
+    "harder": null,
+    "sources": [
+      "olivalozano2020"
+    ]
+  },
+  {
+    "id": "crunch",
+    "category": "core",
+    "level": 1,
+    "measure": "reps",
+    "perSide": false,
+    "primaryMuscles": [
+      "abs"
+    ],
+    "secondaryMuscles": [
+      "obliques"
+    ],
+    "rating": {
+      "strength": 2,
+      "cardio": 1,
+      "mobility": 0
+    },
+    "name": {
+      "de": "Crunches",
+      "en": "Crunch"
+    },
+    "summary": {
+      "de": "Kurze Bewegung mit Fokus auf den Bauch. Der untere Rücken bleibt liegen.",
+      "en": "A short movement focused on the abs. The lower back stays down."
+    },
+    "steps": {
+      "de": [
+        "Rückenlage, Füße aufstellen.",
+        "Schulterblätter vom Boden lösen, dabei ausatmen.",
+        "Langsam senken, Spannung halten."
+      ],
+      "en": [
+        "Lie on your back, feet planted.",
+        "Lift the shoulder blades while exhaling.",
+        "Lower slowly and keep tension."
+      ]
+    },
+    "mistake": {
+      "de": "Das Kinn klebt an der Brust. Eine Faust Abstand lassen.",
+      "en": "Chin glued to the chest. Leave a fist of space."
+    },
+    "easier": null,
+    "harder": "situp",
+    "sources": [
+      "olivalozano2020"
+    ]
+  },
+  {
+    "id": "bicycle-crunch",
+    "category": "core",
+    "level": 2,
+    "measure": "reps",
+    "perSide": false,
+    "primaryMuscles": [
+      "abs",
+      "obliques"
+    ],
+    "secondaryMuscles": [
+      "hipFlexors"
+    ],
+    "rating": {
+      "strength": 3,
+      "cardio": 2,
+      "mobility": 1
+    },
+    "name": {
+      "de": "Fahrrad-Crunches",
+      "en": "Bicycle crunch"
+    },
+    "summary": {
+      "de": "Verbindet Crunch und Drehung und fordert so auch die schrägen Bauchmuskeln.",
+      "en": "Combines a crunch with rotation, so the obliques work as well."
+    },
+    "steps": {
+      "de": [
+        "Schultern vom Boden heben, Beine in der Luft.",
+        "Ellbogen und gegenüberliegendes Knie zueinander führen.",
+        "Im ruhigen Wechsel weitertreten."
+      ],
+      "en": [
+        "Lift the shoulders, legs in the air.",
+        "Bring elbow and opposite knee together.",
+        "Keep pedalling in a calm rhythm."
+      ]
+    },
+    "mistake": {
+      "de": "Zu schnelles Tempo. Langsam und mit Drehung arbeiten.",
+      "en": "Going too fast. Move slowly and rotate."
+    },
+    "easier": "crunch",
+    "harder": null,
+    "sources": [
+      "olivalozano2020"
+    ]
+  },
+  {
+    "id": "plank",
+    "category": "core",
+    "level": 1,
+    "measure": "seconds",
+    "perSide": false,
+    "primaryMuscles": [
+      "abs"
+    ],
+    "secondaryMuscles": [
+      "obliques",
+      "shoulders",
+      "glutes"
+    ],
+    "rating": {
+      "strength": 3,
+      "cardio": 1,
+      "mobility": 0
+    },
+    "name": {
+      "de": "Unterarmstütz",
+      "en": "Plank"
+    },
+    "summary": {
+      "de": "Der Rumpf hält gegen die Schwerkraft. Gut für Stabilität im Alltag und Sport.",
+      "en": "Your core holds against gravity. Good for stability in daily life and sport."
+    },
+    "steps": {
+      "de": [
+        "Unterarme aufsetzen, Ellbogen unter den Schultern.",
+        "Körper von Kopf bis Ferse gerade halten.",
+        "Bauch und Po anspannen, ruhig weiteratmen."
+      ],
+      "en": [
+        "Rest on your forearms, elbows under the shoulders.",
+        "Keep a straight line from head to heels.",
+        "Brace abs and glutes, keep breathing."
+      ]
+    },
+    "mistake": {
+      "de": "Hüfte zu hoch oder durchhängend.",
+      "en": "Hips too high or sagging."
+    },
+    "easier": null,
+    "harder": "side-plank",
+    "sources": [
+      "olivalozano2020"
+    ]
+  },
+  {
+    "id": "side-plank",
+    "category": "core",
+    "level": 2,
+    "measure": "seconds",
+    "perSide": true,
+    "primaryMuscles": [
+      "obliques"
+    ],
+    "secondaryMuscles": [
+      "abs",
+      "abductors",
+      "shoulders"
+    ],
+    "rating": {
+      "strength": 3,
+      "cardio": 1,
+      "mobility": 1
+    },
+    "name": {
+      "de": "Seitstütz",
+      "en": "Side plank"
+    },
+    "summary": {
+      "de": "Trainiert die seitliche Rumpfkette und die Hüfte.",
+      "en": "Trains the lateral core and the hip."
+    },
+    "steps": {
+      "de": [
+        "Auf den Unterarm stützen, Ellbogen unter der Schulter.",
+        "Hüfte heben, bis der Körper gerade ist.",
+        "Halten, dann Seite wechseln."
+      ],
+      "en": [
+        "Prop on your forearm, elbow under the shoulder.",
+        "Lift the hips until the body is straight.",
+        "Hold, then switch sides."
+      ]
+    },
+    "mistake": {
+      "de": "Die Hüfte sinkt ab.",
+      "en": "The hips drop."
+    },
+    "easier": "plank",
+    "harder": null,
+    "sources": [
+      "olivalozano2020"
+    ]
+  },
+  {
+    "id": "leg-raise",
+    "category": "core",
+    "level": 2,
+    "measure": "reps",
+    "perSide": false,
+    "primaryMuscles": [
+      "abs",
+      "hipFlexors"
+    ],
+    "secondaryMuscles": [
+      "quads"
+    ],
+    "rating": {
+      "strength": 3,
+      "cardio": 1,
+      "mobility": 1
+    },
+    "name": {
+      "de": "Beinheben",
+      "en": "Leg raise"
+    },
+    "summary": {
+      "de": "Der Bauch hält das Becken, während die Hüftbeuger die Beine bewegen.",
+      "en": "The abs hold the pelvis while the hip flexors move the legs."
+    },
+    "steps": {
+      "de": [
+        "Rückenlage, Arme neben dem Körper.",
+        "Beine geschlossen nach oben führen.",
+        "Nur so tief senken, wie der untere Rücken am Boden bleibt."
+      ],
+      "en": [
+        "Lie on your back, arms beside you.",
+        "Raise the legs together.",
+        "Lower only as far as your lower back stays down."
+      ]
+    },
+    "mistake": {
+      "de": "Der untere Rücken hebt ab. Weniger tief senken.",
+      "en": "The lower back lifts. Do not lower as far."
+    },
+    "easier": "dead-bug",
+    "harder": null,
+    "sources": []
+  },
+  {
+    "id": "russian-twist",
+    "category": "core",
+    "level": 2,
+    "measure": "reps",
+    "perSide": false,
+    "primaryMuscles": [
+      "obliques",
+      "abs"
+    ],
+    "secondaryMuscles": [
+      "hipFlexors"
+    ],
+    "rating": {
+      "strength": 3,
+      "cardio": 1,
+      "mobility": 2
+    },
+    "name": {
+      "de": "Russian Twist",
+      "en": "Russian twist"
+    },
+    "summary": {
+      "de": "Drehung im Sitz für die schrägen Bauchmuskeln.",
+      "en": "Seated rotation for the obliques."
+    },
+    "steps": {
+      "de": [
+        "Zurücklehnen, Füße leicht anheben.",
+        "Oberkörper zur Seite drehen, Hände neben die Hüfte führen.",
+        "Zur anderen Seite wechseln."
+      ],
+      "en": [
+        "Lean back and lift the feet slightly.",
+        "Rotate the torso, bring hands beside the hip.",
+        "Switch to the other side."
+      ]
+    },
+    "mistake": {
+      "de": "Nur die Arme bewegen sich. Die Brust dreht mit.",
+      "en": "Only the arms move. Turn the chest too."
+    },
+    "easier": "crunch",
+    "harder": null,
+    "sources": []
+  },
+  {
+    "id": "dead-bug",
+    "category": "core",
+    "level": 1,
+    "measure": "reps",
+    "perSide": false,
+    "primaryMuscles": [
+      "abs"
+    ],
+    "secondaryMuscles": [
+      "hipFlexors",
+      "obliques"
+    ],
+    "rating": {
+      "strength": 2,
+      "cardio": 1,
+      "mobility": 1
+    },
+    "name": {
+      "de": "Dead Bug",
+      "en": "Dead bug"
+    },
+    "summary": {
+      "de": "Der Rumpf lernt, still zu bleiben, während sich Arme und Beine bewegen.",
+      "en": "Teaches the core to stay still while arms and legs move."
+    },
+    "steps": {
+      "de": [
+        "Rückenlage, Arme zur Decke, Knie über der Hüfte.",
+        "Gegenüberliegenden Arm und Bein langsam strecken.",
+        "Zurück zur Mitte und Seite wechseln."
+      ],
+      "en": [
+        "Lie on your back, arms up, knees over hips.",
+        "Slowly extend the opposite arm and leg.",
+        "Return to the middle and switch."
+      ]
+    },
+    "mistake": {
+      "de": "Hohlkreuz beim Strecken. Unteren Rücken in den Boden drücken.",
+      "en": "Arching while extending. Press the lower back down."
+    },
+    "easier": null,
+    "harder": "leg-raise",
+    "sources": []
+  },
+  {
+    "id": "bird-dog",
+    "category": "core",
+    "level": 1,
+    "measure": "reps",
+    "perSide": false,
+    "primaryMuscles": [
+      "lowerBack",
+      "glutes"
+    ],
+    "secondaryMuscles": [
+      "abs",
+      "shoulders"
+    ],
+    "rating": {
+      "strength": 2,
+      "cardio": 1,
+      "mobility": 1
+    },
+    "name": {
+      "de": "Bird Dog",
+      "en": "Bird dog"
+    },
+    "summary": {
+      "de": "Sanfte Übung für Rückenstrecker und Gleichgewicht.",
+      "en": "A gentle exercise for back extensors and balance."
+    },
+    "steps": {
+      "de": [
+        "In den Vierfüßlerstand gehen.",
+        "Gegenüberliegenden Arm und Bein bis zur Waagerechten strecken.",
+        "Kurz halten, dann wechseln."
+      ],
+      "en": [
+        "Start on hands and knees.",
+        "Extend the opposite arm and leg to horizontal.",
+        "Pause, then switch."
+      ]
+    },
+    "mistake": {
+      "de": "Das Becken dreht auf. Hüfte parallel zum Boden halten.",
+      "en": "The pelvis opens. Keep hips parallel to the floor."
+    },
+    "easier": null,
+    "harder": "superman",
+    "sources": []
+  },
+  {
+    "id": "hollow-hold",
+    "category": "core",
+    "level": 3,
+    "measure": "seconds",
+    "perSide": false,
+    "primaryMuscles": [
+      "abs"
+    ],
+    "secondaryMuscles": [
+      "hipFlexors",
+      "quads"
+    ],
+    "rating": {
+      "strength": 4,
+      "cardio": 1,
+      "mobility": 0
+    },
+    "name": {
+      "de": "Hollow Hold",
+      "en": "Hollow hold"
+    },
+    "summary": {
+      "de": "Anspruchsvolles Halten in Schiffchen-Form aus dem Turnen.",
+      "en": "A demanding hold borrowed from gymnastics."
+    },
+    "steps": {
+      "de": [
+        "Rückenlage, unteren Rücken fest in den Boden drücken.",
+        "Schultern und gestreckte Beine leicht anheben.",
+        "Arme nach hinten strecken und halten."
+      ],
+      "en": [
+        "Lie down and press the lower back into the floor.",
+        "Lift shoulders and straight legs slightly.",
+        "Reach the arms back and hold."
+      ]
+    },
+    "mistake": {
+      "de": "Der Rücken löst sich vom Boden. Beine höher nehmen.",
+      "en": "The back comes off the floor. Raise the legs."
+    },
+    "easier": "dead-bug",
+    "harder": null,
+    "sources": []
+  },
+  {
+    "id": "superman",
+    "category": "core",
+    "level": 1,
+    "measure": "reps",
+    "perSide": false,
+    "primaryMuscles": [
+      "lowerBack",
+      "glutes"
+    ],
+    "secondaryMuscles": [
+      "hamstrings",
+      "upperBack"
+    ],
+    "rating": {
+      "strength": 2,
+      "cardio": 1,
+      "mobility": 1
+    },
+    "name": {
+      "de": "Superman",
+      "en": "Superman"
+    },
+    "summary": {
+      "de": "Kräftigt die gesamte Körperrückseite.",
+      "en": "Strengthens the entire back side of the body."
+    },
+    "steps": {
+      "de": [
+        "Bauchlage, Arme nach vorn strecken.",
+        "Arme, Brust und Beine gleichzeitig leicht anheben.",
+        "Kurz halten und langsam ablegen."
+      ],
+      "en": [
+        "Lie face down, arms forward.",
+        "Lift arms, chest and legs slightly at the same time.",
+        "Pause and lower slowly."
+      ]
+    },
+    "mistake": {
+      "de": "Der Kopf wird überstreckt. Blick zum Boden.",
+      "en": "Overextending the neck. Look at the floor."
+    },
+    "easier": "bird-dog",
+    "harder": null,
+    "sources": []
+  },
+  {
+    "id": "mountain-climber",
+    "category": "cardio",
+    "level": 2,
+    "measure": "seconds",
+    "perSide": false,
+    "primaryMuscles": [
+      "abs",
+      "hipFlexors"
+    ],
+    "secondaryMuscles": [
+      "shoulders",
+      "quads"
+    ],
+    "rating": {
+      "strength": 3,
+      "cardio": 4,
+      "mobility": 1
+    },
+    "name": {
+      "de": "Bergsteiger",
+      "en": "Mountain climber"
+    },
+    "summary": {
+      "de": "Laufen im Stütz: Puls hoch, Rumpf fest.",
+      "en": "Running in a plank: heart rate up, core tight."
+    },
+    "steps": {
+      "de": [
+        "In den hohen Stütz gehen.",
+        "Ein Knie Richtung Brust ziehen.",
+        "Zügig wechseln, Hüfte ruhig halten."
+      ],
+      "en": [
+        "Get into a high plank.",
+        "Drive one knee towards the chest.",
+        "Switch quickly, keep hips quiet."
+      ]
+    },
+    "mistake": {
+      "de": "Der Po wandert hoch.",
+      "en": "Hips rise up."
+    },
+    "easier": "plank",
+    "harder": "burpee",
+    "sources": []
+  },
+  {
+    "id": "jumping-jack",
+    "category": "cardio",
+    "level": 1,
+    "measure": "seconds",
+    "perSide": false,
+    "primaryMuscles": [
+      "calves",
+      "abductors"
+    ],
+    "secondaryMuscles": [
+      "shoulders",
+      "quads"
+    ],
+    "rating": {
+      "strength": 1,
+      "cardio": 4,
+      "mobility": 1
+    },
+    "name": {
+      "de": "Hampelmann",
+      "en": "Jumping jack"
+    },
+    "summary": {
+      "de": "Einfacher Einstieg zum Aufwärmen und für Ausdauer.",
+      "en": "An easy start for warming up and endurance."
+    },
+    "steps": {
+      "de": [
+        "Aufrecht stehen, Arme an den Seiten.",
+        "In die Grätsche springen, Arme über den Kopf.",
+        "Zurückspringen und weich landen."
+      ],
+      "en": [
+        "Stand tall, arms at your sides.",
+        "Jump the legs apart, arms overhead.",
+        "Jump back and land softly."
+      ]
+    },
+    "mistake": {
+      "de": "Auf den Fersen landen. Fußballen nutzen.",
+      "en": "Landing on the heels. Use the balls of the feet."
+    },
+    "easier": null,
+    "harder": "high-knees",
+    "sources": []
+  },
+  {
+    "id": "high-knees",
+    "category": "cardio",
+    "level": 2,
+    "measure": "seconds",
+    "perSide": false,
+    "primaryMuscles": [
+      "hipFlexors",
+      "quads"
+    ],
+    "secondaryMuscles": [
+      "calves",
+      "abs"
+    ],
+    "rating": {
+      "strength": 2,
+      "cardio": 5,
+      "mobility": 1
+    },
+    "name": {
+      "de": "Kniehebelauf",
+      "en": "High knees"
+    },
+    "summary": {
+      "de": "Lauf auf der Stelle mit hohen Knien.",
+      "en": "Running on the spot with high knees."
+    },
+    "steps": {
+      "de": [
+        "Aufrecht auf der Stelle laufen.",
+        "Knie bis etwa Hüfthöhe ziehen.",
+        "Arme aktiv mitnehmen."
+      ],
+      "en": [
+        "Run on the spot, tall posture.",
+        "Pull the knees to about hip height.",
+        "Use your arms actively."
+      ]
+    },
+    "mistake": {
+      "de": "Der Oberkörper lehnt nach hinten.",
+      "en": "Leaning back."
+    },
+    "easier": "jumping-jack",
+    "harder": "burpee",
+    "sources": []
+  },
+  {
+    "id": "butt-kicks",
+    "category": "cardio",
+    "level": 1,
+    "measure": "seconds",
+    "perSide": false,
+    "primaryMuscles": [
+      "hamstrings",
+      "calves"
+    ],
+    "secondaryMuscles": [
+      "quads"
+    ],
+    "rating": {
+      "strength": 1,
+      "cardio": 4,
+      "mobility": 1
+    },
+    "name": {
+      "de": "Anfersen",
+      "en": "Butt kicks"
+    },
+    "summary": {
+      "de": "Lockeres Laufen auf der Stelle, Fersen zum Gesäß.",
+      "en": "Easy running on the spot, heels to glutes."
+    },
+    "steps": {
+      "de": [
+        "Auf der Stelle laufen.",
+        "Fersen Richtung Gesäß führen.",
+        "Locker auf den Fußballen bleiben."
+      ],
+      "en": [
+        "Run on the spot.",
+        "Bring heels towards the glutes.",
+        "Stay light on the balls of your feet."
+      ]
+    },
+    "mistake": {
+      "de": "Zu hartes Aufsetzen.",
+      "en": "Landing too hard."
+    },
+    "easier": null,
+    "harder": "high-knees",
+    "sources": []
+  },
+  {
+    "id": "burpee",
+    "category": "cardio",
+    "level": 3,
+    "measure": "reps",
+    "perSide": false,
+    "primaryMuscles": [
+      "quads",
+      "chest"
+    ],
+    "secondaryMuscles": [
+      "shoulders",
+      "abs",
+      "glutes",
+      "calves"
+    ],
+    "rating": {
+      "strength": 4,
+      "cardio": 5,
+      "mobility": 2
+    },
+    "name": {
+      "de": "Burpees",
+      "en": "Burpee"
+    },
+    "summary": {
+      "de": "Ganzkörperübung mit sehr hohem Puls.",
+      "en": "A full-body move with a very high heart rate."
+    },
+    "steps": {
+      "de": [
+        "In die Hocke gehen und Hände aufsetzen.",
+        "In den Stütz springen oder steigen.",
+        "Füße zurückholen und nach oben springen."
+      ],
+      "en": [
+        "Squat down and place your hands.",
+        "Jump or step back into a plank.",
+        "Bring the feet in and jump up."
+      ]
+    },
+    "mistake": {
+      "de": "Durchhängen im Stütz. Lieber langsamer und sauber.",
+      "en": "Sagging in the plank. Go slower and cleaner."
+    },
+    "easier": "mountain-climber",
+    "harder": null,
+    "sources": []
+  },
+  {
+    "id": "mountain-pose",
+    "category": "yoga",
+    "level": 1,
+    "measure": "seconds",
+    "perSide": false,
+    "primaryMuscles": [],
+    "secondaryMuscles": [
+      "quads",
+      "abs"
+    ],
+    "rating": {
+      "strength": 0,
+      "cardio": 0,
+      "mobility": 1
+    },
+    "name": {
+      "de": "Berghaltung",
+      "en": "Mountain pose"
+    },
+    "summary": {
+      "de": "Ruhiger Stand zum Ankommen und Ausrichten.",
+      "en": "A quiet stand to arrive and align."
+    },
+    "steps": {
+      "de": [
+        "Füße hüftbreit, Gewicht gleichmäßig verteilen.",
+        "Scheitel nach oben ziehen, Schultern sinken lassen.",
+        "Ruhig durch die Nase atmen."
+      ],
+      "en": [
+        "Feet hip width, weight evenly spread.",
+        "Reach up through the crown, let shoulders drop.",
+        "Breathe calmly through the nose."
+      ]
+    },
+    "mistake": {
+      "de": "Die Knie werden durchgedrückt.",
+      "en": "Locking the knees."
+    },
+    "easier": null,
+    "harder": null,
+    "sources": []
+  },
+  {
+    "id": "downward-dog",
+    "category": "yoga",
+    "level": 1,
+    "measure": "seconds",
+    "perSide": false,
+    "primaryMuscles": [
+      "shoulders",
+      "hamstrings"
+    ],
+    "secondaryMuscles": [
+      "calves",
+      "lats"
+    ],
+    "rating": {
+      "strength": 2,
+      "cardio": 1,
+      "mobility": 4
+    },
+    "name": {
+      "de": "Herabschauender Hund",
+      "en": "Downward dog"
+    },
+    "summary": {
+      "de": "Dehnt die Körperrückseite und kräftigt die Schultern.",
+      "en": "Stretches the back of the body and strengthens the shoulders."
+    },
+    "steps": {
+      "de": [
+        "Aus dem Vierfüßlerstand Hüfte nach oben schieben.",
+        "Rücken lang machen, Brust Richtung Beine.",
+        "Fersen Richtung Boden sinken lassen, Knie dürfen gebeugt sein."
+      ],
+      "en": [
+        "From hands and knees push the hips up.",
+        "Lengthen the back, chest towards the legs.",
+        "Let heels sink, knees may stay bent."
+      ]
+    },
+    "mistake": {
+      "de": "Runder Rücken. Lieber Knie beugen.",
+      "en": "Rounded back. Bend the knees instead."
+    },
+    "easier": null,
+    "harder": null,
+    "sources": []
+  },
+  {
+    "id": "cobra",
+    "category": "yoga",
+    "level": 1,
+    "measure": "seconds",
+    "perSide": false,
+    "primaryMuscles": [
+      "lowerBack"
+    ],
+    "secondaryMuscles": [
+      "chest",
+      "shoulders",
+      "glutes"
+    ],
+    "rating": {
+      "strength": 1,
+      "cardio": 0,
+      "mobility": 4
+    },
+    "name": {
+      "de": "Kobra",
+      "en": "Cobra"
+    },
+    "summary": {
+      "de": "Sanfte Rückbeuge, die die Vorderseite öffnet.",
+      "en": "A gentle backbend that opens the front body."
+    },
+    "steps": {
+      "de": [
+        "Bauchlage, Hände neben die Brust.",
+        "Brust mit der Rückenkraft anheben, Arme helfen nur.",
+        "Schultern weg von den Ohren, dann ablegen."
+      ],
+      "en": [
+        "Lie face down, hands beside the chest.",
+        "Lift the chest using your back, arms only assist.",
+        "Shoulders away from ears, then lower."
+      ]
+    },
+    "mistake": {
+      "de": "Mit den Armen hochdrücken und im unteren Rücken knicken.",
+      "en": "Pushing with the arms and pinching the lower back."
+    },
+    "easier": null,
+    "harder": null,
+    "sources": []
+  },
+  {
+    "id": "childs-pose",
+    "category": "yoga",
+    "level": 1,
+    "measure": "seconds",
+    "perSide": false,
+    "primaryMuscles": [],
+    "secondaryMuscles": [
+      "lowerBack",
+      "lats"
+    ],
+    "rating": {
+      "strength": 0,
+      "cardio": 0,
+      "mobility": 3
+    },
+    "name": {
+      "de": "Kindhaltung",
+      "en": "Child’s pose"
+    },
+    "summary": {
+      "de": "Ruheposition, die Rücken und Hüfte entlastet.",
+      "en": "A resting position that relieves back and hips."
+    },
+    "steps": {
+      "de": [
+        "Hinknien und Gesäß Richtung Fersen senken.",
+        "Oberkörper ablegen, Arme nach vorn strecken.",
+        "Tief in den Rücken atmen."
+      ],
+      "en": [
+        "Kneel and lower your seat towards the heels.",
+        "Fold forward, arms extended.",
+        "Breathe deeply into the back."
+      ]
+    },
+    "mistake": {
+      "de": "Verspannte Schultern. Bewusst loslassen.",
+      "en": "Tense shoulders. Let go consciously."
+    },
+    "easier": null,
+    "harder": null,
+    "sources": []
+  },
+  {
+    "id": "cat-cow",
+    "category": "yoga",
+    "level": 1,
+    "measure": "seconds",
+    "perSide": false,
+    "primaryMuscles": [],
+    "secondaryMuscles": [
+      "abs",
+      "lowerBack",
+      "upperBack"
+    ],
+    "rating": {
+      "strength": 1,
+      "cardio": 0,
+      "mobility": 4
+    },
+    "name": {
+      "de": "Katze-Kuh",
+      "en": "Cat-cow"
+    },
+    "summary": {
+      "de": "Mobilisiert die Wirbelsäule im Atemrhythmus.",
+      "en": "Mobilises the spine in the rhythm of your breath."
+    },
+    "steps": {
+      "de": [
+        "In den Vierfüßlerstand gehen.",
+        "Ausatmen und Rücken rund machen.",
+        "Einatmen, Brust öffnen und Blick heben."
+      ],
+      "en": [
+        "Start on hands and knees.",
+        "Exhale and round the back.",
+        "Inhale, open the chest and look up."
+      ]
+    },
+    "mistake": {
+      "de": "Hektisches Tempo. Dem Atem folgen.",
+      "en": "Rushing. Follow your breath."
+    },
+    "easier": null,
+    "harder": null,
+    "sources": []
+  },
+  {
+    "id": "warrior-two",
+    "category": "yoga",
+    "level": 2,
+    "measure": "seconds",
+    "perSide": true,
+    "primaryMuscles": [
+      "quads",
+      "glutes"
+    ],
+    "secondaryMuscles": [
+      "shoulders",
+      "adductors"
+    ],
+    "rating": {
+      "strength": 3,
+      "cardio": 1,
+      "mobility": 3
+    },
+    "name": {
+      "de": "Krieger II",
+      "en": "Warrior II"
+    },
+    "summary": {
+      "de": "Kräftigt die Beine und öffnet die Hüfte.",
+      "en": "Strengthens the legs and opens the hips."
+    },
+    "steps": {
+      "de": [
+        "Weiten Schritt machen, hinteren Fuß quer stellen.",
+        "Vorderes Knie über den Fuß beugen.",
+        "Arme waagerecht strecken, über die vordere Hand blicken."
+      ],
+      "en": [
+        "Take a wide stance, back foot turned out.",
+        "Bend the front knee over the foot.",
+        "Reach arms wide, gaze over the front hand."
+      ]
+    },
+    "mistake": {
+      "de": "Das vordere Knie fällt nach innen.",
+      "en": "The front knee falls inwards."
+    },
+    "easier": null,
+    "harder": null,
+    "sources": []
+  },
+  {
+    "id": "tree-pose",
+    "category": "yoga",
+    "level": 2,
+    "measure": "seconds",
+    "perSide": true,
+    "primaryMuscles": [
+      "abductors"
+    ],
+    "secondaryMuscles": [
+      "calves",
+      "abs",
+      "glutes"
+    ],
+    "rating": {
+      "strength": 1,
+      "cardio": 0,
+      "mobility": 3
+    },
+    "name": {
+      "de": "Baum",
+      "en": "Tree pose"
+    },
+    "summary": {
+      "de": "Gleichgewicht und Konzentration auf einem Bein.",
+      "en": "Balance and focus on one leg."
+    },
+    "steps": {
+      "de": [
+        "Gewicht auf ein Bein verlagern.",
+        "Anderen Fuß an Wade oder Oberschenkel setzen, nie ans Knie.",
+        "Hände über dem Kopf zusammenführen."
+      ],
+      "en": [
+        "Shift weight to one leg.",
+        "Place the other foot on calf or thigh, never on the knee.",
+        "Bring hands together overhead."
+      ]
+    },
+    "mistake": {
+      "de": "Der Fuß drückt gegen das Knie.",
+      "en": "Foot pressing against the knee."
+    },
+    "easier": null,
+    "harder": null,
+    "sources": []
+  },
+  {
+    "id": "low-lunge",
+    "category": "yoga",
+    "level": 1,
+    "measure": "seconds",
+    "perSide": true,
+    "primaryMuscles": [
+      "hipFlexors"
+    ],
+    "secondaryMuscles": [
+      "quads",
+      "glutes"
+    ],
+    "rating": {
+      "strength": 1,
+      "cardio": 0,
+      "mobility": 4
+    },
+    "name": {
+      "de": "Tiefer Ausfallschritt",
+      "en": "Low lunge"
+    },
+    "summary": {
+      "de": "Dehnt die Hüftbeuger, die beim Sitzen verkürzt gehalten werden.",
+      "en": "Stretches the hip flexors that stay shortened while sitting."
+    },
+    "steps": {
+      "de": [
+        "Ein Bein nach vorn, hinteres Knie ablegen.",
+        "Hüfte nach vorn unten sinken lassen.",
+        "Arme heben und Brustkorb aufrichten."
+      ],
+      "en": [
+        "One leg forward, back knee down.",
+        "Let the hips sink forward and down.",
+        "Raise the arms and lift the chest."
+      ]
+    },
+    "mistake": {
+      "de": "Hohlkreuz statt Hüftdehnung. Gesäß anspannen.",
+      "en": "Arching instead of stretching the hip. Squeeze the glute."
+    },
+    "easier": null,
+    "harder": null,
+    "sources": []
+  },
+  {
+    "id": "seated-forward-fold",
+    "category": "yoga",
+    "level": 1,
+    "measure": "seconds",
+    "perSide": false,
+    "primaryMuscles": [
+      "hamstrings"
+    ],
+    "secondaryMuscles": [
+      "calves",
+      "lowerBack"
+    ],
+    "rating": {
+      "strength": 0,
+      "cardio": 0,
+      "mobility": 5
+    },
+    "name": {
+      "de": "Sitzende Vorbeuge",
+      "en": "Seated forward fold"
+    },
+    "summary": {
+      "de": "Ruhige Dehnung für hintere Oberschenkel und Rücken.",
+      "en": "A calm stretch for hamstrings and back."
+    },
+    "steps": {
+      "de": [
+        "Mit gestreckten Beinen aufrecht sitzen.",
+        "Aus der Hüfte nach vorn beugen.",
+        "Halten und mit jedem Ausatmen nachgeben."
+      ],
+      "en": [
+        "Sit tall with straight legs.",
+        "Hinge forward from the hips.",
+        "Hold and soften with every exhale."
+      ]
+    },
+    "mistake": {
+      "de": "Mit Schwung ziehen.",
+      "en": "Bouncing."
+    },
+    "easier": null,
+    "harder": null,
+    "sources": []
+  },
+  {
+    "id": "hundred",
+    "category": "pilates",
+    "level": 2,
+    "measure": "seconds",
+    "perSide": false,
+    "primaryMuscles": [
+      "abs"
+    ],
+    "secondaryMuscles": [
+      "hipFlexors",
+      "shoulders"
+    ],
+    "rating": {
+      "strength": 3,
+      "cardio": 2,
+      "mobility": 0
+    },
+    "name": {
+      "de": "Hundred",
+      "en": "Hundred"
+    },
+    "summary": {
+      "de": "Pilates-Klassiker: Rumpf halten, Arme pumpen im Atemrhythmus.",
+      "en": "A Pilates classic: hold the core, pump the arms with your breath."
+    },
+    "steps": {
+      "de": [
+        "Rückenlage, Kopf und Schultern anheben, Beine schräg strecken.",
+        "Arme neben dem Körper klein auf und ab bewegen.",
+        "Fünf Züge ein-, fünf Züge ausatmen."
+      ],
+      "en": [
+        "Lie down, lift head and shoulders, extend legs diagonally.",
+        "Pump the arms up and down beside you.",
+        "Inhale for five pumps, exhale for five."
+      ]
+    },
+    "mistake": {
+      "de": "Der untere Rücken hebt ab. Beine höher oder gebeugt halten.",
+      "en": "The lower back lifts. Raise or bend the legs."
+    },
+    "easier": null,
+    "harder": null,
+    "sources": [
+      "olivalozano2020"
+    ]
+  },
+  {
+    "id": "roll-up",
+    "category": "pilates",
+    "level": 2,
+    "measure": "reps",
+    "perSide": false,
+    "primaryMuscles": [
+      "abs"
+    ],
+    "secondaryMuscles": [
+      "hipFlexors",
+      "hamstrings"
+    ],
+    "rating": {
+      "strength": 3,
+      "cardio": 1,
+      "mobility": 4
+    },
+    "name": {
+      "de": "Roll-up",
+      "en": "Roll-up"
+    },
+    "summary": {
+      "de": "Langsames Auf- und Abrollen, Wirbel für Wirbel.",
+      "en": "A slow roll up and down, one vertebra at a time."
+    },
+    "steps": {
+      "de": [
+        "Rückenlage, Arme über den Kopf strecken.",
+        "Arme heben und Wirbel für Wirbel aufrollen.",
+        "Über die Beine strecken, dann langsam abrollen."
+      ],
+      "en": [
+        "Lie down, arms overhead.",
+        "Lift the arms and roll up bone by bone.",
+        "Reach over the legs, then roll down slowly."
+      ]
+    },
+    "mistake": {
+      "de": "Mit Schwung hochkommen.",
+      "en": "Using momentum."
+    },
+    "easier": "crunch",
+    "harder": null,
+    "sources": []
+  },
+  {
+    "id": "swimming",
+    "category": "pilates",
+    "level": 2,
+    "measure": "seconds",
+    "perSide": false,
+    "primaryMuscles": [
+      "lowerBack",
+      "glutes"
+    ],
+    "secondaryMuscles": [
+      "shoulders",
+      "hamstrings",
+      "upperBack"
+    ],
+    "rating": {
+      "strength": 3,
+      "cardio": 2,
+      "mobility": 1
+    },
+    "name": {
+      "de": "Schwimmen",
+      "en": "Swimming"
+    },
+    "summary": {
+      "de": "Wechselseitiges Paddeln in Bauchlage für den Rücken.",
+      "en": "Alternating paddling face down for the back."
+    },
+    "steps": {
+      "de": [
+        "Bauchlage, Arme und Beine lang strecken und anheben.",
+        "Gegenüberliegende Seiten abwechselnd heben.",
+        "Klein und schnell paddeln, ruhig atmen."
+      ],
+      "en": [
+        "Lie face down, lengthen and lift arms and legs.",
+        "Alternate opposite sides.",
+        "Paddle small and fast, breathe calmly."
+      ]
+    },
+    "mistake": {
+      "de": "Der Nacken knickt ab. Blick zum Boden.",
+      "en": "Cranking the neck. Look down."
+    },
+    "easier": "superman",
+    "harder": null,
+    "sources": []
+  },
+  {
+    "id": "single-leg-stretch",
+    "category": "pilates",
+    "level": 2,
+    "measure": "reps",
+    "perSide": false,
+    "primaryMuscles": [
+      "abs"
+    ],
+    "secondaryMuscles": [
+      "hipFlexors",
+      "obliques"
+    ],
+    "rating": {
+      "strength": 3,
+      "cardio": 1,
+      "mobility": 2
+    },
+    "name": {
+      "de": "Single Leg Stretch",
+      "en": "Single leg stretch"
+    },
+    "summary": {
+      "de": "Beinwechsel bei gehaltenem Oberkörper.",
+      "en": "Switching legs with a steady upper body."
+    },
+    "steps": {
+      "de": [
+        "Kopf und Schultern anheben, ein Knie zur Brust ziehen.",
+        "Das andere Bein lang wegstrecken.",
+        "Im Atemrhythmus wechseln."
+      ],
+      "en": [
+        "Lift head and shoulders, pull one knee in.",
+        "Stretch the other leg away.",
+        "Switch with your breath."
+      ]
+    },
+    "mistake": {
+      "de": "Das Becken wackelt.",
+      "en": "The pelvis rocks."
+    },
+    "easier": "dead-bug",
+    "harder": null,
+    "sources": []
+  }
+]

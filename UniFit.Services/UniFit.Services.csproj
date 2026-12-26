@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>$(ProjectTargetFramework)</TargetFramework>
+    <NeutralLanguage>en</NeutralLanguage>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="AgredoApplication.MVVM.Services" Version="$(AgredoMvvmServicesVersion)" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\UniFit.Models\UniFit.Models.csproj" />
+    <ProjectReference Include="..\UniFit.Data\UniFit.Data.csproj" />
+  </ItemGroup>
+</Project>

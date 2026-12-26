@@ -1,0 +1,924 @@
+[
+  {
+    "id": "full-body-start",
+    "category": "strength",
+    "level": 1,
+    "weeks": 6,
+    "daysPerWeek": 3,
+    "weeklyIncreasePercent": 5,
+    "name": {
+      "de": "Ganzkörper für Einsteiger",
+      "en": "Full body for beginners"
+    },
+    "summary": {
+      "de": "Drei kurze Einheiten pro Woche für alle großen Muskelgruppen.",
+      "en": "Three short sessions a week for all major muscle groups."
+    },
+    "workouts": [
+      {
+        "name": {
+          "de": "Einheit A",
+          "en": "Session A"
+        },
+        "rounds": 3,
+        "restSeconds": 60,
+        "items": [
+          {
+            "exerciseId": "squat",
+            "amount": 10
+          },
+          {
+            "exerciseId": "knee-pushup",
+            "amount": 8
+          },
+          {
+            "exerciseId": "glute-bridge",
+            "amount": 12
+          },
+          {
+            "exerciseId": "plank",
+            "amount": 20
+          },
+          {
+            "exerciseId": "bird-dog",
+            "amount": 10
+          }
+        ]
+      },
+      {
+        "name": {
+          "de": "Einheit B",
+          "en": "Session B"
+        },
+        "rounds": 3,
+        "restSeconds": 60,
+        "items": [
+          {
+            "exerciseId": "reverse-lunge",
+            "amount": 8
+          },
+          {
+            "exerciseId": "wall-pushup",
+            "amount": 12
+          },
+          {
+            "exerciseId": "superman",
+            "amount": 10
+          },
+          {
+            "exerciseId": "dead-bug",
+            "amount": 10
+          },
+          {
+            "exerciseId": "calf-raise",
+            "amount": 15
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "full-body-strength",
+    "category": "strength",
+    "level": 2,
+    "weeks": 8,
+    "daysPerWeek": 3,
+    "weeklyIncreasePercent": 5,
+    "name": {
+      "de": "Ganzkörper-Kraft",
+      "en": "Full-body strength"
+    },
+    "summary": {
+      "de": "Aufbauplan mit forderndem Umfang für Brust, Beine und Rumpf.",
+      "en": "A building plan with solid volume for chest, legs and core."
+    },
+    "workouts": [
+      {
+        "name": {
+          "de": "Drücken und Beine",
+          "en": "Push and legs"
+        },
+        "rounds": 4,
+        "restSeconds": 75,
+        "items": [
+          {
+            "exerciseId": "pushup",
+            "amount": 10
+          },
+          {
+            "exerciseId": "squat",
+            "amount": 20
+          },
+          {
+            "exerciseId": "pike-pushup",
+            "amount": 6
+          },
+          {
+            "exerciseId": "reverse-lunge",
+            "amount": 16
+          },
+          {
+            "exerciseId": "plank",
+            "amount": 40
+          }
+        ]
+      },
+      {
+        "name": {
+          "de": "Rücken und Rumpf",
+          "en": "Back and core"
+        },
+        "rounds": 4,
+        "restSeconds": 60,
+        "items": [
+          {
+            "exerciseId": "superman",
+            "amount": 15
+          },
+          {
+            "exerciseId": "single-leg-bridge",
+            "amount": 10
+          },
+          {
+            "exerciseId": "bird-dog",
+            "amount": 16
+          },
+          {
+            "exerciseId": "side-plank",
+            "amount": 25
+          },
+          {
+            "exerciseId": "leg-raise",
+            "amount": 10
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "abs-10",
+    "category": "core",
+    "level": 1,
+    "weeks": 4,
+    "daysPerWeek": 4,
+    "weeklyIncreasePercent": 5,
+    "name": {
+      "de": "Bauch in 10 Minuten",
+      "en": "10-minute abs"
+    },
+    "summary": {
+      "de": "Kompaktes Bauchtraining, das in jeden Tag passt.",
+      "en": "Compact ab training that fits any day."
+    },
+    "workouts": [
+      {
+        "name": {
+          "de": "Bauch kompakt",
+          "en": "Compact abs"
+        },
+        "rounds": 2,
+        "restSeconds": 30,
+        "items": [
+          {
+            "exerciseId": "crunch",
+            "amount": 15
+          },
+          {
+            "exerciseId": "dead-bug",
+            "amount": 12
+          },
+          {
+            "exerciseId": "plank",
+            "amount": 25
+          },
+          {
+            "exerciseId": "leg-raise",
+            "amount": 8
+          },
+          {
+            "exerciseId": "bicycle-crunch",
+            "amount": 16
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "abs-strong",
+    "category": "core",
+    "level": 3,
+    "weeks": 6,
+    "daysPerWeek": 4,
+    "weeklyIncreasePercent": 5,
+    "name": {
+      "de": "Starker Bauch",
+      "en": "Strong abs"
+    },
+    "summary": {
+      "de": "Fordernd für gerade und schräge Bauchmuskeln.",
+      "en": "Demanding work for abs and obliques."
+    },
+    "workouts": [
+      {
+        "name": {
+          "de": "Halten und Heben",
+          "en": "Hold and raise"
+        },
+        "rounds": 3,
+        "restSeconds": 45,
+        "items": [
+          {
+            "exerciseId": "hollow-hold",
+            "amount": 25
+          },
+          {
+            "exerciseId": "leg-raise",
+            "amount": 12
+          },
+          {
+            "exerciseId": "plank",
+            "amount": 60
+          },
+          {
+            "exerciseId": "situp",
+            "amount": 20
+          }
+        ]
+      },
+      {
+        "name": {
+          "de": "Drehen und Stützen",
+          "en": "Twist and support"
+        },
+        "rounds": 3,
+        "restSeconds": 45,
+        "items": [
+          {
+            "exerciseId": "russian-twist",
+            "amount": 24
+          },
+          {
+            "exerciseId": "side-plank",
+            "amount": 35
+          },
+          {
+            "exerciseId": "bicycle-crunch",
+            "amount": 24
+          },
+          {
+            "exerciseId": "mountain-climber",
+            "amount": 30
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core-back",
+    "category": "core",
+    "level": 1,
+    "weeks": 6,
+    "daysPerWeek": 3,
+    "weeklyIncreasePercent": 5,
+    "name": {
+      "de": "Rücken und Haltung",
+      "en": "Back and posture"
+    },
+    "summary": {
+      "de": "Kräftigt Rücken und Rumpf, gut als Ausgleich zum Sitzen.",
+      "en": "Strengthens back and core, a good balance to sitting."
+    },
+    "workouts": [
+      {
+        "name": {
+          "de": "Rücken stabil",
+          "en": "Stable back"
+        },
+        "rounds": 3,
+        "restSeconds": 40,
+        "items": [
+          {
+            "exerciseId": "bird-dog",
+            "amount": 12
+          },
+          {
+            "exerciseId": "glute-bridge",
+            "amount": 15
+          },
+          {
+            "exerciseId": "superman",
+            "amount": 12
+          },
+          {
+            "exerciseId": "dead-bug",
+            "amount": 12
+          },
+          {
+            "exerciseId": "side-plank",
+            "amount": 20
+          },
+          {
+            "exerciseId": "cat-cow",
+            "amount": 40
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chest-arms",
+    "category": "strength",
+    "level": 2,
+    "weeks": 6,
+    "daysPerWeek": 3,
+    "weeklyIncreasePercent": 5,
+    "name": {
+      "de": "Brust, Schultern, Trizeps",
+      "en": "Chest, shoulders, triceps"
+    },
+    "summary": {
+      "de": "Liegestütz-Varianten mit Schwerpunkt Oberkörper.",
+      "en": "Push-up variations with an upper-body focus."
+    },
+    "workouts": [
+      {
+        "name": {
+          "de": "Oberkörper schwer",
+          "en": "Upper body heavy"
+        },
+        "rounds": 4,
+        "restSeconds": 90,
+        "items": [
+          {
+            "exerciseId": "pushup",
+            "amount": 10
+          },
+          {
+            "exerciseId": "pike-pushup",
+            "amount": 6
+          },
+          {
+            "exerciseId": "diamond-pushup",
+            "amount": 6
+          },
+          {
+            "exerciseId": "plank",
+            "amount": 40
+          }
+        ]
+      },
+      {
+        "name": {
+          "de": "Oberkörper Volumen",
+          "en": "Upper body volume"
+        },
+        "rounds": 4,
+        "restSeconds": 60,
+        "items": [
+          {
+            "exerciseId": "wide-pushup",
+            "amount": 10
+          },
+          {
+            "exerciseId": "knee-pushup",
+            "amount": 12
+          },
+          {
+            "exerciseId": "mountain-climber",
+            "amount": 25
+          },
+          {
+            "exerciseId": "superman",
+            "amount": 12
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "legs-bbp",
+    "category": "legs",
+    "level": 1,
+    "weeks": 6,
+    "daysPerWeek": 3,
+    "weeklyIncreasePercent": 6,
+    "name": {
+      "de": "Bauch, Beine, Po",
+      "en": "Abs, legs and glutes"
+    },
+    "summary": {
+      "de": "Der beliebte Kurs für zu Hause.",
+      "en": "The popular class at home."
+    },
+    "workouts": [
+      {
+        "name": {
+          "de": "Beine und Po",
+          "en": "Legs and glutes"
+        },
+        "rounds": 3,
+        "restSeconds": 45,
+        "items": [
+          {
+            "exerciseId": "squat",
+            "amount": 15
+          },
+          {
+            "exerciseId": "glute-bridge",
+            "amount": 15
+          },
+          {
+            "exerciseId": "donkey-kick",
+            "amount": 12
+          },
+          {
+            "exerciseId": "side-leg-raise",
+            "amount": 12
+          },
+          {
+            "exerciseId": "calf-raise",
+            "amount": 20
+          }
+        ]
+      },
+      {
+        "name": {
+          "de": "Bauch und Po",
+          "en": "Abs and glutes"
+        },
+        "rounds": 3,
+        "restSeconds": 45,
+        "items": [
+          {
+            "exerciseId": "reverse-lunge",
+            "amount": 12
+          },
+          {
+            "exerciseId": "single-leg-bridge",
+            "amount": 8
+          },
+          {
+            "exerciseId": "crunch",
+            "amount": 15
+          },
+          {
+            "exerciseId": "side-plank",
+            "amount": 20
+          },
+          {
+            "exerciseId": "bicycle-crunch",
+            "amount": 16
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "legs-power",
+    "category": "legs",
+    "level": 3,
+    "weeks": 6,
+    "daysPerWeek": 2,
+    "weeklyIncreasePercent": 5,
+    "name": {
+      "de": "Kräftige Beine",
+      "en": "Powerful legs"
+    },
+    "summary": {
+      "de": "Einbeinige und explosive Übungen für Fortgeschrittene.",
+      "en": "Single-leg and explosive work for advanced users."
+    },
+    "workouts": [
+      {
+        "name": {
+          "de": "Beinkraft",
+          "en": "Leg power"
+        },
+        "rounds": 4,
+        "restSeconds": 75,
+        "items": [
+          {
+            "exerciseId": "jump-squat",
+            "amount": 10
+          },
+          {
+            "exerciseId": "reverse-lunge",
+            "amount": 20
+          },
+          {
+            "exerciseId": "single-leg-bridge",
+            "amount": 12
+          },
+          {
+            "exerciseId": "wall-sit",
+            "amount": 45
+          },
+          {
+            "exerciseId": "calf-raise",
+            "amount": 25
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cardio-gentle",
+    "category": "cardio",
+    "level": 1,
+    "weeks": 4,
+    "daysPerWeek": 3,
+    "weeklyIncreasePercent": 8,
+    "name": {
+      "de": "Cardio sanft",
+      "en": "Gentle cardio"
+    },
+    "summary": {
+      "de": "Ausdauer mit Pausen, ideal zum Einstieg.",
+      "en": "Endurance with breaks, ideal to get started."
+    },
+    "workouts": [
+      {
+        "name": {
+          "de": "Puls hoch",
+          "en": "Heart rate up"
+        },
+        "rounds": 3,
+        "restSeconds": 30,
+        "items": [
+          {
+            "exerciseId": "jumping-jack",
+            "amount": 30
+          },
+          {
+            "exerciseId": "squat",
+            "amount": 12
+          },
+          {
+            "exerciseId": "butt-kicks",
+            "amount": 30
+          },
+          {
+            "exerciseId": "reverse-lunge",
+            "amount": 10
+          },
+          {
+            "exerciseId": "mountain-climber",
+            "amount": 20
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hiit-15",
+    "category": "cardio",
+    "level": 3,
+    "weeks": 6,
+    "daysPerWeek": 2,
+    "weeklyIncreasePercent": 5,
+    "name": {
+      "de": "HIIT 15 Minuten",
+      "en": "15-minute HIIT"
+    },
+    "summary": {
+      "de": "Kurze, harte Intervalle. Zwei Einheiten pro Woche lassen Zeit zur Erholung.",
+      "en": "Short, hard intervals. Two sessions a week leave time to recover."
+    },
+    "workouts": [
+      {
+        "name": {
+          "de": "Intervalle",
+          "en": "Intervals"
+        },
+        "rounds": 4,
+        "restSeconds": 20,
+        "items": [
+          {
+            "exerciseId": "burpee",
+            "amount": 8
+          },
+          {
+            "exerciseId": "high-knees",
+            "amount": 30
+          },
+          {
+            "exerciseId": "jump-squat",
+            "amount": 12
+          },
+          {
+            "exerciseId": "mountain-climber",
+            "amount": 30
+          },
+          {
+            "exerciseId": "jumping-jack",
+            "amount": 40
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "yoga-morning",
+    "category": "yoga",
+    "level": 1,
+    "weeks": 4,
+    "daysPerWeek": 5,
+    "weeklyIncreasePercent": 0,
+    "name": {
+      "de": "Yoga am Morgen",
+      "en": "Morning yoga"
+    },
+    "summary": {
+      "de": "Ruhiger Fluss zum Wachwerden.",
+      "en": "A calm flow to wake up."
+    },
+    "workouts": [
+      {
+        "name": {
+          "de": "Morgenfluss",
+          "en": "Morning flow"
+        },
+        "rounds": 2,
+        "restSeconds": 5,
+        "items": [
+          {
+            "exerciseId": "mountain-pose",
+            "amount": 30
+          },
+          {
+            "exerciseId": "cat-cow",
+            "amount": 40
+          },
+          {
+            "exerciseId": "downward-dog",
+            "amount": 40
+          },
+          {
+            "exerciseId": "low-lunge",
+            "amount": 40
+          },
+          {
+            "exerciseId": "cobra",
+            "amount": 30
+          },
+          {
+            "exerciseId": "childs-pose",
+            "amount": 40
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "yoga-strength",
+    "category": "yoga",
+    "level": 2,
+    "weeks": 6,
+    "daysPerWeek": 3,
+    "weeklyIncreasePercent": 5,
+    "name": {
+      "de": "Yoga für Kraft und Balance",
+      "en": "Yoga for strength and balance"
+    },
+    "summary": {
+      "de": "Längere Halteübungen für Beine, Schultern und Gleichgewicht.",
+      "en": "Longer holds for legs, shoulders and balance."
+    },
+    "workouts": [
+      {
+        "name": {
+          "de": "Stehen und Halten",
+          "en": "Stand and hold"
+        },
+        "rounds": 2,
+        "restSeconds": 10,
+        "items": [
+          {
+            "exerciseId": "mountain-pose",
+            "amount": 30
+          },
+          {
+            "exerciseId": "warrior-two",
+            "amount": 45
+          },
+          {
+            "exerciseId": "tree-pose",
+            "amount": 40
+          },
+          {
+            "exerciseId": "downward-dog",
+            "amount": 50
+          },
+          {
+            "exerciseId": "plank",
+            "amount": 40
+          },
+          {
+            "exerciseId": "cobra",
+            "amount": 30
+          },
+          {
+            "exerciseId": "childs-pose",
+            "amount": 45
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "yoga-evening",
+    "category": "yoga",
+    "level": 1,
+    "weeks": 4,
+    "daysPerWeek": 5,
+    "weeklyIncreasePercent": 0,
+    "name": {
+      "de": "Yoga am Abend",
+      "en": "Evening yoga"
+    },
+    "summary": {
+      "de": "Dehnen und Abschalten vor dem Schlafen.",
+      "en": "Stretch and switch off before sleep."
+    },
+    "workouts": [
+      {
+        "name": {
+          "de": "Abendruhe",
+          "en": "Evening calm"
+        },
+        "rounds": 1,
+        "restSeconds": 5,
+        "items": [
+          {
+            "exerciseId": "cat-cow",
+            "amount": 60
+          },
+          {
+            "exerciseId": "low-lunge",
+            "amount": 60
+          },
+          {
+            "exerciseId": "seated-forward-fold",
+            "amount": 90
+          },
+          {
+            "exerciseId": "childs-pose",
+            "amount": 120
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pilates-basics",
+    "category": "pilates",
+    "level": 1,
+    "weeks": 6,
+    "daysPerWeek": 3,
+    "weeklyIncreasePercent": 5,
+    "name": {
+      "de": "Pilates Grundlagen",
+      "en": "Pilates basics"
+    },
+    "summary": {
+      "de": "Kontrollierte Bewegungen für eine starke Mitte.",
+      "en": "Controlled movement for a strong centre."
+    },
+    "workouts": [
+      {
+        "name": {
+          "de": "Starke Mitte",
+          "en": "Strong centre"
+        },
+        "rounds": 2,
+        "restSeconds": 30,
+        "items": [
+          {
+            "exerciseId": "dead-bug",
+            "amount": 12
+          },
+          {
+            "exerciseId": "glute-bridge",
+            "amount": 12
+          },
+          {
+            "exerciseId": "single-leg-stretch",
+            "amount": 16
+          },
+          {
+            "exerciseId": "roll-up",
+            "amount": 6
+          },
+          {
+            "exerciseId": "swimming",
+            "amount": 25
+          },
+          {
+            "exerciseId": "childs-pose",
+            "amount": 40
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pilates-flow",
+    "category": "pilates",
+    "level": 2,
+    "weeks": 6,
+    "daysPerWeek": 3,
+    "weeklyIncreasePercent": 5,
+    "name": {
+      "de": "Pilates Flow",
+      "en": "Pilates flow"
+    },
+    "summary": {
+      "de": "Klassiker von Hundred bis Seitstütz.",
+      "en": "Classics from the hundred to side plank."
+    },
+    "workouts": [
+      {
+        "name": {
+          "de": "Flow",
+          "en": "Flow"
+        },
+        "rounds": 3,
+        "restSeconds": 30,
+        "items": [
+          {
+            "exerciseId": "hundred",
+            "amount": 50
+          },
+          {
+            "exerciseId": "roll-up",
+            "amount": 8
+          },
+          {
+            "exerciseId": "single-leg-stretch",
+            "amount": 20
+          },
+          {
+            "exerciseId": "side-leg-raise",
+            "amount": 15
+          },
+          {
+            "exerciseId": "side-plank",
+            "amount": 30
+          },
+          {
+            "exerciseId": "swimming",
+            "amount": 35
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "desk-break",
+    "category": "mobility",
+    "level": 1,
+    "weeks": 4,
+    "daysPerWeek": 5,
+    "weeklyIncreasePercent": 0,
+    "name": {
+      "de": "Pause vom Schreibtisch",
+      "en": "Desk break"
+    },
+    "summary": {
+      "de": "Fünf Minuten für Hüfte, Rücken und Schultern.",
+      "en": "Five minutes for hips, back and shoulders."
+    },
+    "workouts": [
+      {
+        "name": {
+          "de": "Kurz bewegen",
+          "en": "Quick move"
+        },
+        "rounds": 1,
+        "restSeconds": 5,
+        "items": [
+          {
+            "exerciseId": "cat-cow",
+            "amount": 45
+          },
+          {
+            "exerciseId": "low-lunge",
+            "amount": 40
+          },
+          {
+            "exerciseId": "downward-dog",
+            "amount": 40
+          },
+          {
+            "exerciseId": "squat",
+            "amount": 10
+          },
+          {
+            "exerciseId": "calf-raise",
+            "amount": 15
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>$(ProjectTargetFramework)</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="$(CommunityToolkitMvvmVersion)" />
+    <PackageReference Include="AgredoApplication.MVVM.Services" Version="$(AgredoMvvmServicesVersion)" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\UniFit.Services\UniFit.Services.csproj" />
+    <ProjectReference Include="..\UniFit.Models\UniFit.Models.csproj" />
+  </ItemGroup>
+</Project>

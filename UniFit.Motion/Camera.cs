@@ -1,0 +1,46 @@
+using System.Numerics;
+
+namespace UniFit.Motion;
+
+/// <summary>Orthographic camera around the figure. Yaw 0 = side, 90 = front, -90 = back.</summary>
+public readonly record struct Camera(float Yaw, float Pitch)
+{
+    /// <summary>x = to the right, y = up, z = towards the viewer.</summary>
+    public Vector3 Project(Vector3 point)
+    {
+        var (sinYaw, cosYaw) = MathF.SinCos(Yaw * MathF.PI / 180);
+        var (sinPitch, cosPitch) = MathF.SinCos(Pitch * MathF.PI / 180);
+        var depth = (point.Z * cosYaw) + (point.X * sinYaw);
+
+        return new Vector3(
+            (point.X * cosYaw) - (point.Z * sinYaw),
+            (point.Y * cosPitch) - (depth * sinPitch),
+            (depth * cosPitch) + (point.Y * sinPitch));
+    }
+}
+
+/// <summary>Screen area a clip needs over its whole loop, so the figure never jumps in size.</summary>
+public readonly record struct ViewBounds(float MinX, float MaxX, float MinY, float MaxY)
+{
+    private const float Margin = .14f;
+    private const int Samples = 24;
+
+    public static ViewBounds Of(MotionClip clip, Camera camera)
+    {
+        var bounds = new ViewBounds(float.MaxValue, float.MinValue, 0, float.MinValue);
+        for (var i = 0; i < Samples; i++)
+        {
+            foreach (var joint in PoseSolver.Solve(ClipSampler.Sample(clip, i / (float)Samples), clip).Joints)
+            {
+                var p = camera.Project(joint);
+                bounds = new ViewBounds(
+                    MathF.Min(bounds.MinX, p.X - Margin),
+                    MathF.Max(bounds.MaxX, p.X + Margin),
+                    MathF.Min(bounds.MinY, p.Y - .06f),
+                    MathF.Max(bounds.MaxY, p.Y + Margin));
+            }
+        }
+
+        return bounds;
+    }
+}

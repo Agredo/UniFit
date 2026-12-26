@@ -1,0 +1,68 @@
+[
+  {
+    "id": "acsm2026",
+    "title": "ACSM Position Stand: Resistance Training Prescription for Muscle Function, Hypertrophy, and Physical Performance in Healthy Adults",
+    "authors": "American College of Sports Medicine",
+    "year": 2026,
+    "url": "https://acsm.org/resistance-training-guidelines-update-2026/",
+    "finding": {
+      "de": "Regelmäßigkeit zählt mehr als ein komplexer Plan. Auch Training mit dem eigenen Körpergewicht zu Hause wirkt. Muskelversagen ist nicht nötig.",
+      "en": "Consistency matters more than a complex plan. Home bodyweight training works. Training to failure is not required."
+    }
+  },
+  {
+    "id": "refalo2023",
+    "title": "Influence of Resistance Training Proximity-to-Failure on Skeletal Muscle Hypertrophy",
+    "authors": "Refalo et al.",
+    "year": 2023,
+    "url": "https://doi.org/10.1007/s40279-022-01784-y",
+    "finding": {
+      "de": "Metaanalyse mit 15 Studien: Kein Beleg, dass Training bis zum Muskelversagen mehr Muskelaufbau bringt.",
+      "en": "Meta-analysis of 15 studies: no evidence that momentary muscular failure is superior for muscle growth."
+    }
+  },
+  {
+    "id": "kikuchi2017",
+    "title": "Low-load bench press and push-up induce similar muscle hypertrophy and strength gain",
+    "authors": "Kikuchi & Nakazato",
+    "year": 2017,
+    "url": "https://doi.org/10.1016/j.jesf.2017.06.003",
+    "finding": {
+      "de": "18 Männer, 8 Wochen, zweimal pro Woche: Liegestütze waren bei vergleichbarer Last ähnlich wirksam wie Bankdrücken.",
+      "en": "18 men, 8 weeks, twice a week: push-ups were about as effective as bench press at a similar load."
+    }
+  },
+  {
+    "id": "calatayud2015",
+    "title": "Bench press and push-up at comparable levels of muscle activity results in similar strength gains",
+    "authors": "Calatayud et al.",
+    "year": 2015,
+    "url": "https://doi.org/10.1519/JSC.0000000000000589",
+    "finding": {
+      "de": "30 Trainierte, 5 Wochen: Liegestütze mit Band und Bankdrücken brachten ähnliche Kraftzuwächse.",
+      "en": "30 trained students, 5 weeks: band-resisted push-ups and bench press gave similar strength gains."
+    }
+  },
+  {
+    "id": "olivalozano2020",
+    "title": "Core Muscle Activity During Physical Fitness Exercises: A Systematic Review",
+    "authors": "Oliva-Lozano & Muyor",
+    "year": 2020,
+    "url": "https://doi.org/10.3390/ijerph17124306",
+    "finding": {
+      "de": "Übersicht zur Muskelaktivität bei Rumpfübungen. Verschiedene Übungsarten fordern verschiedene Muskeln, daher lohnt Abwechslung.",
+      "en": "Review of core muscle activity. Different exercise types load different muscles, so variety pays off."
+    }
+  },
+  {
+    "id": "stastny2016",
+    "title": "Strengthening the Gluteus Medius Using Various Bodyweight and Resistance Exercises",
+    "authors": "Stastny et al.",
+    "year": 2016,
+    "url": "https://doi.org/10.1519/SSC.0000000000000221",
+    "finding": {
+      "de": "Übersicht zu Übungen für den mittleren Gesäßmuskel, der für eine stabile Hüfte wichtig ist.",
+      "en": "Overview of exercises for the gluteus medius, a key muscle for a stable hip."
+    }
+  }
+]

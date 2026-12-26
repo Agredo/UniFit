@@ -1,0 +1,115 @@
+using AgredoApplication.MVVM.Services.Abstractions.Navigation;
+using AgredoApplication.MVVM.Services.Abstractions.UI;
+using CommunityToolkit.Maui;
+using Microsoft.Extensions.Logging;
+using SkiaSharp.Views.Maui.Controls.Hosting;
+using UniFit.Data.Content;
+using UniFit.Data.Repository;
+using UniFit.Maui.Controls.Figure;
+using UniFit.Maui.Controls.Figure.Skia;
+using UniFit.Maui.Services.Time;
+using UniFit.Maui.Views.Pages;
+using UniFit.Motion;
+using UniFit.Services.Exercises;
+using UniFit.Services.Feedback;
+using UniFit.Services.Goals;
+using UniFit.Services.Localization;
+using UniFit.Services.Plans;
+using UniFit.Services.Presentation;
+using UniFit.Services.Settings;
+using UniFit.Services.Time;
+using UniFit.Services.Training;
+using UniFit.ViewModels.Pages;
+
+namespace UniFit.Maui;
+
+public static class MauiProgram
+{
+    private const string DatabaseName = "unifit.db";
+
+    public static MauiApp CreateMauiApp()
+    {
+        var builder = MauiApp.CreateBuilder();
+        builder
+            .UseMauiApp<App>()
+            .UseMauiCommunityToolkit()
+            .UseSkiaSharp()
+            .ConfigureFonts(fonts =>
+            {
+                fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
+                fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
+            });
+
+        RegisterAgredoServices(builder.Services);
+        RegisterData(builder.Services);
+        RegisterUniFitServices(builder.Services);
+        RegisterControls(builder.Services);
+        RegisterPages(builder.Services);
+
+#if DEBUG
+        builder.Logging.AddDebug();
+#endif
+
+        return builder.Build();
+    }
+
+    // The implementation types share their names with MAUI types, hence the full names.
+    private static void RegisterAgredoServices(IServiceCollection services)
+    {
+        services.AddSingleton<INavigationService, AgredoApplication.MVVM.Services.Maui.Navigation.NavigationService>();
+        services.AddSingleton<IDialogService, AgredoApplication.MVVM.Services.Maui.UI.DialogService>();
+        services.AddSingleton<AgredoApplication.MVVM.Services.Abstractions.Storage.IPreferences, AgredoApplication.MVVM.Services.Maui.Storage.Preferences>();
+        services.AddSingleton<AgredoApplication.MVVM.Services.Abstractions.Application.IHapticFeedback, AgredoApplication.MVVM.Services.Maui.Application.HapticFeedback>();
+        services.AddSingleton<AgredoApplication.MVVM.Services.Abstractions.Application.IBrowser, AgredoApplication.MVVM.Services.Maui.Application.Browser>();
+        services.AddSingleton<AgredoApplication.MVVM.Services.Abstractions.Media.ITextToSpeech, AgredoApplication.MVVM.Services.Maui.Media.TextToSpeech>();
+    }
+
+    private static void RegisterData(IServiceCollection services)
+    {
+        services.AddSingleton<ContentCatalog>();
+        services.AddSingleton<IContentCatalog>(provider => provider.GetRequiredService<ContentCatalog>());
+        services.AddSingleton<IMotionCatalog>(provider => provider.GetRequiredService<ContentCatalog>());
+        services.AddSingleton<IRepository>(_ => new LiteDbRepository(Path.Combine(FileSystem.AppDataDirectory, DatabaseName)));
+    }
+
+    private static void RegisterUniFitServices(IServiceCollection services)
+    {
+        services.AddSingleton(TimeProvider.System);
+        services.AddSingleton<ITicker, DispatcherTicker>();
+        services.AddSingleton<IAppSettings, AppSettings>();
+        services.AddSingleton<ILocalizationService, LocalizationService>();
+        services.AddSingleton<IDisplayTextService, DisplayTextService>();
+        services.AddSingleton<IExerciseService, ExerciseService>();
+        services.AddSingleton<IProgressionService, ProgressionService>();
+        services.AddSingleton<IWorkoutLogService, WorkoutLogService>();
+        services.AddSingleton<IGoalService, GoalService>();
+        services.AddSingleton<IWorkoutFactory, WorkoutFactory>();
+        services.AddSingleton<IPlanService, PlanService>();
+        services.AddSingleton<ICueService, CueService>();
+        services.AddSingleton<IWorkoutRunner, WorkoutRunner>();
+        services.AddSingleton<IWorkoutCompletionService, WorkoutCompletionService>();
+        services.AddSingleton<ITodayPresenter, TodayPresenter>();
+        services.AddSingleton<ICatalogPresenter, CatalogPresenter>();
+        services.AddSingleton<IWorkoutPresenter, WorkoutPresenter>();
+    }
+
+    private static void RegisterControls(IServiceCollection services)
+    {
+        // The only line to change for a 3D figure.
+        services.AddSingleton<IFigureRendererFactory, SkiaFigureRendererFactory>();
+    }
+
+    private static void RegisterPages(IServiceCollection services)
+    {
+        services.AddTransient<TodayPage>().AddTransient<TodayPageViewModel>();
+        services.AddTransient<GoalEditorPage>().AddTransient<GoalEditorPageViewModel>();
+        services.AddTransient<WorkoutPage>().AddTransient<WorkoutPageViewModel>();
+        services.AddTransient<PlansPage>().AddTransient<PlansPageViewModel>();
+        services.AddTransient<PlanDetailPage>().AddTransient<PlanDetailPageViewModel>();
+        services.AddTransient<ExercisesPage>().AddTransient<ExercisesPageViewModel>();
+        services.AddTransient<ExerciseDetailPage>().AddTransient<ExerciseDetailPageViewModel>();
+        services.AddTransient<ProgressPage>().AddTransient<ProgressPageViewModel>();
+        services.AddTransient<SettingsPage>().AddTransient<SettingsPageViewModel>();
+        services.AddTransient<SciencePage>().AddTransient<SciencePageViewModel>();
+    }
+}
