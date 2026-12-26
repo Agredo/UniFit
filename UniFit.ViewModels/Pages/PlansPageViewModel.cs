@@ -36,5 +36,8 @@ public partial class PlansPageViewModel(ICatalogPresenter catalog, INavigationSe
     [RelayCommand]
     private Task OpenAsync(PlanCard card) => navigation.GoToAsync(Routes.PlanDetail, card.Id);
 
+    [RelayCommand]
+    private Task CreateAsync() => navigation.GoToAsync(Routes.NewPlan);
+
     private async Task LoadAsync() => Plans = await catalog.PlansAsync(SelectedFilter?.Key);
 }

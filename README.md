@@ -2,7 +2,7 @@
 
 Fitness-App ohne Geräte mit **.NET 11** und **.NET MAUI**. Du setzt dir ein Tagesziel wie „50 Situps am Stück“, UniFit plant den Weg dorthin und passt ihn nach jedem Training an. Alle Daten bleiben auf dem Gerät.
 
-> Stand 0.1: Grundgerüst, Tagesziele, 44 animierte Übungen und 16 Pläne. Die Ernährung folgt.
+> Stand 0.1: Tagesziele, 44 animierte Übungen, 16 fertige und eigene Pläne, Erinnerungen. Die Ernährung folgt.
 
 ## Architektur
 
@@ -10,7 +10,7 @@ Fitness-App ohne Geräte mit **.NET 11** und **.NET MAUI**. Du setzt dir ein Tag
 UniFit.Maui            → App-Head: DI, Shell, Styles, Plattform-Code
 UniFit.Maui.Views      → Seiten (XAML), Converter, {loc:Translate}
 UniFit.Maui.Controls   → Custom Controls mit [BindableProperty], Figur und Renderer
-UniFit.Maui.Services   → Plattform-Services (Timer)
+UniFit.Maui.Services   → Plattform-Services (Timer, Benachrichtigungen)
 UniFit.ViewModels      → Zustand und Commands, keine Logik
 UniFit.Services        → Trainingslogik, Trainingsablauf, Texte, Einstellungen
 UniFit.Data            → LiteDB und eingebaute Inhalte (JSON)
@@ -58,6 +58,29 @@ Alle Regeln stehen in `ProgressionService`.
 - Wer weniger als 5 saubere Wiederholungen schafft, trainiert zuerst eine leichtere Variante.
 - „Über den Tag verteilt“ ist optional. Dann zählt die Tagessumme.
 - Die Prozentwerte sind vorsichtige Faustregeln und stammen nicht aus Studien. Die Studien hinter den Grundsätzen stehen in `sources.json` und in der App unter „Wissenschaft“.
+
+## Eigene Pläne
+
+- `PlanSuggestionService` stellt aus Schwerpunkt, Niveau, Tagen und Minuten einen Plan zusammen. Ab vier Krafttagen wechseln sich Ober- und Unterkörper ab.
+- `PlanEditorService` hält den Entwurf. Eingebaute Pläne werden beim Bearbeiten kopiert.
+- Eigene Pläne liegen als `UserPlan` in LiteDB und laufen über denselben Code wie die eingebauten.
+
+## Erinnerungen
+
+`ReminderService` plant bis zu 60 einzelne Benachrichtigungen im Voraus. Bei jedem Öffnen der Startseite und nach jedem Training plant er neu. So entfällt die Erinnerung, wenn für heute alles erledigt ist.
+
+| Plattform | Umsetzung von `INotificationScheduler` | Grenzen |
+|---|---|---|
+| Android | `AlarmManager`, übersteht Neustart und Zeitumstellung | kann einige Minuten später kommen |
+| iOS, Mac | `UNUserNotificationCenter` | höchstens 64 geplante pro App |
+| Windows | geplante Toasts | ein Klick auf den Toast öffnet die App noch nicht |
+
+Wird die App lange nicht geöffnet, enden die Erinnerungen, sobald die geplanten aufgebraucht sind.
+
+## Automatische Prüfungen
+
+- `build.yml`: Tests sowie Builds für Android und Windows. iOS und Mac werden nur kompiliert, weil die GitHub-Rechner nicht immer das passende Xcode haben.
+- `smoke.yml`: startet die App im Android-Emulator, klickt sich durch Ziel, Training, Plan und Erinnerung und speichert Screenshots. Unter Windows wird nur der Start geprüft.
 
 ## Inhalte erweitern
 

@@ -1,6 +1,8 @@
 using AgredoApplication.MVVM.Services.Abstractions.Navigation;
+using AgredoApplication.MVVM.Services.Abstractions.UI;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using UniFit.Services.Localization;
 using UniFit.Services.Plans;
 using UniFit.Services.Presentation;
 using UniFit.Services.Training;
@@ -12,14 +14,27 @@ public partial class PlanDetailPageViewModel : PageViewModel
 {
     private readonly ICatalogPresenter catalog;
     private readonly IPlanService plans;
+    private readonly IPlanEditorService editor;
+    private readonly IDialogService dialogs;
+    private readonly ILocalizationService localization;
     private readonly IWorkoutRunner runner;
     private readonly INavigationService navigation;
     private readonly string planId;
 
-    public PlanDetailPageViewModel(ICatalogPresenter catalog, IPlanService plans, IWorkoutRunner runner, INavigationService navigation)
+    public PlanDetailPageViewModel(
+        ICatalogPresenter catalog,
+        IPlanService plans,
+        IPlanEditorService editor,
+        IWorkoutRunner runner,
+        INavigationService navigation,
+        IDialogService dialogs,
+        ILocalizationService localization)
     {
         this.catalog = catalog;
         this.plans = plans;
+        this.editor = editor;
+        this.dialogs = dialogs;
+        this.localization = localization;
         this.runner = runner;
         this.navigation = navigation;
         planId = navigation.GetId();
@@ -34,11 +49,19 @@ public partial class PlanDetailPageViewModel : PageViewModel
     [ObservableProperty]
     private bool canDeactivate;
 
+    [ObservableProperty]
+    private bool isOwn;
+
+    [ObservableProperty]
+    private bool isBuiltIn;
+
     public override async Task AppearingAsync()
     {
         Detail = await catalog.PlanAsync(planId);
         CanActivate = Detail is { Card.IsActive: false };
         CanDeactivate = Detail is { Card.IsActive: true };
+        IsOwn = Detail is { Card.IsOwn: true };
+        IsBuiltIn = Detail is { Card.IsOwn: false };
     }
 
     [RelayCommand]
@@ -53,6 +76,29 @@ public partial class PlanDetailPageViewModel : PageViewModel
     {
         await plans.DeactivateAsync();
         await AppearingAsync();
+    }
+
+    /// <summary>Changes an own plan, copies a built-in one.</summary>
+    [RelayCommand]
+    private async Task EditAsync()
+    {
+        await editor.StartFromPlanAsync(planId);
+        await navigation.GoToAsync(Routes.PlanEditor);
+    }
+
+    [RelayCommand]
+    private async Task DeleteAsync()
+    {
+        var confirmed = await dialogs.ConfirmAsync(
+            localization["Plan_DeleteTitle"],
+            localization.Format("Plan_DeleteMessage", Detail?.Card.Name ?? string.Empty),
+            localization["Common_Delete"],
+            localization["Common_Cancel"]);
+        if (confirmed)
+        {
+            await plans.DeleteUserPlanAsync(planId);
+            await navigation.NavigateBack();
+        }
     }
 
     [RelayCommand]

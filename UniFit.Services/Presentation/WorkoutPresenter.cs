@@ -66,6 +66,6 @@ public sealed class WorkoutPresenter(
         WorkoutPhase.Resting => localization["Workout_Rest"],
         WorkoutPhase.Finished => localization["Workout_EffortQuestion"],
         _ when step.IsOpenEnded => localization["DayHint_Test"],
-        _ => localization.Pick(exercise.Mistake) ?? string.Empty,
+        _ => localization.Format("Workout_Mistake", localization.Pick(exercise.Mistake) ?? string.Empty),
     };
 }

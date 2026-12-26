@@ -7,6 +7,7 @@ using UniFit.Models.Training;
 using UniFit.Services.Goals;
 using UniFit.Services.Localization;
 using UniFit.Services.Presentation;
+using UniFit.Services.Reminders;
 using UniFit.Services.Training;
 using UniFit.ViewModels.Navigation;
 
@@ -15,6 +16,7 @@ namespace UniFit.ViewModels.Pages;
 public partial class TodayPageViewModel(
     ITodayPresenter presenter,
     IGoalService goals,
+    IReminderService reminders,
     IWorkoutRunner runner,
     INavigationService navigation,
     IDialogService dialogs,
@@ -47,6 +49,9 @@ public partial class TodayPageViewModel(
         HasPlan = today.Plan is not null;
         IsEmpty = today.Goals.Count == 0;
         StreakText = today.StreakText;
+
+        // Runs at every start and after every change to the goals.
+        await reminders.RefreshAsync();
     }
 
     [RelayCommand]

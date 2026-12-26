@@ -18,6 +18,9 @@ public partial class App : Application
         Routing.RegisterRoute(Routes.Workout, typeof(WorkoutPage));
         Routing.RegisterRoute(Routes.PlanDetail, typeof(PlanDetailPage));
         Routing.RegisterRoute(Routes.ExerciseDetail, typeof(ExerciseDetailPage));
+        Routing.RegisterRoute(Routes.NewPlan, typeof(NewPlanPage));
+        Routing.RegisterRoute(Routes.PlanEditor, typeof(PlanEditorPage));
+        Routing.RegisterRoute(Routes.ExercisePicker, typeof(ExercisePickerPage));
     }
 
     protected override Window CreateWindow(IActivationState? activationState) => new(new AppShell()) { Title = "UniFit" };

@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<views:AppPage
+    x:Class="UniFit.Maui.Views.Pages.PlanEditorPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:controls="clr-namespace:UniFit.Maui.Controls;assembly=UniFit.Maui.Controls"
+    xmlns:figure="clr-namespace:UniFit.Maui.Controls.Figure;assembly=UniFit.Maui.Controls"
+    xmlns:loc="clr-namespace:UniFit.Maui.Views.Localization"
+    xmlns:views="clr-namespace:UniFit.Maui.Views"
+    xmlns:vm="clr-namespace:UniFit.ViewModels.Pages;assembly=UniFit.ViewModels"
+    Title="{loc:Translate Editor_Title}"
+    x:DataType="vm:PlanEditorPageViewModel">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" MaximumWidthRequest="720" Spacing="16">
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Style="{StaticResource CardTitle}" Text="{loc:Translate Editor_Name}" />
+                    <Entry
+                        MaxLength="60"
+                        SemanticProperties.Description="{loc:Translate Editor_Name}"
+                        Text="{Binding Name}" />
+                    <Label Style="{StaticResource CardTitle}" Text="{loc:Translate Editor_Weeks}" />
+                    <controls:AmountPicker
+                        ButtonStyle="{StaticResource SecondaryButton}"
+                        Maximum="52"
+                        Minimum="1"
+                        MinusDescription="{loc:Translate Common_Less}"
+                        PlusDescription="{loc:Translate Common_More}"
+                        Value="{Binding Weeks}" />
+                    <Label Style="{StaticResource CardTitle}" Text="{loc:Translate Editor_Days}" />
+                    <controls:AmountPicker
+                        ButtonStyle="{StaticResource SecondaryButton}"
+                        Maximum="7"
+                        Minimum="1"
+                        MinusDescription="{loc:Translate Common_Less}"
+                        PlusDescription="{loc:Translate Common_More}"
+                        Value="{Binding DaysPerWeek}" />
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Style="{StaticResource CardTitle}" Text="{loc:Translate Editor_Increase}" />
+                            <Label Style="{StaticResource Secondary}" Text="{loc:Translate Editor_IncreaseText}" />
+                        </VerticalStackLayout>
+                        <Switch
+                            Grid.Column="1"
+                            IsToggled="{Binding IncreaseWeekly}"
+                            SemanticProperties.Description="{loc:Translate Editor_Increase}"
+                            VerticalOptions="Center" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Workouts}" Spacing="16">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="vm:PlanWorkoutRow">
+                        <Border Style="{StaticResource Card}">
+                            <VerticalStackLayout Spacing="12">
+                                <Entry
+                                    MaxLength="60"
+                                    SemanticProperties.Description="{loc:Translate Editor_WorkoutTitle}"
+                                    Text="{Binding Name}" />
+                                <Label Style="{StaticResource Secondary}" Text="{loc:Translate Editor_Rounds}" />
+                                <controls:AmountPicker
+                                    ButtonStyle="{StaticResource SecondaryButton}"
+                                    Maximum="10"
+                                    Minimum="1"
+                                    MinusDescription="{loc:Translate Common_Less}"
+                                    PlusDescription="{loc:Translate Common_More}"
+                                    Value="{Binding Rounds}" />
+                                <Label Style="{StaticResource Secondary}" Text="{loc:Translate Editor_Rest}" />
+                                <controls:AmountPicker
+                                    ButtonStyle="{StaticResource SecondaryButton}"
+                                    Maximum="300"
+                                    MinusDescription="{loc:Translate Common_Less}"
+                                    PlusDescription="{loc:Translate Common_More}"
+                                    Step="5"
+                                    Value="{Binding RestSeconds}" />
+
+                                <VerticalStackLayout BindableLayout.ItemsSource="{Binding Items}" Spacing="16">
+                                    <BindableLayout.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:PlanItemRow">
+                                            <VerticalStackLayout Spacing="8">
+                                                <Grid ColumnDefinitions="88,*" ColumnSpacing="12">
+                                                    <figure:ExerciseFigureView
+                                                        ClipId="{Binding ExerciseId}"
+                                                        HeightRequest="60"
+                                                        IsStill="True" />
+                                                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                                        <Label Text="{Binding Name}" />
+                                                        <Label Style="{StaticResource Secondary}" Text="{Binding Unit}" />
+                                                    </VerticalStackLayout>
+                                                </Grid>
+                                                <controls:AmountPicker
+                                                    ButtonStyle="{StaticResource SecondaryButton}"
+                                                    Minimum="1"
+                                                    MinusDescription="{loc:Translate Common_Less}"
+                                                    PlusDescription="{loc:Translate Common_More}"
+                                                    Value="{Binding Amount}" />
+                                                <Grid ColumnDefinitions="Auto,Auto,*,Auto" ColumnSpacing="8">
+                                                    <Button
+                                                        Command="{Binding MoveUpCommand, Source={RelativeSource AncestorType={x:Type vm:PlanEditorPageViewModel}}, x:DataType=vm:PlanEditorPageViewModel}"
+                                                        CommandParameter="{Binding .}"
+                                                        SemanticProperties.Description="{loc:Translate Editor_MoveUp}"
+                                                        Style="{StaticResource QuietButton}"
+                                                        Text="↑"
+                                                        WidthRequest="48" />
+                                                    <Button
+                                                        Grid.Column="1"
+                                                        Command="{Binding MoveDownCommand, Source={RelativeSource AncestorType={x:Type vm:PlanEditorPageViewModel}}, x:DataType=vm:PlanEditorPageViewModel}"
+                                                        CommandParameter="{Binding .}"
+                                                        SemanticProperties.Description="{loc:Translate Editor_MoveDown}"
+                                                        Style="{StaticResource QuietButton}"
+                                                        Text="↓"
+                                                        WidthRequest="48" />
+                                                    <Button
+                                                        Grid.Column="3"
+                                                        Command="{Binding RemoveExerciseCommand, Source={RelativeSource AncestorType={x:Type vm:PlanEditorPageViewModel}}, x:DataType=vm:PlanEditorPageViewModel}"
+                                                        CommandParameter="{Binding .}"
+                                                        Style="{StaticResource QuietButton}"
+                                                        Text="{loc:Translate Editor_Remove}" />
+                                                </Grid>
+                                            </VerticalStackLayout>
+                                        </DataTemplate>
+                                    </BindableLayout.ItemTemplate>
+                                </VerticalStackLayout>
+
+                                <Button
+                                    Command="{Binding AddExerciseCommand, Source={RelativeSource AncestorType={x:Type vm:PlanEditorPageViewModel}}, x:DataType=vm:PlanEditorPageViewModel}"
+                                    CommandParameter="{Binding .}"
+                                    Style="{StaticResource SecondaryButton}"
+                                    Text="{loc:Translate Editor_AddExercise}" />
+                                <Button
+                                    Command="{Binding RemoveWorkoutCommand, Source={RelativeSource AncestorType={x:Type vm:PlanEditorPageViewModel}}, x:DataType=vm:PlanEditorPageViewModel}"
+                                    CommandParameter="{Binding .}"
+                                    Style="{StaticResource QuietButton}"
+                                    Text="{loc:Translate Editor_RemoveWorkout}" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+            <Button
+                Command="{Binding AddWorkoutCommand}"
+                Style="{StaticResource SecondaryButton}"
+                Text="{loc:Translate Editor_AddWorkout}" />
+            <Button Command="{Binding SaveCommand}" Text="{loc:Translate Editor_Save}" />
+        </VerticalStackLayout>
+    </ScrollView>
+
+</views:AppPage>

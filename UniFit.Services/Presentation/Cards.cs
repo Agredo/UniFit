@@ -54,7 +54,7 @@ public sealed record ExerciseDetail(
     ExerciseCard? Harder,
     IReadOnlyList<SourceCard> Sources);
 
-public sealed record PlanCard(string Id, string Name, string Summary, string Category, string Facts, string CoverExerciseId, bool IsActive);
+public sealed record PlanCard(string Id, string Name, string Summary, string Category, string Facts, string CoverExerciseId, bool IsActive, bool IsOwn);
 
 public sealed record PlanExerciseRow(string ExerciseId, string Name, string AmountText);
 

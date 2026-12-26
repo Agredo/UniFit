@@ -7,6 +7,9 @@ namespace UniFit.Services.Localization;
 /// <summary>Interface texts from <c>Strings.resx</c> (English) and <c>Strings.de.resx</c>.</summary>
 public sealed class LocalizationService : ILocalizationService
 {
+    /// <summary>Key for texts the user wrote. They are the same in every language.</summary>
+    public const string AnyLanguage = "any";
+
     private const string FallbackLanguage = "en";
 
     private static readonly ResourceManager Resources =
@@ -33,7 +36,7 @@ public sealed class LocalizationService : ILocalizationService
     public string Format(string key, params object[] arguments) => string.Format(Culture, this[key], arguments);
 
     public T? Pick<T>(IReadOnlyDictionary<string, T> texts) =>
-        texts.TryGetValue(Culture.TwoLetterISOLanguageName, out var text) || texts.TryGetValue(FallbackLanguage, out text)
+        texts.TryGetValue(Culture.TwoLetterISOLanguageName, out var text) || texts.TryGetValue(AnyLanguage, out text) || texts.TryGetValue(FallbackLanguage, out text)
             ? text
             : default;
 

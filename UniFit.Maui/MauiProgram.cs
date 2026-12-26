@@ -7,6 +7,7 @@ using UniFit.Data.Content;
 using UniFit.Data.Repository;
 using UniFit.Maui.Controls.Figure;
 using UniFit.Maui.Controls.Figure.Skia;
+using UniFit.Maui.Services.Reminders;
 using UniFit.Maui.Services.Time;
 using UniFit.Maui.Views.Pages;
 using UniFit.Motion;
@@ -16,9 +17,11 @@ using UniFit.Services.Goals;
 using UniFit.Services.Localization;
 using UniFit.Services.Plans;
 using UniFit.Services.Presentation;
+using UniFit.Services.Reminders;
 using UniFit.Services.Settings;
 using UniFit.Services.Time;
 using UniFit.Services.Training;
+using UniFit.ViewModels.Navigation;
 using UniFit.ViewModels.Pages;
 
 namespace UniFit.Maui;
@@ -61,6 +64,7 @@ public static class MauiProgram
         services.AddSingleton<AgredoApplication.MVVM.Services.Abstractions.Storage.IPreferences, AgredoApplication.MVVM.Services.Maui.Storage.Preferences>();
         services.AddSingleton<AgredoApplication.MVVM.Services.Abstractions.Application.IHapticFeedback, AgredoApplication.MVVM.Services.Maui.Application.HapticFeedback>();
         services.AddSingleton<AgredoApplication.MVVM.Services.Abstractions.Application.IBrowser, AgredoApplication.MVVM.Services.Maui.Application.Browser>();
+        services.AddSingleton<AgredoApplication.MVVM.Services.Abstractions.Application.ILauncher, AgredoApplication.MVVM.Services.Maui.Application.Launcher>();
         services.AddSingleton<AgredoApplication.MVVM.Services.Abstractions.Media.ITextToSpeech, AgredoApplication.MVVM.Services.Maui.Media.TextToSpeech>();
     }
 
@@ -85,6 +89,10 @@ public static class MauiProgram
         services.AddSingleton<IGoalService, GoalService>();
         services.AddSingleton<IWorkoutFactory, WorkoutFactory>();
         services.AddSingleton<IPlanService, PlanService>();
+        services.AddSingleton<IPlanSuggestionService, PlanSuggestionService>();
+        services.AddSingleton<IPlanEditorService, PlanEditorService>();
+        services.AddSingleton<INotificationScheduler, NotificationScheduler>();
+        services.AddSingleton<IReminderService, ReminderService>();
         services.AddSingleton<ICueService, CueService>();
         services.AddSingleton<IWorkoutRunner, WorkoutRunner>();
         services.AddSingleton<IWorkoutCompletionService, WorkoutCompletionService>();
@@ -110,6 +118,11 @@ public static class MauiProgram
         services.AddTransient<ExerciseDetailPage>().AddTransient<ExerciseDetailPageViewModel>();
         services.AddTransient<ProgressPage>().AddTransient<ProgressPageViewModel>();
         services.AddTransient<SettingsPage>().AddTransient<SettingsPageViewModel>();
+        services.AddSingleton<IExercisePicker, ExercisePicker>();
+        services.AddTransient<NewPlanPage>().AddTransient<NewPlanPageViewModel>();
+        services.AddTransient<PlanEditorPage>().AddTransient<PlanEditorPageViewModel>();
+        services.AddTransient<ExercisePickerPage>().AddTransient<ExercisePickerPageViewModel>();
+        services.AddTransient<RemindersPage>().AddTransient<RemindersPageViewModel>();
         services.AddTransient<SciencePage>().AddTransient<SciencePageViewModel>();
     }
 }

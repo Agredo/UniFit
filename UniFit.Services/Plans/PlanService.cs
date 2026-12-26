@@ -15,15 +15,44 @@ public sealed class PlanService(
     TimeProvider time) : IPlanService
 {
     private const int SecondsPerRep = 3;
+    private const string UserPlanPrefix = "user-";
 
-    public IReadOnlyList<TrainingPlan> GetPlans(PlanCategory? category) =>
-        content.Plans.Where(plan => category is null || plan.Category == category).OrderBy(plan => plan.Level).ToList();
+    public async Task<IReadOnlyList<TrainingPlan>> GetPlansAsync() =>
+        [.. (await repository.GetAllAsync<UserPlan>()).Select(entry => entry.Plan), .. content.Plans.OrderBy(plan => plan.Level)];
 
-    public TrainingPlan? Find(string id) => content.Plans.FirstOrDefault(plan => plan.Id == id);
+    public async Task<TrainingPlan?> FindAsync(string id) =>
+        UserPlanId(id) is { } key
+            ? (await repository.FindAsync<UserPlan>(key))?.Plan
+            : content.Plans.FirstOrDefault(plan => plan.Id == id);
+
+    public bool IsUserPlan(string id) => UserPlanId(id) is not null;
+
+    public async Task<string> SaveUserPlanAsync(TrainingPlan plan)
+    {
+        var key = UserPlanId(plan.Id) ?? Guid.NewGuid();
+        plan.Id = $"{UserPlanPrefix}{key:N}";
+        await repository.SaveAsync(new UserPlan { Id = key, Plan = plan });
+        return plan.Id;
+    }
+
+    public async Task DeleteUserPlanAsync(string id)
+    {
+        if (UserPlanId(id) is not { } key)
+        {
+            return;
+        }
+
+        if ((await FindStateAsync())?.PlanId == id)
+        {
+            await DeactivateAsync();
+        }
+
+        await repository.DeleteAsync<UserPlan>(key);
+    }
 
     public async Task<ActivePlanDay?> GetActiveAsync()
     {
-        if (await FindStateAsync() is not { } state || Find(state.PlanId) is not { } plan)
+        if (await FindStateAsync() is not { } state || await FindAsync(state.PlanId) is not { } plan)
         {
             return null;
         }
@@ -67,6 +96,9 @@ public sealed class PlanService(
     public int EstimateMinutes(Workout workout) =>
         Math.Max(1, (int)Math.Round(workout.Steps.Sum(step =>
             step.RestAfterSeconds + (step.Unit == MeasureUnit.Seconds ? step.Amount : step.Amount * SecondsPerRep)) / 60d));
+
+    private static Guid? UserPlanId(string id) =>
+        id.StartsWith(UserPlanPrefix, StringComparison.Ordinal) && Guid.TryParse(id.AsSpan(UserPlanPrefix.Length), out var key) ? key : null;
 
     private async Task<ActivePlan?> FindStateAsync() => (await repository.GetAllAsync<ActivePlan>()).FirstOrDefault();
 }

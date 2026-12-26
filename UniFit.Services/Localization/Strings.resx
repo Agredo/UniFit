@@ -396,6 +396,9 @@
   <data name="Workout_Rest" xml:space="preserve">
     <value>Rest. This one comes next.</value>
   </data>
+  <data name="Workout_Mistake" xml:space="preserve">
+    <value>Common mistake: {0}</value>
+  </data>
   <data name="Workout_HowMany" xml:space="preserve">
     <value>How many did you do?</value>
   </data>
@@ -494,6 +497,135 @@
   </data>
   <data name="Science_Intro" xml:space="preserve">
     <value>This is what UniFit is based on. Percentages and increases in the plans are careful rules of thumb, not study results.</value>
+  </data>
+  <data name="Nav_Reminders" xml:space="preserve">
+    <value>Reminders</value>
+  </data>
+  <data name="Filter_OwnPlans" xml:space="preserve">
+    <value>My plans</value>
+  </data>
+  <data name="Unit_RepsName" xml:space="preserve">
+    <value>Reps</value>
+  </data>
+  <data name="Unit_SecondsName" xml:space="preserve">
+    <value>Seconds</value>
+  </data>
+  <data name="Plan_Copy" xml:space="preserve">
+    <value>Copy and adjust</value>
+  </data>
+  <data name="Plan_Edit" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="Plan_DeleteTitle" xml:space="preserve">
+    <value>Delete plan?</value>
+  </data>
+  <data name="Plan_DeleteMessage" xml:space="preserve">
+    <value>“{0}” will be deleted. Your workouts stay saved.</value>
+  </data>
+  <data name="Suggestion_Name" xml:space="preserve">
+    <value>My plan: {0}</value>
+  </data>
+  <data name="NewPlan_Title" xml:space="preserve">
+    <value>Create your own plan</value>
+  </data>
+  <data name="NewPlan_Focus" xml:space="preserve">
+    <value>What do you want to train?</value>
+  </data>
+  <data name="NewPlan_Level" xml:space="preserve">
+    <value>How fit are you?</value>
+  </data>
+  <data name="NewPlan_Minutes" xml:space="preserve">
+    <value>Minutes per workout</value>
+  </data>
+  <data name="NewPlan_Suggest" xml:space="preserve">
+    <value>Suggest a plan</value>
+  </data>
+  <data name="NewPlan_SuggestText" xml:space="preserve">
+    <value>You can still change the suggestion afterwards.</value>
+  </data>
+  <data name="NewPlan_Empty" xml:space="preserve">
+    <value>Start empty</value>
+  </data>
+  <data name="Editor_Title" xml:space="preserve">
+    <value>Edit plan</value>
+  </data>
+  <data name="Editor_DefaultName" xml:space="preserve">
+    <value>My plan</value>
+  </data>
+  <data name="Editor_CopyName" xml:space="preserve">
+    <value>{0} (adjusted)</value>
+  </data>
+  <data name="Editor_WorkoutName" xml:space="preserve">
+    <value>Workout {0}</value>
+  </data>
+  <data name="Editor_Name" xml:space="preserve">
+    <value>Plan name</value>
+  </data>
+  <data name="Editor_WorkoutTitle" xml:space="preserve">
+    <value>Workout name</value>
+  </data>
+  <data name="Editor_Weeks" xml:space="preserve">
+    <value>Weeks</value>
+  </data>
+  <data name="Editor_Days" xml:space="preserve">
+    <value>Workouts per week</value>
+  </data>
+  <data name="Editor_Increase" xml:space="preserve">
+    <value>Increase every week</value>
+  </data>
+  <data name="Editor_IncreaseText" xml:space="preserve">
+    <value>Reps and seconds grow by about 5% per week.</value>
+  </data>
+  <data name="Editor_Rounds" xml:space="preserve">
+    <value>Rounds</value>
+  </data>
+  <data name="Editor_Rest" xml:space="preserve">
+    <value>Rest between exercises in seconds</value>
+  </data>
+  <data name="Editor_AddExercise" xml:space="preserve">
+    <value>Add exercise</value>
+  </data>
+  <data name="Editor_AddWorkout" xml:space="preserve">
+    <value>Add another workout</value>
+  </data>
+  <data name="Editor_Remove" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="Editor_RemoveWorkout" xml:space="preserve">
+    <value>Remove workout</value>
+  </data>
+  <data name="Editor_MoveUp" xml:space="preserve">
+    <value>Move up</value>
+  </data>
+  <data name="Editor_MoveDown" xml:space="preserve">
+    <value>Move down</value>
+  </data>
+  <data name="Editor_Save" xml:space="preserve">
+    <value>Save plan</value>
+  </data>
+  <data name="Reminder_Title" xml:space="preserve">
+    <value>Time for your workout</value>
+  </data>
+  <data name="Reminder_Text" xml:space="preserve">
+    <value>There is still something open for today.</value>
+  </data>
+  <data name="Reminders_Intro" xml:space="preserve">
+    <value>UniFit reminds you at the time you choose. If everything is done for the day, the reminder is skipped.</value>
+  </data>
+  <data name="Reminders_Empty" xml:space="preserve">
+    <value>No reminders yet.</value>
+  </data>
+  <data name="Reminders_Add" xml:space="preserve">
+    <value>Add reminder</value>
+  </data>
+  <data name="Reminders_Time" xml:space="preserve">
+    <value>Time</value>
+  </data>
+  <data name="Reminders_Denied" xml:space="preserve">
+    <value>Notifications are turned off for UniFit. Allow them in the device settings.</value>
+  </data>
+  <data name="Reminders_OpenSettings" xml:space="preserve">
+    <value>Open settings</value>
   </data>
   <data name="Science_Open" xml:space="preserve">
     <value>Open source</value>

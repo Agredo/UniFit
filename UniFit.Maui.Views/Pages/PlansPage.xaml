@@ -3,6 +3,7 @@
     x:Class="UniFit.Maui.Views.Pages.PlansPage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:converter="clr-namespace:UniFit.Maui.Views.Converter"
     xmlns:figure="clr-namespace:UniFit.Maui.Controls.Figure;assembly=UniFit.Maui.Controls"
     xmlns:loc="clr-namespace:UniFit.Maui.Views.Localization"
     xmlns:cards="clr-namespace:UniFit.Services.Presentation;assembly=UniFit.Services"
@@ -11,7 +12,11 @@
     Title="{loc:Translate Nav_Plans}"
     x:DataType="vm:PlansPageViewModel">
 
-    <Grid Padding="16,12,16,0" RowDefinitions="Auto,*" RowSpacing="12">
+    <ContentPage.Resources>
+        <converter:HasTextConverter x:Key="HasText" />
+    </ContentPage.Resources>
+
+    <Grid Padding="16,12,16,0" RowDefinitions="Auto,Auto,*" RowSpacing="12">
         <CollectionView
             HeightRequest="48"
             ItemTemplate="{StaticResource FilterChip}"
@@ -20,7 +25,13 @@
             SelectedItem="{Binding SelectedFilter}"
             SelectionMode="Single" />
 
-        <CollectionView Grid.Row="1" ItemsSource="{Binding Plans}">
+        <Button
+            Grid.Row="1"
+            Command="{Binding CreateCommand}"
+            Style="{StaticResource SecondaryButton}"
+            Text="{loc:Translate NewPlan_Title}" />
+
+        <CollectionView Grid.Row="2" ItemsSource="{Binding Plans}">
             <CollectionView.ItemsLayout>
                 <LinearItemsLayout ItemSpacing="12" Orientation="Vertical" />
             </CollectionView.ItemsLayout>
@@ -37,7 +48,7 @@
                                     Style="{StaticResource Overline}"
                                     Text="{loc:Translate Plan_Active}" />
                                 <Label Style="{StaticResource CardTitle}" Text="{Binding Name}" />
-                                <Label Style="{StaticResource Secondary}" Text="{Binding Summary}" />
+                                <Label IsVisible="{Binding Summary, Converter={StaticResource HasText}}" Style="{StaticResource Secondary}" Text="{Binding Summary}" />
                                 <Label Style="{StaticResource Secondary}" Text="{Binding Facts}" />
                             </VerticalStackLayout>
                             <figure:ExerciseFigureView

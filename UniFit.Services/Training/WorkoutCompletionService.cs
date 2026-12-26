@@ -2,6 +2,7 @@ using UniFit.Models.Goals;
 using UniFit.Models.Training;
 using UniFit.Services.Goals;
 using UniFit.Services.Plans;
+using UniFit.Services.Reminders;
 using UniFit.Services.Time;
 
 namespace UniFit.Services.Training;
@@ -10,6 +11,7 @@ public sealed class WorkoutCompletionService(
     IWorkoutLogService log,
     IGoalService goals,
     IPlanService plans,
+    IReminderService reminders,
     TimeProvider time) : IWorkoutCompletionService
 {
     public async Task CompleteAsync(IWorkoutRunner runner, Effort effort)
@@ -50,5 +52,7 @@ public sealed class WorkoutCompletionService(
 
         // From here on a second tap on "save" finds nothing to store.
         runner.Cancel();
+
+        await reminders.RefreshAsync();
     }
 }

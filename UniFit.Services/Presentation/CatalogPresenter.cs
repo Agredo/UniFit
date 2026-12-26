@@ -14,6 +14,8 @@ public sealed class CatalogPresenter(
     IDisplayTextService texts,
     ILocalizationService localization) : ICatalogPresenter
 {
+    private const string OwnPlansKey = "own";
+
     public IReadOnlyList<FilterOption> ExerciseFilters() =>
         [new FilterOption(null, localization["Filter_All"]), .. Enum.GetValues<ExerciseCategory>().Select(c => new FilterOption(c.ToString(), texts.Category(c)))];
 
@@ -43,18 +45,20 @@ public sealed class CatalogPresenter(
     }
 
     public IReadOnlyList<FilterOption> PlanFilters() =>
-        [new FilterOption(null, localization["Filter_All"]), .. Enum.GetValues<PlanCategory>().Select(c => new FilterOption(c.ToString(), texts.Category(c)))];
+        [new FilterOption(null, localization["Filter_All"]), new FilterOption(OwnPlansKey, localization["Filter_OwnPlans"]), .. Enum.GetValues<PlanCategory>().Select(c => new FilterOption(c.ToString(), texts.Category(c)))];
 
     public async Task<IReadOnlyList<PlanCard>> PlansAsync(string? filterKey)
     {
         var active = (await plans.GetActiveAsync())?.Plan.Id;
         PlanCategory? category = Enum.TryParse<PlanCategory>(filterKey, out var parsed) ? parsed : null;
-        return plans.GetPlans(category).Select(plan => ToCard(plan, plan.Id == active)).ToList();
+        return (await plans.GetPlansAsync())
+            .Where(plan => filterKey == OwnPlansKey ? plans.IsUserPlan(plan.Id) : category is null || plan.Category == category)
+            .Select(plan => ToCard(plan, plan.Id == active)).ToList();
     }
 
     public async Task<PlanDetail?> PlanAsync(string id)
     {
-        if (plans.Find(id) is not { } plan)
+        if (await plans.FindAsync(id) is not { } plan)
         {
             return null;
         }
@@ -93,7 +97,8 @@ public sealed class CatalogPresenter(
         texts.Category(plan.Category),
         localization.Format("Plan_Facts", texts.Level(plan.Level), plan.Weeks, plan.DaysPerWeek),
         plan.Workouts[0].Items[0].ExerciseId,
-        isActive);
+        isActive,
+        plans.IsUserPlan(plan.Id));
 
     private ExerciseCard ToCard(Exercise exercise) => new(
         exercise.Id,

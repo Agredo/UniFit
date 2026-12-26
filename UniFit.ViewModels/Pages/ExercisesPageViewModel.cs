@@ -40,7 +40,11 @@ public partial class ExercisesPageViewModel(ICatalogPresenter catalog, INavigati
     partial void OnSelectedFilterChanged(FilterOption? value) => Load();
 
     [RelayCommand]
-    private Task OpenAsync(ExerciseCard card) => navigation.GoToAsync(Routes.ExerciseDetail, card.Id);
+    private Task OpenAsync(ExerciseCard card) => OnOpenAsync(card);
+
+    protected INavigationService Navigation => navigation;
+
+    protected virtual Task OnOpenAsync(ExerciseCard card) => navigation.GoToAsync(Routes.ExerciseDetail, card.Id);
 
     private void Load() => Exercises = catalog.Exercises(SearchText, SelectedFilter?.Key);
 }
