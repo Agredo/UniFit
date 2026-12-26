@@ -24,7 +24,7 @@ public class PlanTests
         exercises = new ExerciseService(content, localization);
         workouts = new WorkoutFactory(exercises, localization);
         plans = new PlanService(content, new MemoryRepository(), workouts, new FakeTime());
-        suggestions = new PlanSuggestionService(content, exercises, workouts, plans, new DisplayTextService(localization), localization);
+        suggestions = new PlanSuggestionService(content, workouts, plans, new DisplayTextService(localization), localization);
         editor = new PlanEditorService(plans, suggestions, exercises, localization);
     }
 

@@ -14,6 +14,8 @@
 		<DefaultLanguage>en-US</DefaultLanguage>
 
 		<WindowsPackageType>None</WindowsPackageType>
+		<!-- For machines without the Windows App Runtime, such as the build server. -->
+		<WindowsAppSDKSelfContained Condition="'$(BundleWindowsRuntime)' == 'true'">true</WindowsAppSDKSelfContained>
 	</PropertyGroup>
 
 	<ItemGroup>

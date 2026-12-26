@@ -44,28 +44,6 @@ jobs:
         with:
           name: screenshots
           path: smoke/
-      - name: TEMP print sheets
-        if: always()
-        timeout-minutes: 3
-        run: |
-          python3 -m venv /tmp/v && /tmp/v/bin/pip -q install pillow
-          /tmp/v/bin/python - <<'P'
-          import glob, base64, io
-          from PIL import Image
-          files = sorted(glob.glob('smoke/*.png'))
-          for part in range(0, len(files), 6):
-              group = [Image.open(f).convert('RGB') for f in files[part:part + 6]]
-              group = [g.resize((330, int(g.height * 330 / g.width)), Image.LANCZOS) for g in group]
-              sheet = Image.new('RGB', (len(group) * 338, max(g.height for g in group)), '#555')
-              for i, g in enumerate(group):
-                  sheet.paste(g, (i * 338, 0))
-              out = io.BytesIO(); sheet.save(out, 'JPEG', quality=62)
-              text = base64.b64encode(out.getvalue()).decode()
-              print(f'SHEET part-{part:02}')
-              for i in range(0, len(text), 3000):
-                  print(text[i:i + 3000])
-              print('ENDSHEET')
-          P
 
   windows:
     runs-on: windows-latest
@@ -76,7 +54,7 @@ jobs:
         with:
           global-json-file: global.json
       - run: dotnet workload install maui-windows
-      - run: dotnet build UniFit.Maui/UniFit.Maui.csproj -p:MauiTargetFrameworks=net11.0-windows10.0.26100.0 -p:WindowsAppSDKSelfContained=true
+      - run: dotnet build UniFit.Maui/UniFit.Maui.csproj -p:MauiTargetFrameworks=net11.0-windows10.0.26100.0 -p:BundleWindowsRuntime=true
       - name: Start the app
         shell: pwsh
         run: |

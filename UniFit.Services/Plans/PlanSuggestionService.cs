@@ -1,7 +1,6 @@
 using UniFit.Data.Content;
 using UniFit.Models.Exercises;
 using UniFit.Models.Plans;
-using UniFit.Services.Exercises;
 using UniFit.Services.Localization;
 using UniFit.Services.Training;
 
@@ -13,7 +12,6 @@ namespace UniFit.Services.Plans;
 /// </summary>
 public sealed class PlanSuggestionService(
     IContentCatalog content,
-    IExerciseService exercises,
     IWorkoutFactory workouts,
     IPlanService plans,
     IDisplayTextService texts,
