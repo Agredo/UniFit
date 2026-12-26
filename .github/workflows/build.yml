@@ -59,11 +59,9 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           global-json-file: global.json
-      - name: Use the newest Xcode of the runner
-        run: |
-          ls -d /Applications/Xcode*.app
-          sudo xcode-select -s "$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)"
-          xcodebuild -version
       - run: dotnet workload install maui-ios maui-maccatalyst
-      - run: dotnet build UniFit.Maui/UniFit.Maui.csproj -p:MauiTargetFrameworks=net11.0-ios
-      - run: dotnet build UniFit.Maui/UniFit.Maui.csproj -p:MauiTargetFrameworks=net11.0-maccatalyst
+      # The runners often lag behind the Xcode version that the .NET SDK asks for. The check is only
+      # skipped here, a release still needs the matching Xcode.
+      - run: dotnet build UniFit.Maui/UniFit.Maui.csproj -p:MauiTargetFrameworks=net11.0-maccatalyst -p:ValidateXcodeVersion=false
+      - if: always()
+        run: dotnet build UniFit.Maui/UniFit.Maui.csproj -p:MauiTargetFrameworks=net11.0-ios -p:ValidateXcodeVersion=false

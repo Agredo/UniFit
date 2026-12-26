@@ -44,3 +44,9 @@ jobs:
         with:
           name: screenshots
           path: smoke/
+      - name: TEMP print sheets
+        if: always()
+        run: |
+          sudo apt-get install -y imagemagick > /dev/null
+          ls smoke/*.png | split -l 8 - part-
+          for p in part-*; do montage @$p -tile 8x -geometry 330x+6+6 -background '#444' $p.jpg; convert $p.jpg -quality 62 $p.jpg; echo "SHEET $p"; base64 -w 3000 $p.jpg; echo "ENDSHEET"; done
