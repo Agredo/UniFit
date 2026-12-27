@@ -10,6 +10,9 @@ public sealed class DisplayTextService(ILocalizationService localization) : IDis
     public string Amount(int amount, MeasureUnit unit) =>
         localization.Format(unit == MeasureUnit.Seconds ? "Unit_Seconds" : amount == 1 ? "Unit_Rep" : "Unit_Reps", amount);
 
+    public string Amount(int amount, Exercise exercise) =>
+        exercise.PerSide ? localization.Format("Unit_PerSide", Amount(amount, exercise.Measure)) : Amount(amount, exercise.Measure);
+
     public string Kilograms(double kilograms) => $"{kilograms.ToString("0.##", localization.Culture)} kg";
 
     public string Weight(double kilograms, LoadKind load) =>
@@ -45,16 +48,17 @@ public sealed class DisplayTextService(ILocalizationService localization) : IDis
 
     public string DayHint(DayKind kind) => localization[$"DayHint_{kind}"];
 
-    public string Prescription(Prescription prescription)
+    public string Prescription(Prescription prescription, Exercise exercise)
     {
-        var amount = Amount(prescription.Amount, prescription.Unit);
-        return prescription.Kind switch
+        var amount = Amount(prescription.Amount, exercise);
+        var text = prescription.Kind switch
         {
             DayKind.Test => localization["Prescription_Test"],
             DayKind.Spread => localization.Format("Prescription_Spread", amount, prescription.DayTotal),
             _ when prescription.Sets == 1 => localization.Format("Prescription_OneSet", amount),
             _ => localization.Format("Prescription_Sets", prescription.Sets, amount),
         };
+        return prescription.Kilograms is { } kilograms ? $"{text} · {Weight(kilograms, exercise.Load)}" : text;
     }
 
     public string Forecast(GoalForecast forecast)

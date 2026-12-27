@@ -8,7 +8,7 @@ public interface IExerciseService
     Exercise Get(string id);
     IReadOnlyList<Exercise> Search(string? text, ExerciseCategory? category);
 
-    /// <summary>Exercises that make sense as a daily target. One-sided ones are left out.</summary>
+    /// <summary>Exercises that make sense as a target, with and without weights.</summary>
     IReadOnlyList<Exercise> GoalCandidates { get; }
 
     ExerciseGuide GuideOf(Exercise exercise);

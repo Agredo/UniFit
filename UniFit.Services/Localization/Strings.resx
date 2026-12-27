@@ -171,6 +171,9 @@
   <data name="Day_Done" xml:space="preserve">
     <value>Done</value>
   </data>
+  <data name="Day_Rest" xml:space="preserve">
+    <value>Rest day</value>
+  </data>
   <data name="DayHint_Test" xml:space="preserve">
     <value>As many clean reps or seconds as you can. Stop as soon as your form slips.</value>
   </data>
@@ -185,6 +188,12 @@
   </data>
   <data name="DayHint_Maintain" xml:space="preserve">
     <value>Target reached. One set a day keeps your level.</value>
+  </data>
+  <data name="DayHint_MaintainWeight" xml:space="preserve">
+    <value>Target reached. One set every few days keeps your level.</value>
+  </data>
+  <data name="DayHint_Rest" xml:space="preserve">
+    <value>Your muscles are recovering. You will continue with weights soon.</value>
   </data>
   <data name="DayHint_Done" xml:space="preserve">
     <value>All done for today.</value>
@@ -203,6 +212,9 @@
   </data>
   <data name="Prescription_Done" xml:space="preserve">
     <value>Done for today</value>
+  </data>
+  <data name="Prescription_Rest" xml:space="preserve">
+    <value>Take a break today</value>
   </data>
   <data name="Forecast_Reached" xml:space="preserve">
     <value>Target reached</value>
@@ -230,6 +242,12 @@
   </data>
   <data name="Goal_TargetSpread" xml:space="preserve">
     <value>Target: {0} spread over the day</value>
+  </data>
+  <data name="Goal_TargetWeight" xml:space="preserve">
+    <value>Target: {0}</value>
+  </data>
+  <data name="Goal_MissingWeight" xml:space="preserve">
+    <value>Your heaviest weight is {0}. The target needs {1}.</value>
   </data>
   <data name="Goal_Best" xml:space="preserve">
     <value>Best set: {0}</value>
@@ -261,6 +279,18 @@
   <data name="GoalEditor_CurrentHint" xml:space="preserve">
     <value>An estimate is enough. UniFit adjusts the plan after every workout.</value>
   </data>
+  <data name="GoalEditor_TargetWeight" xml:space="preserve">
+    <value>Target weight</value>
+  </data>
+  <data name="GoalEditor_CurrentWeight" xml:space="preserve">
+    <value>Weight today</value>
+  </data>
+  <data name="GoalEditor_NotOwned" xml:space="preserve">
+    <value>{0} (you do not have it yet)</value>
+  </data>
+  <data name="GoalEditor_NoWeights" xml:space="preserve">
+    <value>Enter your weights under “Equipment”. Then UniFit only plans with what you have.</value>
+  </data>
   <data name="GoalEditor_Pace" xml:space="preserve">
     <value>How do you want to train?</value>
   </data>
@@ -268,7 +298,7 @@
     <value>Best chance of success</value>
   </data>
   <data name="GoalEditor_ReliableText" xml:space="preserve">
-    <value>Moderate sets with easy days in between. Easy to stick with.</value>
+    <value>Moderate sets with easy days or rest days in between. Easy to stick with.</value>
   </data>
   <data name="GoalEditor_Fast" xml:space="preserve">
     <value>As fast as possible</value>

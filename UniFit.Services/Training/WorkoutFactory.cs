@@ -21,7 +21,7 @@ public sealed class WorkoutFactory(IExerciseService exercises, ILocalizationServ
         var steps = new List<WorkoutStep>();
         for (var set = 1; set <= prescription.Sets; set++)
         {
-            AddSet(steps, exercise, prescription.Amount, prescription.RestSeconds, set, prescription.Sets, prescription.Kind == DayKind.Test);
+            AddSet(steps, exercise, prescription.Amount, prescription.RestSeconds, set, prescription.Sets, prescription.Kind == DayKind.Test, prescription.Kilograms);
         }
 
         return new Workout(exercises.NameOf(exercise.Id), WithoutFinalRest(steps), goal.Id, prescription.Kind);
@@ -57,17 +57,16 @@ public sealed class WorkoutFactory(IExerciseService exercises, ILocalizationServ
         return new Workout(localization.Pick(workout.Name) ?? plan.Id, WithoutFinalRest(steps), PlanId: plan.Id);
     }
 
-    private static void AddSet(List<WorkoutStep> steps, Exercise exercise, int amount, int rest, int number, int count, bool isTest)
+    private static void AddSet(List<WorkoutStep> steps, Exercise exercise, int amount, int rest, int number, int count, bool isTest, double? kilograms = null)
     {
-        // A test of a one-sided exercise uses the first side only, that is enough to plan with.
-        if (exercise.PerSide && !isTest)
+        if (exercise.PerSide)
         {
-            steps.Add(new WorkoutStep(exercise.Id, exercise.Measure, amount, ChangeSideSeconds, number, count, Side: 1));
-            steps.Add(new WorkoutStep(exercise.Id, exercise.Measure, amount, rest, number, count, Side: 2));
+            steps.Add(new WorkoutStep(exercise.Id, exercise.Measure, amount, ChangeSideSeconds, number, count, Side: 1, IsOpenEnded: isTest, Kilograms: kilograms));
+            steps.Add(new WorkoutStep(exercise.Id, exercise.Measure, amount, rest, number, count, Side: 2, IsOpenEnded: isTest, Kilograms: kilograms));
             return;
         }
 
-        steps.Add(new WorkoutStep(exercise.Id, exercise.Measure, amount, rest, number, count, IsOpenEnded: isTest));
+        steps.Add(new WorkoutStep(exercise.Id, exercise.Measure, amount, rest, number, count, IsOpenEnded: isTest, Kilograms: kilograms));
     }
 
     private static IReadOnlyList<WorkoutStep> WithoutFinalRest(List<WorkoutStep> steps)

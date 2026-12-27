@@ -52,7 +52,7 @@ public static class LoadProgression
         {
             var heavier = weights.FirstOrDefault(weight => weight > current);
             var isLarge = current > 0 && (heavier - current) / current > LargeStep;
-            if (heavier > 0 && (!isLarge || worst >= to + range))
+            if (heavier > 0 && (!isLarge || worst >= Math.Max(to, Math.Min(to + range, maximum))))
             {
                 return new NextLoad(heavier, from);
             }

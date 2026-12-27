@@ -123,7 +123,7 @@ public class InsightTests
             await log.AddAsync(new WorkoutRecord { Day = Today + (week * 7) + 2, GoalId = goal, Sets = [new SetRecord { ExerciseId = "pushup", Prescribed = 5, Done = 5 }] });
         }
 
-        var history = await statistics.GetGoalHistoryAsync(goal, "pushup");
+        var history = await statistics.GetGoalHistoryAsync(new Goal { Id = goal, ExerciseId = "pushup" });
         Assert.Equal(10, history.Bests.Count);
         Assert.True(history.Trend!.IsReliablyRising);
     }

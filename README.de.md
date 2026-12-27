@@ -89,7 +89,8 @@ Alle Regeln stehen in `ProgressionService`.
 | Neuer Test | nach 6 Aufbautagen | nach 4 Aufbautagen |
 
 - Wer weniger als 5 saubere Wiederholungen schafft, trainiert zuerst eine leichtere Variante.
-- „Über den Tag verteilt“ ist optional. Dann zählt die Tagessumme.
+- Ziele mit Gewicht, etwa „10 Ausfallschritte mit 2 × 15 kg“, plant `WeightProgressionService`: jeden zweiten Tag eine Einheit, erst mehr Wiederholungen, dann das nächste Gewicht, das du hast. Erreicht ist das Ziel mit einem vollen Satz beim Zielgewicht. Bei einseitigen Übungen zählt die schwächere Seite.
+- „Über den Tag verteilt“ ist optional und nur für Ziele ohne Gewicht. Dann zählt die Tagessumme.
 - Die Prozentwerte sind vorsichtige Faustregeln und stammen nicht aus Studien. Die Studien hinter den Grundsätzen stehen in `sources.json` und in der App unter „Wissenschaft“.
 
 ## Eigene Pläne

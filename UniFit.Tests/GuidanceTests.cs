@@ -48,7 +48,7 @@ public class GuidanceTests
         tutorial = new TutorialEngine(UniFitTutorials.Create(localization), new MemoryTutorialStore(), time);
         flow = new WelcomeFlow(new StarterPlans(content), reminders, localization);
         player = new Player(onboarding);
-        welcome = new WelcomeService(flow, player, onboarding, tutorial, plans, new GoalService(repository, new ProgressionService(exercises), log, time), log, profiles, equipment);
+        welcome = new WelcomeService(flow, player, onboarding, tutorial, plans, new GoalService(repository, new ProgressionService(exercises), new WeightProgressionService(exercises), log, equipment, exercises, time), log, profiles, equipment);
     }
 
     [Fact]

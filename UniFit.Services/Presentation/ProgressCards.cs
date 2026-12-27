@@ -4,7 +4,7 @@ public sealed record LevelCard(string Title, string PointsText, double Progress,
 
 public sealed record WeekTargetCard(string Text, double Progress, string StreakText);
 
-/// <param name="Values">Best set per training day, oldest first.</param>
+/// <param name="Values">Best set per training day, oldest first. With weights in kilograms.</param>
 public sealed record GoalProgressCard(GoalCard Card, IReadOnlyList<double> Values, double Target, string TrendText)
 {
     public bool HasChart => Values.Count > 1;

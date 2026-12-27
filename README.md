@@ -89,7 +89,8 @@ All rules live in `ProgressionService`.
 | New test | after 6 build days | after 4 build days |
 
 - If you manage fewer than 5 clean repetitions, you train an easier variation first.
-- “Spread over the day” is optional. Then the total of the day counts.
+- Targets with a weight, such as “10 lunges with 2 × 15 kg”, follow `WeightProgressionService`: a session every other day, more repetitions first, then the next weight you own. The target counts as reached with one full set at the target weight. For one-sided exercises the weaker side counts.
+- “Spread over the day” is optional and only for targets without a weight. Then the total of the day counts.
 - The percentages are careful rules of thumb and do not come from studies. The studies behind the principles are in `sources.json` and in the app under “Science”.
 
 ## Weights
