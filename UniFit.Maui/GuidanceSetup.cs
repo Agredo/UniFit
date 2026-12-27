@@ -20,6 +20,7 @@ internal static class GuidanceSetup
     private static readonly Color Text = Color.FromArgb("#F2F7F3");
     private static readonly Color SecondaryText = Color.FromArgb("#A9B8AC");
     private static readonly Color Accent = Color.FromArgb("#4DE790");
+    private static readonly Color AccentDim = Color.FromArgb("#2E7D54");
     private static readonly Color AccentSoft = Color.FromArgb("#1B3A29");
     private static readonly Color OnAccent = Color.FromArgb("#06130B");
 
@@ -51,7 +52,7 @@ internal static class GuidanceSetup
                 options.Theme = new TutorialTheme
                 {
                     Surface = CardAlt,
-                    Stroke = Stroke,
+                    Stroke = AccentDim, // Keeps a tip apart from the cards behind it.
                     Text = Text,
                     SecondaryText = SecondaryText,
                     Accent = Accent,
