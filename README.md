@@ -2,7 +2,7 @@
 
 Fitness-App ohne Geräte mit **.NET 11** und **.NET MAUI**. Du setzt dir ein Tagesziel wie „50 Situps am Stück“, UniFit plant den Weg dorthin und passt ihn nach jedem Training an. Alle Daten bleiben auf dem Gerät.
 
-> Stand 0.1: Tagesziele, 44 animierte Übungen, 20 fertige und eigene Pläne, Training mit Hanteln und Kettlebells, Erinnerungen, Profil, Statistik und Auszeichnungen. Die Ernährung folgt.
+> Stand 0.1: Tagesziele, 74 animierte Übungen, 20 fertige und eigene Pläne, Training mit Hanteln und Kettlebells, Erinnerungen, Profil, Statistik und Auszeichnungen. Die Ernährung folgt.
 
 ## Architektur
 
