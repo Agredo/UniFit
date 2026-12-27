@@ -127,6 +127,9 @@ shot("goal-editor-weight")
 if not any("10 kg" in label or "10 kg" in description for label, description, _ in nodes()):
     sys.exit("The target has no weight.")
 tap("Save target")
+for _ in range(4):  # The page is still at its end, the button is further up.
+    swipe(500, 1900)
+time.sleep(1)
 tap("Train now: 3 sets")
 shot("workout-weight")
 for _ in range(8):  # The moving figure can delay the list of elements.
