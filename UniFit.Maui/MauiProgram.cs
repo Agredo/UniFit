@@ -9,6 +9,7 @@ using UniFit.Data.Repository;
 using UniFit.Maui.Controls.Figure;
 using UniFit.Maui.Controls.Figure.Skia;
 using UniFit.Maui.Services.Reminders;
+using UniFit.Maui.Services.Speech;
 using UniFit.Maui.Services.Time;
 using UniFit.Maui.Views.Pages;
 using UniFit.Motion;
@@ -70,7 +71,6 @@ public static class MauiProgram
         services.AddSingleton<AgredoApplication.MVVM.Services.Abstractions.Application.IHapticFeedback, AgredoApplication.MVVM.Services.Maui.Application.HapticFeedback>();
         services.AddSingleton<AgredoApplication.MVVM.Services.Abstractions.Application.IBrowser, AgredoApplication.MVVM.Services.Maui.Application.Browser>();
         services.AddSingleton<AgredoApplication.MVVM.Services.Abstractions.Application.ILauncher, AgredoApplication.MVVM.Services.Maui.Application.Launcher>();
-        services.AddSingleton<AgredoApplication.MVVM.Services.Abstractions.Media.ITextToSpeech, AgredoApplication.MVVM.Services.Maui.Media.TextToSpeech>();
     }
 
     private static void RegisterData(IServiceCollection services)
