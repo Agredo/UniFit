@@ -12,6 +12,7 @@ public static class Routes
     public const string NewPlan = "NewPlanPage";
     public const string PlanEditor = "PlanEditorPage";
     public const string Badges = "BadgesPage";
+    public const string Source = "SourcePage";
     public const string ExercisePicker = "ExercisePickerPage";
 
     /// <summary>The plans tab; closes everything that was opened above it.</summary>

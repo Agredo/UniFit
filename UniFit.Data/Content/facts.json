@@ -1,0 +1,210 @@
+[
+  {
+    "id": "squat-depth",
+    "sourceId": "kubo2019",
+    "text": {
+      "de": "Tiefe zahlt sich aus: In einer Studie wuchsen Gesäß und Oberschenkelinnenseite mit tiefen Kniebeugen stärker als mit halben. Geh aber nur so tief, wie der Rücken gerade bleibt.",
+      "en": "Depth pays off: in one study, glutes and inner thighs grew more with deep squats than with half squats. Still, only go as deep as your back stays straight."
+    }
+  },
+  {
+    "id": "thrust-or-squat",
+    "sourceId": "plotkin2023",
+    "text": {
+      "de": "Für das Gesäß waren Hip Thrust und Kniebeuge in einer Studie etwa gleich gut. Die Oberschenkel wuchsen mit der Kniebeuge mehr.",
+      "en": "For the glutes, hip thrusts and squats were about equally good in one study. The thighs grew more with squats."
+    }
+  },
+  {
+    "id": "triceps-overhead",
+    "sourceId": "maeo2023",
+    "text": {
+      "de": "Arme nach oben lohnt sich: Am Kabelzug wuchs der Trizeps über Kopf stärker als mit den Armen am Körper, obwohl das Gewicht leichter war.",
+      "en": "Arms up is worth it: on a cable machine the triceps grew more overhead than with the arms at the sides, even though the weight was lighter."
+    }
+  },
+  {
+    "id": "calves-standing",
+    "sourceId": "kinoshita2023",
+    "text": {
+      "de": "Bleib beim Wadenheben stehen: In einer Studie wuchs die Wade im Stehen mehr als doppelt so stark wie im Sitzen.",
+      "en": "Stay on your feet for calf raises: in one study the calf grew more than twice as much standing as seated."
+    }
+  },
+  {
+    "id": "swing-power",
+    "sourceId": "lake2012",
+    "text": {
+      "de": "Zweimal pro Woche zwölf Minuten Swings machten junge Männer in sechs Wochen stärker und ließen sie höher springen.",
+      "en": "Twelve minutes of swings twice a week made young men stronger within six weeks and let them jump higher."
+    }
+  },
+  {
+    "id": "short-intervals",
+    "sourceId": "mcrae2012",
+    "text": {
+      "de": "Kurz kann reichen: Acht Runden mit 20 Sekunden Vollgas verbesserten in vier Wochen die Ausdauer ähnlich wie halbstündiges Laufen auf dem Laufband.",
+      "en": "Short can be enough: eight all-out rounds of 20 seconds improved endurance over four weeks about as much as half an hour on a treadmill."
+    }
+  },
+  {
+    "id": "yoga-balance",
+    "sourceId": "youkhana2016",
+    "text": {
+      "de": "Yoga hilft beim Gleichgewicht: Bei Menschen ab 60 verbesserten sich Balance und Beweglichkeit im Alltag.",
+      "en": "Yoga helps with balance: in people aged 60 and over, balance and everyday mobility improved."
+    }
+  },
+  {
+    "id": "strength-mobility",
+    "sourceId": "afonso2021",
+    "text": {
+      "de": "Beweglich wirst du auf zwei Wegen: Krafttraining und Dehnen brachten in Studien ähnlich viel.",
+      "en": "There are two ways to become more flexible: strength training and stretching did about equally well in studies."
+    }
+  },
+  {
+    "id": "pilates-abs",
+    "sourceId": "campos2016",
+    "text": {
+      "de": "Pilates stärkt vor allem die Ausdauer der Bauchmuskeln. Untersucht wurde Training zwei- bis dreimal pro Woche.",
+      "en": "Pilates mainly builds the endurance of your abs. The studies looked at training two to three times a week."
+    }
+  },
+  {
+    "id": "one-leg",
+    "sourceId": "speirs2016",
+    "text": {
+      "de": "Ein Bein genügt: Bulgarische Kniebeugen machten junge Rugbyspieler ähnlich stark wie normale Kniebeugen mit der Langhantel.",
+      "en": "One leg is enough: Bulgarian split squats made young rugby players about as strong as regular barbell squats."
+    }
+  },
+  {
+    "id": "pull-or-curl",
+    "sourceId": "gentil2015",
+    "text": {
+      "de": "Ziehen trainiert auch den Bizeps: Bei Einsteigern wuchsen die Armbeuger mit Latziehen ähnlich wie mit Curls.",
+      "en": "Pulling trains the biceps too: in beginners the elbow flexors grew about the same with pull-downs as with curls."
+    }
+  },
+  {
+    "id": "tempo",
+    "sourceId": "schoenfeld2015",
+    "text": {
+      "de": "Das Tempo ist zweitrangig: Zwischen einer halben und acht Sekunden pro Wiederholung wuchsen Muskeln ähnlich. Wähle eines, das du sauber kontrollierst.",
+      "en": "Tempo is secondary: muscles grew about the same between half a second and eight seconds per repetition. Pick one you can control."
+    }
+  },
+  {
+    "id": "outside-focus",
+    "sourceId": "chua2021",
+    "text": {
+      "de": "Denk an die Wirkung: „Drück den Boden weg“ hilft meist mehr als „Spann den Muskel an“.",
+      "en": "Think of the effect: “push the floor away” usually helps more than “tighten the muscle”."
+    }
+  },
+  {
+    "id": "light-or-heavy",
+    "sourceId": "lopez2021",
+    "text": {
+      "de": "Du brauchst keine schweren Hanteln: Bis nahe ans Limit trainiert, wuchsen Muskeln mit leichten Gewichten ähnlich. Für maximale Kraft sind schwere besser.",
+      "en": "You do not need heavy dumbbells: taken to the limit, muscles grew about the same with light weights. Heavy ones are better for maximum strength."
+    }
+  },
+  {
+    "id": "free-weights",
+    "sourceId": "haugen2023",
+    "text": {
+      "de": "Freie Gewichte stehen Maschinen in nichts nach: Kraft und Muskeln wuchsen in Studien ähnlich.",
+      "en": "Free weights are no worse than machines: strength and muscles grew about the same in studies."
+    }
+  },
+  {
+    "id": "jump-height",
+    "sourceId": "markovic2007",
+    "text": {
+      "de": "Sprungtraining wirkt: Im Mittel sprangen Gesunde danach 5 bis 9 % höher.",
+      "en": "Jump training works: on average healthy people jumped 5 to 9% higher afterwards."
+    }
+  },
+  {
+    "id": "holds-pressure",
+    "sourceId": "edwards2023",
+    "text": {
+      "de": "Halteübungen wie Wandsitzen senkten den Blutdruck in Ruhe im Mittel stärker als andere Trainingsarten. Bei hohem Blutdruck sprich vorher mit deiner Ärztin oder deinem Arzt.",
+      "en": "Holds such as wall sits lowered resting blood pressure more on average than other kinds of training. If you have high blood pressure, talk to your doctor first."
+    }
+  },
+  {
+    "id": "dumbbell-or-cable",
+    "sourceId": "larsen2025",
+    "text": {
+      "de": "Kurzhanteln reichen: Seitheben am Kabelzug ließ die Schulter nicht stärker wachsen.",
+      "en": "Dumbbells are enough: lateral raises on a cable did not make the shoulder grow more."
+    }
+  },
+  {
+    "id": "no-failure",
+    "sourceId": "refalo2023",
+    "text": {
+      "de": "Du musst nicht bis zum Umfallen trainieren: Dass Muskelversagen mehr Muskeln bringt, ist nicht belegt.",
+      "en": "You do not have to train until you drop: there is no evidence that going to failure builds more muscle."
+    }
+  },
+  {
+    "id": "more-sets",
+    "sourceId": "schoenfeld2017",
+    "text": {
+      "de": "Wer mehr Muskeln will, macht mehr Sätze pro Woche: Mehr Sätze pro Muskel brachten im Mittel mehr Wachstum.",
+      "en": "If you want more muscle, do more sets per week: more sets per muscle led to more growth on average."
+    }
+  },
+  {
+    "id": "pushup-or-bench",
+    "sourceId": "kikuchi2017",
+    "text": {
+      "de": "Liegestütze können Bankdrücken ersetzen: Bei vergleichbarer Last wirkten beide ähnlich.",
+      "en": "Push-ups can replace the bench press: at a similar load both worked about equally well."
+    }
+  },
+  {
+    "id": "pushup-strength",
+    "sourceId": "calatayud2015",
+    "text": {
+      "de": "Mit Zusatzwiderstand machen Liegestütze ähnlich stark wie Bankdrücken.",
+      "en": "With added resistance, push-ups build strength about as well as the bench press."
+    }
+  },
+  {
+    "id": "core-variety",
+    "sourceId": "olivalozano2020",
+    "text": {
+      "de": "Wechsle ab: Verschiedene Rumpfübungen fordern verschiedene Muskeln.",
+      "en": "Mix it up: different core exercises challenge different muscles."
+    }
+  },
+  {
+    "id": "stable-hip",
+    "sourceId": "stastny2016",
+    "text": {
+      "de": "Der mittlere Gesäßmuskel hält die Hüfte beim Gehen und Laufen stabil. Er lässt sich gezielt trainieren.",
+      "en": "The gluteus medius keeps your hip stable when you walk and run. It can be trained directly."
+    }
+  },
+  {
+    "id": "consistency",
+    "sourceId": "acsm2026",
+    "text": {
+      "de": "Dranbleiben schlägt den perfekten Plan: Regelmäßigkeit zählt mehr als Feinheiten.",
+      "en": "Sticking with it beats the perfect plan: consistency matters more than details."
+    }
+  },
+  {
+    "id": "weekly-minutes",
+    "sourceId": "who2020",
+    "text": {
+      "de": "Jede Minute zählt: Empfohlen sind pro Woche 75 bis 150 Minuten anstrengende oder 150 bis 300 Minuten mäßige Bewegung.",
+      "en": "Every minute counts: 75 to 150 minutes of vigorous or 150 to 300 minutes of moderate activity per week are recommended."
+    }
+  }
+]

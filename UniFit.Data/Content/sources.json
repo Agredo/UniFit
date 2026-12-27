@@ -163,5 +163,203 @@
       "de": "Spielelemente erhöhten die Bewegung in 16 Studien leicht bis mittelstark. Nach dem Ende der Studien blieb nur ein kleiner Effekt.",
       "en": "Game elements increased activity by a small to medium amount in 16 studies. After the studies ended only a small effect remained."
     }
+  },
+  {
+    "id": "kubo2019",
+    "title": "Effects of squat training with different depths on lower limb muscle volumes",
+    "authors": "Kubo, Ikebukuro & Yata",
+    "year": 2019,
+    "url": "https://doi.org/10.1007/s00421-019-04181-y",
+    "finding": {
+      "de": "17 Männer, 10 Wochen: Tiefe Kniebeugen ließen Gesäß und Oberschenkelinnenseite stärker wachsen als halbe. Die Vorderseite wuchs ähnlich.",
+      "en": "17 men, 10 weeks: deep squats made glutes and inner thighs grow more than half squats. The front of the thighs grew about the same."
+    }
+  },
+  {
+    "id": "plotkin2023",
+    "title": "Hip thrust and back squat training elicit similar gluteus muscle hypertrophy and transfer similarly to the deadlift",
+    "authors": "Plotkin et al.",
+    "year": 2023,
+    "url": "https://doi.org/10.3389/fphys.2023.1279170",
+    "finding": {
+      "de": "34 Untrainierte, 9 Wochen: Das Gesäß wuchs mit Hip Thrust und Kniebeuge ähnlich, die Oberschenkel mit der Kniebeuge mehr. Ein Mitautor verkauft Trainingsgeräte und war an der Planung der Studie beteiligt.",
+      "en": "34 untrained people, 9 weeks: glutes grew about the same with hip thrusts and squats, thighs grew more with squats. One co-author sells training equipment and took part in designing the study."
+    }
+  },
+  {
+    "id": "maeo2023",
+    "title": "Triceps brachii hypertrophy is substantially greater after elbow extension training performed in the overhead versus neutral arm position",
+    "authors": "Maeo et al.",
+    "year": 2023,
+    "url": "https://doi.org/10.1080/17461391.2022.2100279",
+    "finding": {
+      "de": "21 Erwachsene, 12 Wochen am Kabelzug: Der Trizeps wuchs mit den Armen über dem Kopf um 20 %, mit den Armen am Körper um 14 %.",
+      "en": "21 adults, 12 weeks on a cable machine: the triceps grew by 20% with the arms overhead and by 14% with the arms at the sides."
+    }
+  },
+  {
+    "id": "kinoshita2023",
+    "title": "Triceps surae muscle hypertrophy is greater after standing versus seated calf-raise training",
+    "authors": "Kinoshita et al.",
+    "year": 2023,
+    "url": "https://doi.org/10.3389/fphys.2023.1272106",
+    "finding": {
+      "de": "14 Untrainierte, 12 Wochen: Die Wade wuchs beim Wadenheben im Stehen um 5,6 %, im Sitzen um 2,1 %.",
+      "en": "14 untrained adults, 12 weeks: the calf grew by 5.6% with standing and by 2.1% with seated calf raises."
+    }
+  },
+  {
+    "id": "lake2012",
+    "title": "Kettlebell swing training improves maximal and explosive strength",
+    "authors": "Lake & Lauder",
+    "year": 2012,
+    "url": "https://doi.org/10.1519/JSC.0b013e31825c2c9b",
+    "finding": {
+      "de": "21 junge Männer, 6 Wochen, zweimal pro Woche: Mit Kettlebell Swings oder Sprungkniebeugen stiegen Maximalkraft und Sprunghöhe, ohne klaren Unterschied zwischen beiden.",
+      "en": "21 young men, 6 weeks, twice a week: with kettlebell swings or jump squats, maximum strength and jump height rose, without a clear difference between the two."
+    }
+  },
+  {
+    "id": "mcrae2012",
+    "title": "Extremely low volume, whole-body aerobic-resistance training improves aerobic fitness and muscular endurance in females",
+    "authors": "McRae et al.",
+    "year": 2012,
+    "url": "https://doi.org/10.1139/h2012-093",
+    "finding": {
+      "de": "22 aktive Frauen, 4 Wochen: 8 Runden mit 20 Sekunden Burpees, Hampelmännern oder Bergsteigern verbesserten die Ausdauer ähnlich wie 30 Minuten Laufband, dazu die Kraftausdauer.",
+      "en": "22 active women, 4 weeks: 8 rounds of 20 seconds of burpees, jumping jacks or mountain climbers improved endurance about as much as 30 minutes on a treadmill, and muscle endurance as well."
+    }
+  },
+  {
+    "id": "youkhana2016",
+    "title": "Yoga-based exercise improves balance and mobility in people aged 60 and over",
+    "authors": "Youkhana et al.",
+    "year": 2016,
+    "url": "https://doi.org/10.1093/ageing/afv175",
+    "finding": {
+      "de": "6 Studien mit 307 Menschen ab 60: Yoga verbesserte das Gleichgewicht etwas und die Beweglichkeit im Alltag mittelstark.",
+      "en": "6 trials with 307 people aged 60 and over: yoga improved balance a little and everyday mobility moderately."
+    }
+  },
+  {
+    "id": "afonso2021",
+    "title": "Strength Training versus Stretching for Improving Range of Motion",
+    "authors": "Afonso et al.",
+    "year": 2021,
+    "url": "https://doi.org/10.3390/healthcare9040427",
+    "finding": {
+      "de": "11 Studien mit 452 Menschen: Krafttraining und Dehnen verbesserten die Beweglichkeit ohne nachweisbaren Unterschied. Die Studien waren sehr verschieden.",
+      "en": "11 studies with 452 people: strength training and stretching improved range of motion without a detectable difference. The studies varied a lot."
+    }
+  },
+  {
+    "id": "campos2016",
+    "title": "Effect of the Pilates method on physical conditioning of healthy subjects",
+    "authors": "Campos et al.",
+    "year": 2016,
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26004043/",
+    "finding": {
+      "de": "9 Studien mit Gesunden: Pilates verbesserte die Ausdauer der Bauchmuskeln. Bei der Beweglichkeit war der Unterschied nicht gesichert.",
+      "en": "9 trials with healthy people: Pilates improved abdominal endurance. For flexibility the difference was not certain."
+    }
+  },
+  {
+    "id": "speirs2016",
+    "title": "Unilateral vs. Bilateral Squat Training for Strength, Sprints, and Agility in Academy Rugby Players",
+    "authors": "Speirs et al.",
+    "year": 2016,
+    "url": "https://doi.org/10.1519/JSC.0000000000001096",
+    "finding": {
+      "de": "18 junge Rugbyspieler, 5 Wochen: Bulgarische Kniebeugen und normale Kniebeugen machten ähnlich stark und schnell.",
+      "en": "18 young rugby players, 5 weeks: Bulgarian split squats and regular squats improved strength and speed to a similar degree."
+    }
+  },
+  {
+    "id": "gentil2015",
+    "title": "Single vs. Multi-Joint Resistance Exercises: Effects on Muscle Strength and Hypertrophy",
+    "authors": "Gentil, Soares & Bottaro",
+    "year": 2015,
+    "url": "https://doi.org/10.5812/asjsm.24057",
+    "finding": {
+      "de": "29 untrainierte Männer, 10 Wochen: Die Armbeuger wuchsen mit Latziehen ähnlich wie mit Bizepscurls, jeweils um etwa 6 %.",
+      "en": "29 untrained men, 10 weeks: the elbow flexors grew about the same with pull-downs as with biceps curls, around 6% each."
+    }
+  },
+  {
+    "id": "schoenfeld2015",
+    "title": "Effect of repetition duration during resistance training on muscle hypertrophy",
+    "authors": "Schoenfeld, Ogborn & Krieger",
+    "year": 2015,
+    "url": "https://doi.org/10.1007/s40279-015-0304-0",
+    "finding": {
+      "de": "8 Studien: Ob eine Wiederholung eine halbe oder acht Sekunden dauert, machte für den Muskelaufbau kaum einen Unterschied. Mehr als zehn Sekunden waren wohl schlechter.",
+      "en": "8 studies: whether a repetition takes half a second or eight seconds made little difference to muscle growth. More than ten seconds was probably worse."
+    }
+  },
+  {
+    "id": "chua2021",
+    "title": "Superiority of external attentional focus for motor performance and learning",
+    "authors": "Chua et al.",
+    "year": 2021,
+    "url": "https://doi.org/10.1037/bul0000335",
+    "finding": {
+      "de": "Auswertung von über 70 Studien: Wer an die Wirkung der Bewegung denkt statt an einzelne Körperteile, bewegt sich besser und lernt besser.",
+      "en": "Analysis of more than 70 studies: people move and learn better when they think of the effect of a movement instead of single body parts."
+    }
+  },
+  {
+    "id": "lopez2021",
+    "title": "Resistance Training Load Effects on Muscle Hypertrophy and Strength Gain",
+    "authors": "Lopez et al.",
+    "year": 2021,
+    "url": "https://doi.org/10.1249/MSS.0000000000002585",
+    "finding": {
+      "de": "28 Studien mit 747 Erwachsenen, Sätze bis zum Muskelversagen: Muskeln wuchsen mit leichten und schweren Gewichten ähnlich. Für mehr Kraft waren schwere besser.",
+      "en": "28 studies with 747 adults, sets to failure: muscles grew about the same with light and heavy weights. Heavy weights were better for strength."
+    }
+  },
+  {
+    "id": "haugen2023",
+    "title": "Effect of free-weight vs. machine-based strength training on maximal strength, hypertrophy and jump performance",
+    "authors": "Haugen et al.",
+    "year": 2023,
+    "url": "https://doi.org/10.1186/s13102-023-00713-4",
+    "finding": {
+      "de": "13 Studien mit 1016 Menschen: Freie Gewichte und Maschinen brachten ähnlich viel. Am stärksten wird man in dem, was man übt.",
+      "en": "13 studies with 1016 people: free weights and machines worked about equally well. You get strongest in what you practise."
+    }
+  },
+  {
+    "id": "markovic2007",
+    "title": "Does plyometric training improve vertical jump height? A meta-analytical review",
+    "authors": "Markovic",
+    "year": 2007,
+    "url": "https://doi.org/10.1136/bjsm.2007.035113",
+    "finding": {
+      "de": "26 Studien mit Gesunden: Sprungtraining erhöhte die Sprunghöhe je nach Test im Mittel um 5 bis 9 %.",
+      "en": "26 studies with healthy people: jump training raised jump height by 5 to 9% on average, depending on the test."
+    }
+  },
+  {
+    "id": "edwards2023",
+    "title": "Exercise training and resting blood pressure",
+    "authors": "Edwards et al.",
+    "year": 2023,
+    "url": "https://doi.org/10.1136/bjsports-2022-106503",
+    "finding": {
+      "de": "270 Studien: Viele Trainingsarten senkten den Blutdruck in Ruhe, Halteübungen wie Wandsitzen im Mittel am stärksten. Das ersetzt keine Behandlung.",
+      "en": "270 trials: many kinds of training lowered resting blood pressure, holds such as wall sits the most on average. This does not replace treatment."
+    }
+  },
+  {
+    "id": "larsen2025",
+    "title": "Dumbbell versus cable lateral raises for lateral deltoid hypertrophy",
+    "authors": "Larsen et al.",
+    "year": 2025,
+    "url": "https://doi.org/10.3389/fphys.2025.1611468",
+    "finding": {
+      "de": "24 Trainierte, 8 Wochen: Seitheben mit Kurzhanteln und am Kabelzug ließ die seitliche Schulter ähnlich wachsen, um 3 bis 5 %.",
+      "en": "24 trained people, 8 weeks: lateral raises with dumbbells and with cables made the side of the shoulder grow about the same, by 3 to 5%."
+    }
   }
 ]

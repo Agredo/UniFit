@@ -44,6 +44,7 @@ public interface ICatalogPresenter
     Task<PlanDetail?> PlanAsync(string id);
 
     IReadOnlyList<SourceCard> Sources();
+    SourceCard Source(string id);
 }
 
 public interface IWorkoutPresenter

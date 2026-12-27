@@ -1,6 +1,7 @@
 using AgredoApplication.MVVM.Services.Abstractions.Navigation;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using UniFit.Services.Feedback;
 using UniFit.Services.Presentation;
 using UniFit.Services.Training;
 using UniFit.ViewModels.Navigation;
@@ -10,35 +11,73 @@ namespace UniFit.ViewModels.Pages;
 public partial class ExerciseDetailPageViewModel : PageViewModel
 {
     private readonly ICatalogPresenter catalog;
+    private readonly IGuidePresenter guides;
+    private readonly IGuideReader reader;
     private readonly IWorkoutStarter starter;
     private readonly INavigationService navigation;
 
-    public ExerciseDetailPageViewModel(ICatalogPresenter catalog, IWorkoutStarter starter, INavigationService navigation)
+    public ExerciseDetailPageViewModel(ICatalogPresenter catalog, IGuidePresenter guides, IGuideReader reader, IWorkoutStarter starter, INavigationService navigation)
     {
         this.catalog = catalog;
+        this.guides = guides;
+        this.reader = reader;
         this.starter = starter;
         this.navigation = navigation;
         detail = catalog.Exercise(navigation.GetId());
+        sections = SectionsOf(detail);
+        isAutomatic = reader.IsAutomatic;
+        reader.Changed += (_, _) => ShowReading();
     }
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(HasEasier), nameof(HasHarder), nameof(HasSources), nameof(HasPrimary), nameof(CanCreateGoal))]
+    [NotifyPropertyChangedFor(nameof(HasEasier), nameof(HasHarder), nameof(HasPrimary), nameof(CanCreateGoal))]
     private ExerciseDetail detail;
+
+    [ObservableProperty]
+    private IReadOnlyList<GuideSectionItem> sections;
 
     [ObservableProperty]
     private bool isMissingEquipment;
 
-    public override async Task AppearingAsync() => IsMissingEquipment = await catalog.IsMissingEquipmentAsync(Detail.Card.Id);
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsSilent))]
+    private bool isReading;
+
+    [ObservableProperty]
+    private bool cannotSpeak;
+
+    [ObservableProperty]
+    private bool isAutomatic;
+
+    public bool IsSilent => !IsReading;
 
     public bool HasEasier => Detail.Easier is not null;
 
     public bool HasHarder => Detail.Harder is not null;
 
-    public bool HasSources => Detail.Sources.Count > 0;
-
     public bool HasPrimary => Detail.PrimaryText.Length > 0;
 
     public bool CanCreateGoal => catalog.GoalCandidates().Any(card => card.Id == Detail.Card.Id);
+
+    public override async Task AppearingAsync()
+    {
+        reader.Open(Detail.Card.Id, Sections.Select(item => item.Section.Spoken).ToList());
+        IsMissingEquipment = await catalog.IsMissingEquipmentAsync(Detail.Card.Id);
+    }
+
+    public override void Disappearing() => reader.Stop();
+
+    [RelayCommand]
+    private void Read() => reader.Read();
+
+    [RelayCommand]
+    private void ReadFrom(GuideSectionItem item) => reader.Read(item.Index);
+
+    [RelayCommand]
+    private void StopReading() => reader.Stop();
+
+    [RelayCommand]
+    private Task ShowSourceAsync(SourceCard source) => navigation.GoToAsync(Routes.Source, source.Id);
 
     [RelayCommand]
     private async Task ShowAsync(ExerciseCard? card)
@@ -46,6 +85,7 @@ public partial class ExerciseDetailPageViewModel : PageViewModel
         if (card is not null)
         {
             Detail = catalog.Exercise(card.Id);
+            Sections = SectionsOf(Detail);
             await AppearingAsync();
         }
     }
@@ -62,4 +102,19 @@ public partial class ExerciseDetailPageViewModel : PageViewModel
 
     [RelayCommand]
     private Task CreateGoalAsync() => navigation.GoToAsync(Routes.GoalEditor, Detail.Card.Id);
+
+    partial void OnIsAutomaticChanged(bool value) => reader.IsAutomatic = value;
+
+    private IReadOnlyList<GuideSectionItem> SectionsOf(ExerciseDetail exercise) =>
+        guides.Guide(exercise.Card.Id).Select((section, index) => new GuideSectionItem(section, index)).ToList();
+
+    private void ShowReading()
+    {
+        IsReading = reader.IsReading;
+        CannotSpeak = reader.HasFailed;
+        foreach (var item in Sections)
+        {
+            item.IsReading = item.Index == reader.Section;
+        }
+    }
 }

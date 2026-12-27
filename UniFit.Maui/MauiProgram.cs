@@ -102,7 +102,9 @@ public static class MauiProgram
         services.AddSingleton<IStatisticsService, StatisticsService>();
         services.AddSingleton<IGamificationService, GamificationService>();
         services.AddSingleton(EstimationEngine.CreateDefault());
+        services.AddSingleton<ISpeechOutput, DeviceSpeechOutput>(); // The only line to change for another voice.
         services.AddSingleton<ICueService, CueService>();
+        services.AddTransient<IGuideReader, GuideReader>();
         services.AddSingleton<IWorkoutRunner, WorkoutRunner>();
         services.AddSingleton<IEquipmentService, EquipmentService>();
         services.AddSingleton<IWorkoutStarter, WorkoutStarter>();
@@ -112,6 +114,7 @@ public static class MauiProgram
         services.AddSingleton<IEquipmentPresenter, EquipmentPresenter>();
         services.AddSingleton<IProfilePresenter, ProfilePresenter>();
         services.AddSingleton<ICatalogPresenter, CatalogPresenter>();
+        services.AddSingleton<IGuidePresenter, GuidePresenter>();
         services.AddSingleton<IWorkoutPresenter, WorkoutPresenter>();
     }
 
@@ -130,6 +133,7 @@ public static class MauiProgram
         services.AddTransient<PlanDetailPage>().AddTransient<PlanDetailPageViewModel>();
         services.AddTransient<ExercisesPage>().AddTransient<ExercisesPageViewModel>();
         services.AddTransient<ExerciseDetailPage>().AddTransient<ExerciseDetailPageViewModel>();
+        services.AddTransient<SourcePage>().AddTransient<SourcePageViewModel>();
         services.AddTransient<ProgressPage>().AddTransient<ProgressPageViewModel>();
         services.AddTransient<BadgesPage>().AddTransient<BadgesPageViewModel>();
         services.AddTransient<EquipmentPage>().AddTransient<EquipmentPageViewModel>();

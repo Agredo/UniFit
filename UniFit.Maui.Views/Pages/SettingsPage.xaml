@@ -66,6 +66,20 @@
                 </Grid>
             </Border>
 
+            <Border Style="{StaticResource Card}">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Style="{StaticResource CardTitle}" Text="{loc:Translate Settings_Read}" />
+                        <Label Style="{StaticResource Secondary}" Text="{loc:Translate Settings_ReadText}" />
+                    </VerticalStackLayout>
+                    <Switch
+                        Grid.Column="1"
+                        IsToggled="{Binding ReadExercises}"
+                        SemanticProperties.Description="{loc:Translate Settings_Read}"
+                        VerticalOptions="Center" />
+                </Grid>
+            </Border>
+
             <Label Style="{StaticResource Secondary}" Text="{loc:Translate Settings_Privacy}" />
         </VerticalStackLayout>
     </ScrollView>

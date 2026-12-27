@@ -13,4 +13,7 @@ public interface IAppSettings
 
     bool Haptics { get; set; }
     bool VoiceCues { get; set; }
+
+    /// <summary>Reads an exercise aloud as soon as it is opened.</summary>
+    bool ReadExercises { get; set; }
 }

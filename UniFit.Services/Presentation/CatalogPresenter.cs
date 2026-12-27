@@ -42,9 +42,6 @@ public sealed class CatalogPresenter(
         var exercise = exercises.Get(id);
         return new ExerciseDetail(
             ToCard(exercise),
-            localization.Pick(exercise.Summary) ?? string.Empty,
-            (localization.Pick(exercise.Steps) ?? []).Select((step, index) => new NumberedText((index + 1).ToString(localization.Culture), step)).ToList(),
-            localization.Pick(exercise.Mistake) ?? string.Empty,
             texts.Muscles(exercise.PrimaryMuscles),
             texts.Muscles(exercise.SecondaryMuscles),
             exercise.Rating.Strength,
@@ -52,7 +49,6 @@ public sealed class CatalogPresenter(
             exercise.Rating.Mobility,
             exercise.Easier is { } easier ? ToCard(exercises.Get(easier)) : null,
             exercise.Harder is { } harder ? ToCard(exercises.Get(harder)) : null,
-            exercises.SourcesOf(exercise).Select(ToCard).ToList(),
             NeedsText([exercise]),
             exercise.Load != LoadKind.None);
     }
@@ -89,6 +85,8 @@ public sealed class CatalogPresenter(
     }
 
     public IReadOnlyList<SourceCard> Sources() => exercises.AllSources.Select(ToCard).ToList();
+
+    public SourceCard Source(string id) => ToCard(exercises.AllSources.First(source => source.Id == id));
 
     private PlanWorkoutCard ToCard(TrainingPlan plan, PlanWorkout planWorkout, int week)
     {
@@ -134,5 +132,5 @@ public sealed class CatalogPresenter(
         exercise.SecondaryMuscles);
 
     private SourceCard ToCard(EvidenceSource source) =>
-        new(source.Title, $"{source.Authors}, {source.Year}", localization.Pick(source.Finding) ?? string.Empty, source.Url);
+        new(source.Id, source.Title, $"{source.Authors}, {source.Year}", localization.Pick(source.Finding) ?? string.Empty, source.Url);
 }

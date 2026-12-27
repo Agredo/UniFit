@@ -94,6 +94,14 @@ Alle Angaben unter „Über mich“ sind freiwillig. `AgredoApplication.SportSci
 
 Zwei Zuordnungen in `ExerciseEffort` sind eigene Festlegungen und stammen nicht aus Studien: welcher MET-Wert für welche Übungsart gilt und welche Zahl hinter „Leicht“, „Genau richtig“ und „Sehr schwer“ steht.
 
+## Übungen verstehen und vorlesen
+
+`GuidePresenter` baut aus `exercises.json`, `guides.json` und `facts.json` die Abschnitte einer Übung: Überblick, Ausführung, Atmung, Fehler, Hinweise für Einstieg und Fortgeschrittene, Forschung. Dieselben Abschnitte werden angezeigt und vorgelesen.
+
+- `GuideReader` liest Abschnitt für Abschnitt und startet auf Wunsch von selbst.
+- `ISpeechOutput` ist die einzige Stelle, die eine Stimme kennt. Für ein eigenes Sprachmodell genügt eine neue Umsetzung und eine Zeile in `MauiProgram`.
+- Jede Aussage in `facts.json` nennt eine Studie aus `sources.json`. Die Tests prüfen das.
+
 ## Punkte und Auszeichnungen
 
 - Beides wird jedes Mal aus dem Trainingsverlauf berechnet. Gespeichert wird nur der Verlauf.
@@ -124,6 +132,8 @@ Wird die App lange nicht geöffnet, enden die Erinnerungen, sobald die geplanten
 |---|---|
 | Übung | `exercises.json` und ein Clip mit derselben Id in `animations.json` |
 | Plan | `plans.json` |
+| Fehler und Hinweise zu einer Übung | `guides.json` |
+| Aussage aus der Forschung | `facts.json`, mit der Id der Quelle |
 | Quelle | `sources.json` |
 
 **Neue Sprache:** `Strings.<code>.resx` anlegen, den Code in `LocalizationService.SupportedLanguages` und in der Sprachauswahl ergänzen und die Texte in den JSON-Dateien hinzufügen.

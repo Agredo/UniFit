@@ -1080,6 +1080,66 @@
   <data name="BadgeText_Volume" xml:space="preserve">
     <value>Kilograms moved in total</value>
   </data>
+  <data name="Guide_Read" xml:space="preserve">
+    <value>Read aloud</value>
+  </data>
+  <data name="Guide_Stop" xml:space="preserve">
+    <value>Stop reading</value>
+  </data>
+  <data name="Guide_ReadFrom" xml:space="preserve">
+    <value>Read from here</value>
+  </data>
+  <data name="Guide_NoVoice" xml:space="preserve">
+    <value>This device has no voice to read aloud. You can install one in the device settings.</value>
+  </data>
+  <data name="Guide_Trains" xml:space="preserve">
+    <value>Mainly trains: {0}.</value>
+  </data>
+  <data name="Guide_Overview" xml:space="preserve">
+    <value>What it is about</value>
+  </data>
+  <data name="Guide_Steps" xml:space="preserve">
+    <value>How to do it</value>
+  </data>
+  <data name="Guide_Breathing" xml:space="preserve">
+    <value>Breathing</value>
+  </data>
+  <data name="Guide_Mistakes" xml:space="preserve">
+    <value>Common mistakes</value>
+  </data>
+  <data name="Guide_Beginner" xml:space="preserve">
+    <value>If you are just starting</value>
+  </data>
+  <data name="Guide_Advanced" xml:space="preserve">
+    <value>When it gets easy</value>
+  </data>
+  <data name="Guide_Science" xml:space="preserve">
+    <value>What research says</value>
+  </data>
+  <data name="Breathing_Effort" xml:space="preserve">
+    <value>Breathe out during the hard part and in on the way back. Do not hold your breath longer than you need to.</value>
+  </data>
+  <data name="Breathing_Hold" xml:space="preserve">
+    <value>Keep breathing calmly and evenly all the time. If you hold your breath, it is too hard.</value>
+  </data>
+  <data name="Breathing_Rhythm" xml:space="preserve">
+    <value>Find a steady rhythm, for example two movements in and two movements out.</value>
+  </data>
+  <data name="Breathing_Calm" xml:space="preserve">
+    <value>Breathe slowly through your nose and let each breath out last a little longer than the breath in.</value>
+  </data>
+  <data name="Settings_Read" xml:space="preserve">
+    <value>Read exercises automatically</value>
+  </data>
+  <data name="Settings_ReadText" xml:space="preserve">
+    <value>Starts as soon as you open an exercise.</value>
+  </data>
+  <data name="Source_Exercises" xml:space="preserve">
+    <value>Related exercises</value>
+  </data>
+  <data name="Source_General" xml:space="preserve">
+    <value>This source is behind the training rules or estimates of the app.</value>
+  </data>
   <data name="Science_Open" xml:space="preserve">
     <value>Open source</value>
   </data>

@@ -26,7 +26,6 @@
                 PrimaryMuscles="{Binding Detail.Card.PrimaryMuscles}"
                 SecondaryMuscles="{Binding Detail.Card.SecondaryMuscles}" />
             <Label Style="{StaticResource Overline}" Text="{Binding Detail.Card.Level}" />
-            <Label Style="{StaticResource Lead}" Text="{Binding Detail.Summary}" />
             <Label
                 IsVisible="{Binding Detail.NeedsText, Converter={StaticResource HasText}}"
                 Style="{StaticResource Secondary}"
@@ -41,24 +40,88 @@
                 IsVisible="{Binding Detail.HasWeight}"
                 Text="{loc:Translate Exercise_Train}" />
 
-            <Label Style="{StaticResource Headline}" Text="{loc:Translate Exercise_Steps}" />
-            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Detail.Steps}" Spacing="10">
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="12">
+                    <Button
+                        Command="{Binding ReadCommand}"
+                        IsVisible="{Binding IsSilent}"
+                        Style="{StaticResource SecondaryButton}"
+                        Text="{loc:Translate Guide_Read}" />
+                    <Button
+                        Command="{Binding StopReadingCommand}"
+                        IsVisible="{Binding IsReading}"
+                        Text="{loc:Translate Guide_Stop}" />
+                    <Label
+                        IsVisible="{Binding CannotSpeak}"
+                        Style="{StaticResource Secondary}"
+                        Text="{loc:Translate Guide_NoVoice}" />
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                        <Label Text="{loc:Translate Settings_Read}" VerticalOptions="Center" />
+                        <Switch
+                            Grid.Column="1"
+                            IsToggled="{Binding IsAutomatic}"
+                            SemanticProperties.Description="{loc:Translate Settings_Read}"
+                            VerticalOptions="Center" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Sections}" Spacing="12">
                 <BindableLayout.ItemTemplate>
-                    <DataTemplate x:DataType="cards:NumberedText">
-                        <Grid ColumnDefinitions="28,*" ColumnSpacing="8">
-                            <Label Style="{StaticResource StepNumber}" Text="{Binding Number}" />
-                            <Label Grid.Column="1" Text="{Binding Text}" />
-                        </Grid>
+                    <DataTemplate x:DataType="vm:GuideSectionItem">
+                        <Border Style="{StaticResource Card}">
+                            <Border.Triggers>
+                                <DataTrigger
+                                    Binding="{Binding IsReading}"
+                                    TargetType="Border"
+                                    Value="True">
+                                    <Setter Property="Stroke" Value="{StaticResource Accent}" />
+                                    <Setter Property="StrokeThickness" Value="2" />
+                                </DataTrigger>
+                            </Border.Triggers>
+                            <VerticalStackLayout Spacing="8">
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                    <Label
+                                        Style="{StaticResource CardTitle}"
+                                        Text="{Binding Section.Title}"
+                                        VerticalOptions="Center" />
+                                    <Button
+                                        Grid.Column="1"
+                                        Command="{Binding ReadFromCommand, Source={RelativeSource AncestorType={x:Type vm:ExerciseDetailPageViewModel}}, x:DataType=vm:ExerciseDetailPageViewModel}"
+                                        CommandParameter="{Binding .}"
+                                        SemanticProperties.Description="{Binding Section.Title}"
+                                        SemanticProperties.Hint="{loc:Translate Guide_ReadFrom}"
+                                        Style="{StaticResource QuietButton}"
+                                        Text="▶" />
+                                </Grid>
+                                <VerticalStackLayout BindableLayout.ItemsSource="{Binding Section.Lines}" Spacing="8">
+                                    <BindableLayout.ItemTemplate>
+                                        <DataTemplate x:DataType="cards:GuideLine">
+                                            <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto">
+                                                <Label
+                                                    Margin="0,0,10,0"
+                                                    IsVisible="{Binding Mark, Converter={StaticResource HasText}}"
+                                                    Style="{StaticResource StepNumber}"
+                                                    Text="{Binding Mark}" />
+                                                <Label Grid.Column="1" Text="{Binding Text}" />
+                                                <Button
+                                                    Grid.Row="1"
+                                                    Grid.Column="1"
+                                                    Command="{Binding ShowSourceCommand, Source={RelativeSource AncestorType={x:Type vm:ExerciseDetailPageViewModel}}, x:DataType=vm:ExerciseDetailPageViewModel}"
+                                                    CommandParameter="{Binding Source}"
+                                                    HorizontalOptions="Start"
+                                                    IsVisible="{Binding HasSource}"
+                                                    Style="{StaticResource QuietButton}"
+                                                    Text="{Binding Source.Byline}" />
+                                            </Grid>
+                                        </DataTemplate>
+                                    </BindableLayout.ItemTemplate>
+                                </VerticalStackLayout>
+                            </VerticalStackLayout>
+                        </Border>
                     </DataTemplate>
                 </BindableLayout.ItemTemplate>
             </VerticalStackLayout>
-
-            <Border Style="{StaticResource WarningCard}">
-                <VerticalStackLayout Spacing="4">
-                    <Label Style="{StaticResource WarningTitle}" Text="{loc:Translate Exercise_Mistake}" />
-                    <Label Text="{Binding Detail.Mistake}" />
-                </VerticalStackLayout>
-            </Border>
 
             <Label Style="{StaticResource Headline}" Text="{loc:Translate Exercise_Muscles}" />
             <Border Style="{StaticResource Card}">
@@ -136,20 +199,6 @@
                         Text="{Binding Detail.Harder.Name}" />
                 </VerticalStackLayout>
             </Grid>
-
-            <VerticalStackLayout IsVisible="{Binding HasSources}" Spacing="12">
-                <Label Style="{StaticResource Headline}" Text="{loc:Translate Exercise_Sources}" />
-                <VerticalStackLayout BindableLayout.ItemsSource="{Binding Detail.Sources}" Spacing="12">
-                    <BindableLayout.ItemTemplate>
-                        <DataTemplate x:DataType="cards:SourceCard">
-                            <VerticalStackLayout Spacing="2">
-                                <Label Text="{Binding Finding}" />
-                                <Label Style="{StaticResource Secondary}" Text="{Binding Byline}" />
-                            </VerticalStackLayout>
-                        </DataTemplate>
-                    </BindableLayout.ItemTemplate>
-                </VerticalStackLayout>
-            </VerticalStackLayout>
         </VerticalStackLayout>
     </ScrollView>
 

@@ -12,9 +12,13 @@ public sealed class ExerciseService(IContentCatalog content, ILocalizationServic
 
     private readonly Lazy<Dictionary<string, Exercise>> byId = new(() => content.Exercises.ToDictionary(e => e.Id));
 
+    private readonly Lazy<Dictionary<string, ExerciseGuide>> guides = new(() => content.Guides.ToDictionary(g => g.Id));
+
     public IReadOnlyList<Exercise> All => content.Exercises;
 
     public IReadOnlyList<EvidenceSource> AllSources => content.Sources;
+
+    public IReadOnlyList<ScienceFact> AllFacts => content.Facts;
 
     public IReadOnlyList<Exercise> GoalCandidates =>
         content.Exercises
@@ -42,6 +46,17 @@ public sealed class ExerciseService(IContentCatalog content, ILocalizationServic
             .ToList();
     }
 
-    public IReadOnlyList<EvidenceSource> SourcesOf(Exercise exercise) =>
-        content.Sources.Where(source => exercise.Sources.Contains(source.Id)).ToList();
+    public ExerciseGuide GuideOf(Exercise exercise) => guides.Value.GetValueOrDefault(exercise.Id) ?? new ExerciseGuide { Id = exercise.Id };
+
+    public IReadOnlyList<ScienceFact> FactsOf(Exercise exercise)
+    {
+        var ids = GuideOf(exercise).Facts;
+        return content.Facts.Where(fact => ids.Contains(fact.Id)).ToList();
+    }
+
+    public IReadOnlyList<EvidenceSource> SourcesOf(Exercise exercise)
+    {
+        var ids = exercise.Sources.Concat(FactsOf(exercise).Select(fact => fact.SourceId)).ToHashSet();
+        return content.Sources.Where(source => ids.Contains(source.Id)).ToList();
+    }
 }

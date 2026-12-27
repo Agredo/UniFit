@@ -21,12 +21,18 @@
                                 <Label Text="{Binding Finding}" />
                                 <Label Style="{StaticResource Secondary}" Text="{Binding Title}" />
                                 <Label Style="{StaticResource Secondary}" Text="{Binding Byline}" />
-                                <Button
-                                    Command="{Binding OpenCommand, Source={RelativeSource AncestorType={x:Type vm:SciencePageViewModel}}, x:DataType=vm:SciencePageViewModel}"
-                                    CommandParameter="{Binding .}"
-                                    HorizontalOptions="Start"
-                                    Style="{StaticResource QuietButton}"
-                                    Text="{loc:Translate Science_Open}" />
+                                <HorizontalStackLayout Spacing="8">
+                                    <Button
+                                        Command="{Binding OpenCommand, Source={RelativeSource AncestorType={x:Type vm:SciencePageViewModel}}, x:DataType=vm:SciencePageViewModel}"
+                                        CommandParameter="{Binding .}"
+                                        Style="{StaticResource QuietButton}"
+                                        Text="{loc:Translate Science_Open}" />
+                                    <Button
+                                        Command="{Binding ShowCommand, Source={RelativeSource AncestorType={x:Type vm:SciencePageViewModel}}, x:DataType=vm:SciencePageViewModel}"
+                                        CommandParameter="{Binding .}"
+                                        Style="{StaticResource QuietButton}"
+                                        Text="{loc:Translate Source_Exercises}" />
+                                </HorizontalStackLayout>
                             </VerticalStackLayout>
                         </Border>
                     </DataTemplate>

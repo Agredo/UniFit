@@ -1,4 +1,5 @@
 """Helpers that drive the app through adb."""
+import html
 import os
 import re
 import subprocess
@@ -24,7 +25,7 @@ def nodes():
         get = lambda name: (re.search(rf' {name}="([^"]*)"', tag) or [None, ""])[1]
         box = list(map(int, re.findall(r"\d+", get("bounds"))))
         if len(box) == 4:
-            found.append((get("text"), get("content-desc"), box))
+            found.append((html.unescape(get("text")), html.unescape(get("content-desc")), box))
     return found
 
 

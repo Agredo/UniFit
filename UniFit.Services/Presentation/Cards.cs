@@ -38,13 +38,10 @@ public sealed record ExerciseCard(
 
 public sealed record NumberedText(string Number, string Text);
 
-public sealed record SourceCard(string Title, string Byline, string Finding, string Url);
+public sealed record SourceCard(string Id, string Title, string Byline, string Finding, string Url);
 
 public sealed record ExerciseDetail(
     ExerciseCard Card,
-    string Summary,
-    IReadOnlyList<NumberedText> Steps,
-    string Mistake,
     string PrimaryText,
     string SecondaryText,
     int Strength,
@@ -52,7 +49,6 @@ public sealed record ExerciseDetail(
     int Mobility,
     ExerciseCard? Easier,
     ExerciseCard? Harder,
-    IReadOnlyList<SourceCard> Sources,
     string NeedsText,
     bool HasWeight);
 

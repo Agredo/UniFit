@@ -11,6 +11,7 @@ public sealed class AppSettings(IPreferences preferences) : IAppSettings
     private const string OnlineAccessKey = "UniFit.Settings.OnlineAccess";
     private const string HapticsKey = "UniFit.Settings.Haptics";
     private const string VoiceCuesKey = "UniFit.Settings.VoiceCues";
+    private const string ReadExercisesKey = "UniFit.Settings.ReadExercises";
 
     public string Language
     {
@@ -34,5 +35,11 @@ public sealed class AppSettings(IPreferences preferences) : IAppSettings
     {
         get => preferences.Get(VoiceCuesKey, false, Container);
         set => preferences.Set(VoiceCuesKey, value, Container);
+    }
+
+    public bool ReadExercises
+    {
+        get => preferences.Get(ReadExercisesKey, false, Container);
+        set => preferences.Set(ReadExercisesKey, value, Container);
     }
 }

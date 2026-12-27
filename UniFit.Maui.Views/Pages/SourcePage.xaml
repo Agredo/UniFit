@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<views:AppPage
+    x:Class="UniFit.Maui.Views.Pages.SourcePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:cards="clr-namespace:UniFit.Services.Presentation;assembly=UniFit.Services"
+    xmlns:loc="clr-namespace:UniFit.Maui.Views.Localization"
+    xmlns:views="clr-namespace:UniFit.Maui.Views"
+    xmlns:vm="clr-namespace:UniFit.ViewModels.Pages;assembly=UniFit.ViewModels"
+    Title="{Binding Detail.Card.Byline}"
+    x:DataType="vm:SourcePageViewModel">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" MaximumWidthRequest="720" Spacing="16">
+            <Label Style="{StaticResource Headline}" Text="{Binding Detail.Card.Title}" />
+            <Label Style="{StaticResource Lead}" Text="{Binding Detail.Card.Finding}" />
+            <Button Command="{Binding OpenCommand}" Text="{loc:Translate Science_Open}" />
+
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Detail.Facts}" Spacing="16">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="x:String">
+                        <Border Style="{StaticResource Card}">
+                            <Label Text="{Binding .}" />
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+            <Label Style="{StaticResource Headline}" Text="{loc:Translate Source_Exercises}" />
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Detail.Exercises}" Spacing="8">
+                <BindableLayout.EmptyView>
+                    <Label Style="{StaticResource Secondary}" Text="{loc:Translate Source_General}" />
+                </BindableLayout.EmptyView>
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="cards:ExerciseCard">
+                        <Button
+                            Command="{Binding ShowExerciseCommand, Source={RelativeSource AncestorType={x:Type vm:SourcePageViewModel}}, x:DataType=vm:SourcePageViewModel}"
+                            CommandParameter="{Binding .}"
+                            Style="{StaticResource SecondaryButton}"
+                            Text="{Binding Name}" />
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</views:AppPage>

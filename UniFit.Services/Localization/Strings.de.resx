@@ -1080,6 +1080,66 @@
   <data name="BadgeText_Volume" xml:space="preserve">
     <value>Bewegte Kilogramm insgesamt</value>
   </data>
+  <data name="Guide_Read" xml:space="preserve">
+    <value>Übung vorlesen</value>
+  </data>
+  <data name="Guide_Stop" xml:space="preserve">
+    <value>Vorlesen beenden</value>
+  </data>
+  <data name="Guide_ReadFrom" xml:space="preserve">
+    <value>Ab hier vorlesen</value>
+  </data>
+  <data name="Guide_NoVoice" xml:space="preserve">
+    <value>Dieses Gerät hat keine Stimme zum Vorlesen. Du kannst sie in den Einstellungen des Geräts installieren.</value>
+  </data>
+  <data name="Guide_Trains" xml:space="preserve">
+    <value>Trainiert vor allem: {0}.</value>
+  </data>
+  <data name="Guide_Overview" xml:space="preserve">
+    <value>Darum geht es</value>
+  </data>
+  <data name="Guide_Steps" xml:space="preserve">
+    <value>So geht es</value>
+  </data>
+  <data name="Guide_Breathing" xml:space="preserve">
+    <value>Atmung</value>
+  </data>
+  <data name="Guide_Mistakes" xml:space="preserve">
+    <value>Häufige Fehler</value>
+  </data>
+  <data name="Guide_Beginner" xml:space="preserve">
+    <value>Für den Einstieg</value>
+  </data>
+  <data name="Guide_Advanced" xml:space="preserve">
+    <value>Wenn es leicht wird</value>
+  </data>
+  <data name="Guide_Science" xml:space="preserve">
+    <value>Was die Forschung sagt</value>
+  </data>
+  <data name="Breathing_Effort" xml:space="preserve">
+    <value>Atme beim anstrengenden Teil aus und auf dem Rückweg ein. Halte die Luft nicht unnötig an.</value>
+  </data>
+  <data name="Breathing_Hold" xml:space="preserve">
+    <value>Atme die ganze Zeit ruhig und gleichmäßig weiter. Wenn du die Luft anhältst, ist es zu schwer.</value>
+  </data>
+  <data name="Breathing_Rhythm" xml:space="preserve">
+    <value>Finde einen festen Rhythmus, zum Beispiel zwei Bewegungen einatmen und zwei ausatmen.</value>
+  </data>
+  <data name="Breathing_Calm" xml:space="preserve">
+    <value>Atme langsam durch die Nase und lass das Ausatmen etwas länger werden als das Einatmen.</value>
+  </data>
+  <data name="Settings_Read" xml:space="preserve">
+    <value>Übungen automatisch vorlesen</value>
+  </data>
+  <data name="Settings_ReadText" xml:space="preserve">
+    <value>Startet, sobald du eine Übung öffnest.</value>
+  </data>
+  <data name="Source_Exercises" xml:space="preserve">
+    <value>Passende Übungen</value>
+  </data>
+  <data name="Source_General" xml:space="preserve">
+    <value>Diese Quelle steht hinter den Trainingsregeln oder Schätzungen der App.</value>
+  </data>
   <data name="Science_Open" xml:space="preserve">
     <value>Quelle öffnen</value>
   </data>

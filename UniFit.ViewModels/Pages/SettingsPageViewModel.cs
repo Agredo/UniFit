@@ -33,6 +33,9 @@ public partial class SettingsPageViewModel : PageViewModel
     [ObservableProperty]
     private bool voiceCues;
 
+    [ObservableProperty]
+    private bool readExercises;
+
     public override Task AppearingAsync()
     {
         isLoading = true;
@@ -41,6 +44,7 @@ public partial class SettingsPageViewModel : PageViewModel
         OnlineAccess = settings.OnlineAccess;
         Haptics = settings.Haptics;
         VoiceCues = settings.VoiceCues;
+        ReadExercises = settings.ReadExercises;
         isLoading = false;
         return Task.CompletedTask;
     }
@@ -58,4 +62,6 @@ public partial class SettingsPageViewModel : PageViewModel
     partial void OnHapticsChanged(bool value) => settings.Haptics = value;
 
     partial void OnVoiceCuesChanged(bool value) => settings.VoiceCues = value;
+
+    partial void OnReadExercisesChanged(bool value) => settings.ReadExercises = value;
 }

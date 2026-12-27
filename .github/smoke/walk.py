@@ -36,6 +36,11 @@ tap("Exercises")
 shot("exercises")
 tap("Push-up")
 shot("exercise-detail")
+tap("Read aloud")
+shot("reading")
+tap("Kikuchi & Nakazato, 2017")
+shot("source")
+back()
 back()
 
 # An own plan

@@ -1,6 +1,4 @@
 using AgredoApplication.MVVM.Services.Abstractions.Application;
-using AgredoApplication.MVVM.Services.Abstractions.Media;
-using AgredoApplication.MVVM.Services.Models.Media;
 using UniFit.Models.Training;
 using UniFit.Services.Exercises;
 using UniFit.Services.Localization;
@@ -10,7 +8,7 @@ namespace UniFit.Services.Feedback;
 
 public sealed class CueService(
     IHapticFeedback haptics,
-    ITextToSpeech speech,
+    ISpeechOutput speech,
     IAppSettings settings,
     IExerciseService exercises,
     IDisplayTextService texts,
@@ -67,10 +65,7 @@ public sealed class CueService(
     {
         try
         {
-            var language = localization.Culture.TwoLetterISOLanguageName;
-            var voices = await speech.GetLocalesAsync();
-            var voice = voices.FirstOrDefault(v => v.Language?.StartsWith(language, StringComparison.OrdinalIgnoreCase) == true);
-            await speech.SpeakAsync(text, new SpeechOptions { Locale = voice });
+            await speech.SpeakAsync(text);
         }
         catch (Exception)
         {

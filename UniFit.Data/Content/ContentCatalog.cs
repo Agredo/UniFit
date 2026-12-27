@@ -12,6 +12,8 @@ public interface IContentCatalog
     IReadOnlyList<Exercise> Exercises { get; }
     IReadOnlyList<TrainingPlan> Plans { get; }
     IReadOnlyList<EvidenceSource> Sources { get; }
+    IReadOnlyList<ExerciseGuide> Guides { get; }
+    IReadOnlyList<ScienceFact> Facts { get; }
 }
 
 /// <summary>
@@ -23,6 +25,8 @@ public sealed class ContentCatalog : IContentCatalog, IMotionCatalog
     private readonly Lazy<List<Exercise>> exercises = new(() => Read("exercises.json", ContentJsonContext.Default.ListExercise));
     private readonly Lazy<List<TrainingPlan>> plans = new(() => Read("plans.json", ContentJsonContext.Default.ListTrainingPlan));
     private readonly Lazy<List<EvidenceSource>> sources = new(() => Read("sources.json", ContentJsonContext.Default.ListEvidenceSource));
+    private readonly Lazy<List<ExerciseGuide>> guides = new(() => Read("guides.json", ContentJsonContext.Default.ListExerciseGuide));
+    private readonly Lazy<List<ScienceFact>> facts = new(() => Read("facts.json", ContentJsonContext.Default.ListScienceFact));
     private readonly Lazy<List<MuscleShape>> muscles = new(() => Read("muscle-shapes.json", ContentJsonContext.Default.ListMuscleShape));
     private readonly Lazy<Dictionary<string, MotionClip>> clips = new(() =>
         Read("animations.json", ContentJsonContext.Default.ListMotionClip).ToDictionary(clip => clip.Id));
@@ -30,6 +34,8 @@ public sealed class ContentCatalog : IContentCatalog, IMotionCatalog
     public IReadOnlyList<Exercise> Exercises => exercises.Value;
     public IReadOnlyList<TrainingPlan> Plans => plans.Value;
     public IReadOnlyList<EvidenceSource> Sources => sources.Value;
+    public IReadOnlyList<ExerciseGuide> Guides => guides.Value;
+    public IReadOnlyList<ScienceFact> Facts => facts.Value;
     public IReadOnlyList<MuscleShape> MuscleShapes => muscles.Value;
     public IReadOnlyList<MotionClip> Clips => clips.Value.Values.ToList();
 
@@ -49,6 +55,8 @@ public sealed class ContentCatalog : IContentCatalog, IMotionCatalog
 [JsonSerializable(typeof(List<Exercise>))]
 [JsonSerializable(typeof(List<TrainingPlan>))]
 [JsonSerializable(typeof(List<EvidenceSource>))]
+[JsonSerializable(typeof(List<ExerciseGuide>))]
+[JsonSerializable(typeof(List<ScienceFact>))]
 [JsonSerializable(typeof(List<MotionClip>))]
 [JsonSerializable(typeof(List<MuscleShape>))]
 internal sealed partial class ContentJsonContext : JsonSerializerContext;

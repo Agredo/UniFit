@@ -1,0 +1,1855 @@
+[
+  {
+    "id": "pushup",
+    "mistakes": {
+      "de": [
+        "Der Kopf hängt nach unten. Den Blick kurz vor die Hände richten.",
+        "Nur halbe Wege. Die Brust bis knapp über den Boden bringen oder eine leichtere Variante wählen."
+      ],
+      "en": [
+        "The head drops. Look at a spot just in front of your hands.",
+        "Only half the way. Bring the chest close to the floor or pick an easier variation."
+      ]
+    },
+    "beginner": {
+      "de": "Starte an der Wand oder auf den Knien, bis dort 12 saubere Wiederholungen gelingen.",
+      "en": "Start at the wall or on your knees until 12 clean repetitions work there."
+    },
+    "advanced": {
+      "de": "Senke drei Sekunden lang ab oder halte unten eine Sekunde an.",
+      "en": "Lower for three seconds or pause for one second at the bottom."
+    },
+    "facts": [
+      "pushup-or-bench",
+      "pushup-strength",
+      "outside-focus"
+    ]
+  },
+  {
+    "id": "knee-pushup",
+    "mistakes": {
+      "de": [
+        "Die Hände stehen zu weit vorn. Sie gehören unter die Schultern.",
+        "Die Ellbogen zeigen gerade zur Seite. Schräg nach hinten führen."
+      ],
+      "en": [
+        "The hands are too far forward. They belong under the shoulders.",
+        "The elbows point straight out. Let them point back at an angle."
+      ]
+    },
+    "beginner": {
+      "de": "Leg etwas Weiches unter die Knie und beginne mit kleinen Wegen.",
+      "en": "Put something soft under your knees and start with small movements."
+    },
+    "advanced": {
+      "de": "Senke auf den Zehen ab und drücke auf den Knien hoch.",
+      "en": "Lower on your toes and press up on your knees."
+    },
+    "facts": [
+      "outside-focus",
+      "no-failure"
+    ]
+  },
+  {
+    "id": "wall-pushup",
+    "mistakes": {
+      "de": [
+        "Die Füße stehen zu nah an der Wand. Ein Schritt zurück macht es wirksam.",
+        "Die Fersen heben ab und du kippst. Fest auf dem ganzen Fuß stehen."
+      ],
+      "en": [
+        "The feet are too close to the wall. One step back makes it effective.",
+        "The heels lift and you tip. Stand firmly on the whole foot."
+      ]
+    },
+    "beginner": {
+      "de": "Je näher du an der Wand stehst, desto leichter wird es.",
+      "en": "The closer you stand to the wall, the easier it gets."
+    },
+    "advanced": {
+      "de": "Stütze dich an einer stabilen Tischkante ab, das ist schwerer.",
+      "en": "Use the edge of a solid table instead, that is harder."
+    },
+    "facts": [
+      "outside-focus",
+      "consistency"
+    ]
+  },
+  {
+    "id": "wide-pushup",
+    "mistakes": {
+      "de": [
+        "Die Hände sind nach innen gedreht. Die Finger zeigen nach vorn oder leicht nach außen.",
+        "Die Hüfte sinkt zuerst. Den Körper als Ganzes bewegen."
+      ],
+      "en": [
+        "The hands turn inwards. Fingers point forward or slightly out.",
+        "The hips sink first. Move the body as one piece."
+      ]
+    },
+    "beginner": {
+      "de": "Übe den breiten Griff zuerst auf den Knien.",
+      "en": "Practise the wide grip on your knees first."
+    },
+    "advanced": {
+      "de": "Verlagere das Gewicht beim Senken abwechselnd auf eine Seite.",
+      "en": "Shift your weight to one side at a time as you lower."
+    },
+    "facts": [
+      "pushup-or-bench",
+      "tempo"
+    ]
+  },
+  {
+    "id": "diamond-pushup",
+    "mistakes": {
+      "de": [
+        "Die Hände liegen vor dem Gesicht. Sie gehören unter die Brust.",
+        "Die Handgelenke schmerzen. Hände etwas weiter auseinander setzen."
+      ],
+      "en": [
+        "The hands are in front of the face. They belong under the chest.",
+        "The wrists hurt. Set the hands a little further apart."
+      ]
+    },
+    "beginner": {
+      "de": "Beginne mit einem schulterbreiten Griff und rücke Woche für Woche enger zusammen.",
+      "en": "Start at shoulder width and move closer week by week."
+    },
+    "advanced": {
+      "de": "Lege die Füße erhöht ab.",
+      "en": "Raise your feet."
+    },
+    "facts": [
+      "pushup-strength",
+      "tempo"
+    ]
+  },
+  {
+    "id": "pike-pushup",
+    "mistakes": {
+      "de": [
+        "Der Kopf geht zwischen die Hände. Er soll vor den Händen ankommen.",
+        "Die Ellbogen fallen nach außen. Schräg nach hinten führen."
+      ],
+      "en": [
+        "The head goes between the hands. It should arrive in front of them.",
+        "The elbows flare out. Let them point back at an angle."
+      ]
+    },
+    "beginner": {
+      "de": "Beuge die Knie etwas, dann bleibt die Hüfte leichter oben.",
+      "en": "Bend your knees a little, that makes it easier to keep the hips high."
+    },
+    "advanced": {
+      "de": "Stelle die Füße auf eine stabile Erhöhung.",
+      "en": "Put your feet on a stable raised surface."
+    },
+    "facts": [
+      "outside-focus",
+      "no-failure"
+    ]
+  },
+  {
+    "id": "squat",
+    "mistakes": {
+      "de": [
+        "Die Fersen heben ab. Gewicht auf dem ganzen Fuß lassen.",
+        "Der Rücken wird unten rund. Nur so tief gehen, wie er gerade bleibt."
+      ],
+      "en": [
+        "The heels lift. Keep the weight on the whole foot.",
+        "The back rounds at the bottom. Only go as deep as it stays straight."
+      ]
+    },
+    "beginner": {
+      "de": "Setz dich auf einen Stuhl und steh wieder auf, bis die Bewegung sicher sitzt.",
+      "en": "Sit down on a chair and stand up again until the movement feels safe."
+    },
+    "advanced": {
+      "de": "Halte unten zwei Sekunden oder geh drei Sekunden lang nach unten.",
+      "en": "Pause for two seconds at the bottom or lower for three seconds."
+    },
+    "facts": [
+      "squat-depth",
+      "outside-focus"
+    ]
+  },
+  {
+    "id": "jump-squat",
+    "mistakes": {
+      "de": [
+        "Die Knie fallen beim Landen nach innen. Über den Füßen halten.",
+        "Hast zwischen den Sprüngen. Erst stabil stehen, dann springen."
+      ],
+      "en": [
+        "The knees fall inwards on landing. Keep them over the feet.",
+        "Rushing between jumps. Stand firmly first, then jump."
+      ]
+    },
+    "beginner": {
+      "de": "Springe zuerst nur wenige Zentimeter und übe das leise Landen.",
+      "en": "Jump only a few centimetres at first and practise landing quietly."
+    },
+    "advanced": {
+      "de": "Spring so hoch wie möglich und mach dafür weniger Wiederholungen.",
+      "en": "Jump as high as you can and do fewer repetitions."
+    },
+    "facts": [
+      "jump-height",
+      "outside-focus"
+    ]
+  },
+  {
+    "id": "wall-sit",
+    "mistakes": {
+      "de": [
+        "Du hältst die Luft an. Gleichmäßig weiteratmen.",
+        "Die Füße stehen zu nah an der Wand. Die Unterschenkel sollen senkrecht sein."
+      ],
+      "en": [
+        "You hold your breath. Keep breathing evenly.",
+        "The feet are too close to the wall. The lower legs should be vertical."
+      ]
+    },
+    "beginner": {
+      "de": "Rutsche weniger tief, das ist deutlich leichter.",
+      "en": "Slide down less, that is much easier."
+    },
+    "advanced": {
+      "de": "Hebe im Wechsel eine Ferse oder kurz einen Fuß an.",
+      "en": "Lift one heel or briefly one foot in turn."
+    },
+    "facts": [
+      "holds-pressure",
+      "consistency"
+    ]
+  },
+  {
+    "id": "reverse-lunge",
+    "mistakes": {
+      "de": [
+        "Der Schritt ist zu kurz und das vordere Knie schiebt weit vor. Größer zurücktreten.",
+        "Die Füße stehen auf einer Linie und du wackelst. Hüftbreite behalten."
+      ],
+      "en": [
+        "The step is too short and the front knee slides far forward. Step back further.",
+        "The feet are on one line and you wobble. Keep them hip-width apart."
+      ]
+    },
+    "beginner": {
+      "de": "Halte dich an einer Wand oder Stuhllehne fest.",
+      "en": "Hold on to a wall or the back of a chair."
+    },
+    "advanced": {
+      "de": "Hebe beim Aufstehen das hintere Knie bis auf Hüfthöhe.",
+      "en": "Raise the back knee to hip height as you stand up."
+    },
+    "facts": [
+      "strength-mobility",
+      "no-failure"
+    ]
+  },
+  {
+    "id": "calf-raise",
+    "mistakes": {
+      "de": [
+        "Die Knöchel kippen nach außen. Über den großen Zeh drücken.",
+        "Nur kleine Wege. Ganz hoch und ganz herunter."
+      ],
+      "en": [
+        "The ankles roll outwards. Push over the big toe.",
+        "Only small movements. Go all the way up and down."
+      ]
+    },
+    "beginner": {
+      "de": "Halte dich an der Wand fest.",
+      "en": "Hold on to a wall."
+    },
+    "advanced": {
+      "de": "Mach es auf einem Bein oder auf einer Stufe.",
+      "en": "Do it on one leg or on a step."
+    },
+    "facts": [
+      "calves-standing",
+      "tempo"
+    ]
+  },
+  {
+    "id": "glute-bridge",
+    "mistakes": {
+      "de": [
+        "Die Füße stehen zu weit weg und die Rückseite der Beine übernimmt. Näher zum Gesäß stellen.",
+        "Die Knie fallen auseinander. Hüftbreit halten."
+      ],
+      "en": [
+        "The feet are too far away and the back of the legs takes over. Move them closer.",
+        "The knees fall apart. Keep them hip-width."
+      ]
+    },
+    "beginner": {
+      "de": "Beginne mit kleinen Bewegungen und spüre, ob das Gesäß arbeitet.",
+      "en": "Start with small movements and feel whether your glutes work."
+    },
+    "advanced": {
+      "de": "Halte oben drei Sekunden oder wechsle zur einbeinigen Brücke.",
+      "en": "Hold for three seconds at the top or move on to the single-leg bridge."
+    },
+    "facts": [
+      "outside-focus",
+      "more-sets"
+    ]
+  },
+  {
+    "id": "single-leg-bridge",
+    "mistakes": {
+      "de": [
+        "Schwung mit dem freien Bein. Das Bein ruhig halten.",
+        "Der Fuß steht zu weit weg. Näher zum Gesäß stellen."
+      ],
+      "en": [
+        "Swinging the free leg. Keep it still.",
+        "The foot is too far away. Move it closer."
+      ]
+    },
+    "beginner": {
+      "de": "Hebe beidbeinig an und senke auf einem Bein.",
+      "en": "Lift with both legs and lower on one."
+    },
+    "advanced": {
+      "de": "Stelle den Fuß auf eine stabile Erhöhung.",
+      "en": "Put your foot on a stable raised surface."
+    },
+    "facts": [
+      "tempo",
+      "no-failure"
+    ]
+  },
+  {
+    "id": "donkey-kick",
+    "mistakes": {
+      "de": [
+        "Schwung statt Kraft. Langsam anheben.",
+        "Das Gewicht kippt auf die andere Seite. Beide Hände gleich belasten."
+      ],
+      "en": [
+        "Momentum instead of strength. Lift slowly.",
+        "The weight tips to the other side. Load both hands evenly."
+      ]
+    },
+    "beginner": {
+      "de": "Hebe das Bein nur so hoch, wie der Rücken ruhig bleibt.",
+      "en": "Raise the leg only as high as your back stays still."
+    },
+    "advanced": {
+      "de": "Halte oben zwei Sekunden.",
+      "en": "Hold for two seconds at the top."
+    },
+    "facts": [
+      "outside-focus",
+      "more-sets"
+    ]
+  },
+  {
+    "id": "side-leg-raise",
+    "mistakes": {
+      "de": [
+        "Der Fuß zeigt zur Decke. Die Zehen zeigen nach vorn oder leicht nach unten.",
+        "Zu hoch und mit Schwung. Klein und ruhig reicht."
+      ],
+      "en": [
+        "The foot turns to the ceiling. Toes point forward or slightly down.",
+        "Too high and with a swing. Small and calm is enough."
+      ]
+    },
+    "beginner": {
+      "de": "Beuge das untere Bein, dann liegst du stabiler.",
+      "en": "Bend the lower leg, that makes you more stable."
+    },
+    "advanced": {
+      "de": "Halte oben drei Sekunden und senke langsam.",
+      "en": "Hold for three seconds at the top and lower slowly."
+    },
+    "facts": [
+      "stable-hip",
+      "tempo"
+    ]
+  },
+  {
+    "id": "situp",
+    "mistakes": {
+      "de": [
+        "Schwung mit den Armen. Gleichmäßig aufrollen.",
+        "Beim Ablassen fallen lassen. Den Rückweg bremsen."
+      ],
+      "en": [
+        "Swinging the arms. Curl up evenly.",
+        "Dropping back down. Slow the way back."
+      ]
+    },
+    "beginner": {
+      "de": "Strecke die Arme nach vorn, das macht es leichter.",
+      "en": "Reach your arms forward, that makes it easier."
+    },
+    "advanced": {
+      "de": "Senke fünf Sekunden lang ab.",
+      "en": "Lower for five seconds."
+    },
+    "facts": [
+      "core-variety",
+      "tempo"
+    ]
+  },
+  {
+    "id": "crunch",
+    "mistakes": {
+      "de": [
+        "Die Hände ziehen am Kopf. Nur locker anlegen.",
+        "Der ganze Rücken kommt hoch. Nur die Schulterblätter lösen sich."
+      ],
+      "en": [
+        "The hands pull on the head. Just rest them there.",
+        "The whole back comes up. Only the shoulder blades lift."
+      ]
+    },
+    "beginner": {
+      "de": "Lege die Arme über die Brust.",
+      "en": "Cross your arms over your chest."
+    },
+    "advanced": {
+      "de": "Halte oben zwei Sekunden und atme ganz aus.",
+      "en": "Hold for two seconds at the top and breathe out fully."
+    },
+    "facts": [
+      "core-variety",
+      "tempo"
+    ]
+  },
+  {
+    "id": "bicycle-crunch",
+    "mistakes": {
+      "de": [
+        "Nur die Ellbogen bewegen sich. Die Schulter dreht mit.",
+        "Der untere Rücken hebt ab. Beine höher halten."
+      ],
+      "en": [
+        "Only the elbows move. Turn the shoulder too.",
+        "The lower back lifts. Keep the legs higher."
+      ]
+    },
+    "beginner": {
+      "de": "Tippe mit den Füßen abwechselnd auf den Boden.",
+      "en": "Tap the floor with one foot at a time."
+    },
+    "advanced": {
+      "de": "Strecke das freie Bein knapp über dem Boden aus.",
+      "en": "Stretch the free leg out just above the floor."
+    },
+    "facts": [
+      "core-variety",
+      "consistency"
+    ]
+  },
+  {
+    "id": "plank",
+    "mistakes": {
+      "de": [
+        "Du hältst die Luft an. Ruhig weiteratmen.",
+        "Die Schultern sinken zwischen die Schulterblätter. Den Boden aktiv wegdrücken."
+      ],
+      "en": [
+        "You hold your breath. Keep breathing calmly.",
+        "The shoulders sink between the shoulder blades. Push the floor away."
+      ]
+    },
+    "beginner": {
+      "de": "Halte lieber dreimal 10 Sekunden sauber als einmal lang und krumm.",
+      "en": "Three clean holds of 10 seconds beat one long crooked one."
+    },
+    "advanced": {
+      "de": "Hebe im Wechsel einen Fuß ein paar Zentimeter an.",
+      "en": "Lift one foot a few centimetres in turn."
+    },
+    "facts": [
+      "core-variety",
+      "consistency"
+    ]
+  },
+  {
+    "id": "side-plank",
+    "mistakes": {
+      "de": [
+        "Der Oberkörper dreht nach vorn. Die Brust zeigt zur Seite.",
+        "Die Schulter schiebt zum Ohr. Vom Boden wegdrücken."
+      ],
+      "en": [
+        "The upper body turns forward. The chest faces sideways.",
+        "The shoulder moves to the ear. Push away from the floor."
+      ]
+    },
+    "beginner": {
+      "de": "Lege das untere Knie ab.",
+      "en": "Rest the lower knee on the floor."
+    },
+    "advanced": {
+      "de": "Hebe das obere Bein an.",
+      "en": "Raise the upper leg."
+    },
+    "facts": [
+      "core-variety",
+      "consistency"
+    ]
+  },
+  {
+    "id": "leg-raise",
+    "mistakes": {
+      "de": [
+        "Die Beine fallen herunter. Langsam senken.",
+        "Schwung holen. Jede Wiederholung ruhig beginnen."
+      ],
+      "en": [
+        "The legs drop. Lower them slowly.",
+        "Using momentum. Start each repetition calmly."
+      ]
+    },
+    "beginner": {
+      "de": "Beuge die Knie oder senke nur ein Bein.",
+      "en": "Bend your knees or lower one leg at a time."
+    },
+    "advanced": {
+      "de": "Halte die Beine unten zwei Sekunden knapp über dem Boden.",
+      "en": "Hold the legs just above the floor for two seconds."
+    },
+    "facts": [
+      "core-variety",
+      "tempo"
+    ]
+  },
+  {
+    "id": "russian-twist",
+    "mistakes": {
+      "de": [
+        "Der Rücken wird rund. Die Brust aufrichten.",
+        "Zu schnell. Jede Seite kurz halten."
+      ],
+      "en": [
+        "The back rounds. Lift your chest.",
+        "Too fast. Hold briefly on each side."
+      ]
+    },
+    "beginner": {
+      "de": "Lass die Fersen am Boden.",
+      "en": "Keep your heels on the floor."
+    },
+    "advanced": {
+      "de": "Lehne dich weiter zurück und halte die Füße hoch.",
+      "en": "Lean back further and keep your feet up."
+    },
+    "facts": [
+      "core-variety",
+      "consistency"
+    ]
+  },
+  {
+    "id": "dead-bug",
+    "mistakes": {
+      "de": [
+        "Arm und Bein derselben Seite. Immer die Gegenseite strecken.",
+        "Zu schnell. Beim Strecken langsam ausatmen."
+      ],
+      "en": [
+        "Arm and leg on the same side. Always stretch opposite sides.",
+        "Too fast. Breathe out slowly as you stretch."
+      ]
+    },
+    "beginner": {
+      "de": "Bewege zuerst nur die Beine und tippe mit der Ferse auf.",
+      "en": "Move only your legs at first and tap the heel down."
+    },
+    "advanced": {
+      "de": "Halte die gestreckte Position drei Sekunden.",
+      "en": "Hold the stretched position for three seconds."
+    },
+    "facts": [
+      "core-variety",
+      "consistency"
+    ]
+  },
+  {
+    "id": "bird-dog",
+    "mistakes": {
+      "de": [
+        "Das Bein geht zu hoch und der Rücken fällt durch. Nur bis zur Waagerechten.",
+        "Der Kopf hebt sich. Zum Boden schauen."
+      ],
+      "en": [
+        "The leg goes too high and the back sags. Only go to horizontal.",
+        "The head lifts. Look at the floor."
+      ]
+    },
+    "beginner": {
+      "de": "Hebe zuerst nur ein Bein, die Hände bleiben am Boden.",
+      "en": "Raise only a leg at first and keep both hands down."
+    },
+    "advanced": {
+      "de": "Führe Ellbogen und Knie unter dem Bauch zusammen, bevor du wieder streckst.",
+      "en": "Bring elbow and knee together under your belly before you stretch again."
+    },
+    "facts": [
+      "core-variety",
+      "consistency"
+    ]
+  },
+  {
+    "id": "hollow-hold",
+    "mistakes": {
+      "de": [
+        "Das Kinn presst auf die Brust. Etwas Abstand lassen.",
+        "Du hältst die Luft an. Flach weiteratmen."
+      ],
+      "en": [
+        "The chin presses on the chest. Leave some space.",
+        "You hold your breath. Keep taking shallow breaths."
+      ]
+    },
+    "beginner": {
+      "de": "Ziehe die Knie an und strecke die Arme nach vorn.",
+      "en": "Pull your knees in and reach your arms forward."
+    },
+    "advanced": {
+      "de": "Wippe in dieser Haltung leicht vor und zurück.",
+      "en": "Rock slightly back and forth in this position."
+    },
+    "facts": [
+      "core-variety",
+      "consistency"
+    ]
+  },
+  {
+    "id": "superman",
+    "mistakes": {
+      "de": [
+        "Ruckartig hochreißen. Langsam anheben.",
+        "Zu hoch. Wenige Zentimeter genügen."
+      ],
+      "en": [
+        "Jerking up. Lift slowly.",
+        "Too high. A few centimetres are enough."
+      ]
+    },
+    "beginner": {
+      "de": "Hebe zuerst nur den gegenüberliegenden Arm und das Bein.",
+      "en": "Lift only the opposite arm and leg at first."
+    },
+    "advanced": {
+      "de": "Halte oben drei bis fünf Sekunden.",
+      "en": "Hold for three to five seconds at the top."
+    },
+    "facts": [
+      "core-variety",
+      "consistency"
+    ]
+  },
+  {
+    "id": "mountain-climber",
+    "mistakes": {
+      "de": [
+        "Die Schultern wandern hinter die Hände. Über den Händen bleiben.",
+        "Der Fuß schleift. Das Knie wirklich anheben."
+      ],
+      "en": [
+        "The shoulders move behind the hands. Stay above them.",
+        "The foot drags. Really lift the knee."
+      ]
+    },
+    "beginner": {
+      "de": "Steige langsam, statt zu springen, oder stütze die Hände erhöht ab.",
+      "en": "Step slowly instead of jumping, or raise your hands."
+    },
+    "advanced": {
+      "de": "Ziehe das Knie zum gegenüberliegenden Ellbogen.",
+      "en": "Pull the knee to the opposite elbow."
+    },
+    "facts": [
+      "short-intervals",
+      "weekly-minutes"
+    ]
+  },
+  {
+    "id": "jumping-jack",
+    "mistakes": {
+      "de": [
+        "Die Knie sind durchgestreckt. Leicht gebeugt landen.",
+        "Die Arme hören auf halber Höhe auf. Ganz nach oben führen."
+      ],
+      "en": [
+        "The knees are locked. Land with a slight bend.",
+        "The arms stop halfway. Take them all the way up."
+      ]
+    },
+    "beginner": {
+      "de": "Tritt abwechselnd zur Seite, statt zu springen.",
+      "en": "Step to the side in turn instead of jumping."
+    },
+    "advanced": {
+      "de": "Werde 20 Sekunden schnell und 10 Sekunden langsam.",
+      "en": "Go fast for 20 seconds and slow for 10."
+    },
+    "facts": [
+      "short-intervals",
+      "weekly-minutes"
+    ]
+  },
+  {
+    "id": "high-knees",
+    "mistakes": {
+      "de": [
+        "Du landest laut auf dem ganzen Fuß. Auf den Fußballen bleiben.",
+        "Die Knie werden immer niedriger. Lieber eine kürzere Runde."
+      ],
+      "en": [
+        "You land loudly on the whole foot. Stay on the balls of your feet.",
+        "The knees get lower and lower. Do a shorter round instead."
+      ]
+    },
+    "beginner": {
+      "de": "Marschiere auf der Stelle, ein Fuß bleibt immer am Boden.",
+      "en": "March on the spot with one foot always on the floor."
+    },
+    "advanced": {
+      "de": "Erhöhe das Tempo in kurzen Abschnitten von 10 Sekunden.",
+      "en": "Raise the pace in short bursts of 10 seconds."
+    },
+    "facts": [
+      "weekly-minutes",
+      "consistency"
+    ]
+  },
+  {
+    "id": "butt-kicks",
+    "mistakes": {
+      "de": [
+        "Der Oberkörper kippt nach vorn. Aufrecht bleiben.",
+        "Die Oberschenkel gehen mit nach vorn. Die Knie zeigen zum Boden."
+      ],
+      "en": [
+        "The upper body tips forward. Stay upright.",
+        "The thighs move forward. Knees point to the floor."
+      ]
+    },
+    "beginner": {
+      "de": "Führe die Fersen im Gehen nach hinten, ohne zu hüpfen.",
+      "en": "Bring your heels back while stepping, without hopping."
+    },
+    "advanced": {
+      "de": "Wechsle alle 10 Sekunden mit Kniehebelauf ab.",
+      "en": "Switch to high knees every 10 seconds."
+    },
+    "facts": [
+      "weekly-minutes",
+      "consistency"
+    ]
+  },
+  {
+    "id": "burpee",
+    "mistakes": {
+      "de": [
+        "Die Landung ist hart. Knie beugen und leise aufkommen.",
+        "Die Hände stehen zu weit vorn. Unter die Schultern setzen."
+      ],
+      "en": [
+        "The landing is hard. Bend your knees and land quietly.",
+        "The hands are too far forward. Place them under the shoulders."
+      ]
+    },
+    "beginner": {
+      "de": "Steige zurück statt zu springen und lass den Sprung am Ende weg.",
+      "en": "Step back instead of jumping and leave out the final jump."
+    },
+    "advanced": {
+      "de": "Füge im Stütz einen Liegestütz ein.",
+      "en": "Add a push-up in the support position."
+    },
+    "facts": [
+      "short-intervals",
+      "weekly-minutes"
+    ]
+  },
+  {
+    "id": "mountain-pose",
+    "mistakes": {
+      "de": [
+        "Die Schultern sind hochgezogen. Mit jedem Ausatmen sinken lassen.",
+        "Das Gewicht liegt nur auf den Fersen. Den ganzen Fuß spüren."
+      ],
+      "en": [
+        "The shoulders are pulled up. Let them sink with every breath out.",
+        "The weight is only on the heels. Feel the whole foot."
+      ]
+    },
+    "beginner": {
+      "de": "Stell dich mit dem Rücken an eine Wand, um die Haltung zu spüren.",
+      "en": "Stand with your back against a wall to feel the posture."
+    },
+    "advanced": {
+      "de": "Schließe die Augen, das fordert das Gleichgewicht.",
+      "en": "Close your eyes, that challenges your balance."
+    },
+    "facts": [
+      "yoga-balance",
+      "consistency"
+    ]
+  },
+  {
+    "id": "downward-dog",
+    "mistakes": {
+      "de": [
+        "Das Gewicht liegt auf den Händen. Die Hüfte weiter nach hinten oben schieben.",
+        "Die Schultern sind am Ohr. Den Nacken lang lassen."
+      ],
+      "en": [
+        "The weight rests on the hands. Push the hips further back and up.",
+        "The shoulders touch the ears. Keep the neck long."
+      ]
+    },
+    "beginner": {
+      "de": "Beuge die Knie deutlich, bis der Rücken lang wird.",
+      "en": "Bend your knees clearly until your back gets long."
+    },
+    "advanced": {
+      "de": "Hebe ein Bein gestreckt nach hinten oben und halte die Hüfte gerade.",
+      "en": "Lift one straight leg up behind you and keep the hips level."
+    },
+    "facts": [
+      "yoga-balance",
+      "strength-mobility"
+    ]
+  },
+  {
+    "id": "cobra",
+    "mistakes": {
+      "de": [
+        "Der Kopf liegt im Nacken. Den Blick nach vorn unten richten.",
+        "Die Hüfte hebt ab. Das Becken bleibt am Boden."
+      ],
+      "en": [
+        "The head tips back. Look forward and down.",
+        "The hips lift. The pelvis stays on the floor."
+      ]
+    },
+    "beginner": {
+      "de": "Stütze dich nur auf die Unterarme.",
+      "en": "Rest on your forearms only."
+    },
+    "advanced": {
+      "de": "Löse in der Haltung kurz die Hände vom Boden.",
+      "en": "Briefly lift your hands off the floor in the position."
+    },
+    "facts": [
+      "strength-mobility",
+      "consistency"
+    ]
+  },
+  {
+    "id": "childs-pose",
+    "mistakes": {
+      "de": [
+        "Du presst dich in die Haltung. Sinken lassen statt drücken.",
+        "Die Atmung ist flach. Länger aus- als einatmen."
+      ],
+      "en": [
+        "You press yourself into the position. Sink instead of pushing.",
+        "The breath is shallow. Breathe out longer than in."
+      ]
+    },
+    "beginner": {
+      "de": "Lege ein Kissen unter die Stirn oder zwischen Gesäß und Fersen.",
+      "en": "Put a pillow under your forehead or between your hips and heels."
+    },
+    "advanced": {
+      "de": "Wandere mit den Händen zu einer Seite, um die Flanke zu dehnen.",
+      "en": "Walk your hands to one side to stretch your flank."
+    },
+    "facts": [
+      "strength-mobility",
+      "consistency"
+    ]
+  },
+  {
+    "id": "cat-cow",
+    "mistakes": {
+      "de": [
+        "Nur der Kopf bewegt sich. Die ganze Wirbelsäule mitnehmen.",
+        "Die Arme beugen sich. Gestreckt lassen."
+      ],
+      "en": [
+        "Only the head moves. Move the whole spine.",
+        "The arms bend. Keep them straight."
+      ]
+    },
+    "beginner": {
+      "de": "Bewege dich so klein, wie es sich angenehm anfühlt.",
+      "en": "Move as little as feels comfortable."
+    },
+    "advanced": {
+      "de": "Rolle Wirbel für Wirbel vom Becken bis zum Kopf.",
+      "en": "Roll one vertebra at a time from the pelvis to the head."
+    },
+    "facts": [
+      "strength-mobility",
+      "consistency"
+    ]
+  },
+  {
+    "id": "warrior-two",
+    "mistakes": {
+      "de": [
+        "Der Oberkörper lehnt nach vorn. Senkrecht über der Hüfte bleiben.",
+        "Die Schultern sind hochgezogen. Sinken lassen."
+      ],
+      "en": [
+        "The upper body leans forward. Stay upright above the hips.",
+        "The shoulders are pulled up. Let them sink."
+      ]
+    },
+    "beginner": {
+      "de": "Mach den Schritt kürzer und beuge das Knie weniger.",
+      "en": "Take a shorter step and bend the knee less."
+    },
+    "advanced": {
+      "de": "Senke die Hüfte tiefer und halte fünf Atemzüge länger.",
+      "en": "Lower your hips further and hold for five more breaths."
+    },
+    "facts": [
+      "yoga-balance",
+      "strength-mobility"
+    ]
+  },
+  {
+    "id": "tree-pose",
+    "mistakes": {
+      "de": [
+        "Der Blick wandert. Einen festen Punkt ansehen.",
+        "Die Hüfte knickt zur Seite aus. Beide Seiten gleich hoch halten."
+      ],
+      "en": [
+        "The eyes wander. Look at one fixed point.",
+        "The hip pushes out to the side. Keep both sides level."
+      ]
+    },
+    "beginner": {
+      "de": "Lass die Zehen am Boden und halte dich an der Wand fest.",
+      "en": "Keep your toes on the floor and hold on to a wall."
+    },
+    "advanced": {
+      "de": "Schließe kurz die Augen.",
+      "en": "Close your eyes for a moment."
+    },
+    "facts": [
+      "yoga-balance",
+      "outside-focus"
+    ]
+  },
+  {
+    "id": "low-lunge",
+    "mistakes": {
+      "de": [
+        "Das vordere Knie schiebt weit vor. Der Unterschenkel bleibt etwa senkrecht.",
+        "Der Schritt ist zu kurz. Erst ein weiter Schritt dehnt die Hüfte."
+      ],
+      "en": [
+        "The front knee slides far forward. The lower leg stays about vertical.",
+        "The step is too short. Only a long step stretches the hip."
+      ]
+    },
+    "beginner": {
+      "de": "Lege ein Kissen unter das hintere Knie und die Hände auf den Oberschenkel.",
+      "en": "Put a pillow under the back knee and your hands on your thigh."
+    },
+    "advanced": {
+      "de": "Löse das hintere Knie vom Boden.",
+      "en": "Lift the back knee off the floor."
+    },
+    "facts": [
+      "strength-mobility",
+      "consistency"
+    ]
+  },
+  {
+    "id": "seated-forward-fold",
+    "mistakes": {
+      "de": [
+        "Der Rücken wird rund und der Kopf zieht nach unten. Die Brust nach vorn schieben.",
+        "Schmerz in der Kniekehle. Die Knie beugen."
+      ],
+      "en": [
+        "The back rounds and the head pulls down. Move the chest forward.",
+        "Pain behind the knee. Bend your knees."
+      ]
+    },
+    "beginner": {
+      "de": "Setz dich auf ein Kissen und beuge die Knie.",
+      "en": "Sit on a pillow and bend your knees."
+    },
+    "advanced": {
+      "de": "Gib bei jedem Ausatmen ein kleines Stück nach.",
+      "en": "Give in a little with every breath out."
+    },
+    "facts": [
+      "strength-mobility",
+      "consistency"
+    ]
+  },
+  {
+    "id": "hundred",
+    "mistakes": {
+      "de": [
+        "Der Nacken trägt den Kopf allein. Aus dem Bauch anheben.",
+        "Die Arme wedeln wild. Klein und fest bewegen."
+      ],
+      "en": [
+        "The neck carries the head alone. Lift from the belly.",
+        "The arms flap wildly. Move them in a small, firm way."
+      ]
+    },
+    "beginner": {
+      "de": "Stelle die Füße auf und lass den Kopf bei Bedarf liegen.",
+      "en": "Put your feet down and leave your head on the floor if needed."
+    },
+    "advanced": {
+      "de": "Senke die Beine ein Stück, solange der Rücken am Boden bleibt.",
+      "en": "Lower your legs a little as long as your back stays down."
+    },
+    "facts": [
+      "pilates-abs",
+      "consistency"
+    ]
+  },
+  {
+    "id": "roll-up",
+    "mistakes": {
+      "de": [
+        "Die Füße heben ab. Die Beine lang in den Boden drücken.",
+        "Zu schnell zurück. Wirbel für Wirbel ablegen."
+      ],
+      "en": [
+        "The feet lift. Press your long legs into the floor.",
+        "Too fast on the way back. Put down one vertebra at a time."
+      ]
+    },
+    "beginner": {
+      "de": "Beuge die Knie und halte dich an den Oberschenkeln fest.",
+      "en": "Bend your knees and hold on to your thighs."
+    },
+    "advanced": {
+      "de": "Halte auf halber Höhe drei Sekunden an.",
+      "en": "Pause halfway for three seconds."
+    },
+    "facts": [
+      "pilates-abs",
+      "consistency"
+    ]
+  },
+  {
+    "id": "swimming",
+    "mistakes": {
+      "de": [
+        "Die Knie beugen sich. Aus der Hüfte heben.",
+        "Der Körper schaukelt. Den Bauch fest halten."
+      ],
+      "en": [
+        "The knees bend. Lift from the hips.",
+        "The body rocks. Keep your belly firm."
+      ]
+    },
+    "beginner": {
+      "de": "Hebe langsam nur einen Arm und das gegenüberliegende Bein.",
+      "en": "Slowly lift only one arm and the opposite leg."
+    },
+    "advanced": {
+      "de": "Halte Arme und Beine die ganze Zeit in der Luft.",
+      "en": "Keep arms and legs off the floor the whole time."
+    },
+    "facts": [
+      "pilates-abs",
+      "consistency"
+    ]
+  },
+  {
+    "id": "single-leg-stretch",
+    "mistakes": {
+      "de": [
+        "Der untere Rücken löst sich. Das gestreckte Bein höher halten.",
+        "Das Kinn presst auf die Brust. Etwas Abstand lassen."
+      ],
+      "en": [
+        "The lower back lifts. Keep the straight leg higher.",
+        "The chin presses on the chest. Leave some space."
+      ]
+    },
+    "beginner": {
+      "de": "Lass den Kopf am Boden.",
+      "en": "Leave your head on the floor."
+    },
+    "advanced": {
+      "de": "Strecke das Bein knapp über dem Boden aus.",
+      "en": "Stretch the leg out just above the floor."
+    },
+    "facts": [
+      "pilates-abs",
+      "consistency"
+    ]
+  },
+  {
+    "id": "goblet-squat",
+    "mistakes": {
+      "de": [
+        "Die Fersen heben ab. Gewicht auf dem ganzen Fuß lassen.",
+        "Die Knie kippen nach innen. In Richtung der Zehen führen."
+      ],
+      "en": [
+        "The heels lift. Keep the weight on the whole foot.",
+        "The knees fall inwards. Guide them towards the toes."
+      ]
+    },
+    "beginner": {
+      "de": "Beginne mit einem leichten Gewicht und einem Stuhl hinter dir.",
+      "en": "Start with a light weight and a chair behind you."
+    },
+    "advanced": {
+      "de": "Halte unten zwei Sekunden, bevor du hochkommst.",
+      "en": "Hold for two seconds at the bottom before you come up."
+    },
+    "facts": [
+      "squat-depth",
+      "light-or-heavy"
+    ]
+  },
+  {
+    "id": "barbell-squat",
+    "mistakes": {
+      "de": [
+        "Die Fersen heben ab. Den ganzen Fuß belasten.",
+        "Die Hüfte kommt schneller hoch als die Brust. Beides zusammen heben."
+      ],
+      "en": [
+        "The heels lift. Load the whole foot.",
+        "The hips rise faster than the chest. Lift both together."
+      ]
+    },
+    "beginner": {
+      "de": "Lerne zuerst den Goblet Squat und nimm dann nur die leere Stange.",
+      "en": "Learn the goblet squat first, then use only the empty bar."
+    },
+    "advanced": {
+      "de": "Geh etwas tiefer oder halte unten eine Sekunde, bevor du Gewicht auflegst.",
+      "en": "Go a little deeper or pause for one second before you add weight."
+    },
+    "facts": [
+      "squat-depth",
+      "thrust-or-squat",
+      "free-weights"
+    ]
+  },
+  {
+    "id": "dumbbell-lunge",
+    "mistakes": {
+      "de": [
+        "Der Schritt ist zu kurz. Größer zurücktreten.",
+        "Der Oberkörper kippt nach vorn. Aufrecht bleiben."
+      ],
+      "en": [
+        "The step is too short. Step back further.",
+        "The upper body tips forward. Stay upright."
+      ]
+    },
+    "beginner": {
+      "de": "Übe den Schritt zuerst ohne Gewicht.",
+      "en": "Practise the step without weights first."
+    },
+    "advanced": {
+      "de": "Mach alle Wiederholungen erst auf einer Seite, dann auf der anderen.",
+      "en": "Do all repetitions on one side before you switch."
+    },
+    "facts": [
+      "strength-mobility",
+      "light-or-heavy"
+    ]
+  },
+  {
+    "id": "bulgarian-split-squat",
+    "mistakes": {
+      "de": [
+        "Das hintere Bein drückt mit. Es dient nur der Balance.",
+        "Das vordere Knie fällt nach innen. Über dem Fuß halten."
+      ],
+      "en": [
+        "The back leg pushes too. It is only there for balance.",
+        "The front knee falls inwards. Keep it over the foot."
+      ]
+    },
+    "beginner": {
+      "de": "Beginne ohne Gewicht und halte dich an der Wand fest.",
+      "en": "Start without weights and hold on to a wall."
+    },
+    "advanced": {
+      "de": "Senke drei Sekunden lang ab und halte unten kurz an.",
+      "en": "Lower for three seconds and pause briefly at the bottom."
+    },
+    "facts": [
+      "one-leg",
+      "no-failure"
+    ]
+  },
+  {
+    "id": "romanian-deadlift",
+    "mistakes": {
+      "de": [
+        "Es wird eine Kniebeuge daraus. Die Knie bleiben fast gleich gebeugt.",
+        "Die Hanteln hängen weit vor dem Körper. Dicht an den Beinen führen."
+      ],
+      "en": [
+        "It turns into a squat. The knees keep almost the same bend.",
+        "The dumbbells hang far in front of you. Keep them close to your legs."
+      ]
+    },
+    "beginner": {
+      "de": "Übe die Bewegung mit dem Gesäß zur Wand: Schiebe es zurück, bis es sie berührt.",
+      "en": "Practise with your back to a wall: push your hips back until they touch it."
+    },
+    "advanced": {
+      "de": "Senke vier Sekunden lang ab.",
+      "en": "Lower for four seconds."
+    },
+    "facts": [
+      "strength-mobility",
+      "light-or-heavy"
+    ]
+  },
+  {
+    "id": "deadlift",
+    "mistakes": {
+      "de": [
+        "Der Rücken wird rund. Weniger Gewicht nehmen und neu ausrichten.",
+        "Du reißt an der Stange. Erst Spannung aufbauen, dann heben."
+      ],
+      "en": [
+        "The back rounds. Use less weight and set up again.",
+        "You jerk the bar. Build tension first, then lift."
+      ]
+    },
+    "beginner": {
+      "de": "Lerne zuerst das rumänische Kreuzheben mit leichten Hanteln.",
+      "en": "Learn the Romanian deadlift with light dumbbells first."
+    },
+    "advanced": {
+      "de": "Setze die Stange nach jeder Wiederholung ganz ab und baue die Spannung neu auf.",
+      "en": "Put the bar down fully after each repetition and build the tension again."
+    },
+    "facts": [
+      "outside-focus",
+      "free-weights"
+    ]
+  },
+  {
+    "id": "hip-thrust",
+    "mistakes": {
+      "de": [
+        "Die Füße stehen zu nah. Oben sollen die Unterschenkel senkrecht sein.",
+        "Der Kopf fällt nach hinten. Das Kinn bleibt leicht zur Brust."
+      ],
+      "en": [
+        "The feet are too close. At the top the lower legs should be vertical.",
+        "The head falls back. Keep the chin slightly tucked."
+      ]
+    },
+    "beginner": {
+      "de": "Übe die Brücke am Boden, bis du das Gesäß gut spürst.",
+      "en": "Practise the bridge on the floor until you feel your glutes well."
+    },
+    "advanced": {
+      "de": "Halte oben drei Sekunden.",
+      "en": "Hold for three seconds at the top."
+    },
+    "facts": [
+      "thrust-or-squat",
+      "free-weights"
+    ]
+  },
+  {
+    "id": "dumbbell-calf-raise",
+    "mistakes": {
+      "de": [
+        "Die Knöchel kippen nach außen. Über den großen Zeh drücken.",
+        "Die Knie beugen sich mit. Gestreckt lassen."
+      ],
+      "en": [
+        "The ankles roll outwards. Push over the big toe.",
+        "The knees bend too. Keep them straight."
+      ]
+    },
+    "beginner": {
+      "de": "Übe zuerst ohne Gewicht mit einer Hand an der Wand.",
+      "en": "Practise without weights first, one hand on a wall."
+    },
+    "advanced": {
+      "de": "Stelle die Fußballen auf eine Stufe und senke die Fersen tiefer.",
+      "en": "Put the balls of your feet on a step and lower the heels further."
+    },
+    "facts": [
+      "calves-standing",
+      "light-or-heavy"
+    ]
+  },
+  {
+    "id": "bench-press",
+    "mistakes": {
+      "de": [
+        "Die Stange prallt von der Brust ab. Sanft berühren.",
+        "Das Gesäß hebt ab. Auf der Bank bleiben und Gewicht verringern."
+      ],
+      "en": [
+        "The bar bounces off the chest. Touch it gently.",
+        "The hips lift. Stay on the bench and use less weight."
+      ]
+    },
+    "beginner": {
+      "de": "Beginne mit der leeren Stange und lass dir beim Rausheben helfen.",
+      "en": "Start with the empty bar and get help lifting it out."
+    },
+    "advanced": {
+      "de": "Halte die Stange eine Sekunde ruhig auf der Brust.",
+      "en": "Hold the bar still on your chest for one second."
+    },
+    "facts": [
+      "pushup-or-bench",
+      "free-weights"
+    ]
+  },
+  {
+    "id": "dumbbell-bench-press",
+    "mistakes": {
+      "de": [
+        "Die Hanteln schlagen oben zusammen. Kurz davor anhalten.",
+        "Die Schultern rollen nach vorn. Schulterblätter zusammenhalten."
+      ],
+      "en": [
+        "The dumbbells bang together at the top. Stop just before.",
+        "The shoulders roll forward. Keep the shoulder blades together."
+      ]
+    },
+    "beginner": {
+      "de": "Fange am Boden an, dort ist der Weg kürzer und sicherer.",
+      "en": "Start on the floor, where the way is shorter and safer."
+    },
+    "advanced": {
+      "de": "Senke drei Sekunden lang ab.",
+      "en": "Lower for three seconds."
+    },
+    "facts": [
+      "light-or-heavy",
+      "free-weights"
+    ]
+  },
+  {
+    "id": "floor-press",
+    "mistakes": {
+      "de": [
+        "Die Unterarme kippen. Senkrecht über den Ellbogen halten.",
+        "Die Hanteln wandern Richtung Gesicht. Über der Brust bleiben."
+      ],
+      "en": [
+        "The forearms tip. Keep them vertical above the elbows.",
+        "The dumbbells drift to the face. Stay above the chest."
+      ]
+    },
+    "beginner": {
+      "de": "Hebe jede Hantel einzeln mit beiden Händen in die Startposition.",
+      "en": "Bring each dumbbell into position with both hands."
+    },
+    "advanced": {
+      "de": "Halte unten zwei Sekunden ohne Spannung zu verlieren.",
+      "en": "Pause for two seconds at the bottom without losing tension."
+    },
+    "facts": [
+      "light-or-heavy",
+      "no-failure"
+    ]
+  },
+  {
+    "id": "dumbbell-fly",
+    "mistakes": {
+      "de": [
+        "Zu tief gesenkt. Bei leichter Dehnung umkehren.",
+        "Die Arme sind ganz gestreckt. Die Ellbogen leicht gebeugt lassen."
+      ],
+      "en": [
+        "Lowered too far. Turn around at a light stretch.",
+        "The arms are fully straight. Keep the elbows slightly bent."
+      ]
+    },
+    "beginner": {
+      "de": "Mach die Übung am Boden, er begrenzt den Weg.",
+      "en": "Do it on the floor, which limits the movement."
+    },
+    "advanced": {
+      "de": "Senke vier Sekunden lang ab.",
+      "en": "Lower for four seconds."
+    },
+    "facts": [
+      "tempo",
+      "light-or-heavy"
+    ]
+  },
+  {
+    "id": "shoulder-press",
+    "mistakes": {
+      "de": [
+        "Die Hanteln wandern nach vorn. Gerade nach oben drücken.",
+        "Halbe Wege. Bis auf Schulterhöhe senken."
+      ],
+      "en": [
+        "The dumbbells drift forward. Press straight up.",
+        "Half the way. Lower to shoulder height."
+      ]
+    },
+    "beginner": {
+      "de": "Setz dich hin oder drücke immer nur einen Arm.",
+      "en": "Sit down or press one arm at a time."
+    },
+    "advanced": {
+      "de": "Halte oben eine Sekunde und senke drei Sekunden lang.",
+      "en": "Hold for one second at the top and lower for three."
+    },
+    "facts": [
+      "light-or-heavy",
+      "no-failure"
+    ]
+  },
+  {
+    "id": "overhead-press",
+    "mistakes": {
+      "de": [
+        "Die Stange läuft im Bogen um das Gesicht. Kopf zurück, Stange gerade nach oben.",
+        "Hohlkreuz. Bauch und Gesäß fest anspannen."
+      ],
+      "en": [
+        "The bar curves around the face. Head back, bar straight up.",
+        "The lower back arches. Brace abs and glutes."
+      ]
+    },
+    "beginner": {
+      "de": "Lerne die Bewegung zuerst mit leichten Kurzhanteln.",
+      "en": "Learn the movement with light dumbbells first."
+    },
+    "advanced": {
+      "de": "Halte die Stange oben zwei Sekunden ruhig.",
+      "en": "Hold the bar still at the top for two seconds."
+    },
+    "facts": [
+      "outside-focus",
+      "free-weights"
+    ]
+  },
+  {
+    "id": "lateral-raise",
+    "mistakes": {
+      "de": [
+        "Die Schultern ziehen zu den Ohren. Tief lassen.",
+        "Die Hände sind höher als die Ellbogen. Ellbogen führen die Bewegung."
+      ],
+      "en": [
+        "The shoulders pull up to the ears. Keep them down.",
+        "The hands are higher than the elbows. Lead with the elbows."
+      ]
+    },
+    "beginner": {
+      "de": "Beuge die Ellbogen stärker, das macht den Hebel kürzer.",
+      "en": "Bend your elbows more, that shortens the lever."
+    },
+    "advanced": {
+      "de": "Senke vier Sekunden lang ab.",
+      "en": "Lower for four seconds."
+    },
+    "facts": [
+      "dumbbell-or-cable",
+      "light-or-heavy"
+    ]
+  },
+  {
+    "id": "rear-delt-raise",
+    "mistakes": {
+      "de": [
+        "Die Schulterblätter übernehmen alles. An die Hände denken, die nach außen ziehen.",
+        "Der Rücken wird rund. Brust nach vorn schieben."
+      ],
+      "en": [
+        "The shoulder blades do all the work. Think of your hands reaching outwards.",
+        "The back rounds. Push the chest forward."
+      ]
+    },
+    "beginner": {
+      "de": "Lege die Stirn oder Brust auf einer Erhöhung ab.",
+      "en": "Rest your forehead or chest on a raised surface."
+    },
+    "advanced": {
+      "de": "Halte oben zwei Sekunden.",
+      "en": "Hold for two seconds at the top."
+    },
+    "facts": [
+      "tempo",
+      "light-or-heavy"
+    ]
+  },
+  {
+    "id": "one-arm-row",
+    "mistakes": {
+      "de": [
+        "Du ziehst mit dem Bizeps. Den Ellbogen nach hinten führen.",
+        "Die Schulter hängt am Ende durch. Leicht angespannt lassen."
+      ],
+      "en": [
+        "You pull with the biceps. Move the elbow back.",
+        "The shoulder sags at the end. Keep some tension."
+      ]
+    },
+    "beginner": {
+      "de": "Stütze dich mit Hand und Knie auf einer Bank oder einem Stuhl ab.",
+      "en": "Support yourself with hand and knee on a bench or chair."
+    },
+    "advanced": {
+      "de": "Halte oben zwei Sekunden, der Ellbogen bleibt hinter dem Rücken.",
+      "en": "Hold for two seconds at the top with the elbow behind your back."
+    },
+    "facts": [
+      "pull-or-curl",
+      "light-or-heavy"
+    ]
+  },
+  {
+    "id": "barbell-row",
+    "mistakes": {
+      "de": [
+        "Der Rücken wird rund. Weniger Gewicht nehmen.",
+        "Schwung aus den Beinen. Die Knie bleiben ruhig."
+      ],
+      "en": [
+        "The back rounds. Use less weight.",
+        "Swinging from the legs. Keep the knees still."
+      ]
+    },
+    "beginner": {
+      "de": "Rudere zuerst einarmig mit einer Hantel und Stütze.",
+      "en": "Row with one dumbbell and support first."
+    },
+    "advanced": {
+      "de": "Halte die Stange eine Sekunde am Bauch.",
+      "en": "Hold the bar at your belly for one second."
+    },
+    "facts": [
+      "pull-or-curl",
+      "outside-focus",
+      "free-weights"
+    ]
+  },
+  {
+    "id": "pullover",
+    "mistakes": {
+      "de": [
+        "Die Ellbogen beugen sich immer weiter. Der Winkel bleibt gleich.",
+        "Die Hantel ist nicht sicher gefasst. Mit beiden Händen fest umgreifen."
+      ],
+      "en": [
+        "The elbows bend more and more. Keep the same angle.",
+        "The dumbbell is not held safely. Grip it firmly with both hands."
+      ]
+    },
+    "beginner": {
+      "de": "Mach die Übung am Boden, er begrenzt den Weg.",
+      "en": "Do it on the floor, which limits the movement."
+    },
+    "advanced": {
+      "de": "Senke vier Sekunden lang ab.",
+      "en": "Lower for four seconds."
+    },
+    "facts": [
+      "tempo",
+      "more-sets"
+    ]
+  },
+  {
+    "id": "pull-up",
+    "mistakes": {
+      "de": [
+        "Das Kinn reckt sich zur Stange. Die Brust nach oben ziehen.",
+        "Du lässt dich fallen. Langsam ablassen."
+      ],
+      "en": [
+        "The chin reaches for the bar. Pull the chest up.",
+        "You drop down. Lower slowly."
+      ]
+    },
+    "beginner": {
+      "de": "Steige auf einen Stuhl und lass dich nur langsam ab.",
+      "en": "Step up on a chair and only lower yourself slowly."
+    },
+    "advanced": {
+      "de": "Halte oben zwei Sekunden oder senke fünf Sekunden lang.",
+      "en": "Hold for two seconds at the top or lower for five."
+    },
+    "facts": [
+      "pull-or-curl",
+      "outside-focus"
+    ]
+  },
+  {
+    "id": "chin-up",
+    "mistakes": {
+      "de": [
+        "Die Schultern rollen nach vorn. Brust zur Stange.",
+        "Schwung mit den Beinen. Körper ruhig halten."
+      ],
+      "en": [
+        "The shoulders roll forward. Chest to the bar.",
+        "Swinging the legs. Keep the body still."
+      ]
+    },
+    "beginner": {
+      "de": "Steige auf einen Stuhl und lass dich nur langsam ab.",
+      "en": "Step up on a chair and only lower yourself slowly."
+    },
+    "advanced": {
+      "de": "Halte auf halber Höhe zwei Sekunden an.",
+      "en": "Pause halfway for two seconds."
+    },
+    "facts": [
+      "pull-or-curl",
+      "no-failure"
+    ]
+  },
+  {
+    "id": "biceps-curl",
+    "mistakes": {
+      "de": [
+        "Zurücklehnen. Aufrecht stehen und leichter werden.",
+        "Die Hanteln fallen herunter. Langsam senken."
+      ],
+      "en": [
+        "Leaning back. Stand upright and use less weight.",
+        "The dumbbells drop. Lower slowly."
+      ]
+    },
+    "beginner": {
+      "de": "Beuge abwechselnd einen Arm, dann bleibt der Körper ruhiger.",
+      "en": "Curl one arm at a time, that keeps the body calmer."
+    },
+    "advanced": {
+      "de": "Senke vier Sekunden lang ab.",
+      "en": "Lower for four seconds."
+    },
+    "facts": [
+      "pull-or-curl",
+      "tempo"
+    ]
+  },
+  {
+    "id": "hammer-curl",
+    "mistakes": {
+      "de": [
+        "Die Ellbogen wandern nach vorn. Am Körper lassen.",
+        "Die Handgelenke knicken ab. Gerade halten."
+      ],
+      "en": [
+        "The elbows move forward. Keep them at your sides.",
+        "The wrists bend. Keep them straight."
+      ]
+    },
+    "beginner": {
+      "de": "Beuge abwechselnd einen Arm.",
+      "en": "Curl one arm at a time."
+    },
+    "advanced": {
+      "de": "Halte auf halber Höhe zwei Sekunden an.",
+      "en": "Pause halfway for two seconds."
+    },
+    "facts": [
+      "pull-or-curl",
+      "tempo"
+    ]
+  },
+  {
+    "id": "curl-bar-curl",
+    "mistakes": {
+      "de": [
+        "Die Ellbogen wandern nach vorn. Am Körper lassen.",
+        "Nur halb gesenkt. Die Arme fast strecken."
+      ],
+      "en": [
+        "The elbows move forward. Keep them at your sides.",
+        "Only lowered halfway. Almost straighten your arms."
+      ]
+    },
+    "beginner": {
+      "de": "Stell dich mit dem Rücken an die Wand, dann entfällt der Schwung.",
+      "en": "Stand with your back against a wall, that removes the swing."
+    },
+    "advanced": {
+      "de": "Senke vier Sekunden lang ab.",
+      "en": "Lower for four seconds."
+    },
+    "facts": [
+      "pull-or-curl",
+      "tempo"
+    ]
+  },
+  {
+    "id": "overhead-triceps",
+    "mistakes": {
+      "de": [
+        "Hohlkreuz. Rippen unten lassen.",
+        "Die Hantel ist nicht sicher gefasst. Beide Hände fest um die obere Scheibe legen."
+      ],
+      "en": [
+        "The lower back arches. Keep the ribs down.",
+        "The dumbbell is not held safely. Wrap both hands firmly around the upper plate."
+      ]
+    },
+    "beginner": {
+      "de": "Setz dich hin, dann bleibt der Rücken ruhiger.",
+      "en": "Sit down, that keeps your back calmer."
+    },
+    "advanced": {
+      "de": "Halte unten eine Sekunde in der Dehnung.",
+      "en": "Hold the stretch at the bottom for one second."
+    },
+    "facts": [
+      "triceps-overhead",
+      "light-or-heavy"
+    ]
+  },
+  {
+    "id": "skullcrusher",
+    "mistakes": {
+      "de": [
+        "Die Ellbogen fallen nach außen. Schulterbreit halten.",
+        "Zu schnell gesenkt. Über dem Gesicht immer langsam bleiben."
+      ],
+      "en": [
+        "The elbows flare out. Keep them shoulder-width.",
+        "Lowered too fast. Always move slowly above your face."
+      ]
+    },
+    "beginner": {
+      "de": "Nimm eine sehr leichte Stange und bitte jemanden dabeizubleiben.",
+      "en": "Use a very light bar and ask someone to stay with you."
+    },
+    "advanced": {
+      "de": "Senke vier Sekunden lang ab.",
+      "en": "Lower for four seconds."
+    },
+    "facts": [
+      "tempo",
+      "no-failure"
+    ]
+  },
+  {
+    "id": "kettlebell-swing",
+    "mistakes": {
+      "de": [
+        "Die Arme heben das Gewicht. Der Schwung kommt aus der Hüfte.",
+        "Der Rücken wird rund. Brust aufrichten und leichter werden."
+      ],
+      "en": [
+        "The arms lift the weight. The swing comes from the hips.",
+        "The back rounds. Lift your chest and use less weight."
+      ]
+    },
+    "beginner": {
+      "de": "Lerne zuerst das rumänische Kreuzheben, die Bewegung ist fast gleich.",
+      "en": "Learn the Romanian deadlift first, the movement is almost the same."
+    },
+    "advanced": {
+      "de": "Schwinge 30 Sekunden kräftig und mach 30 Sekunden Pause.",
+      "en": "Swing hard for 30 seconds and rest for 30."
+    },
+    "facts": [
+      "swing-power",
+      "weekly-minutes"
+    ]
+  },
+  {
+    "id": "farmer-carry",
+    "mistakes": {
+      "de": [
+        "Du lehnst zur Seite. Aufrecht bleiben.",
+        "Lange, schnelle Schritte. Kurz und ruhig gehen."
+      ],
+      "en": [
+        "You lean to one side. Stay upright.",
+        "Long, fast steps. Walk in short, calm steps."
+      ]
+    },
+    "beginner": {
+      "de": "Nimm leichte Gewichte und kurze Strecken.",
+      "en": "Use light weights and short distances."
+    },
+    "advanced": {
+      "de": "Trage nur auf einer Seite und bleib trotzdem gerade.",
+      "en": "Carry on one side only and still stay straight."
+    },
+    "facts": [
+      "core-variety",
+      "consistency"
+    ]
+  },
+  {
+    "id": "weighted-twist",
+    "mistakes": {
+      "de": [
+        "Der Rücken wird rund. Die Brust aufrichten.",
+        "Zu viel Tempo. Jede Seite kurz halten."
+      ],
+      "en": [
+        "The back rounds. Lift your chest.",
+        "Too much speed. Hold briefly on each side."
+      ]
+    },
+    "beginner": {
+      "de": "Lass die Fersen am Boden und übe zuerst ohne Gewicht.",
+      "en": "Keep your heels down and practise without weight first."
+    },
+    "advanced": {
+      "de": "Strecke die Arme etwas weiter nach vorn.",
+      "en": "Reach your arms a little further forward."
+    },
+    "facts": [
+      "core-variety",
+      "consistency"
+    ]
+  },
+  {
+    "id": "thruster",
+    "mistakes": {
+      "de": [
+        "Die Fersen heben ab. Über den ganzen Fuß drücken.",
+        "Hohlkreuz beim Drücken. Bauch fest anspannen."
+      ],
+      "en": [
+        "The heels lift. Push through the whole foot.",
+        "The lower back arches as you press. Brace your abs."
+      ]
+    },
+    "beginner": {
+      "de": "Übe Kniebeuge und Schulterdrücken zuerst einzeln.",
+      "en": "Practise the squat and the shoulder press separately first."
+    },
+    "advanced": {
+      "de": "Mach die Runden gleichmäßig, ohne unten abzusetzen.",
+      "en": "Keep an even rhythm without resting at the bottom."
+    },
+    "facts": [
+      "squat-depth",
+      "outside-focus"
+    ]
+  }
+]
