@@ -115,7 +115,7 @@ def record(language):
     tap(texts["Nav_Plans"], scroll=False)
     shot(f"{language}-plans")
     tap(texts["Nav_Exercises"], scroll=False)
-    tap(texts["push-up"])
+    tap(texts["pushup"])
     shot(f"{language}-exercise")
     swipe(1900, 500, 1200)
     shot(f"{language}-muscles")
