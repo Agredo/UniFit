@@ -327,9 +327,6 @@
   <data name="Exercise_Steps" xml:space="preserve">
     <value>How to do it</value>
   </data>
-  <data name="Exercise_Mistake" xml:space="preserve">
-    <value>Common mistake</value>
-  </data>
   <data name="Exercise_Muscles" xml:space="preserve">
     <value>Muscles</value>
   </data>
@@ -359,9 +356,6 @@
   </data>
   <data name="Exercise_Harder" xml:space="preserve">
     <value>Harder</value>
-  </data>
-  <data name="Exercise_Sources" xml:space="preserve">
-    <value>Studies</value>
   </data>
   <data name="Exercise_CreateGoal" xml:space="preserve">
     <value>Set as daily target</value>

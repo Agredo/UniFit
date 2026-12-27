@@ -1,0 +1,184 @@
+# UniFit
+
+[English](README.md) · **Deutsch**
+
+Fitness-App für zu Hause, mit und ohne Geräte. Du setzt dir ein Tagesziel wie „50 Situps am Stück“, UniFit plant den Weg dorthin und passt ihn nach jedem Training an. Alle Daten bleiben auf dem Gerät.
+
+Gebaut mit **.NET 11** und **.NET MAUI** für Android, iOS, Mac und Windows, auf Deutsch und Englisch.
+
+> Stand 0.1: Tagesziele, 74 animierte Übungen zum Ansehen und Anhören, 20 fertige und eigene Pläne, Training mit Hanteln und Kettlebells, Erinnerungen, Profil, Statistik und Auszeichnungen. Die Ernährung folgt.
+
+## So sieht es aus
+
+Die Bilder stammen aus der Android-App und zeigen Beispieldaten.
+
+| Heute | Training | Fortschritt |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/de/today.webp" width="260" alt="Heute"> | <img src="docs/screenshots/de/workout.webp" width="260" alt="Training"> | <img src="docs/screenshots/de/progress.webp" width="260" alt="Fortschritt"> |
+
+- **Heute** zeigt, was ansteht: die nächste Einheit deines Plans und deine Tagesziele. Zu jedem Ziel steht dort die heutige Aufgabe, dein bester Satz und eine Schätzung, wie lange es noch dauert.
+- **Training** führt Satz für Satz durch die Einheit. Die Figur macht die Bewegung vor, die arbeitenden Muskeln leuchten rot und orange. Danach gibst du an, wie viele es waren, und die nächste Einheit passt sich an.
+- **Fortschritt** fasst Einheiten, Belastung, Ziele und Sätze pro Muskel zusammen und vergleicht deine Woche mit der Empfehlung der WHO.
+
+| Übung ansehen und anhören | Fehler und Hinweise | Quelle nachschlagen |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/de/exercise.webp" width="260" alt="Übung ansehen und anhören"> | <img src="docs/screenshots/de/mistakes.webp" width="260" alt="Fehler und Hinweise"> | <img src="docs/screenshots/de/source.webp" width="260" alt="Quelle nachschlagen"> |
+
+- **Vorlesen:** Jede Übung lässt sich komplett oder ab einem Abschnitt vorlesen, auf Wunsch automatisch beim Öffnen. Der Abschnitt, der gerade gelesen wird, ist hervorgehoben.
+- **Erklärung:** Ausführung, Atmung, häufige Fehler und je ein Hinweis für den Einstieg und für Fortgeschrittene.
+- **Forschung:** Jede Aussage nennt ihre Studie. Ein Tipp darauf zeigt das Ergebnis, den Link zur Studie und alle Übungen, die dazu passen.
+
+| Pläne | Ausrüstung | Auszeichnungen |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/de/plans.webp" width="260" alt="Pläne"> | <img src="docs/screenshots/de/equipment.webp" width="260" alt="Ausrüstung"> | <img src="docs/screenshots/de/badges.webp" width="260" alt="Auszeichnungen"> |
+
+- **Pläne:** 20 fertige Pläne von Bauch in 10 Minuten bis Langhantel, dazu eigene Pläne mit Vorschlag nach Zeit, Niveau und Ausrüstung.
+- **Ausrüstung:** Du trägst ein, was zu Hause liegt. UniFit schlägt nur Gewichte vor, die du wirklich zusammenstellen kannst.
+- **Auszeichnungen** belohnen Regelmäßigkeit. Punkte sind pro Tag begrenzt, damit sich zu viel Training nicht lohnt.
+
+## Architektur
+
+```
+UniFit.Maui            → App-Head: DI, Shell, Styles, Plattform-Code
+UniFit.Maui.Views      → Seiten (XAML), Converter, {loc:Translate}
+UniFit.Maui.Controls   → Custom Controls mit [BindableProperty], Figur und Renderer
+UniFit.Maui.Services   → Plattform-Services (Timer, Benachrichtigungen, Sprachausgabe)
+UniFit.ViewModels      → Zustand und Commands, keine Logik
+UniFit.Services        → Trainingslogik, Trainingsablauf, Texte, Einstellungen
+UniFit.Data            → LiteDB und eingebaute Inhalte (JSON)
+UniFit.Motion          → Bewegungsdaten und Skelett in 3D, ohne UI-Abhängigkeit
+UniFit.Models          → Domänen-Modelle
+AgredoApplication.SportScience → Sportwissenschaftliche Formeln, wiederverwendbar und ohne Abhängigkeiten
+UniFit.Tests           → xUnit v3
+```
+
+Paketversionen stehen zentral in `Directory.Build.props`.
+
+## Bauen und testen
+
+```bash
+dotnet workload install maui
+dotnet test --project UniFit.Tests/UniFit.Tests.csproj
+dotnet run --project UniFit.Maui/UniFit.Maui.csproj -f net11.0-windows10.0.26100.0 -p:BundleWindowsRuntime=true
+dotnet build UniFit.Maui/UniFit.Maui.csproj -f net11.0-android -t:Run
+```
+
+## Die Figur: heute 2D, später 3D
+
+`animations.json` beschreibt jede Übung in Metern und in 3D. Angegeben sind Becken, Wirbelsäule und die Ziele für Hände und Füße. `PoseSolver` berechnet daraus Ellbogen und Knie.
+
+```
+MotionClip → ClipSampler → PoseSolver → SkeletonPose (3D) → IFigureRenderer → View
+```
+
+Nur `IFigureRenderer` kennt eine Grafik-Engine. Für 3D sind zwei Dinge nötig:
+
+1. `IFigureRenderer` und `IFigureRendererFactory` mit der neuen Engine umsetzen. `FigureFrame` liefert Gelenke, Ausrichtung der Körperteile, Muskeln und Kamera.
+2. In `MauiProgram.RegisterControls` die Factory austauschen.
+
+Übungen, Seiten und ViewModels bleiben unverändert.
+
+## Trainingslogik
+
+Alle Regeln stehen in `ProgressionService`.
+
+| | Höchste Erfolgsaussicht | Möglichst schnell |
+|---|---|---|
+| Aufbautag | 4 Sätze mit 60 % des Maximums | 5 Sätze mit 70 % |
+| Tag danach | 1 Satz mit 40 % | 2 Sätze mit 50 % |
+| Neuer Test | nach 6 Aufbautagen | nach 4 Aufbautagen |
+
+- Wer weniger als 5 saubere Wiederholungen schafft, trainiert zuerst eine leichtere Variante.
+- „Über den Tag verteilt“ ist optional. Dann zählt die Tagessumme.
+- Die Prozentwerte sind vorsichtige Faustregeln und stammen nicht aus Studien. Die Studien hinter den Grundsätzen stehen in `sources.json` und in der App unter „Wissenschaft“.
+
+## Eigene Pläne
+
+- `PlanSuggestionService` stellt aus Schwerpunkt, Niveau, Tagen und Minuten einen Plan zusammen. Ab vier Krafttagen wechseln sich Ober- und Unterkörper ab.
+- `PlanEditorService` hält den Entwurf. Eingebaute Pläne werden beim Bearbeiten kopiert.
+- Eigene Pläne liegen als `UserPlan` in LiteDB und laufen über denselben Code wie die eingebauten.
+
+## Hanteln und Gewichte
+
+Unter „Ausrüstung“ trägt man ein, was zu Hause liegt: Hanteln, Stangen und Scheiben mit Gewicht und Anzahl, dazu Bank, Ablage und Klimmzugstange.
+
+| Klasse | Aufgabe |
+|---|---|
+| `PlateCalculator` (SportScience) | findet alle Gewichte, die sich gleichmäßig auflegen lassen |
+| `Inventory` | welche Gewichte und Übungen mit der Ausrüstung gehen |
+| `LoadProgression` | erst mehr Wiederholungen, dann das nächste vorhandene Gewicht |
+| `WorkoutStarter` | setzt beim Start Gewicht und Umfang aus der letzten Einheit |
+| `WeightRig` (Motion) | legt die Gewichte in die Hände der Figur, unabhängig vom Zeichnen |
+
+- Ist der Sprung zum nächsten Gewicht größer als 20 %, verlangt UniFit vorher mehr Wiederholungen. Das ist eine eigene Festlegung.
+- Eine neue Übung mit Gewicht braucht in `exercises.json` `load` und bei Bedarf `needs`, in `animations.json` `held`.
+- Kniebeuge und Bankdrücken mit der Langhantel setzen eine Ablage voraus.
+
+## Profil und Statistik
+
+Alle Angaben unter „Über mich“ sind freiwillig. `AgredoApplication.SportScience` rechnet mit dem, was da ist, und nennt sonst die fehlenden Angaben. Das Paket kennt UniFit nicht, Aufbau und Erweiterung stehen in seinem [README](AgredoApplication.SportScience/README.md).
+
+| Klasse in `UniFit.Services` | Aufgabe |
+|---|---|
+| `ProfileService` | Angaben und Gewichtsverlauf in LiteDB |
+| `StatisticsService` | wendet die Formeln auf die gespeicherten Trainings an |
+| `ExerciseEffort` | ordnet Übungen und Antworten den Tabellenwerten zu |
+
+Zwei Zuordnungen in `ExerciseEffort` sind eigene Festlegungen und stammen nicht aus Studien: welcher MET-Wert für welche Übungsart gilt und welche Zahl hinter „Leicht“, „Genau richtig“ und „Sehr schwer“ steht.
+
+## Übungen verstehen und vorlesen
+
+`GuidePresenter` baut aus `exercises.json`, `guides.json` und `facts.json` die Abschnitte einer Übung: Überblick, Ausführung, Atmung, Fehler, Hinweise für Einstieg und Fortgeschrittene, Forschung. Dieselben Abschnitte werden angezeigt und vorgelesen.
+
+- `GuideReader` liest Abschnitt für Abschnitt und startet auf Wunsch von selbst.
+- `ISpeechOutput` ist die einzige Stelle, die eine Stimme kennt. Für ein eigenes Sprachmodell genügt eine neue Umsetzung und eine Zeile in `MauiProgram`.
+- Jede Aussage in `facts.json` nennt eine Studie aus `sources.json`. Die Tests prüfen das.
+
+## Punkte und Auszeichnungen
+
+- Beides wird jedes Mal aus dem Trainingsverlauf berechnet. Gespeichert wird nur der Verlauf.
+- Punkte sind pro Tag begrenzt, damit sich zu viel Training nicht lohnt.
+- Die Serie zählt Wochen mit erreichtem Wochenziel. Ruhetage unterbrechen sie nicht.
+- Eine neue Auszeichnung ist ein Eintrag in `Achievements.All` und zwei Texte.
+
+## Erinnerungen
+
+`ReminderService` plant bis zu 60 einzelne Benachrichtigungen im Voraus. Bei jedem Öffnen der Startseite und nach jedem Training plant er neu. So entfällt die Erinnerung, wenn für heute alles erledigt ist.
+
+| Plattform | Umsetzung von `INotificationScheduler` | Grenzen |
+|---|---|---|
+| Android | `AlarmManager`, übersteht Neustart und Zeitumstellung | kann einige Minuten später kommen |
+| iOS, Mac | `UNUserNotificationCenter` | höchstens 64 geplante pro App |
+| Windows | geplante Toasts | keine bekannt |
+
+Wird die App lange nicht geöffnet, enden die Erinnerungen, sobald die geplanten aufgebraucht sind.
+
+## Automatische Prüfungen
+
+- `build.yml`: Tests sowie Builds für Android und Windows. iOS und Mac werden nur kompiliert, weil die GitHub-Rechner nicht immer das passende Xcode haben.
+- `smoke.yml`: startet die App im Android-Emulator, klickt sich durch Ziel, Training, Plan und Erinnerung und speichert Screenshots. Unter Windows bedient `windows.ps1` Ziel und Erinnerung über die Bedienungshilfen und prüft den zweiten Start.
+- Die Bilder der READMEs macht `screenshots.py`. Dafür `smoke.yml` von Hand mit der Option „screenshots“ starten. Die App zeichnet die Beispieldaten dabei selbst auf.
+
+## Inhalte erweitern
+
+| Was | Datei in `UniFit.Data/Content` |
+|---|---|
+| Übung | `exercises.json` und ein Clip mit derselben Id in `animations.json` |
+| Plan | `plans.json` |
+| Fehler und Hinweise zu einer Übung | `guides.json` |
+| Aussage aus der Forschung | `facts.json`, mit der Id der Quelle |
+| Quelle | `sources.json` |
+
+**Neue Sprache:** `Strings.<code>.resx` anlegen, den Code in `LocalizationService.SupportedLanguages` und in der Sprachauswahl ergänzen und die Texte in den JSON-Dateien hinzufügen.
+
+## Datenschutz
+
+UniFit ruft keine Daten aus dem Internet ab; Links zu Studien öffnen den Browser. Der Schalter „Online-Funktionen“ ist für die spätere Lebensmittelsuche vorbereitet und standardmäßig aus. Jede Online-Funktion muss `IAppSettings.OnlineAccess` prüfen.
+
+## Hinweis
+
+UniFit ersetzt keine ärztliche oder therapeutische Beratung.
+
+## Lizenz
+
+[MIT](LICENSE)
