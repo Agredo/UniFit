@@ -1134,6 +1134,174 @@
   <data name="Source_General" xml:space="preserve">
     <value>Diese Quelle steht hinter den Trainingsregeln oder Schätzungen der App.</value>
   </data>
+  <data name="Settings_Welcome" xml:space="preserve">
+    <value>Einführung noch einmal zeigen</value>
+  </data>
+  <data name="Welcome_HelloTitle" xml:space="preserve">
+    <value>Willkommen bei UniFit</value>
+  </data>
+  <data name="Welcome_HelloText" xml:space="preserve">
+    <value>Ein paar kurze Fragen, dann steht dein Einstieg. Alles bleibt auf deinem Gerät und lässt sich später ändern.</value>
+  </data>
+  <data name="Welcome_FocusTitle" xml:space="preserve">
+    <value>Was möchtest du erreichen?</value>
+  </data>
+  <data name="Welcome_Focus_strength" xml:space="preserve">
+    <value>Stärker werden</value>
+  </data>
+  <data name="Welcome_Focus_core" xml:space="preserve">
+    <value>Einen starken Bauch und Rücken</value>
+  </data>
+  <data name="Welcome_Focus_legs" xml:space="preserve">
+    <value>Kräftige Beine und Po</value>
+  </data>
+  <data name="Welcome_Focus_cardio" xml:space="preserve">
+    <value>Mehr Ausdauer</value>
+  </data>
+  <data name="Welcome_Focus_calm" xml:space="preserve">
+    <value>Beweglicher und entspannter werden</value>
+  </data>
+  <data name="Welcome_LevelTitle" xml:space="preserve">
+    <value>Wie viel Erfahrung hast du?</value>
+  </data>
+  <data name="Welcome_Level1" xml:space="preserve">
+    <value>Ich fange gerade an</value>
+  </data>
+  <data name="Welcome_Level1Text" xml:space="preserve">
+    <value>Oder nach einer langen Pause wieder.</value>
+  </data>
+  <data name="Welcome_Level2" xml:space="preserve">
+    <value>Ich trainiere ab und zu</value>
+  </data>
+  <data name="Welcome_Level2Text" xml:space="preserve">
+    <value>Liegestütze und Kniebeugen kenne ich.</value>
+  </data>
+  <data name="Welcome_Level3" xml:space="preserve">
+    <value>Ich trainiere regelmäßig</value>
+  </data>
+  <data name="Welcome_Level3Text" xml:space="preserve">
+    <value>Ich suche eine Herausforderung.</value>
+  </data>
+  <data name="Welcome_EquipmentTitle" xml:space="preserve">
+    <value>Was hast du zu Hause?</value>
+  </data>
+  <data name="Welcome_EquipmentText" xml:space="preserve">
+    <value>Nichts davon? Dann einfach weiter.</value>
+  </data>
+  <data name="Welcome_Equipment_Dumbbell" xml:space="preserve">
+    <value>Kurzhanteln</value>
+  </data>
+  <data name="Welcome_Equipment_Kettlebell" xml:space="preserve">
+    <value>Kettlebell</value>
+  </data>
+  <data name="Welcome_Equipment_Barbell" xml:space="preserve">
+    <value>Langhantel mit Ablage</value>
+  </data>
+  <data name="Welcome_Equipment_Bench" xml:space="preserve">
+    <value>Hantelbank</value>
+  </data>
+  <data name="Welcome_Equipment_PullUpBar" xml:space="preserve">
+    <value>Klimmzugstange</value>
+  </data>
+  <data name="Welcome_DaysTitle" xml:space="preserve">
+    <value>Wie oft möchtest du trainieren?</value>
+  </data>
+  <data name="Welcome_DaysText" xml:space="preserve">
+    <value>Nimm lieber etwas weniger. Dranbleiben zählt mehr als viel auf einmal.</value>
+  </data>
+  <data name="Welcome_Days" xml:space="preserve">
+    <value>{0} Tage pro Woche</value>
+  </data>
+  <data name="Welcome_PlanTitle" xml:space="preserve">
+    <value>Diese Pläne passen zu dir</value>
+  </data>
+  <data name="Welcome_PlanText" xml:space="preserve">
+    <value>Du kannst jederzeit wechseln oder einen eigenen Plan bauen.</value>
+  </data>
+  <data name="Welcome_PlanLength" xml:space="preserve">
+    <value>{0} Wochen, {1}× pro Woche.</value>
+  </data>
+  <data name="Welcome_NoPlan" xml:space="preserve">
+    <value>Noch kein Plan</value>
+  </data>
+  <data name="Welcome_NoPlanText" xml:space="preserve">
+    <value>Ich sehe mich erst um oder setze mir ein Tagesziel.</value>
+  </data>
+  <data name="Welcome_ReminderTitle" xml:space="preserve">
+    <value>Sollen wir dich erinnern?</value>
+  </data>
+  <data name="Welcome_ReminderText" xml:space="preserve">
+    <value>Einmal am Tag, und nur solange noch etwas offen ist. Uhrzeit und Tage stellst du unter „Erinnerungen“ ein.</value>
+  </data>
+  <data name="Welcome_ReminderAction" xml:space="preserve">
+    <value>Ja, erinnere mich</value>
+  </data>
+  <data name="Welcome_ReminderDone" xml:space="preserve">
+    <value>Die Erinnerung ist eingerichtet.</value>
+  </data>
+  <data name="Welcome_ReminderFailed" xml:space="preserve">
+    <value>Mitteilungen sind ausgeschaltet. Du kannst das später unter „Erinnerungen“ ändern.</value>
+  </data>
+  <data name="Welcome_ReadyTitle" xml:space="preserve">
+    <value>Alles bereit</value>
+  </data>
+  <data name="Welcome_ReadyText" xml:space="preserve">
+    <value>Hör auf deinen Körper. Bei Schmerzen, Vorerkrankungen oder in der Schwangerschaft sprich vorher mit deiner Ärztin oder deinem Arzt.</value>
+  </data>
+  <data name="Tour_WeekTitle" xml:space="preserve">
+    <value>Deine Woche</value>
+  </data>
+  <data name="Tour_WeekText" xml:space="preserve">
+    <value>Hier siehst du, wie viele Trainingstage du schon geschafft hast.</value>
+  </data>
+  <data name="Tour_PlanTitle" xml:space="preserve">
+    <value>Dein Plan</value>
+  </data>
+  <data name="Tour_PlanText" xml:space="preserve">
+    <value>Die nächste Einheit steht bereit. Mit „Starten“ geht es los.</value>
+  </data>
+  <data name="Tour_GoalTitle" xml:space="preserve">
+    <value>Ein Tagesziel</value>
+  </data>
+  <data name="Tour_GoalText" xml:space="preserve">
+    <value>Zum Beispiel 50 Situps am Stück. UniFit plant den Weg dorthin, auch neben einem Plan.</value>
+  </data>
+  <data name="Tour_MenuTitle" xml:space="preserve">
+    <value>Noch mehr entdecken</value>
+  </data>
+  <data name="Tour_MenuText" xml:space="preserve">
+    <value>Unten wechselst du zwischen Plänen, Übungen und Fortschritt. Oben links im Menü findest du Ausrüstung, Erinnerungen und Einstellungen.</value>
+  </data>
+  <data name="Tip_ReadTitle" xml:space="preserve">
+    <value>Hör dir die Übung an</value>
+  </data>
+  <data name="Tip_ReadText" xml:space="preserve">
+    <value>UniFit liest dir Ausführung, Atmung und häufige Fehler vor.</value>
+  </data>
+  <data name="Tip_OwnPlanTitle" xml:space="preserve">
+    <value>Bau dir deinen eigenen Plan</value>
+  </data>
+  <data name="Tip_OwnPlanText" xml:space="preserve">
+    <value>Du kennst dich jetzt aus. UniFit macht dir einen Vorschlag, den du frei ändern kannst.</value>
+  </data>
+  <data name="Steps_Title" xml:space="preserve">
+    <value>Erste Schritte</value>
+  </data>
+  <data name="Steps_Choose" xml:space="preserve">
+    <value>Plan oder Tagesziel wählen</value>
+  </data>
+  <data name="Steps_Weights" xml:space="preserve">
+    <value>Deine Gewichte eintragen</value>
+  </data>
+  <data name="Steps_Exercise" xml:space="preserve">
+    <value>Eine Übung genauer ansehen</value>
+  </data>
+  <data name="Steps_Workout" xml:space="preserve">
+    <value>Das erste Training abschließen</value>
+  </data>
+  <data name="Steps_Done" xml:space="preserve">
+    <value>Geschafft! Du kennst jetzt das Wichtigste.</value>
+  </data>
   <data name="Science_Open" xml:space="preserve">
     <value>Quelle öffnen</value>
   </data>

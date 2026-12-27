@@ -14,6 +14,7 @@
 		<ProjectReference Include="..\UniFit.Maui.Controls\UniFit.Maui.Controls.csproj" />
 		<ProjectReference Include="..\UniFit.ViewModels\UniFit.ViewModels.csproj" />
 		<ProjectReference Include="..\UniFit.Services\UniFit.Services.csproj" />
+		<ProjectReference Include="..\external\AgredoApplication.Maui.Tutorial\AgredoApplication.Maui.Tutorial\AgredoApplication.Maui.Tutorial.csproj" />
 	</ItemGroup>
 
 </Project>

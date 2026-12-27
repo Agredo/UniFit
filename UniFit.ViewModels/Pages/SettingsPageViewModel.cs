@@ -1,6 +1,10 @@
+using AgredoApplication.MVVM.Services.Abstractions.Navigation;
 using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using UniFit.Services.Guidance;
 using UniFit.Services.Localization;
 using UniFit.Services.Settings;
+using UniFit.ViewModels.Navigation;
 
 namespace UniFit.ViewModels.Pages;
 
@@ -10,12 +14,16 @@ public partial class SettingsPageViewModel : PageViewModel
 {
     private readonly IAppSettings settings;
     private readonly ILocalizationService localization;
+    private readonly IWelcomeService welcome;
+    private readonly INavigationService navigation;
     private bool isLoading;
 
-    public SettingsPageViewModel(IAppSettings settings, ILocalizationService localization)
+    public SettingsPageViewModel(IAppSettings settings, ILocalizationService localization, IWelcomeService welcome, INavigationService navigation)
     {
         this.settings = settings;
         this.localization = localization;
+        this.welcome = welcome;
+        this.navigation = navigation;
     }
 
     [ObservableProperty]
@@ -47,6 +55,14 @@ public partial class SettingsPageViewModel : PageViewModel
         ReadExercises = settings.ReadExercises;
         isLoading = false;
         return Task.CompletedTask;
+    }
+
+    /// <summary>The tour that follows is about the start page.</summary>
+    [RelayCommand]
+    private async Task ShowWelcomeAsync()
+    {
+        await welcome.ShowAgainAsync();
+        await navigation.GoToAsync(Routes.TodayRoot);
     }
 
     partial void OnSelectedLanguageChanged(LanguageOption? value)

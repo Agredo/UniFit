@@ -1,7 +1,9 @@
 using AgredoApplication.MVVM.Services.Abstractions.Navigation;
 using AgredoApplication.MVVM.Services.Abstractions.UI;
+using AgredoApplication.Tutorial;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using UniFit.Services.Guidance;
 using UniFit.Services.Localization;
 using UniFit.Services.Plans;
 using UniFit.Services.Presentation;
@@ -19,6 +21,7 @@ public partial class PlanDetailPageViewModel : PageViewModel
     private readonly ILocalizationService localization;
     private readonly IWorkoutStarter starter;
     private readonly INavigationService navigation;
+    private readonly ITutorialEngine tutorial;
     private readonly string planId;
 
     public PlanDetailPageViewModel(
@@ -28,7 +31,8 @@ public partial class PlanDetailPageViewModel : PageViewModel
         IWorkoutStarter starter,
         INavigationService navigation,
         IDialogService dialogs,
-        ILocalizationService localization)
+        ILocalizationService localization,
+        ITutorialEngine tutorial)
     {
         this.catalog = catalog;
         this.plans = plans;
@@ -36,6 +40,7 @@ public partial class PlanDetailPageViewModel : PageViewModel
         this.dialogs = dialogs;
         this.localization = localization;
         this.starter = starter;
+        this.tutorial = tutorial;
         this.navigation = navigation;
         planId = navigation.GetId();
     }
@@ -68,6 +73,7 @@ public partial class PlanDetailPageViewModel : PageViewModel
     private async Task ActivateAsync()
     {
         await plans.ActivateAsync(planId);
+        tutorial.Report(GuidanceEvents.PlanStarted);
         await AppearingAsync();
     }
 

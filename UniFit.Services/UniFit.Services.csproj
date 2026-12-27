@@ -9,5 +9,7 @@
   <ItemGroup>
     <ProjectReference Include="..\UniFit.Models\UniFit.Models.csproj" />
     <ProjectReference Include="..\UniFit.Data\UniFit.Data.csproj" />
+    <ProjectReference Include="..\external\AgredoApplication.Maui.Onboarding\AgredoApplication.Onboarding\AgredoApplication.Onboarding.csproj" />
+    <ProjectReference Include="..\external\AgredoApplication.Maui.Tutorial\AgredoApplication.Tutorial\AgredoApplication.Tutorial.csproj" />
   </ItemGroup>
 </Project>

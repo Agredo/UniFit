@@ -56,6 +56,8 @@ Package versions are kept in one place, `Directory.Build.props`.
 
 ## Build and test
 
+The onboarding and the tutorials live in their own repositories and are included as submodules. Clone with `git clone --recurse-submodules`, or run `git submodule update --init` in an existing copy.
+
 ```bash
 dotnet workload install maui
 dotnet test --project UniFit.Tests/UniFit.Tests.csproj
@@ -104,6 +106,25 @@ All rules live in `ProgressionService`.
 
 - If the step to the next weight is larger than 20%, UniFit asks for more repetitions first. That is a rule of its own, not from a study.
 - Barbell squats and bench presses require a rack.
+
+## First start and tutorials
+
+Both frameworks can be used in other apps as well:
+
+- [AgredoApplication.Maui.Onboarding](https://github.com/Agredo/AgredoApplication.Maui.Onboarding): the questions of the first start
+- [AgredoApplication.Maui.Tutorial](https://github.com/Agredo/AgredoApplication.Maui.Tutorial): the tour, tips at the right moment and the first steps
+
+What UniFit does with them is in `UniFit.Services/Guidance`:
+
+| Class | Job |
+|---|---|
+| `WelcomeFlow` | the questions |
+| `StarterPlans` | suggests plans that fit the answers and the equipment |
+| `WelcomeService` | sets the app up with the answers; leaves people alone who already train |
+| `UniFitTutorials` | tour, tips and first steps |
+| `GuidanceEvents` | what the app reports to the tutorials |
+
+`GuidanceSetup` in the app project gives both the look of UniFit.
 
 ## Explanations and reading aloud
 

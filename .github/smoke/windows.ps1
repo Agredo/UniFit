@@ -64,6 +64,10 @@ function OpenMenu($index) {
     Start-Sleep 4
 }
 
+Shot 'welcome'
+Tap 'Next'
+Shot 'welcome-focus'
+Tap 'Skip intro'
 Shot 'today'
 Tap 'Add target'
 Tap 'As fast as possible'

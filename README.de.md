@@ -56,6 +56,8 @@ Paketversionen stehen zentral in `Directory.Build.props`.
 
 ## Bauen und testen
 
+Einführung und Tutorials liegen in eigenen Repositories und sind als Submodule eingebunden. Beim Klonen `git clone --recurse-submodules` verwenden, in einer vorhandenen Kopie `git submodule update --init`.
+
 ```bash
 dotnet workload install maui
 dotnet test --project UniFit.Tests/UniFit.Tests.csproj
@@ -125,6 +127,25 @@ Alle Angaben unter „Über mich“ sind freiwillig. `AgredoApplication.SportSci
 | `ExerciseEffort` | ordnet Übungen und Antworten den Tabellenwerten zu |
 
 Zwei Zuordnungen in `ExerciseEffort` sind eigene Festlegungen und stammen nicht aus Studien: welcher MET-Wert für welche Übungsart gilt und welche Zahl hinter „Leicht“, „Genau richtig“ und „Sehr schwer“ steht.
+
+## Erster Start und Tutorials
+
+Beide Frameworks lassen sich auch in anderen Apps verwenden:
+
+- [AgredoApplication.Maui.Onboarding](https://github.com/Agredo/AgredoApplication.Maui.Onboarding): die Fragen beim ersten Start
+- [AgredoApplication.Maui.Tutorial](https://github.com/Agredo/AgredoApplication.Maui.Tutorial): die Tour, Tipps im passenden Moment und die ersten Schritte
+
+Was UniFit daraus macht, steht in `UniFit.Services/Guidance`:
+
+| Klasse | Aufgabe |
+|---|---|
+| `WelcomeFlow` | die Fragen |
+| `StarterPlans` | schlägt Pläne vor, die zu Antworten und Ausrüstung passen |
+| `WelcomeService` | richtet die App mit den Antworten ein und lässt alle in Ruhe, die schon trainieren |
+| `UniFitTutorials` | Tour, Tipps und erste Schritte |
+| `GuidanceEvents` | was die App an die Tutorials meldet |
+
+`GuidanceSetup` im App-Projekt gibt beiden das Aussehen von UniFit.
 
 ## Übungen verstehen und vorlesen
 

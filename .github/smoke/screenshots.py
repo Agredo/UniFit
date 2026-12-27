@@ -14,6 +14,11 @@ from device import APP, adb, back, enter, find, menu, nodes, swipe, tap
 
 LANGUAGES = {"en": "en-US", "de": "de-DE"}
 
+# Buttons of the onboarding and of the tips; their texts come from the frameworks.
+SKIP = {"en": "Skip intro", "de": "Einführung überspringen"}
+HIDE = {"en": "Hide", "de": "Ausblenden"}
+UNDERSTOOD = {"en": "Got it", "de": "Verstanden"}
+
 # Days before today, the exercise with weights and its repetitions per set
 DAYS = [(16, "goblet-squat", 8), (14, "floor-press", 8), (11, "goblet-squat", 10), (9, "floor-press", 9),
         (7, "goblet-squat", 12), (4, "floor-press", 11), (2, "goblet-squat", 12)]
@@ -83,6 +88,13 @@ def record(language):
     # The first day: a target, a plan and the equipment
     set_day(DAYS[0][0])
     start()
+    tap(SKIP[language], scroll=False)
+    tap(HIDE[language], scroll=False)
+    tap(texts["Nav_Exercises"], scroll=False)
+    tap(texts["pushup"])
+    tap(UNDERSTOOD[language], scroll=False)
+    back()
+    tap(texts["Nav_Today"], scroll=False)
     tap(texts["Today_AddGoal"])
     tap(texts["GoalEditor_Save"])
     tap(texts["Nav_Plans"], scroll=False)

@@ -80,6 +80,11 @@
                 </Grid>
             </Border>
 
+            <Button
+                Command="{Binding ShowWelcomeCommand}"
+                Style="{StaticResource SecondaryButton}"
+                Text="{loc:Translate Settings_Welcome}" />
+
             <Label Style="{StaticResource Secondary}" Text="{loc:Translate Settings_Privacy}" />
         </VerticalStackLayout>
     </ScrollView>

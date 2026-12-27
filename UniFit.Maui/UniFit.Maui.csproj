@@ -38,6 +38,8 @@
 		<ProjectReference Include="..\UniFit.Maui.Services\UniFit.Maui.Services.csproj" />
 		<ProjectReference Include="..\UniFit.ViewModels\UniFit.ViewModels.csproj" />
 		<ProjectReference Include="..\UniFit.Services\UniFit.Services.csproj" />
+		<ProjectReference Include="..\external\AgredoApplication.Maui.Onboarding\AgredoApplication.Maui.Onboarding\AgredoApplication.Maui.Onboarding.csproj" />
+		<ProjectReference Include="..\external\AgredoApplication.Maui.Tutorial\AgredoApplication.Maui.Tutorial\AgredoApplication.Maui.Tutorial.csproj" />
 		<ProjectReference Include="..\UniFit.Data\UniFit.Data.csproj" />
 	</ItemGroup>
 

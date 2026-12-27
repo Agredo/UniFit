@@ -9,13 +9,36 @@ adb("install", "-r", "-g" if "--grant" in sys.argv else "-t", sys.argv[1])
 adb("shell", "am", "start", "-n", adb("shell", "cmd", "package", "resolve-activity", "--brief", APP).split()[-1])
 time.sleep(25)
 check()
+
+# The first start
+shot("welcome")
+tap("Next")
+for step, choice in (("focus", "Get stronger"), ("level", "I train now and then"), ("equipment", "Dumbbells"), ("days", None), ("plan", "Dumbbells at home"), ("reminder", None)):
+    if choice:
+        tap(choice)
+    shot(f"welcome-{step}")
+    tap("Next", scroll=False)
+shot("welcome-ready")
+tap("Get started", scroll=False)
+for step in ("week", "plan", "goal"):
+    shot(f"tour-{step}")
+    tap("Next", scroll=False)
+shot("tour-menu")
+tap("Done", scroll=False)
 shot("today")
+if not find("First steps"):
+    swipe(600, 1900)
+if not find("First steps"):
+    sys.exit("The first steps are missing.")
 
 # A goal and its first workout
 tap("Add target")
 shot("goal-editor")
 tap("Save target")
 shot("today-with-goal")
+for _ in range(3):  # The plan above has a button with the same text.
+    swipe(1700, 500)
+time.sleep(1)
 tap("Start")
 shot("workout")
 tap("Set done")
@@ -35,6 +58,8 @@ shot("today-done")
 tap("Exercises")
 shot("exercises")
 tap("Push-up")
+shot("tip")
+tap("Got it", scroll=False)
 shot("exercise-detail")
 tap("Read aloud")
 shot("reading")

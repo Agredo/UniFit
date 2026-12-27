@@ -1,7 +1,9 @@
 using AgredoApplication.MVVM.Services.Abstractions.Navigation;
+using AgredoApplication.Tutorial;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using UniFit.Services.Feedback;
+using UniFit.Services.Guidance;
 using UniFit.Services.Presentation;
 using UniFit.Services.Training;
 using UniFit.ViewModels.Navigation;
@@ -15,14 +17,16 @@ public partial class ExerciseDetailPageViewModel : PageViewModel
     private readonly IGuideReader reader;
     private readonly IWorkoutStarter starter;
     private readonly INavigationService navigation;
+    private readonly ITutorialEngine tutorial;
 
-    public ExerciseDetailPageViewModel(ICatalogPresenter catalog, IGuidePresenter guides, IGuideReader reader, IWorkoutStarter starter, INavigationService navigation)
+    public ExerciseDetailPageViewModel(ICatalogPresenter catalog, IGuidePresenter guides, IGuideReader reader, IWorkoutStarter starter, INavigationService navigation, ITutorialEngine tutorial)
     {
         this.catalog = catalog;
         this.guides = guides;
         this.reader = reader;
         this.starter = starter;
         this.navigation = navigation;
+        this.tutorial = tutorial;
         detail = catalog.Exercise(navigation.GetId());
         sections = SectionsOf(detail);
         isAutomatic = reader.IsAutomatic;
@@ -63,12 +67,22 @@ public partial class ExerciseDetailPageViewModel : PageViewModel
     {
         reader.Open(Detail.Card.Id, Sections.Select(item => item.Section.Spoken).ToList());
         IsMissingEquipment = await catalog.IsMissingEquipmentAsync(Detail.Card.Id);
+        if (reader.IsReading)
+        {
+            tutorial.Report(GuidanceEvents.ExerciseRead); // It started by itself.
+        }
+
+        tutorial.Report(GuidanceEvents.ExerciseOpened);
     }
 
     public override void Disappearing() => reader.Stop();
 
     [RelayCommand]
-    private void Read() => reader.Read();
+    private void Read()
+    {
+        reader.Read();
+        tutorial.Report(GuidanceEvents.ExerciseRead);
+    }
 
     [RelayCommand]
     private void ReadFrom(GuideSectionItem item) => reader.Read(item.Index);

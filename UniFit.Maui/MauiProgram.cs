@@ -18,6 +18,7 @@ using UniFit.Services.Exercises;
 using UniFit.Services.Feedback;
 using UniFit.Services.Gamification;
 using UniFit.Services.Goals;
+using UniFit.Services.Guidance;
 using UniFit.Services.Localization;
 using UniFit.Services.Plans;
 using UniFit.Services.Presentation;
@@ -43,6 +44,7 @@ public static class MauiProgram
             .UseMauiApp<App>()
             .UseMauiCommunityToolkit()
             .UseSkiaSharp()
+            .UseUniFitGuidance()
             .ConfigureFonts(fonts =>
             {
                 fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
@@ -109,6 +111,9 @@ public static class MauiProgram
         services.AddSingleton<IEquipmentService, EquipmentService>();
         services.AddSingleton<IWorkoutStarter, WorkoutStarter>();
         services.AddSingleton<IWorkoutCompletionService, WorkoutCompletionService>();
+        services.AddSingleton<IStarterPlans, StarterPlans>();
+        services.AddSingleton<WelcomeFlow>();
+        services.AddSingleton<IWelcomeService, WelcomeService>();
         services.AddSingleton<ITodayPresenter, TodayPresenter>();
         services.AddSingleton<IProgressPresenter, ProgressPresenter>();
         services.AddSingleton<IEquipmentPresenter, EquipmentPresenter>();

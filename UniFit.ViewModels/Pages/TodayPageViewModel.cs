@@ -5,6 +5,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using UniFit.Models.Training;
 using UniFit.Services.Goals;
+using UniFit.Services.Guidance;
 using UniFit.Services.Localization;
 using UniFit.Services.Presentation;
 using UniFit.Services.Reminders;
@@ -14,6 +15,7 @@ using UniFit.ViewModels.Navigation;
 namespace UniFit.ViewModels.Pages;
 
 public partial class TodayPageViewModel(
+    IWelcomeService welcome,
     ITodayPresenter presenter,
     IGoalService goals,
     IReminderService reminders,
@@ -38,6 +40,7 @@ public partial class TodayPageViewModel(
 
     public override async Task AppearingAsync()
     {
+        await welcome.ShowIfDueAsync();
         var today = await presenter.GetTodayAsync();
         Goals.Clear();
         foreach (var goal in today.Goals)

@@ -1,8 +1,10 @@
 using AgredoApplication.MVVM.Services.Abstractions.Navigation;
 using AgredoApplication.MVVM.Services.Abstractions.UI;
+using AgredoApplication.Tutorial;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using UniFit.Models.Goals;
+using UniFit.Services.Guidance;
 using UniFit.Services.Localization;
 using UniFit.Services.Presentation;
 using UniFit.Services.Training;
@@ -20,6 +22,7 @@ public partial class WorkoutPageViewModel : PageViewModel
     private readonly INavigationService navigation;
     private readonly IDialogService dialogs;
     private readonly ILocalizationService localization;
+    private readonly ITutorialEngine tutorial;
 
     public WorkoutPageViewModel(
         IWorkoutRunner runner,
@@ -28,7 +31,8 @@ public partial class WorkoutPageViewModel : PageViewModel
         IProgressPresenter progress,
         INavigationService navigation,
         IDialogService dialogs,
-        ILocalizationService localization)
+        ILocalizationService localization,
+        ITutorialEngine tutorial)
     {
         this.runner = runner;
         this.presenter = presenter;
@@ -37,6 +41,7 @@ public partial class WorkoutPageViewModel : PageViewModel
         this.navigation = navigation;
         this.dialogs = dialogs;
         this.localization = localization;
+        this.tutorial = tutorial;
         view = presenter.Describe(runner);
         amount = view.SuggestedAmount;
     }
@@ -140,6 +145,7 @@ public partial class WorkoutPageViewModel : PageViewModel
     {
         Disappearing();
         var reward = await completion.CompleteAsync(runner, effort);
+        tutorial.Report(GuidanceEvents.WorkoutFinished);
         if (reward is { IsSpecial: true })
         {
             var text = progress.Describe(reward);

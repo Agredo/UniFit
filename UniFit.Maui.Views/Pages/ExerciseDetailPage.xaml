@@ -7,6 +7,7 @@
     xmlns:converter="clr-namespace:UniFit.Maui.Views.Converter"
     xmlns:figure="clr-namespace:UniFit.Maui.Controls.Figure;assembly=UniFit.Maui.Controls"
     xmlns:loc="clr-namespace:UniFit.Maui.Views.Localization"
+    xmlns:tutorial="clr-namespace:AgredoApplication.Maui.Tutorial;assembly=AgredoApplication.Maui.Tutorial"
     xmlns:cards="clr-namespace:UniFit.Services.Presentation;assembly=UniFit.Services"
     xmlns:views="clr-namespace:UniFit.Maui.Views"
     xmlns:vm="clr-namespace:UniFit.ViewModels.Pages;assembly=UniFit.ViewModels"
@@ -43,6 +44,7 @@
             <Border Style="{StaticResource Card}">
                 <VerticalStackLayout Spacing="12">
                     <Button
+                        tutorial:TutorialTarget.Name="exercise.read"
                         Command="{Binding ReadCommand}"
                         IsVisible="{Binding IsSilent}"
                         Style="{StaticResource SecondaryButton}"

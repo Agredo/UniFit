@@ -1,12 +1,14 @@
+using AgredoApplication.Tutorial;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using UniFit.Models.Equipment;
 using UniFit.Services.Equipment;
+using UniFit.Services.Guidance;
 using UniFit.Services.Presentation;
 
 namespace UniFit.ViewModels.Pages;
 
-public partial class EquipmentPageViewModel(IEquipmentPresenter presenter, IEquipmentService equipment) : PageViewModel
+public partial class EquipmentPageViewModel(IEquipmentPresenter presenter, IEquipmentService equipment, ITutorialEngine tutorial) : PageViewModel
 {
     // Switches also report the values that are only being loaded.
     private bool isLoading;
@@ -68,6 +70,7 @@ public partial class EquipmentPageViewModel(IEquipmentPresenter presenter, IEqui
         if (ErrorText.Length == 0)
         {
             Weight = string.Empty;
+            tutorial.Report(GuidanceEvents.WeightsEntered);
             await LoadAsync();
         }
     }

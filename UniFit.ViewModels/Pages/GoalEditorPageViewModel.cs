@@ -1,9 +1,11 @@
 using AgredoApplication.MVVM.Services.Abstractions.Navigation;
+using AgredoApplication.Tutorial;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using UniFit.Models.Exercises;
 using UniFit.Models.Goals;
 using UniFit.Services.Goals;
+using UniFit.Services.Guidance;
 using UniFit.Services.Localization;
 using UniFit.Services.Presentation;
 using UniFit.ViewModels.Navigation;
@@ -16,13 +18,15 @@ public partial class GoalEditorPageViewModel : PageViewModel
     private readonly IGoalService goals;
     private readonly IDisplayTextService texts;
     private readonly INavigationService navigation;
+    private readonly ITutorialEngine tutorial;
 
-    public GoalEditorPageViewModel(ICatalogPresenter catalog, IGoalService goals, IDisplayTextService texts, INavigationService navigation)
+    public GoalEditorPageViewModel(ICatalogPresenter catalog, IGoalService goals, IDisplayTextService texts, INavigationService navigation, ITutorialEngine tutorial)
     {
         this.catalog = catalog;
         this.goals = goals;
         this.texts = texts;
         this.navigation = navigation;
+        this.tutorial = tutorial;
 
         Exercises = catalog.GoalCandidates();
         var requested = navigation.GetId();
@@ -80,6 +84,7 @@ public partial class GoalEditorPageViewModel : PageViewModel
     private async Task SaveAsync()
     {
         await goals.CreateAsync(SelectedExercise!.Id, Target, CurrentMax, Pace, Style);
+        tutorial.Report(GuidanceEvents.GoalAdded);
         await navigation.NavigateBack();
     }
 

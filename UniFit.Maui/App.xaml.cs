@@ -1,3 +1,4 @@
+using AgredoApplication.Maui.Tutorial;
 using UniFit.Maui.Views.Localization;
 using UniFit.Maui.Views.Pages;
 using UniFit.Services.Localization;
@@ -7,12 +8,13 @@ namespace UniFit.Maui;
 
 public partial class App : Application
 {
-    public App(ILocalizationService localization)
+    public App(ILocalizationService localization, TutorialHost tutorials)
     {
         // Has to happen before any XAML with {loc:Translate} is loaded.
         Translations.Initialize(localization);
         InitializeComponent();
         UserAppTheme = AppTheme.Dark;
+        tutorials.Attach(this);
 
         Routing.RegisterRoute(Routes.GoalEditor, typeof(GoalEditorPage));
         Routing.RegisterRoute(Routes.Workout, typeof(WorkoutPage));
