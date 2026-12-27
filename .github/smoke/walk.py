@@ -179,8 +179,13 @@ tap("Goblet squat")
 shot("goblet-squat")
 tap("Train now: 3 sets")
 shot("workout-weight")
-if not find("10 kg"):
-    sys.exit("The workout has no weight.")
+for _ in range(8):  # The moving figure can delay the list of elements.
+    seen = nodes()
+    if any("10 kg" in label or "10 kg" in description for label, description, _ in seen):
+        break
+    time.sleep(2)
+else:
+    sys.exit(f"The workout has no weight. Visible: {[n[0] or n[1] for n in seen if n[0] or n[1]]}")
 tap("Close", scroll=False)
 tap("Stop workout", scroll=False)
 back()
