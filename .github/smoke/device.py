@@ -18,8 +18,14 @@ def adb(*args, binary=False):
 
 
 def nodes():
-    adb("shell", "uiautomator", "dump", "/sdcard/ui.xml")
-    xml = adb("shell", "cat", "/sdcard/ui.xml")
+    # The moving figure can delay the list of elements. An old list would be misleading, so ask again.
+    for _ in range(5):
+        adb("shell", "rm", "-f", "/sdcard/ui.xml")
+        adb("shell", "uiautomator", "dump", "/sdcard/ui.xml")
+        xml = adb("shell", "cat", "/sdcard/ui.xml")
+        if "<node " in xml:
+            break
+        time.sleep(1)
     found = []
     for tag in re.findall(r"<node [^>]*>", xml):
         get = lambda name: (re.search(rf' {name}="([^"]*)"', tag) or [None, ""])[1]
@@ -51,7 +57,7 @@ def check():
 
 
 def tap(text, scroll=True):
-    for attempt in range(10):
+    for attempt in range(16):
         box = find(text)
         if box:
             adb("shell", "input", "tap", str((box[0] + box[2]) // 2), str((box[1] + box[3]) // 2))
