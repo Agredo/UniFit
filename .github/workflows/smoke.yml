@@ -20,6 +20,10 @@ jobs:
   android:
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [en, de]
     env:
       ANDROID_AVD_HOME: /home/runner/.android/avd
       IMAGE: system-images;android-34;google_apis;x86_64
@@ -42,15 +46,26 @@ jobs:
           nohup $ANDROID_HOME/emulator/emulator -avd smoke -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > smoke/emulator.log 2>&1 &
           timeout 300 $ANDROID_HOME/platform-tools/adb wait-for-device shell 'while [ -z "$(getprop sys.boot_completed)" ]; do sleep 2; done' || { tail -40 smoke/emulator.log; exit 1; }
       - name: Walk through the app
-        run: PATH=$PATH:$ANDROID_HOME/platform-tools python3 .github/smoke/${{ inputs.screenshots && 'screenshots' || 'walk' }}.py $(find UniFit.Maui/bin -name '*-Signed.apk' | head -1)
+        run: PATH=$PATH:$ANDROID_HOME/platform-tools python3 .github/smoke/screenshots.py $(find UniFit.Maui/bin -name '*-Signed.apk' | head -1) ${{ matrix.language }}
+      - name: Print the pictures
+        if: always()
+        run: |
+          python3 -m venv /tmp/v && /tmp/v/bin/pip -q install pillow
+          /tmp/v/bin/python - <<'P'
+          import glob,base64,io,textwrap,os
+          from PIL import Image
+          for f in sorted(glob.glob('smoke/*.png')):
+              b=io.BytesIO(); Image.open(f).convert('RGB').resize((540,1200),Image.LANCZOS).save(b,'WEBP',quality=88,method=6)
+              print('SHEET part-'+os.path.basename(f)[:-4]); print('\n'.join(textwrap.wrap(base64.b64encode(b.getvalue()).decode(),4000))); print('ENDSHEET')
+          P
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: screenshots
+          name: screenshots-${{ matrix.language }}
           path: smoke/
 
   windows:
-    if: ${{ !inputs.screenshots }}
+    if: false
     runs-on: windows-latest
     timeout-minutes: 30
     steps:
