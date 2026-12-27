@@ -1,4 +1,7 @@
-"""Takes the screenshots of the READMEs in all languages, with example data that the app records itself."""
+"""Takes the screenshots of the READMEs, with example data that the app records itself.
+
+Arguments: the package and, if not all are wanted, the languages.
+"""
 from datetime import datetime, timedelta
 import json
 import os
@@ -117,9 +120,16 @@ def record(language):
     tap(texts["Nav_Exercises"], scroll=False)
     tap(texts["pushup"])
     shot(f"{language}-exercise")
-    swipe(1900, 500, 1200)
-    shot(f"{language}-muscles")
+    for part in ("steps", "mistakes", "science", "muscles"):
+        swipe(1900, 700, 1200)
+        shot(f"{language}-exercise-{part}")
     back()
+    tap(texts["Nav_Exercises"], scroll=False)
+    tap(texts["squat"])
+    tap("Kubo, Ikebukuro & Yata, 2019")
+    shot(f"{language}-source")
+    adb("shell", "am", "force-stop", APP)
+    start()
     open_exercise(texts, "goblet-squat")
     tap(texts["Exercise_Train"])
     shot(f"{language}-workout")
@@ -158,6 +168,6 @@ time.sleep(3)
 adb("shell", "settings", "put", "global", "auto_time", "0")
 adb("shell", "settings", "put", "global", "sysui_demo_allowed", "1")
 os.makedirs(device.OUT, exist_ok=True)
-for name in LANGUAGES:
+for name in sys.argv[2:] or LANGUAGES:
     record(name)
 print("All screenshots taken.")
