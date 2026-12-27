@@ -11,6 +11,9 @@ public sealed record WeekdayText(DayOfWeek Day, string ShortName, string Name);
 public interface IDisplayTextService
 {
     string Amount(int amount, MeasureUnit unit);
+
+    /// <summary>An amount that says "per side" where that is meant.</summary>
+    string Amount(int amount, Exercise exercise);
     string Kilograms(double kilograms);
 
     /// <summary>A weight the way it is held, for example "2 × 10 kg".</summary>
@@ -32,7 +35,7 @@ public interface IDisplayTextService
     string Level(int level);
     string DayTitle(DayKind kind);
     string DayHint(DayKind kind);
-    string Prescription(Prescription prescription);
+    string Prescription(Prescription prescription, Exercise exercise);
     string Forecast(GoalForecast forecast);
     string Clock(int seconds);
 

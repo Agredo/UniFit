@@ -20,7 +20,7 @@ public enum DayKind
     Maintain,
 }
 
-/// <summary>What to do today for one goal.</summary>
+/// <summary>What to do today for one goal. The weight is that of one implement, or null without one.</summary>
 public sealed record Prescription(
     DayKind Kind,
     string ExerciseId,
@@ -28,7 +28,8 @@ public sealed record Prescription(
     int Sets,
     int Amount,
     int RestSeconds,
-    int DayTotal);
+    int DayTotal,
+    double? Kilograms = null);
 
 /// <summary>Estimated time to the target. A range, because nobody can promise a date.</summary>
 public sealed record GoalForecast(int MinWeeks, int MaxWeeks, bool IsReached);
@@ -40,4 +41,8 @@ public enum Effort
     Hard,
 }
 
-public sealed record SessionOutcome(DayKind Kind, string ExerciseId, int Prescribed, IReadOnlyList<int> Sets, Effort Effort, DateOnly Day);
+public sealed record SessionOutcome(DayKind Kind, string ExerciseId, int Prescribed, IReadOnlyList<int> Sets, Effort Effort, DateOnly Day)
+{
+    /// <summary>The same sets with their weights.</summary>
+    public IReadOnlyList<PerformedSet> Performed { get; init; } = [];
+}

@@ -1,5 +1,6 @@
 using UniFit.Models.Goals;
 using UniFit.Models.Training;
+using UniFit.Services.Exercises;
 using UniFit.Services.Gamification;
 using UniFit.Services.Goals;
 using UniFit.Services.Plans;
@@ -17,6 +18,7 @@ public sealed class WorkoutCompletionService(
     IReminderService reminders,
     IProfileService profiles,
     IStatisticsService statistics,
+    IExerciseService exercises,
     IGamificationService gamification,
     TimeProvider time) : IWorkoutCompletionService
 {
@@ -55,7 +57,9 @@ public sealed class WorkoutCompletionService(
         // the current level, so goals and plans stay where they are.
         if (!record.IsPartial && workout is { GoalId: { } goalId, Kind: { } kind })
         {
-            var outcome = new SessionOutcome(kind, workout.Steps[0].ExerciseId, workout.Steps[0].Amount, runner.Results.ToList(), effort, time.Today());
+            var first = workout.Steps[0];
+            var performed = PerformedSets.Of(record.Sets, exercises.Get(first.ExerciseId));
+            var outcome = new SessionOutcome(kind, first.ExerciseId, first.Amount, performed.Select(set => set.Amount).ToList(), effort, time.Today()) { Performed = performed };
             if (await goals.ApplyAsync(goalId, outcome))
             {
                 record.ReachedGoal = true;

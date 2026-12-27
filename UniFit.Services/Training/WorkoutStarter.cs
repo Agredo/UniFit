@@ -31,7 +31,15 @@ public sealed class WorkoutStarter(
         var next = new Dictionary<string, NextLoad>();
         foreach (var exercise in loaded)
         {
+            // A goal has already chosen its weight. Everything else continues from the last session.
+            var planned = workout.Steps.First(step => step.ExerciseId == exercise.Id);
             var available = inventory.OptionsFor(exercise.Load);
+            if (planned.Kilograms is { } chosen)
+            {
+                options[exercise.Id] = available.Count > 0 ? available : [new LoadOption(chosen, [])];
+                continue;
+            }
+
             if (available.Count == 0)
             {
                 continue; // Still possible, but without a weight the app has nothing to suggest.
@@ -39,8 +47,8 @@ public sealed class WorkoutStarter(
 
             options[exercise.Id] = available;
             next[exercise.Id] = LoadProgression.Next(
-                LastSession(records, exercise.Id),
-                workout.Steps.First(step => step.ExerciseId == exercise.Id).Amount,
+                LoadHistory.Last(records, exercise.Id)?.ToSession(),
+                planned.Amount,
                 exercise.Measure,
                 available.Select(option => option.Kilograms).ToList());
         }
@@ -52,21 +60,5 @@ public sealed class WorkoutStarter(
                 .Select(step => next.TryGetValue(step.ExerciseId, out var load) ? step with { Kilograms = load.Kilograms, Amount = load.Amount } : step)
                 .ToList(),
         };
-    }
-
-    private static LoadedSession? LastSession(IReadOnlyList<WorkoutRecord> newestFirst, string exerciseId)
-    {
-        foreach (var record in newestFirst)
-        {
-            var sets = record.Sets.Where(set => set.ExerciseId == exerciseId && set is { Kilograms: not null, Done: > 0 }).ToList();
-            if (sets.Count > 0)
-            {
-                // The weight can change during a workout. The last one is what the user settled on.
-                var weight = sets[^1].Kilograms!.Value;
-                return new LoadedSession(weight, sets.Where(set => set.Kilograms == weight).Select(set => set.Done).ToList(), record.Effort);
-            }
-        }
-
-        return null;
     }
 }
