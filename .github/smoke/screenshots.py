@@ -61,7 +61,8 @@ def finish_workout(texts):
             break
         tap(texts["Workout_SkipRest"] if find(texts["Workout_SkipRest"]) else texts["Workout_SetDone"])
     tap(texts["Workout_Right"])
-    tap(texts["Common_Great"])
+    if find(texts["Common_Great"]):  # Only shown when there is something new to celebrate.
+        tap(texts["Common_Great"])
 
 
 def open_exercise(texts, exercise):
