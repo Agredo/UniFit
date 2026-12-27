@@ -30,6 +30,8 @@
 		<PackageReference Include="CommunityToolkit.Maui" Version="$(MauiCommunityToolkitVersion)" />
 		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="$(MicrosoftExtensionsLoggingDebugVersion)" />
 		<PackageReference Include="AgredoApplication.MVVM.Services.Maui" Version="$(AgredoMvvmServicesMauiVersion)" />
+		<PackageReference Include="AgredoApplication.Maui.Onboarding" Version="$(AgredoOnboardingVersion)" />
+		<PackageReference Include="AgredoApplication.Maui.Tutorial" Version="$(AgredoTutorialVersion)" />
 	</ItemGroup>
 
 	<ItemGroup>
@@ -38,8 +40,6 @@
 		<ProjectReference Include="..\UniFit.Maui.Services\UniFit.Maui.Services.csproj" />
 		<ProjectReference Include="..\UniFit.ViewModels\UniFit.ViewModels.csproj" />
 		<ProjectReference Include="..\UniFit.Services\UniFit.Services.csproj" />
-		<ProjectReference Include="..\external\AgredoApplication.Maui.Onboarding\AgredoApplication.Maui.Onboarding\AgredoApplication.Maui.Onboarding.csproj" />
-		<ProjectReference Include="..\external\AgredoApplication.Maui.Tutorial\AgredoApplication.Maui.Tutorial\AgredoApplication.Maui.Tutorial.csproj" />
 		<ProjectReference Include="..\UniFit.Data\UniFit.Data.csproj" />
 	</ItemGroup>
 

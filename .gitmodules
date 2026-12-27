@@ -1,8 +1,0 @@
-[submodule "external/AgredoApplication.Maui.Onboarding"]
-	path = external/AgredoApplication.Maui.Onboarding
-	url = https://github.com/Agredo/AgredoApplication.Maui.Onboarding.git
-	branch = main
-[submodule "external/AgredoApplication.Maui.Tutorial"]
-	path = external/AgredoApplication.Maui.Tutorial
-	url = https://github.com/Agredo/AgredoApplication.Maui.Tutorial.git
-	branch = main

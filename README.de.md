@@ -56,8 +56,6 @@ Paketversionen stehen zentral in `Directory.Build.props`.
 
 ## Bauen und testen
 
-Einführung und Tutorials liegen in eigenen Repositories und sind als Submodule eingebunden. Beim Klonen `git clone --recurse-submodules` verwenden, in einer vorhandenen Kopie `git submodule update --init`.
-
 ```bash
 dotnet workload install maui
 dotnet test --project UniFit.Tests/UniFit.Tests.csproj

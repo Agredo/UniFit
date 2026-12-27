@@ -56,8 +56,6 @@ Package versions are kept in one place, `Directory.Build.props`.
 
 ## Build and test
 
-The onboarding and the tutorials live in their own repositories and are included as submodules. Clone with `git clone --recurse-submodules`, or run `git submodule update --init` in an existing copy.
-
 ```bash
 dotnet workload install maui
 dotnet test --project UniFit.Tests/UniFit.Tests.csproj
