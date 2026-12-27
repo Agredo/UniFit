@@ -18,12 +18,6 @@
   <Folder Name="/Tests/">
     <Project Path="UniFit.Tests/UniFit.Tests.csproj" />
   </Folder>
-  <Folder Name="/Frameworks/">
-    <Project Path="external/AgredoApplication.Maui.Onboarding/AgredoApplication.Onboarding/AgredoApplication.Onboarding.csproj" />
-    <Project Path="external/AgredoApplication.Maui.Onboarding/AgredoApplication.Maui.Onboarding/AgredoApplication.Maui.Onboarding.csproj" />
-    <Project Path="external/AgredoApplication.Maui.Tutorial/AgredoApplication.Tutorial/AgredoApplication.Tutorial.csproj" />
-    <Project Path="external/AgredoApplication.Maui.Tutorial/AgredoApplication.Maui.Tutorial/AgredoApplication.Maui.Tutorial.csproj" />
-  </Folder>
   <Project Path="AgredoApplication.SportScience/AgredoApplication.SportScience.csproj" />
   <Project Path="UniFit.Models/UniFit.Models.csproj" />
   <Project Path="UniFit.Motion/UniFit.Motion.csproj" />
