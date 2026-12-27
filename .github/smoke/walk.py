@@ -122,6 +122,11 @@ tap("With weights", scroll=False)
 shot("exercises-weights")
 tap("Goblet squat")
 shot("goblet-squat")
+tap("Set as daily target")
+shot("goal-editor-weight")
+if not any("10 kg" in label or "10 kg" in description for label, description, _ in nodes()):
+    sys.exit("The target has no weight.")
+tap("Save target")
 tap("Train now: 3 sets")
 shot("workout-weight")
 for _ in range(8):  # The moving figure can delay the list of elements.
@@ -134,6 +139,16 @@ else:
 tap("Close", scroll=False)
 tap("Stop workout", scroll=False)
 back()
+tap("Today", scroll=False)
+if not find("Goblet squat"):
+    for _ in range(4):
+        swipe(1700, 900)
+        time.sleep(1)
+        if find("Goblet squat"):
+            break
+    else:
+        sys.exit("The target with a weight is missing.")
+shot("today-weight-goal")
 
 # Details about the user
 adb("shell", "input", "tap", "70", "200")

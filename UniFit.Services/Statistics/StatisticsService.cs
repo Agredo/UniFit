@@ -6,6 +6,7 @@ using AgredoApplication.SportScience.Volume;
 using UniFit.Models.Exercises;
 using UniFit.Models.Goals;
 using UniFit.Models.Training;
+using UniFit.Services.Equipment;
 using UniFit.Services.Exercises;
 using UniFit.Services.Profile;
 using UniFit.Services.Time;
@@ -38,21 +39,19 @@ public sealed class StatisticsService(
             BestsOf(records));
     }
 
-    public async Task<GoalHistory> GetGoalHistoryAsync(Guid goalId, string exerciseId)
+    public async Task<GoalHistory> GetGoalHistoryAsync(Goal goal)
     {
-        var days = (await log.GetAllAsync())
-            .Where(record => record.GoalId == goalId)
-            .SelectMany(record => record.Sets.Where(set => set.ExerciseId == exerciseId).Select(set => (record.Day, Set: set)))
-            .GroupBy(entry => entry.Day)
-            .OrderBy(day => day.Key)
-            .ToList();
+        var exercise = exercises.Get(goal.ExerciseId);
+        var days = (await log.GetAllAsync()).Where(record => record.GoalId == goal.Id).GroupBy(record => record.Day).OrderBy(day => day.Key).ToList();
+        if (goal.TargetKilograms is not null)
+        {
+            return new GoalHistory(BestPerDay(days, exercise, _ => true, set => EqualWeight(set, goal.Target, exercise.Measure)).Select(best => best.Value).ToList(), null);
+        }
 
         // Only open-ended sets show the real maximum. Planned sets stop earlier and would distort the trend.
-        var tests = days
-            .Select(day => (Day: day.Key, Best: day.Where(entry => entry.Set.Prescribed == 0).Select(entry => entry.Set.Done).DefaultIfEmpty().Max()))
-            .Select(test => new PerformancePoint(test.Day, test.Best));
-
-        return new GoalHistory(days.Select(day => day.Max(entry => entry.Set.Done)).ToList(), PerformanceTrend.Fit(tests));
+        return new GoalHistory(
+            BestPerDay(days, exercise, _ => true, set => set.Amount).Select(best => best.Value).ToList(),
+            PerformanceTrend.Fit(BestPerDay(days, exercise, set => set.Prescribed == 0, set => set.Amount)));
     }
 
     public IReadOnlyList<PersonalBest> FindNewBests(IReadOnlyList<WorkoutRecord> earlier, WorkoutRecord workout)
@@ -60,6 +59,15 @@ public sealed class StatisticsService(
         var before = BestsOf(earlier).ToDictionary(best => best.ExerciseId);
         return BestsOf([workout]).Where(best => before.TryGetValue(best.ExerciseId, out var old) && (best.Kilograms ?? 0, best.Amount).CompareTo((old.Kilograms ?? 0, old.Amount)) > 0).ToList();
     }
+
+    private static List<PerformancePoint> BestPerDay(IEnumerable<IGrouping<int, WorkoutRecord>> days, Exercise exercise, Func<SetRecord, bool> isUsed, Func<PerformedSet, double> value) =>
+        days.Select(day => (day.Key, Sets: day.SelectMany(record => PerformedSets.Of(record.Sets.Where(isUsed), exercise)).ToList()))
+            .Where(day => day.Sets.Count > 0)
+            .Select(day => new PerformancePoint(day.Key, day.Sets.Max(value)))
+            .ToList();
+
+    private static double EqualWeight(PerformedSet set, int target, MeasureUnit unit) =>
+        LoadStrength.WeightFor(LoadStrength.Of(set.Kilograms ?? 0, set.Amount, unit), target, unit);
 
     private List<MuscleVolume> MusclesOf(IEnumerable<WorkoutRecord> records)
     {

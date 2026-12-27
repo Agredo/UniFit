@@ -35,8 +35,6 @@ public sealed class CatalogPresenter(
 
     public IReadOnlyList<ExerciseCard> GoalCandidates() => exercises.GoalCandidates.Select(ToCard).ToList();
 
-    public MeasureUnit UnitOf(string exerciseId) => exercises.Get(exerciseId).Measure;
-
     public ExerciseDetail Exercise(string id)
     {
         var exercise = exercises.Get(id);

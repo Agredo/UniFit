@@ -2,6 +2,7 @@ using AgredoApplication.SportScience.Guidelines;
 using AgredoApplication.SportScience.Trends;
 using AgredoApplication.SportScience.Volume;
 using UniFit.Models.Exercises;
+using UniFit.Models.Goals;
 using UniFit.Models.Training;
 
 namespace UniFit.Services.Statistics;
@@ -25,15 +26,18 @@ public sealed record TrainingInsights(
     IReadOnlyList<PersonalBest> Bests);
 
 /// <summary>Results of one goal over time.</summary>
-/// <param name="Bests">Best set per training day, oldest first.</param>
+/// <param name="Bests">
+/// Best set per training day, oldest first. For goals with a weight it is the weight that fits the
+/// repetitions of the target, so sets with different weights share one line.
+/// </param>
 /// <param name="Trend">Trend through the maximum tests, or null with too few of them.</param>
-public sealed record GoalHistory(IReadOnlyList<int> Bests, PerformanceTrend? Trend);
+public sealed record GoalHistory(IReadOnlyList<double> Bests, PerformanceTrend? Trend);
 
 public interface IStatisticsService
 {
     Task<TrainingInsights> GetInsightsAsync(int weeks);
 
-    Task<GoalHistory> GetGoalHistoryAsync(Guid goalId, string exerciseId);
+    Task<GoalHistory> GetGoalHistoryAsync(Goal goal);
 
     /// <summary>Exercises in which a workout beat every earlier one. A first attempt is not a record.</summary>
     IReadOnlyList<PersonalBest> FindNewBests(IReadOnlyList<WorkoutRecord> earlier, WorkoutRecord workout);

@@ -40,19 +40,38 @@
                     <Label Style="{StaticResource CardTitle}" Text="{loc:Translate GoalEditor_Target}" />
                     <controls:AmountPicker
                         ButtonStyle="{StaticResource SecondaryButton}"
-                        DisplayText="{Binding TargetText}"
-                        Minimum="5"
+                        DisplayText="{Binding Preview.TargetText}"
+                        Maximum="{Binding Form.Maximum}"
+                        Minimum="{Binding Form.Minimum}"
                         MinusDescription="{loc:Translate Common_Less}"
                         PlusDescription="{loc:Translate Common_More}"
-                        Step="5"
+                        Step="{Binding Form.Step}"
                         Value="{Binding Target}" />
+                    <Picker
+                        Title="{loc:Translate GoalEditor_TargetWeight}"
+                        IsVisible="{Binding Form.HasWeight}"
+                        ItemDisplayBinding="{Binding Text, x:DataType=cards:WeightChoice}"
+                        ItemsSource="{Binding TargetWeights}"
+                        SelectedItem="{Binding TargetWeight}"
+                        SemanticProperties.Description="{loc:Translate GoalEditor_TargetWeight}" />
+                    <Label
+                        IsVisible="{Binding Preview.HasWarning}"
+                        Style="{StaticResource WarningTitle}"
+                        Text="{Binding Preview.WarningText}" />
                     <Label Style="{StaticResource CardTitle}" Text="{loc:Translate GoalEditor_Current}" />
                     <controls:AmountPicker
                         ButtonStyle="{StaticResource SecondaryButton}"
-                        DisplayText="{Binding CurrentMaxText}"
+                        DisplayText="{Binding Preview.CurrentText}"
                         MinusDescription="{loc:Translate Common_Less}"
                         PlusDescription="{loc:Translate Common_More}"
                         Value="{Binding CurrentMax}" />
+                    <Picker
+                        Title="{loc:Translate GoalEditor_CurrentWeight}"
+                        IsVisible="{Binding Form.HasWeight}"
+                        ItemDisplayBinding="{Binding Text, x:DataType=cards:WeightChoice}"
+                        ItemsSource="{Binding CurrentWeights}"
+                        SelectedItem="{Binding CurrentWeight}"
+                        SemanticProperties.Description="{loc:Translate GoalEditor_CurrentWeight}" />
                     <Label Style="{StaticResource Secondary}" Text="{loc:Translate GoalEditor_CurrentHint}" />
                 </VerticalStackLayout>
             </Border>
@@ -103,7 +122,7 @@
                 </Grid>
             </Border>
 
-            <Border Style="{StaticResource Card}">
+            <Border IsVisible="{Binding Form.HasWeight, Converter={StaticResource Invert}}" Style="{StaticResource Card}">
                 <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
                     <VerticalStackLayout Spacing="4">
                         <Label Style="{StaticResource CardTitle}" Text="{loc:Translate GoalEditor_Spread}" />
@@ -117,7 +136,7 @@
                 </Grid>
             </Border>
 
-            <Label Style="{StaticResource Lead}" Text="{Binding ForecastText}" />
+            <Label Style="{StaticResource Lead}" Text="{Binding Preview.ForecastText}" />
             <Button Command="{Binding SaveCommand}" Text="{loc:Translate GoalEditor_Save}" />
             <Label Style="{StaticResource Secondary}" Text="{loc:Translate GoalEditor_Safety}" />
         </VerticalStackLayout>

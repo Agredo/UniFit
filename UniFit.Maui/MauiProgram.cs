@@ -93,6 +93,7 @@ public static class MauiProgram
         services.AddSingleton<IExerciseService, ExerciseService>();
         services.AddSingleton<IProgressionService, ProgressionService>();
         services.AddSingleton<IWorkoutLogService, WorkoutLogService>();
+        services.AddSingleton<IWeightProgressionService, WeightProgressionService>();
         services.AddSingleton<IGoalService, GoalService>();
         services.AddSingleton<IWorkoutFactory, WorkoutFactory>();
         services.AddSingleton<IPlanService, PlanService>();
@@ -114,6 +115,7 @@ public static class MauiProgram
         services.AddSingleton<IStarterPlans, StarterPlans>();
         services.AddSingleton<WelcomeFlow>();
         services.AddSingleton<IWelcomeService, WelcomeService>();
+        services.AddSingleton<IGoalFormPresenter, GoalFormPresenter>();
         services.AddSingleton<ITodayPresenter, TodayPresenter>();
         services.AddSingleton<IProgressPresenter, ProgressPresenter>();
         services.AddSingleton<IEquipmentPresenter, EquipmentPresenter>();

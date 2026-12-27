@@ -103,12 +103,12 @@ public sealed class ProgressPresenter(
         var result = new List<GoalProgressCard>();
         foreach (var goal in (await goals.GetTodayAsync()).Select(day => day.Goal))
         {
-            var history = await statistics.GetGoalHistoryAsync(goal.Id, goal.ExerciseId);
+            var history = await statistics.GetGoalHistoryAsync(goal);
             result.Add(new GoalProgressCard(
                 cards[goal.Id],
-                history.Bests.Select(best => (double)best).ToList(),
-                goal.Target,
-                goal.ReachedDay is null ? TrendText(history.Trend, goal.Target) : string.Empty));
+                history.Bests,
+                goal.TargetKilograms ?? goal.Target,
+                goal.ReachedDay is null && goal.TargetKilograms is null ? TrendText(history.Trend, goal.Target) : string.Empty));
         }
 
         return result;

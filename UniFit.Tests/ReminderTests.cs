@@ -2,6 +2,7 @@ using UniFit.Data.Content;
 using UniFit.Models.Goals;
 using UniFit.Models.Reminders;
 using UniFit.Models.Training;
+using UniFit.Services.Equipment;
 using UniFit.Services.Exercises;
 using UniFit.Services.Goals;
 using UniFit.Services.Localization;
@@ -27,7 +28,7 @@ public class ReminderTests
         var content = new ContentCatalog();
         var exercises = new ExerciseService(content, localization);
         log = new WorkoutLogService(repository, time);
-        goals = new GoalService(repository, new ProgressionService(exercises), log, time);
+        goals = new GoalService(repository, new ProgressionService(exercises), new WeightProgressionService(exercises), log, new EquipmentService(repository), exercises, time);
         var plans = new PlanService(content, repository, new WorkoutFactory(exercises, localization), time);
         reminders = new ReminderService(repository, scheduler, goals, plans, localization, time);
     }
@@ -52,7 +53,7 @@ public class ReminderTests
     [Fact]
     public async Task Today_is_skipped_once_everything_is_done()
     {
-        await goals.CreateAsync("situp", 50, 20, GoalPace.Reliable, GoalStyle.SingleSet);
+        await goals.CreateAsync(new GoalDraft("situp", 50, 20));
         await reminders.AddAsync();
         Assert.Equal(5, scheduler.Planned[0].At.Day);
 

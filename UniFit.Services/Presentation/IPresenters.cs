@@ -34,7 +34,6 @@ public interface ICatalogPresenter
     IReadOnlyList<ExerciseCard> Exercises(string? text, string? filterKey);
     IReadOnlyList<ExerciseCard> GoalCandidates();
     ExerciseDetail Exercise(string id);
-    MeasureUnit UnitOf(string exerciseId);
 
     /// <summary>True when something the exercise needs was not entered as equipment.</summary>
     Task<bool> IsMissingEquipmentAsync(string exerciseId);

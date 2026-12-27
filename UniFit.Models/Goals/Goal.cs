@@ -18,19 +18,26 @@ public enum GoalStyle
     Distributed,
 }
 
-/// <summary>A daily target such as "50 sit-ups". Days are stored as <see cref="DateOnly.DayNumber"/>.</summary>
+/// <summary>A target such as "50 sit-ups" or "10 lunges with 2 × 15 kg". Days are stored as <see cref="DateOnly.DayNumber"/>.</summary>
 public sealed class Goal : IEntity
 {
     public Guid Id { get; set; } = Guid.NewGuid();
 
     public string ExerciseId { get; set; } = string.Empty;
     public int Target { get; set; }
+
+    /// <summary>Weight of one implement for the target, or null without a weight.</summary>
+    public double? TargetKilograms { get; set; }
+
     public GoalPace Pace { get; set; }
     public GoalStyle Style { get; set; }
     public int CreatedDay { get; set; }
 
     /// <summary>What the user could do in one clean set when the goal was created.</summary>
     public int StartMax { get; set; }
+
+    /// <summary>The weight <see cref="StartMax"/> was done with. 0 without a weight.</summary>
+    public double StartKilograms { get; set; }
 
     /// <summary>The variation that is trained right now; may be easier than the target exercise.</summary>
     public string TrainingExerciseId { get; set; } = string.Empty;
@@ -40,6 +47,9 @@ public sealed class Goal : IEntity
 
     /// <summary>Best clean set of the target exercise itself.</summary>
     public int BestSet { get; set; }
+
+    /// <summary>The weight of <see cref="BestSet"/>. 0 without a weight.</summary>
+    public double BestKilograms { get; set; }
 
     public int BuildSessionsSinceTest { get; set; }
     public bool TestDue { get; set; }
