@@ -1,0 +1,220 @@
+#Requires -Version 7.0
+<#
+.SYNOPSIS
+    Baut das Store-Paket von UniFit: MSIX-Bundle (x64 + arm64) nach dist\.
+
+.DESCRIPTION
+    Ein Lauf erzeugt die Dateien fuer dist\:
+
+        UniFit.Maui_<Version>_x64_arm64.msixbundle           zum Sideloaden/Testen
+        UniFit.Maui_<Version>_x64_arm64_bundle.msixupload    fuer Partner Center / msstore
+        UniFit.Maui_<Version>_x64_arm64.cer                  Zertifikat (nur bei Signatur)
+
+    Alte UniFit-Artefakte in dist\ werden entfernt, sofern nicht -KeepOldArtifacts gesetzt ist.
+
+    Die Version kommt aus UniFit.Maui.csproj (ApplicationDisplayVersion) und
+    Platforms\Windows\Package.appxmanifest (Identity Version). Beide muessen zusammenpassen
+    (0.1.0 -> 0.1.0.0), sonst bricht das Skript ab. Details in build.md.
+
+.PARAMETER OutputDirectory
+    Zielordner. Standard: <Repo>\dist.
+
+.PARAMETER KeepOldArtifacts
+    Laesst aeltere Versionen in dist\ stehen.
+
+.EXAMPLE
+    pwsh -File scripts\build-release.ps1
+#>
+[CmdletBinding()]
+param(
+    [string]$OutputDirectory,
+
+    [switch]$KeepOldArtifacts
+)
+
+$ErrorActionPreference = 'Stop'
+Set-StrictMode -Version Latest
+
+$repoRoot = Split-Path -Parent $PSScriptRoot
+$project = Join-Path $repoRoot 'UniFit.Maui\UniFit.Maui.csproj'
+$manifest = Join-Path $repoRoot 'UniFit.Maui\Platforms\Windows\Package.appxmanifest'
+$windowsTfm = 'net11.0-windows10.0.26100.0'
+$certificateThumbprint = '727E15C7BE0E2740F464383F1D81FE6314C1F357'
+
+if (-not (Test-Path $project)) { throw "Projekt nicht gefunden: $project" }
+if (-not (Test-Path $manifest)) { throw "Manifest nicht gefunden: $manifest" }
+if (-not $OutputDirectory) { $OutputDirectory = Join-Path $repoRoot 'dist' }
+
+function Write-Step([string]$text) {
+    Write-Host ''
+    Write-Host "== $text" -ForegroundColor Cyan
+}
+
+function Get-VersionInfo {
+    $csproj = Get-Content $project -Raw
+    $display = [regex]::Match($csproj, '<ApplicationDisplayVersion>([^<]+)</ApplicationDisplayVersion>').Groups[1].Value
+    $build = [regex]::Match($csproj, '<ApplicationVersion>([^<]+)</ApplicationVersion>').Groups[1].Value
+
+    if (-not $display) { throw 'ApplicationDisplayVersion fehlt in UniFit.Maui.csproj.' }
+    if (-not $build) { throw 'ApplicationVersion fehlt in UniFit.Maui.csproj.' }
+
+    $package = [regex]::Match((Get-Content $manifest -Raw), '<Identity\s+[^>]*Version="([^"]+)"').Groups[1].Value
+    if (-not $package) { throw 'Version fehlt im Identity-Element von Package.appxmanifest.' }
+
+    $expected = "$display.0"
+    if ($package -ne $expected) {
+        throw @"
+Die Windows-Paketversion passt nicht zur App-Version.
+
+    UniFit.Maui.csproj           ApplicationDisplayVersion = $display
+    Package.appxmanifest         Identity Version          = $package
+    erwartet                                                  $expected
+
+Die vierte Stelle gehoert dem Store und bleibt 0. Vor jedem Release beide Dateien anheben,
+sonst lehnt Partner Center die Einreichung als bereits vergeben ab.
+"@
+    }
+
+    [pscustomobject]@{ Display = $display; Build = $build; Package = $package }
+}
+
+function Invoke-DotNetBuild {
+    param(
+        [Parameter(Mandatory)][string[]]$Arguments,
+        [Parameter(Mandatory)][string]$LogName
+    )
+
+    $log = Join-Path $env:TEMP "unifit-$LogName.log"
+    Write-Host "   dotnet $($Arguments -join ' ')" -ForegroundColor DarkGray
+
+    Push-Location $repoRoot
+    try {
+        & dotnet @Arguments *> $log
+        $code = $LASTEXITCODE
+    }
+    finally {
+        Pop-Location
+    }
+
+    if ($code -ne 0) {
+        Write-Host "   Fehlgeschlagen (Exit $code). Letzte Zeilen aus $log :" -ForegroundColor Red
+        Get-Content $log -Tail 30 | ForEach-Object { Write-Host "   $_" -ForegroundColor Red }
+        throw "dotnet build fehlgeschlagen (Log: $log)."
+    }
+
+    Select-String -Path $log -Pattern 'PackageSuccessfullyCreated|warning |Warnung' |
+        Select-Object -Last 3 | ForEach-Object { Write-Host "   $($_.Line.Trim())" -ForegroundColor DarkGray }
+}
+
+function Test-SigningCertificate([string]$thumbprint) {
+    if (-not $thumbprint) { return $false }
+    return $null -ne (Get-ChildItem "Cert:\CurrentUser\My\$thumbprint" -ErrorAction SilentlyContinue)
+}
+
+function Build-Windows {
+    param([pscustomobject]$Version)
+
+    Write-Step "Windows: MSIX-Bundle $($Version.Package) (x64 + arm64)"
+
+    # Ein Lauf pro Architektur, dann ein Bundle-Lauf, der die jeweils andere Architektur
+    # verschachtelt selbst baut. Der Bundle-Lauf laeuft mit der Plattform, die in
+    # AppxBundlePlatforms zuletzt steht. Nacheinander, nie parallel.
+    $work = Join-Path $env:TEMP ("unifit-msix-" + [guid]::NewGuid().ToString('N').Substring(0, 8))
+    New-Item -ItemType Directory -Path $work | Out-Null
+
+    try {
+        $common = @(
+            'build', $project,
+            '-f', $windowsTfm,
+            '-c', 'Release',
+            '-p:UniFitMsix=true',
+            "-p:AppxPackageDir=$work\"
+        )
+
+        if (-not (Test-SigningCertificate $certificateThumbprint)) {
+            Write-Host "   Zertifikat $($certificateThumbprint.Substring(0, 8))... nicht in CurrentUser\My - baue unsigniert." -ForegroundColor Yellow
+            Write-Host '   (Fuer den Store in Ordnung: Partner Center signiert neu.)' -ForegroundColor Yellow
+            $common += '-p:AppxPackageSigningEnabled=false'
+        }
+
+        Invoke-DotNetBuild -LogName 'msix-x64' -Arguments ($common + @('-p:Platform=x64'))
+        Invoke-DotNetBuild -LogName 'msix-arm64' -Arguments ($common + @('-p:Platform=arm64'))
+        Invoke-DotNetBuild -LogName 'msix-bundle' -Arguments ($common + @(
+                '-p:Platform=arm64',
+                '-p:AppxBundlePlatforms=x64|arm64'
+            ))
+
+        $bundle = Get-ChildItem $work -Recurse -Filter '*.msixbundle' -ErrorAction SilentlyContinue | Select-Object -First 1
+        if (-not $bundle) { throw "Kein .msixbundle unter $work gefunden." }
+
+        $upload = Get-ChildItem $work -Recurse -Filter '*_x64_arm64_bundle.msixupload' -ErrorAction SilentlyContinue | Select-Object -First 1
+        if (-not $upload) {
+            $upload = Get-ChildItem $work -Recurse -Filter '*.msixupload' -ErrorAction SilentlyContinue | Select-Object -First 1
+        }
+        if (-not $upload) { throw "Kein .msixupload unter $work gefunden." }
+
+        $cert = Get-ChildItem $work -Recurse -Filter '*.cer' -ErrorAction SilentlyContinue | Select-Object -First 1
+    }
+    catch {
+        Remove-Item $work -Recurse -Force -ErrorAction SilentlyContinue
+        throw
+    }
+
+    [pscustomobject]@{
+        WorkDir = $work
+        Bundle  = $bundle.FullName
+        Upload  = $upload.FullName
+        Cert    = if ($cert) { $cert.FullName } else { $null }
+    }
+}
+
+function Clear-OldArtifacts {
+    param([string]$Directory, [string]$PackageVersion)
+
+    $current = @(
+        "UniFit.Maui_${PackageVersion}_x64_arm64.msixbundle",
+        "UniFit.Maui_${PackageVersion}_x64_arm64_bundle.msixupload",
+        "UniFit.Maui_${PackageVersion}_x64_arm64.cer"
+    )
+
+    Get-ChildItem $Directory -File -ErrorAction SilentlyContinue |
+        Where-Object { $_.Name -match '^UniFit' -and $current -notcontains $_.Name } |
+        ForEach-Object {
+            Write-Host "   entferne $($_.Name)" -ForegroundColor DarkGray
+            Remove-Item $_.FullName -Force
+        }
+}
+
+# ---------------------------------------------------------------- Ablauf
+
+$version = Get-VersionInfo
+Write-Host "UniFit $($version.Display) (Build $($version.Build)), Windows-Paket $($version.Package)" -ForegroundColor Green
+Write-Host "Ziel: $OutputDirectory"
+
+New-Item -ItemType Directory -Path $OutputDirectory -Force | Out-Null
+
+$windows = Build-Windows -Version $version
+
+Write-Step 'Nach dist kopieren'
+
+try {
+    Copy-Item $windows.Bundle (Join-Path $OutputDirectory "UniFit.Maui_$($version.Package)_x64_arm64.msixbundle") -Force
+    Copy-Item $windows.Upload (Join-Path $OutputDirectory "UniFit.Maui_$($version.Package)_x64_arm64_bundle.msixupload") -Force
+    if ($windows.Cert) {
+        Copy-Item $windows.Cert (Join-Path $OutputDirectory "UniFit.Maui_$($version.Package)_x64_arm64.cer") -Force
+    }
+}
+finally {
+    if ($windows) { Remove-Item $windows.WorkDir -Recurse -Force -ErrorAction SilentlyContinue }
+}
+
+if (-not $KeepOldArtifacts) { Clear-OldArtifacts -Directory $OutputDirectory -PackageVersion $version.Package }
+
+Write-Step 'Ergebnis'
+Get-ChildItem $OutputDirectory -File |
+    Sort-Object Name |
+    Format-Table Name, @{ Name = 'MB'; Expression = { [math]::Round($_.Length / 1MB, 1) } }, LastWriteTime -AutoSize |
+    Out-String -Width 120 |
+    Write-Host
+
+Write-Host 'Store-Upload: .msixupload in Partner Center hochladen (oder msstore publish, siehe build.md).' -ForegroundColor Green
