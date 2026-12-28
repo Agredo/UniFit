@@ -43,6 +43,9 @@ public sealed class StrideFigureRenderer : IFigureRenderer
 
     public bool IsInteractive => true;
 
+    /// <summary>Without its native view, every member of the Stride view that asks for the game throws.</summary>
+    private bool HasNativeView => strideView.Handler?.PlatformView is not null;
+
     public void Render(FigureFrame next)
     {
         frame = next;
@@ -56,7 +59,7 @@ public sealed class StrideFigureRenderer : IFigureRenderer
         strideView.Unloaded -= OnUnloaded;
         strideView.GameStopped -= OnGameStopped;
         strideView.GameFaulted -= OnGameFaulted;
-        strideView.Stop();
+        StopGame();
         fallback?.Dispose();
     }
 
@@ -66,7 +69,15 @@ public sealed class StrideFigureRenderer : IFigureRenderer
     private void OnUnloaded(object? sender, EventArgs e)
     {
         game = null;
-        strideView.Stop();
+        StopGame();
+    }
+
+    private void StopGame()
+    {
+        if (HasNativeView)
+        {
+            strideView.Stop();
+        }
     }
 
     // The view can be moved within the page, for example under a tour, or come back before the old game has
@@ -79,7 +90,7 @@ public sealed class StrideFigureRenderer : IFigureRenderer
 
     private void StartGame()
     {
-        if (game is not null || fallback is not null || !strideView.IsLoaded || strideView.IsRunning)
+        if (game is not null || fallback is not null || !strideView.IsLoaded || !HasNativeView || strideView.IsRunning)
         {
             return;
         }

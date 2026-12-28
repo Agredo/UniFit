@@ -81,7 +81,7 @@ Nur `IFigureRenderer` kennt eine Grafik-Engine. Für eine weitere sind zwei Ding
 
 ### Die 3D-Figur
 
-Unter Windows, Android und iOS zeigen die Übungs- und die Trainingsseite eine 3D-Figur, gezeichnet von Stride 4.6 innerhalb von MAUI. Sie ist eine Vorschau mit Nightly-Paketen, Einzelheiten stehen in `UniFit.Maui.Figure3D/README.md`. Listen und der Mac behalten die 2D-Figur. In den Einstellungen wählst du zwischen männlich, weiblich und 2D. Ziehen dreht die Figur.
+Unter Windows, Android und iOS zeigen die Übungs- und die Trainingsseite eine 3D-Figur, gezeichnet von Stride 4.6 innerhalb von MAUI. Sie ist eine Vorschau mit Nightly-Paketen, Einzelheiten stehen in `UniFit.Maui.Figure3D/README.md`. Listen und der Mac behalten die 2D-Figur. In den Einstellungen wählst du zwischen männlich, weiblich und 2D. Ziehen dreht die Figur. Nötig sind Android 13 oder iOS 18, ältere Geräte zeigen 2D.
 
 ```
 MotionClip → PoseSolver → SkeletonPose → FigureRig    → Knochen der Figur
