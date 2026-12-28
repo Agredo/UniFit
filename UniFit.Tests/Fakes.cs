@@ -56,6 +56,17 @@ internal sealed class MemoryRepository : IRepository
         return Task.CompletedTask;
     }
 
+    public Task ReplaceAllAsync(IReadOnlyList<IEntity> entities)
+    {
+        items.Clear();
+        foreach (var entity in entities)
+        {
+            items[entity.Id] = entity;
+        }
+
+        return Task.CompletedTask;
+    }
+
     public Task DeleteAsync<TEntity>(Guid id) where TEntity : class, IEntity
     {
         items.Remove(id);

@@ -220,6 +220,8 @@ Wird die App lange nicht geöffnet, enden die Erinnerungen, sobald die geplanten
 
 UniFit ruft keine Daten aus dem Internet ab; Links zu Studien öffnen den Browser. Der Schalter „Online-Funktionen“ ist für die spätere Lebensmittelsuche vorbereitet und standardmäßig aus. Jede Online-Funktion muss `IAppSettings.OnlineAccess` prüfen.
 
+**Datensicherung:** In den Einstellungen speicherst du alles in einer JSON-Datei und spielst sie auf demselben oder einem anderen Gerät wieder ein, auch unter einem anderen System. Das Einspielen ersetzt die vorhandenen Daten, ganz oder gar nicht. Die Datei ist nicht verschlüsselt. Neue Datenarten gehören in `BackupContent`, ein Test achtet darauf.
+
 ## Hinweis
 
 UniFit ersetzt keine ärztliche oder therapeutische Beratung.

@@ -99,6 +99,23 @@
                 </Grid>
             </Border>
 
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="12">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Style="{StaticResource CardTitle}" Text="{loc:Translate Backup_Title}" />
+                        <Label Style="{StaticResource Secondary}" Text="{loc:Translate Backup_Text}" />
+                    </VerticalStackLayout>
+                    <Button
+                        Command="{Binding ExportCommand}"
+                        Style="{StaticResource SecondaryButton}"
+                        Text="{loc:Translate Backup_Export}" />
+                    <Button
+                        Command="{Binding ImportCommand}"
+                        Style="{StaticResource SecondaryButton}"
+                        Text="{loc:Translate Backup_Import}" />
+                </VerticalStackLayout>
+            </Border>
+
             <Button
                 Command="{Binding ShowWelcomeCommand}"
                 Style="{StaticResource SecondaryButton}"

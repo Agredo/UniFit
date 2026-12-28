@@ -105,6 +105,8 @@ public static class MauiProgram
         services.AddSingleton<INotificationScheduler, NotificationScheduler>();
         services.AddSingleton<IReminderService, ReminderService>();
         services.AddSingleton<IProfileService, ProfileService>();
+        services.AddSingleton<UniFit.Services.Backup.IBackupFiles, UniFit.Maui.Services.Backup.BackupFiles>();
+        services.AddSingleton<UniFit.Services.Backup.IBackupService, UniFit.Services.Backup.BackupService>();
         services.AddSingleton<IStatisticsService, StatisticsService>();
         services.AddSingleton<IGamificationService, GamificationService>();
         services.AddSingleton(EstimationEngine.CreateDefault());

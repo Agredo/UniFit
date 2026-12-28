@@ -21,6 +21,32 @@ public sealed class LiteDbRepository(string databasePath) : IRepository, IDispos
     public Task DeleteAsync<TEntity>(Guid id) where TEntity : class, IEntity =>
         Run(() => Collection<TEntity>().Delete(new BsonValue(id)));
 
+    public Task ReplaceAllAsync(IReadOnlyList<IEntity> entities) => Run(() =>
+    {
+        var target = database.Value;
+        var names = target.GetCollectionNames().ToList();
+        target.BeginTrans();
+        try
+        {
+            foreach (var name in names)
+            {
+                target.GetCollection(name).DeleteAll();
+            }
+
+            foreach (var entity in entities)
+            {
+                target.GetCollection(entity.GetType().Name).Upsert(target.Mapper.ToDocument(entity.GetType(), entity));
+            }
+
+            return target.Commit();
+        }
+        catch
+        {
+            target.Rollback();
+            throw;
+        }
+    });
+
     public void Dispose()
     {
         if (database.IsValueCreated)

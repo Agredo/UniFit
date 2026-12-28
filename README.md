@@ -207,6 +207,8 @@ An exercise with weights also needs `load` and, if required, `needs` in `exercis
 
 UniFit does not fetch anything from the internet; links to studies open the browser. The switch “Online features” is prepared for a later food search and is off by default. Every online feature must check `IAppSettings.OnlineAccess`.
 
+**Backup:** The settings save everything to one JSON file and restore it on the same or another device, on any system. Restoring replaces the existing data, all of it or nothing. The file is not encrypted. New kinds of data belong in `BackupContent`, a test watches over that.
+
 ## Note
 
 UniFit does not replace medical or therapeutic advice.
