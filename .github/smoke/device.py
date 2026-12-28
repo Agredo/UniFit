@@ -56,9 +56,10 @@ def check():
         sys.exit("The app is not running any more.\n" + log[-6000:])
 
 
-def tap(text, scroll=True):
+def tap(text, scroll=True, instead=None):
+    """instead: takes this one while the first text is missing, for pages that change on their own."""
     for attempt in range(16):
-        box = find(text)
+        box = find(text) or (instead and find(instead))
         if box:
             adb("shell", "input", "tap", str((box[0] + box[2]) // 2), str((box[1] + box[3]) // 2))
             time.sleep(3)

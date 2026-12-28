@@ -47,7 +47,7 @@ shot("rest")
 for _ in range(20):
     if find("Just right"):
         break
-    tap("Skip rest" if find("Skip rest") else "Set done")
+    tap("Skip rest", instead="Set done")
 shot("finished")
 tap("Just right")
 shot("reward")
