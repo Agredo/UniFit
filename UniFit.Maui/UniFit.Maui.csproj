@@ -18,6 +18,18 @@
 		<WindowsAppSDKSelfContained Condition="'$(BundleWindowsRuntime)' == 'true'">true</WindowsAppSDKSelfContained>
 	</PropertyGroup>
 
+	<!-- The 3D figure is a preview with a nightly build of Stride. Turn it off with -p:UseStride=false. -->
+	<PropertyGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows' And '$(UseStride)' != 'false'">
+		<UseStride>true</UseStride>
+		<DefineConstants>$(DefineConstants);FIGURE3D</DefineConstants>
+	</PropertyGroup>
+
+	<ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows' And '$(UseStride)' == 'true'">
+		<ProjectReference Include="..\UniFit.Maui.Figure3D\UniFit.Maui.Figure3D.csproj" />
+		<!-- Puts the shaders of the engine into the data folder of the app. -->
+		<PackageReference Include="Stride.AssetCompiler" Version="$(StrideVersion)" IncludeAssets="build;buildTransitive" PrivateAssets="all" />
+	</ItemGroup>
+
 	<ItemGroup>
 		<MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#0C120E" />
 		<MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#0C120E" BaseSize="128,128" />

@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace UniFit.Motion;
 
 public enum EffectorSpace
@@ -31,7 +33,23 @@ public sealed class MotionClip
     /// <summary>Weights in the hands, or null.</summary>
     public HeldWeight? Held { get; set; }
 
+    /// <summary>The palms face the head instead of the feet, as in a biceps curl or a chin-up.</summary>
+    public bool Underhand { get; set; }
+
     public List<PoseKey> Keys { get; set; } = [];
+
+    /// <summary>The figure hangs from a bar.</summary>
+    [JsonIgnore]
+    public bool HasPullUpBar => Props.Any(prop => prop.Type == "bar");
+
+    /// <summary>A bar runs across the body, so both hands have to line up with it.</summary>
+    [JsonIgnore]
+    internal bool GripsAcross => Held is { } held
+        ? held.Kind != HeldKind.Dumbbell && held.Axis is [_, _, var z] && MathF.Abs(z) > .5f
+        : HasPullUpBar;
+
+    /// <summary>Whether a hand is closed around something.</summary>
+    public bool GripsWith(bool isRight) => Held is { } held ? isRight || !held.OneHand : HasPullUpBar;
 }
 
 /// <summary>

@@ -43,6 +43,7 @@
         <figure:ExerciseFigureView
             Grid.Row="2"
             ClipId="{Binding View.ExerciseId}"
+            Prefers3D="True"
             PrimaryMuscles="{Binding View.PrimaryMuscles}"
             SecondaryMuscles="{Binding View.SecondaryMuscles}" />
 

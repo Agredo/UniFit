@@ -1,16 +1,21 @@
-"""Builds assets/figure/unifit-figure.glb: one skinned mesh, one material per muscle, one bone per Segment."""
+"""Builds the models in assets/figure.
+
+unifit-figure-male.glb, unifit-figure-female.glb: one skinned mesh, one material per muscle, one bone per Segment
+plus the fingers. unifit-equipment.glb: one node per weight or piece of furniture."""
 import json
 import pathlib
 import struct
 
 import numpy as np
 
+import equipment
 import mesh
 import rig
 import sculpt
 
-TARGET = pathlib.Path(__file__).resolve().parents[2] / "assets/figure/unifit-figure.glb"
-COLORS = {"Body": "#DCE7E0", "Hair": "#4A3B33", "Shoes": "#4DE790"}   # as in SkiaFigureRenderer
+TARGET = pathlib.Path(__file__).resolve().parents[2] / "assets/figure"
+COLORS = {"Body": "#DCE7E0", "Hair": "#4A3B33", "Shoes": "#4DE790", "Top": "#2F6B52", "Shorts": "#2F6B52",
+          "Glutes": "#2F6B52", "HipFlexors": "#2F6B52", "Abductors": "#2F6B52"}   # as in SkiaFigureRenderer
 MUSCLE = "#B9C8BF"
 
 
@@ -62,12 +67,20 @@ class Glb:
             + struct.pack("<I4s", len(self.data), b"BIN\0") + bytes(self.data))
 
 
-def model():
+def material(name, color, metal=0., rough=.7):
+    return {"name": name, "pbrMetallicRoughness": {"baseColorFactor": linear(color), "metallicFactor": metal, "roughnessFactor": rough}}
+
+
+def figure(body):
+    sculpt.use(body)
+    colors = COLORS | ({"Chest": COLORS["Top"]} if body == "female" else {})
     v, n, f, surface = mesh.build()
     joints, weights = rig.weights(v)
     glb = Glb()
     primitives, materials = [], []
     for i, name in enumerate(sculpt.SURFACES):
+        if not (surface == i).any():
+            continue
         used, index = np.unique(f[surface == i], return_inverse=True)
         primitives.append({
             "attributes": {
@@ -76,9 +89,8 @@ def model():
                 "JOINTS_0": glb.add(joints[used], "VEC4", 34962),
                 "WEIGHTS_0": glb.add(weights[used].astype("<f4"), "VEC4", 34962)},
             "indices": glb.add(index.reshape(-1).astype("<u2"), "SCALAR", 34963),
-            "material": i})
-        materials.append({"name": name, "pbrMetallicRoughness": {
-            "baseColorFactor": linear(COLORS.get(name, MUSCLE)), "metallicFactor": 0, "roughnessFactor": .7}})
+            "material": len(materials)})
+        materials.append(material(name, colors.get(name, MUSCLE)))
 
     bind = rig.bind()
     inverse = np.linalg.inv(bind).transpose(0, 2, 1).astype("<f4")   # column-major
@@ -95,7 +107,29 @@ def model():
     return glb, len(v), len(f)
 
 
+def equipment_models():
+    glb = Glb()
+    names = list(equipment.COLORS)
+    nodes, meshes = [], []
+    for name, make in equipment.MODELS.items():
+        primitives = []
+        for key, (p, n, f) in equipment.merged(make()).items():
+            primitives.append({
+                "attributes": {"POSITION": glb.add(p.astype("<f4"), "VEC3", 34962, bounds=True),
+                               "NORMAL": glb.add(n.astype("<f4"), "VEC3", 34962)},
+                "indices": glb.add(f.reshape(-1).astype("<u2"), "SCALAR", 34963), "material": names.index(key)})
+        nodes.append({"name": name, "mesh": len(meshes)})
+        meshes.append({"name": name, "primitives": primitives})
+    glb.json |= {
+        "scene": 0, "scenes": [{"nodes": list(range(len(nodes)))}], "nodes": nodes, "meshes": meshes,
+        "materials": [material(k, c, metal=1. if k == "Metal" else 0., rough=.35 if k == "Metal" else .65)
+                      for k, c in equipment.COLORS.items()]}
+    return glb
+
+
 if __name__ == "__main__":
-    glb, vertices, triangles = model()
-    glb.save(TARGET)
-    print(f"{TARGET.name}: {vertices} vertices, {triangles} triangles, {TARGET.stat().st_size / 1024:.0f} KB")
+    for body in ("male", "female"):
+        glb, vertices, triangles = figure(body)
+        glb.save(TARGET / f"unifit-figure-{body}.glb")
+        print(f"{body}: {vertices} vertices, {triangles} triangles")
+    equipment_models().save(TARGET / "unifit-equipment.glb")

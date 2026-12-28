@@ -1152,6 +1152,21 @@
   <data name="Breathing_Calm" xml:space="preserve">
     <value>Atme langsam durch die Nase und lass das Ausatmen etwas länger werden als das Einatmen.</value>
   </data>
+  <data name="Settings_Figure" xml:space="preserve">
+    <value>Figur</value>
+  </data>
+  <data name="Settings_FigureText" xml:space="preserve">
+    <value>Gilt für die großen Ansichten beim Training und in den Übungen. Ziehen dreht die 3D-Figur.</value>
+  </data>
+  <data name="Settings_FigureMale" xml:space="preserve">
+    <value>3D, männlich</value>
+  </data>
+  <data name="Settings_FigureFemale" xml:space="preserve">
+    <value>3D, weiblich</value>
+  </data>
+  <data name="Settings_FigureFlat" xml:space="preserve">
+    <value>2D</value>
+  </data>
   <data name="Settings_Read" xml:space="preserve">
     <value>Übungen automatisch vorlesen</value>
   </data>

@@ -55,7 +55,10 @@ public static class PoseSolver
         pose[isRight ? Segment.ForearmR : Segment.ForearmL] = new SegmentFrame(forearm, -bend);
 
         // The front of a hand is its thumb side. A placed hand lies flat with the thumb inwards.
-        var thumb = key.Palm is null ? TurnFront(forearm, -bend, hand) : right * (isRight ? -1 : 1);
+        var inwards = isRight ? -1 : 1;
+        var thumb = key.Palm is not null ? right * inwards
+            : clip.GripsAcross ? Vector3.UnitZ * (clip.Underhand ? -inwards : inwards)
+            : TurnFront(forearm, -bend, hand);
         pose[isRight ? Segment.HandR : Segment.HandL] = new SegmentFrame(hand, thumb);
     }
 

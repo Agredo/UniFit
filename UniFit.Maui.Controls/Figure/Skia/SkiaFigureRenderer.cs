@@ -9,7 +9,7 @@ namespace UniFit.Maui.Controls.Figure.Skia;
 
 public sealed class SkiaFigureRendererFactory : IFigureRendererFactory
 {
-    public IFigureRenderer Create() => new SkiaFigureRenderer();
+    public IFigureRenderer Create(bool in3D) => new SkiaFigureRenderer();
 }
 
 /// <summary>

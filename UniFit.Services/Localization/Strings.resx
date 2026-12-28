@@ -1152,6 +1152,21 @@
   <data name="Breathing_Calm" xml:space="preserve">
     <value>Breathe slowly through your nose and let each breath out last a little longer than the breath in.</value>
   </data>
+  <data name="Settings_Figure" xml:space="preserve">
+    <value>Figure</value>
+  </data>
+  <data name="Settings_FigureText" xml:space="preserve">
+    <value>For the large views in workouts and exercises. Drag to turn the 3D figure.</value>
+  </data>
+  <data name="Settings_FigureMale" xml:space="preserve">
+    <value>3D, male</value>
+  </data>
+  <data name="Settings_FigureFemale" xml:space="preserve">
+    <value>3D, female</value>
+  </data>
+  <data name="Settings_FigureFlat" xml:space="preserve">
+    <value>2D</value>
+  </data>
   <data name="Settings_Read" xml:space="preserve">
     <value>Read exercises automatically</value>
   </data>

@@ -14,6 +14,7 @@ internal sealed class FakeSettings : IAppSettings
     public bool Haptics { get; set; }
     public bool VoiceCues { get; set; }
     public bool ReadExercises { get; set; }
+    public FigureStyle Figure { get; set; }
 }
 
 internal sealed class FakeTime : TimeProvider

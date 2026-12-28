@@ -22,6 +22,7 @@
 		<!-- Same preview as UniTracks. Newer ones (seen in .355) refuse to open a database until the app
 		     acknowledges possible data loss in code. -->
 		<LiteDBVersion>6.0.0-prerelease.81</LiteDBVersion>
+		<StrideVersion>4.6.2-nightly.20261227.724</StrideVersion>
 		<SkiaSharpVersion>3.119.4</SkiaSharpVersion>
 		<AgredoMvvmServicesVersion>1.2.0</AgredoMvvmServicesVersion>
 		<AgredoMvvmServicesMauiVersion>1.3.0</AgredoMvvmServicesMauiVersion>

@@ -9,7 +9,7 @@
     <PackageReference Include="xunit.v3" Version="4.0.3" />
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="..\assets\figure\unifit-figure.glb" LogicalName="unifit-figure.glb" />
+    <EmbeddedResource Include="..\assets\figure\*.glb" LogicalName="%(Filename)%(Extension)" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\UniFit.Data\UniFit.Data.csproj" />

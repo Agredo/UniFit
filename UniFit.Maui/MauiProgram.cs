@@ -56,6 +56,9 @@ public static class MauiProgram
         RegisterUniFitServices(builder.Services);
         RegisterControls(builder.Services);
         RegisterPages(builder.Services);
+#if FIGURE3D
+        UniFit.Maui.Figure3D.FigureSetup.UseFigure3D(builder);
+#endif
 
 #if DEBUG
         builder.Logging.AddDebug();
@@ -127,8 +130,14 @@ public static class MauiProgram
 
     private static void RegisterControls(IServiceCollection services)
     {
-        // The only line to change for a 3D figure.
+        // Replaced by UseFigure3D where the app is built with a 3D engine.
+        services.AddSingleton<IFigureSupport, FlatFigures>();
         services.AddSingleton<IFigureRendererFactory, SkiaFigureRendererFactory>();
+    }
+
+    private sealed class FlatFigures : IFigureSupport
+    {
+        public bool Has3D => false;
     }
 
     private static void RegisterPages(IServiceCollection services)

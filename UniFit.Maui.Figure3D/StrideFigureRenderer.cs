@@ -1,0 +1,111 @@
+using Microsoft.Extensions.Logging;
+using Stride.Maui;
+using UniFit.Maui.Controls.Figure;
+using UniFit.Maui.Controls.Figure.Skia;
+using UniFit.Services.Settings;
+
+namespace UniFit.Maui.Figure3D;
+
+public sealed class StrideFigureRendererFactory(IAppSettings settings, ILogger<StrideFigureRenderer> logger) : IFigureRendererFactory
+{
+    public IFigureRenderer Create(bool in3D) =>
+        in3D && settings.Figure != FigureStyle.Flat
+            ? new StrideFigureRenderer(settings.Figure, logger)
+            : new SkiaFigureRenderer();
+}
+
+/// <summary>
+/// Shows the figure in a Stride view. The engine only runs while the view is on screen. If it fails, the
+/// 2D figure takes over and the reason stands below it.
+/// </summary>
+public sealed class StrideFigureRenderer : IFigureRenderer
+{
+    private readonly FigureStyle style;
+    private readonly ILogger logger;
+    private readonly StrideView strideView = new();
+    private readonly Grid root = [];
+    private SkiaFigureRenderer? fallback;
+    private FigureGame? game;
+    private FigureFrame? frame;
+
+    public StrideFigureRenderer(FigureStyle style, ILogger logger)
+    {
+        this.style = style;
+        this.logger = logger;
+        strideView.GameFaulted += OnGameFaulted;
+        strideView.GameStopped += OnGameStopped;
+        strideView.Loaded += OnLoaded;
+        strideView.Unloaded += OnUnloaded;
+        root.Add(strideView);
+    }
+
+    public View View => root;
+
+    public bool IsInteractive => true;
+
+    public void Render(FigureFrame next)
+    {
+        frame = next;
+        game?.Show(next);
+        fallback?.Render(next);
+    }
+
+    public void Dispose()
+    {
+        strideView.Loaded -= OnLoaded;
+        strideView.Unloaded -= OnUnloaded;
+        strideView.GameStopped -= OnGameStopped;
+        strideView.GameFaulted -= OnGameFaulted;
+        strideView.Stop();
+        fallback?.Dispose();
+    }
+
+    private void OnLoaded(object? sender, EventArgs e) => StartGame();
+
+    // The native view stops its game when it leaves the screen.
+    private void OnUnloaded(object? sender, EventArgs e) => game = null;
+
+    // Coming back to a page can be faster than the old game stops.
+    private void OnGameStopped(object? sender, EventArgs e) => StartGame();
+
+    private void StartGame()
+    {
+        if (game is not null || fallback is not null || !strideView.IsLoaded || strideView.IsRunning)
+        {
+            return;
+        }
+
+        game = new FigureGame(style);
+        if (frame is not null)
+        {
+            game.Show(frame);
+        }
+
+        strideView.Start(game);
+    }
+
+    private void OnGameFaulted(object? sender, Exception error)
+    {
+        logger.LogError(error, "The 3D figure failed.");
+        game = null;
+        if (fallback is not null)
+        {
+            return;
+        }
+
+        fallback = new SkiaFigureRenderer();
+        root.Clear();
+        root.Add(fallback.View);
+        root.Add(new Label
+        {
+            Text = $"3D: {error.GetType().Name}: {error.Message}",
+            FontSize = 11,
+            MaxLines = 4,
+            VerticalOptions = LayoutOptions.End,
+        });
+        if (frame is not null)
+        {
+            fallback.Render(frame);
+        }
+    }
+}

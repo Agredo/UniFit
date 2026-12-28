@@ -14,6 +14,7 @@ public sealed record MuscleHighlight(IReadOnlyList<Muscle> Primary, IReadOnlyLis
 /// <see cref="Bounds"/> to fit the projection, a 3D renderer can place its own camera instead.
 /// </summary>
 public sealed record FigureFrame(
+    MotionClip Clip,
     SkeletonPose Pose,
     Camera Camera,
     ViewBounds Bounds,
@@ -29,10 +30,17 @@ public sealed record FigureFrame(
 public interface IFigureRenderer : IDisposable
 {
     View View { get; }
+
+    /// <summary>True when the view reacts to touch or the mouse, for example to turn the figure.</summary>
+    bool IsInteractive => false;
+
     void Render(FigureFrame frame);
 }
 
 public interface IFigureRendererFactory
 {
-    IFigureRenderer Create();
+    /// <param name="in3D">
+    /// The view is large and stands alone on its page, so a 3D engine may run in it. Small figures in lists stay flat.
+    /// </param>
+    IFigureRenderer Create(bool in3D);
 }

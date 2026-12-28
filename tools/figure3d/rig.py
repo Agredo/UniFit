@@ -7,7 +7,8 @@ import sculpt
 
 BONES = ["Lumbar", "Thorax", "Head",
          "UpperArmR", "ForearmR", "HandR", "ThighR", "ShinR", "FootR",
-         "UpperArmL", "ForearmL", "HandL", "ThighL", "ShinL", "FootL"]
+         "UpperArmL", "ForearmL", "HandL", "ThighL", "ShinL", "FootL",
+         "FingersR", "FingerTipsR", "FingersL", "FingerTipsL"]
 MIRROR = np.array([1, 1, -1.])
 
 
@@ -59,9 +60,34 @@ def weights(v, softness=.011):
         w[right, 3 + i] = e[right, 1 + i]
         w[~right, 9 + i] = e[~right, 1 + i]
 
+    # The hand is one solid; its fingers take over behind the knuckles. The thumb stays with the palm.
+    wrist, along, front = sculpt.BIND["Hand"]
+    q = sculpt.mirrored(v) - wrist
+    fingers = smoothstep(.074, .092, q @ along) * (1 - smoothstep(.040, .046, q @ front))
+    tips = smoothstep(.112, .130, q @ along)
+    for hand, first in ((5, 15), (11, 17)):
+        w[:, first] = w[:, hand] * fingers * (1 - tips)
+        w[:, first + 1] = w[:, hand] * fingers * tips
+        w[:, hand] *= 1 - fingers
+
     # Four bones per vertex, the usual limit of game engines.
     joints = np.argsort(-w, 1)[:, :4]
     top = np.take_along_axis(w, joints, 1)
     top[top < .004] = 0
     joints[top == 0] = 0
     return joints.astype(np.uint8), (top / top.sum(1, keepdims=True)).astype(np.float32)
+
+
+def curl(hand, side, grip):
+    """Matrices of the two finger bones for a hand matrix. grip: 0 = open, 1 = around a bar."""
+    def bend(at, degrees):
+        a = np.radians(degrees) * grip * (1 if side == "R" else -1)
+        m = np.eye(4)
+        m[:2, :2] = [[np.cos(a), -np.sin(a)], [np.sin(a), np.cos(a)]]
+        m[1, 3] = at
+        return m
+    fingers = hand @ bend(.083, FINGER_BEND)
+    return fingers, fingers @ bend(.038, FINGER_BEND)
+
+
+FINGER_BEND = 88

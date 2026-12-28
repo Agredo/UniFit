@@ -64,6 +64,26 @@ function OpenMenu($index) {
     Start-Sleep 4
 }
 
+# Types into the search field and opens an exercise. The 3D engine needs a while to start on a machine without a graphics card.
+function OpenExercise($name, $shot) {
+    $edit = $window.FindFirst('Descendants', [Windows.Automation.PropertyCondition]::new([Windows.Automation.AutomationElement]::ControlTypeProperty, [Windows.Automation.ControlType]::Edit))
+    $edit.GetCurrentPattern([Windows.Automation.ValuePattern]::Pattern).SetValue($name)
+    Start-Sleep 3
+    Tap $name
+    foreach ($wait in 1..4) { Start-Sleep 12; Shot "$shot-$wait" }
+    $failure = Elements | Where-Object { $_.Current.Name -like '3D: *' } | Select-Object -First 1
+    if ($failure) { throw "The 3D figure failed: $($failure.Current.Name)" }
+    Tap 'Back'
+    Start-Sleep 3
+}
+
+function Choose($field, $option) {
+    $box = Elements | Where-Object { $_.Current.Name -eq $field -and $_.Current.ControlType -eq [Windows.Automation.ControlType]::ComboBox } | Select-Object -First 1
+    $box.GetCurrentPattern([Windows.Automation.ExpandCollapsePattern]::Pattern).Expand()
+    Start-Sleep 2
+    Tap $option
+}
+
 Shot 'welcome'
 Tap 'Next'
 Shot 'welcome-focus'
@@ -83,6 +103,15 @@ Tap 'Add target'
 Tap 'As fast as possible'
 Shot 'goal'
 Tap 'Save target'
+
+# The 3D figure
+OpenMenu 2
+OpenExercise 'Push-up' '3d-male'
+OpenMenu 8
+Choose 'Figure' '3D, female'
+Shot 'settings'
+OpenMenu 2
+OpenExercise 'Deadlift' '3d-female'
 
 # A reminder: this used to crash
 OpenMenu 6

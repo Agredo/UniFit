@@ -15,7 +15,7 @@ HIP_HALF, SHOULDER_HALF = .09, .17
 
 MUSCLES = ["Chest", "Shoulders", "Biceps", "Triceps", "Forearms", "UpperBack", "Lats", "LowerBack", "Abs",
            "Obliques", "HipFlexors", "Glutes", "Quads", "Hamstrings", "Adductors", "Abductors", "Calves"]
-SURFACES = ["Body", "Hair", "Shoes"] + MUSCLES
+SURFACES = ["Body", "Hair", "Shoes", "Top", "Shorts"] + MUSCLES
 
 
 def vec(*v):
@@ -46,6 +46,7 @@ ANKLE = KNEE + SHIN * leg
 BIND = {
     "Lumbar": (PELVIS, Y, X), "Thorax": (WAIST, Y, X), "Head": (CHEST, Y, X),
     "UpperArm": (SHOULDER, arm, X), "Forearm": (ELBOW, arm, X), "Hand": (WRIST, arm, X),
+    "Fingers": (WRIST + .083 * arm, arm, X), "FingerTips": (WRIST + .121 * arm, arm, X),
     "Thigh": (HIP, leg, X), "Shin": (KNEE, leg, X), "Foot": (ANKLE, X, Y),
 }
 
@@ -81,10 +82,13 @@ class Solid:
 
 
 SOLIDS: list[Solid] = []
+FIGURE = "male"
+GIRTH: dict[str, float] = {}    # thickness of the limbs, 1 = male
 
 
 def cone(surface, limb, a, b, r1, r2, k=.02):
-    SOLIDS.append(Solid(surface, limb, "cone", np.asarray(a, float), np.asarray(b, float), (r1, r2), k))
+    g = GIRTH.get(limb, 1)
+    SOLIDS.append(Solid(surface, limb, "cone", np.asarray(a, float), np.asarray(b, float), (r1 * g, r2 * g), k))
 
 
 def ball(surface, limb, center, radii, up=Y, front=X, k=.02, power=2):
@@ -98,13 +102,14 @@ def ball(surface, limb, center, radii, up=Y, front=X, k=.02, power=2):
 def on(bone, length, t, front=0., side=0.):
     """A point on a limb: fraction along it, metres to the front, metres outwards."""
     origin, direction, f = BIND[bone]
-    return origin + direction * (t * length) + f * front + np.cross(f, -direction) * side
+    g = GIRTH.get(bone, 1)
+    return origin + direction * (t * length) + f * (front * g) + np.cross(f, -direction) * (side * g)
 
 
 def limb_ball(surface, bone, length, t, front, side, half, depth, width, k=.012, tilt=0.):
-    direction = BIND[bone][1]
+    direction, g = BIND[bone][1], GIRTH.get(bone, 1)
     outward = np.cross(X, -direction)
-    ball(surface, bone, on(bone, length, t, front, side), (depth, half, width), up=direction + outward * tilt, k=k)
+    ball(surface, bone, on(bone, length, t, front, side), (depth * g, half, width * g), up=direction + outward * tilt, k=k)
 
 
 def trunk():
@@ -199,9 +204,68 @@ def limbs():
     cone("Shoes", "Foot", (.110, .028, z + .018), (.150, .026, z + .020), .028, .024, k=.02)
 
 
-trunk()
-head()
-limbs()
+def female_trunk():
+    a = "Axial"
+    ball("Body", a, (0, 1.285, 0), (.088, .180, .124), k=.03)
+    ball("Body", a, (-.010, 1.375, 0), (.068, .080, .140), k=.03)
+    ball("Body", a, (.002, 1.115, 0), (.071, .170, .100), k=.04)
+    ball("Body", a, (-.002, .950, 0), (.088, .110, .146), k=.05)
+    cone("Body", a, (-.018, 1.42, 0), (-.004, 1.58, 0), .045, .041, k=.03)
+    cone("Body", a, (-.002, 1.425, .03), (-.006, 1.43, .165), .031, .032, k=.03)
+    cone("Body", a, (.022, 1.432, .012), (-.010, 1.585, .042), .010, .011, k=.02)
+
+    ball("Chest", a, (.066, 1.300, .064), (.046, .049, .054), up=vec(-.25, 1, 0), k=.022)
+    ball("Chest", a, (.046, 1.350, .078), (.036, .056, .064), up=vec(-.45, 1, 0), k=.030)
+
+    for y, h, x in ((1.215, .034, .058), (1.155, .036, .056), (1.095, .036, .055)):
+        ball("Abs", a, (x, y, .031), (.023, h, .033), k=.016, power=3)
+    ball("Abs", a, (.054, 1.012, .027), (.030, .062, .034), up=vec(0, 1, .12), k=.018, power=2.5)
+    ball("Obliques", a, (.008, 1.100, .074), (.062, .100, .034), up=vec(-.20, 1, .02), k=.03)
+    ball("Obliques", a, (.028, 1.190, .084), (.040, .056, .034), up=vec(-.4, 1, .1), k=.03)
+
+    cone("UpperBack", a, (-.034, 1.535, .016), (-.022, 1.458, .125), .024, .022, k=.03)
+    cone("UpperBack", a, (-.048, 1.495, .010), (-.058, 1.415, .055), .028, .036, k=.03)
+    ball("UpperBack", a, (-.054, 1.385, .054), (.038, .080, .068), up=vec(0, 1, .2), k=.024)
+    ball("UpperBack", a, (-.058, 1.368, .108), (.030, .052, .040), up=vec(0, 1, -.5), k=.024)
+    cone("UpperBack", a, (-.070, 1.40, .014), (-.068, 1.28, .012), .024, .016, k=.022)
+    ball("Lats", a, (-.036, 1.250, .090), (.046, .112, .042), up=vec(.10, 1, .30), k=.024)
+    cone("Lats", a, (-.054, 1.205, .062), (-.050, 1.100, .046), .036, .024, k=.024)
+    cone("LowerBack", a, (-.060, 1.225, .022), (-.058, 1.01, .028), .022, .029, k=.020)
+
+    ball("Glutes", a, (-.056, .922, .076), (.066, .086, .076), up=vec(-.1, 1, .2), k=.026)
+    ball("Abductors", a, (.002, .940, .120), (.058, .082, .044), k=.030)
+    ball("HipFlexors", a, (.040, .912, .088), (.040, .072, .042), up=vec(.10, 1, .50), k=.028)
+
+
+def female_head():
+    a = "Axial"
+    ball("Body", a, (-.006, 1.670, 0), (.090, .095, .072), k=.03)
+    ball("Body", a, (.036, 1.612, 0), (.048, .052, .043), k=.03)
+    ball("Body", a, (.068, 1.580, 0), (.014, .013, .015), k=.02)
+    cone("Body", a, (.085, 1.664, 0), (.097, 1.634, 0), .007, .0095, k=.012)
+    ball("Body", a, (-.004, 1.643, .073), (.016, .026, .008), k=.006)
+    ball("Hair", a, (-.018, 1.690, 0), (.095, .092, .081), up=vec(.25, 1, 0), k=.006)
+    ball("Hair", a, (-.048, 1.630, 0), (.054, .062, .066), k=.012)
+    ball("Hair", a, (-.112, 1.735, 0), (.042, .044, .044), k=.012)
+
+
+def use(body):
+    """Selects the figure: "male" or "female". Both share the bones, so every exercise fits both."""
+    global FIGURE
+    FIGURE = body
+    SOLIDS.clear()
+    GIRTH.clear()
+    if body == "female":
+        GIRTH.update(UpperArm=.80, Forearm=.84, Hand=.88, Shin=.92, Foot=.93, Thigh=1.0)
+        female_trunk()
+        female_head()
+    else:
+        trunk()
+        head()
+    limbs()
+
+
+use("male")
 
 
 def smooth_min(a, b, k):
@@ -226,9 +290,25 @@ def _flat_sole(p, d):
     return np.maximum(d, -p[:, 1])
 
 
+def cloth(p, chest, rest):
+    """The sports top of the female figure: below 0 where fabric lies on the skin. The chest itself keeps
+    its own surface, so that it can light up; build.py gives it the colour of the fabric."""
+    if FIGURE != "female":
+        return np.full(len(p), 1.)
+    y, z = p[:, 1], p[:, 2]
+    band = np.maximum(np.abs(y - 1.262) - .021, z - .2)
+    strap = np.maximum(np.abs(z - np.interp(y, [1.27, 1.38, 1.50], [.060, .078, .088])) - .0125, np.abs(y - 1.40) - .13)
+    return np.maximum(np.minimum(band, strap), rest - chest)
+
+
+def split_chest(q):
+    return merge(q, [s for s in SOLIDS if s.surface == "Chest"]), merge(q, [s for s in SOLIDS if s.surface != "Chest"])
+
+
 def body(p):
     q = mirrored(p)
-    return _flat_sole(q, merge(q, SOLIDS))
+    fabric = .0035 * np.clip(-cloth(q, *split_chest(q)) / .003, 0, 1) if FIGURE == "female" else 0
+    return _flat_sole(q, merge(q, SOLIDS) - fabric)
 
 
 def surface_fields(p):
@@ -236,6 +316,11 @@ def surface_fields(p):
     q = mirrored(p)
     out = np.stack([merge(q, [s for s in SOLIDS if s.surface == name]) for name in SURFACES], 1)
     out[:, SURFACES.index("Body")] += .0015
+    # Shorts: the skin between the muscles of the hips. build.py gives those the same colour.
+    out[:, SURFACES.index("Shorts")] = out[:, SURFACES.index("Body")] + np.maximum(np.abs(q[:, 1] - .92) - .085, q[:, 2] - .25)
+    top, chest = SURFACES.index("Top"), SURFACES.index("Chest")
+    skin = np.delete(out, [top, chest], 1).min(1)
+    out[:, top] = np.minimum(skin, out[:, chest]) + cloth(q, out[:, chest], skin)
     return out
 
 

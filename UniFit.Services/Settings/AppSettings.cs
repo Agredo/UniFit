@@ -12,6 +12,7 @@ public sealed class AppSettings(IPreferences preferences) : IAppSettings
     private const string HapticsKey = "UniFit.Settings.Haptics";
     private const string VoiceCuesKey = "UniFit.Settings.VoiceCues";
     private const string ReadExercisesKey = "UniFit.Settings.ReadExercises";
+    private const string FigureKey = "UniFit.Settings.Figure";
 
     public string Language
     {
@@ -41,5 +42,11 @@ public sealed class AppSettings(IPreferences preferences) : IAppSettings
     {
         get => preferences.Get(ReadExercisesKey, false, Container);
         set => preferences.Set(ReadExercisesKey, value, Container);
+    }
+
+    public FigureStyle Figure
+    {
+        get => (FigureStyle)preferences.Get(FigureKey, (int)FigureStyle.Male, Container);
+        set => preferences.Set(FigureKey, (int)value, Container);
     }
 }

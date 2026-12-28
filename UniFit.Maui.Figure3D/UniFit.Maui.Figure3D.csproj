@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<!-- The 3D figure with the Stride engine. Windows only so far, see README.md in this folder. -->
+	<PropertyGroup>
+		<TargetFramework>net11.0-windows10.0.26100.0</TargetFramework>
+		<EnableWindowsTargeting>true</EnableWindowsTargeting>
+		<UseMaui>true</UseMaui>
+		<SingleProject>true</SingleProject>
+		<!-- Read by the files in Hosting, which come from the Stride repository. -->
+		<DefineConstants>$(DefineConstants);STRIDE_MAUI_WINDOWS</DefineConstants>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
+		<PackageReference Include="Stride.Engine" Version="$(StrideVersion)" />
+		<PackageReference Include="Stride.WinUI" Version="$(StrideVersion)" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<EmbeddedResource Include="..\assets\figure\*.glb" LogicalName="%(Filename)%(Extension)" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\UniFit.Maui.Controls\UniFit.Maui.Controls.csproj" />
+		<ProjectReference Include="..\UniFit.Services\UniFit.Services.csproj" />
+	</ItemGroup>
+
+</Project>

@@ -46,6 +46,10 @@ public partial class ExerciseFigureView : ContentView
     [BindableProperty(PropertyChangedMethodName = nameof(OnClipChanged))]
     public partial double? Yaw { get; set; }
 
+    /// <summary>Allows a 3D figure here, if the app has one. Set it before the view is shown.</summary>
+    [BindableProperty]
+    public partial bool Prefers3D { get; set; }
+
     private static void OnClipChanged(BindableObject bindable, object oldValue, object newValue) =>
         ((ExerciseFigureView)bindable).LoadClip();
 
@@ -64,7 +68,8 @@ public partial class ExerciseFigureView : ContentView
         }
 
         catalog = services.GetRequiredService<IMotionCatalog>();
-        renderer = services.GetRequiredService<IFigureRendererFactory>().Create();
+        renderer = services.GetRequiredService<IFigureRendererFactory>().Create(Prefers3D);
+        InputTransparent = !renderer.IsInteractive;
         Content = renderer.View;
         LoadClip();
     }
@@ -126,6 +131,7 @@ public partial class ExerciseFigureView : ContentView
         var phase = IsStill ? StillPhase : (Environment.TickCount64 - startedAt) / 1000f / clip.Duration;
         var pose = PoseSolver.Solve(ClipSampler.Sample(clip, phase), clip);
         renderer.Render(new FigureFrame(
+            clip,
             pose,
             camera,
             bounds,

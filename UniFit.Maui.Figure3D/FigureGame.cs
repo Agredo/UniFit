@@ -1,0 +1,270 @@
+using System.Numerics;
+using Stride.Core.Mathematics;
+using Stride.Engine;
+using Stride.Games;
+using Stride.Graphics;
+using Stride.Input;
+using Stride.Rendering;
+using Stride.Rendering.Colors;
+using Stride.Rendering.Compositing;
+using Stride.Rendering.Images;
+using Stride.Rendering.Lights;
+using UniFit.Maui.Controls.Figure;
+using UniFit.Models.Exercises;
+using UniFit.Motion;
+using UniFit.Services.Settings;
+
+namespace UniFit.Maui.Figure3D;
+
+/// <summary>
+/// The scene with the figure, its equipment and a floor. Runs on its own thread; <see cref="Show"/> only
+/// leaves the newest frame for it. Dragging turns the camera.
+/// </summary>
+internal sealed class FigureGame : Game
+{
+    private const float FieldOfView = 26;
+    private const float DegreesPerWidth = 240;
+    private const float MaximumPitch = 60;
+    private const float MinimumPitch = -4;
+
+    // Colours of the app, see SkiaFigureRenderer and Colors.xaml.
+    private static readonly Color4 Background = new Color4(12 / 255f, 18 / 255f, 14 / 255f, 1f).ToLinear();
+    private static readonly Vector4 PrimaryColor = new(1f, .102f, .115f, 1f);
+    private static readonly Vector4 SecondaryColor = new(1f, .434f, .074f, 1f);
+
+    private readonly FigureStyle style;
+    private readonly Dictionary<string, List<ModelComponent>> equipment = [];
+    private readonly Dictionary<string, Model> equipmentModels = [];
+    private readonly Dictionary<string, int> bones = [];
+
+    private Scene scene = null!;
+    private CameraComponent camera = null!;
+    private ModelComponent figure = null!;
+    private Material[] figureMaterials = [];
+    private int[] muscleSlots = [];
+    private Material primary = null!;
+    private Material secondary = null!;
+
+    private volatile FigureFrame? newest;
+    private FigureFrame? shown;
+    private MotionClip? framedClip;
+    private float focusDepth;
+    private float yaw;
+    private float pitch;
+
+    public FigureGame(FigureStyle style)
+    {
+        this.style = style;
+        AutoLoadDefaultSettings = false;
+        GraphicsDeviceManager.PreferredGraphicsProfile = [GraphicsProfile.Level_10_0];
+        GraphicsDeviceManager.ShaderProfile = GraphicsProfile.Level_10_0;
+        GraphicsDeviceManager.PreferredDepthStencilFormat = PixelFormat.D24_UNorm_S8_UInt;
+        GraphicsDeviceManager.PreferredColorSpace = ColorSpace.Linear;
+    }
+
+    /// <summary>Called from the UI thread.</summary>
+    public void Show(FigureFrame frame) => newest = frame;
+
+    protected override async Task LoadContent()
+    {
+        await base.LoadContent();
+
+        camera = new CameraComponent { VerticalFieldOfView = FieldOfView, NearClipPlane = .1f, FarClipPlane = 60 };
+        SceneSystem.GraphicsCompositor = CreateCompositor(camera);
+
+        scene = new Scene();
+        scene.Entities.Add(new Entity("Camera") { camera });
+        AddLight("Ambient", new LightAmbient { Color = new ColorRgbProvider(new Color3(.80f, .92f, .85f)) }, .55f, Vector3.UnitY);
+        AddLight("Sun", new LightDirectional { Color = new ColorRgbProvider(new Color3(1f, 1f, 1f)), Shadow = { Enabled = true } }, 2.4f, new Vector3(.5f, 1f, .75f));
+        AddLight("Rim", new LightDirectional { Color = new ColorRgbProvider(new Color3(.62f, 1f, .82f)) }, .8f, new Vector3(-.8f, .5f, -.7f));
+
+        var loader = new ModelLoader(GraphicsDevice);
+        LoadFigure(loader);
+        LoadEquipment(loader);
+        SceneSystem.SceneInstance = new SceneInstance(Services, scene);
+    }
+
+    protected override void Update(GameTime gameTime)
+    {
+        if (newest is { } frame)
+        {
+            if (!ReferenceEquals(frame, shown))
+            {
+                Apply(frame);
+                shown = frame;
+            }
+
+            MoveCamera(frame);
+        }
+
+        base.Update(gameTime);
+    }
+
+    private static GraphicsCompositor CreateCompositor(CameraComponent camera)
+    {
+        var compositor = GraphicsCompositorHelper.CreateDefault(enablePostEffects: true, camera: camera, clearColor: Background);
+
+        // Smooth edges, but no tone mapping: the colours have to match the rest of the app.
+        if (compositor.SingleView is ForwardRenderer { PostEffects: PostProcessingEffects effects })
+        {
+            effects.ColorTransforms.Transforms.Clear();
+            effects.Antialiasing = new FXAAEffect();
+        }
+
+        return compositor;
+    }
+
+    private void AddLight(string name, ILight type, float intensity, Vector3 towards)
+    {
+        var entity = new Entity(name) { new LightComponent { Type = type, Intensity = intensity } };
+
+        // Light shines along -z.
+        var back = Vector3.Normalize(towards);
+        var right = Vector3.Normalize(Vector3.Cross(MathF.Abs(back.Y) > .99f ? Vector3.UnitZ : Vector3.UnitY, back));
+        entity.Transform.Rotation = RotationOf(right, Vector3.Cross(back, right), back);
+        scene.Entities.Add(entity);
+    }
+
+    private void LoadFigure(ModelLoader loader)
+    {
+        var file = ModelLoader.Read(style == FigureStyle.Female ? "unifit-figure-female.glb" : "unifit-figure-male.glb");
+        figureMaterials = [.. file.Materials.Select(material => loader.CreateMaterial(material.LinearColor, material.Metallic, material.Roughness))];
+        primary = loader.CreateMaterial(PrimaryColor, 0, .6f);
+        secondary = loader.CreateMaterial(SecondaryColor, 0, .6f);
+
+        var names = file.Materials.Select(material => material.Name).ToList();
+        muscleSlots = [.. Enum.GetNames<Muscle>().Select(names.IndexOf)];
+        for (var i = 0; i < file.Bones.Count; i++)
+        {
+            bones[file.Bones[i].Name] = i + 1;
+        }
+
+        figure = new ModelComponent(loader.CreateModel(file, file.Meshes[0], figureMaterials));
+
+        // The matrices come from the exercise, Stride must not build them from its own values.
+        var nodes = figure.Skeleton.NodeTransformations;
+        for (var i = 1; i < nodes.Length; i++)
+        {
+            nodes[i].Flags &= ~ModelNodeFlags.EnableTransform;
+        }
+
+        scene.Entities.Add(new Entity("Figure") { figure });
+    }
+
+    private void LoadEquipment(ModelLoader loader)
+    {
+        var file = ModelLoader.Read("unifit-equipment.glb");
+        var materials = file.Materials.Select(material => loader.CreateMaterial(material.LinearColor, material.Metallic, material.Roughness)).ToList();
+        foreach (var node in file.Nodes.Where(node => node.Mesh is not null))
+        {
+            equipmentModels[node.Name] = loader.CreateModel(file, file.Meshes[node.Mesh!.Value], materials);
+        }
+
+        scene.Entities.Add(new Entity("Floor") { new ModelComponent(equipmentModels["Floor"]) });
+    }
+
+    private void Apply(FigureFrame frame)
+    {
+        var nodes = figure.Skeleton.NodeTransformations;
+        foreach (var (bone, world) in FigureRig.Place(frame.Clip, frame.Pose))
+        {
+            nodes[bones[bone]].LocalMatrix = world;
+        }
+
+        if (shown is null || shown.Highlight != frame.Highlight)
+        {
+            foreach (var muscle in Enum.GetValues<Muscle>())
+            {
+                var slot = muscleSlots[(int)muscle];
+                figure.Materials[slot] = frame.Highlight.Primary.Contains(muscle) ? primary
+                    : frame.Highlight.Secondary.Contains(muscle) ? secondary
+                    : figureMaterials[slot];
+            }
+        }
+
+        PlaceEquipment(EquipmentRig.Place(frame.Clip, frame.Pose));
+    }
+
+    private void PlaceEquipment(IReadOnlyList<EquipmentPlacement> placements)
+    {
+        foreach (var component in equipment.Values.SelectMany(components => components))
+        {
+            component.Enabled = false;
+        }
+
+        foreach (var group in placements.GroupBy(placement => placement.Model))
+        {
+            if (!equipment.TryGetValue(group.Key, out var components))
+            {
+                equipment[group.Key] = components = [];
+            }
+
+            foreach (var (placement, i) in group.Select((placement, i) => (placement, i)))
+            {
+                if (i == components.Count)
+                {
+                    var component = new ModelComponent(equipmentModels[group.Key]);
+                    components.Add(component);
+                    var entity = new Entity(group.Key) { component };
+                    entity.Transform.UseTRS = false;
+                    scene.Entities.Add(entity);
+                }
+
+                components[i].Enabled = true;
+                components[i].Entity.Transform.LocalMatrix = placement.World;
+            }
+        }
+    }
+
+    private void MoveCamera(FigureFrame frame)
+    {
+        // The view fits a clip once, so that the figure keeps its size during the loop.
+        if (!ReferenceEquals(framedClip, frame.Clip))
+        {
+            framedClip = frame.Clip;
+            focusDepth = frame.Pose.Joints.Average(joint => frame.Camera.Project(joint).Z);
+            yaw = 0;
+            pitch = 0;
+        }
+
+        // The mouse and the first finger both move the pointer.
+        if (Input.IsMouseButtonDown(MouseButton.Left))
+        {
+            yaw -= Input.MouseDelta.X * DegreesPerWidth;
+            pitch += Input.MouseDelta.Y * DegreesPerWidth / 2;
+        }
+
+        pitch = Math.Clamp(frame.Camera.Pitch + pitch, MinimumPitch, MaximumPitch) - frame.Camera.Pitch;
+
+        var bounds = frame.Bounds;
+        var (right, up, back) = AxesOf(frame.Camera.Yaw, frame.Camera.Pitch);
+        var focus = (right * ((bounds.MinX + bounds.MaxX) / 2)) + (up * ((bounds.MinY + bounds.MaxY) / 2)) + (back * focusDepth);
+
+        var size = GraphicsDevice.Presenter?.BackBuffer;
+        var aspect = size is { Height: > 0 } ? size.Width / (float)size.Height : 1;
+        var tangent = MathF.Tan(FieldOfView / 2 * MathF.PI / 180);
+        var distance = (MathF.Max((bounds.MaxY - bounds.MinY) / 2, (bounds.MaxX - bounds.MinX) / 2 / aspect) / tangent) + .35f;
+
+        (right, up, back) = AxesOf(frame.Camera.Yaw + yaw, frame.Camera.Pitch + pitch);
+        camera.Entity.Transform.Position = focus + (back * distance);
+        camera.Entity.Transform.Rotation = RotationOf(right, up, back);
+    }
+
+    /// <summary>The axes of <see cref="UniFit.Motion.Camera"/> in the scene.</summary>
+    private static (Vector3 Right, Vector3 Up, Vector3 Back) AxesOf(float yaw, float pitch)
+    {
+        var (sinYaw, cosYaw) = MathF.SinCos(yaw * MathF.PI / 180);
+        var (sinPitch, cosPitch) = MathF.SinCos(pitch * MathF.PI / 180);
+        return (
+            new Vector3(cosYaw, 0, -sinYaw),
+            new Vector3(-sinYaw * sinPitch, cosPitch, -cosYaw * sinPitch),
+            new Vector3(sinYaw * cosPitch, sinPitch, cosYaw * cosPitch));
+    }
+
+    private static Quaternion RotationOf(Vector3 right, Vector3 up, Vector3 back) =>
+        Quaternion.CreateFromRotationMatrix(new Matrix4x4(
+            right.X, right.Y, right.Z, 0,
+            up.X, up.Y, up.Z, 0,
+            back.X, back.Y, back.Z, 0,
+            0, 0, 0, 1));
+}

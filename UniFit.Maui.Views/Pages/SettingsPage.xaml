@@ -23,6 +23,18 @@
                 </VerticalStackLayout>
             </Border>
 
+            <Border IsVisible="{Binding CanChooseFigure}" Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="4">
+                    <Label Style="{StaticResource CardTitle}" Text="{loc:Translate Settings_Figure}" />
+                    <Label Style="{StaticResource Secondary}" Text="{loc:Translate Settings_FigureText}" />
+                    <Picker
+                        ItemDisplayBinding="{Binding Name, x:DataType=vm:FigureOption}"
+                        ItemsSource="{Binding Figures}"
+                        SelectedItem="{Binding SelectedFigure}"
+                        SemanticProperties.Description="{loc:Translate Settings_Figure}" />
+                </VerticalStackLayout>
+            </Border>
+
             <Border Style="{StaticResource Card}">
                 <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
                     <VerticalStackLayout Spacing="4">

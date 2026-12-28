@@ -76,8 +76,14 @@ def bones(clip, phase):
         hand = fore if k["palm"] is None else direction(k["palm"])
         out["UpperArm" + side] = rig.frame(shoulder, elbow - shoulder, -bend)
         out["Forearm" + side] = rig.frame(elbow, fore, -bend)
-        thumb = bent_front(fore, -bend, hand) if k["palm"] is None else -sign * shoulder_right
+        if k["palm"] is not None:
+            thumb = -sign * shoulder_right
+        elif grips_sideways(clip):
+            thumb = Z * sign * (1 if clip.get("underhand") else -1)
+        else:
+            thumb = bent_front(fore, -bend, hand)
         out["Hand" + side] = rig.frame(wrist, hand, thumb)
+        out["Fingers" + side], out["FingerTips" + side] = rig.curl(out["Hand" + side], side, 1 if grips(clip, side) else 0)
         hip = pelvis + hip_right * sign * s.HIP_HALF
         knee, ankle, bend = limb(clip["footSpace"], hip, lower, hip_right, k["ankle" + side], k["knee" + side], s.THIGH, s.SHIN)
         shin = safe(ankle - knee, -Y)
@@ -86,6 +92,63 @@ def bones(clip, phase):
         out["Shin" + side] = rig.frame(knee, shin, bend)
         out["Foot" + side] = rig.frame(ankle, foot, bent_front(shin, bend, foot))
     return np.stack([out[b] for b in rig.BONES])
+
+
+def grips(clip, side="R"):
+    held = clip.get("held")
+    if held is not None:
+        return side == "R" or not held.get("oneHand", False)
+    return any(p["type"] == "bar" for p in clip["props"])
+
+
+def grips_sideways(clip):
+    held = clip.get("held")
+    if held is None:
+        return grips(clip)
+    return held["kind"] != "dumbbell" and held.get("axis") is not None and abs(held["axis"][2]) > .5
+
+
+GRIP = np.array([.024, .078, 0, 1])     # the bar in a closed hand, in the frame of the hand bone
+
+
+def equipment(clip, matrices):
+    """(model, world matrix) of everything around the figure, like EquipmentRig.Place."""
+    bone = dict(zip(rig.BONES, matrices))
+    r, l = (bone["Hand" + s] @ (GRIP * [x, 1, 1, 1]) for s, x in (("R", -1), ("L", 1)))
+    r, l = r[:3], l[:3]
+    out = []
+
+    def along(name, center, axis):
+        out.append((name, rig.frame(center, axis, X if abs(axis[0]) < .9 * np.linalg.norm(axis) else Y)))
+
+    for p in clip["props"]:
+        m = np.eye(4)
+        if p["type"] == "bar":
+            c = (r + l) / 2
+            m[:3, 3] = [c[0], 0, 0]
+            m[1, 1] = c[1] / 2.1
+            out.append(("PullUpBar", m))
+        elif p["type"] == "bench":
+            name, length = ("Bench", 1.04) if p["length"] > .75 else ("Box", .46)
+            m[0, 0], m[1, 1], m[0, 3] = p["length"] / length, p["y"] / .4, p["x"]
+            out.append((name, m))
+        else:
+            m[0, 0] = -1 if p["x"] < 0 else 1
+            m[0, 3] = p["x"]
+            out.append(("Wall", m))
+    held = clip.get("held")
+    if held:
+        kind = held["kind"]
+        if kind == "dumbbells":
+            along("Dumbbell", r, bone["HandR"][:3, 2])
+            along("Dumbbell", l, bone["HandL"][:3, 2])
+        elif held.get("oneHand"):
+            along("Dumbbell", r, bone["HandR"][:3, 2])
+        else:
+            fore = safe(bone["ForearmR"][:3, 1] + bone["ForearmL"][:3, 1], -Y)
+            axis = np.array(held["axis"], float) if held.get("axis") else fore
+            along({"barbell": "Barbell", "curlBar": "CurlBar", "kettlebell": "Kettlebell"}.get(kind, "Dumbbell"), (r + l) / 2, axis)
+    return out
 
 
 def bent_front(parent, front, child):

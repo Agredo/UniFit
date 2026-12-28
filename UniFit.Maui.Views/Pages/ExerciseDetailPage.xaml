@@ -24,6 +24,7 @@
             <figure:ExerciseFigureView
                 ClipId="{Binding Detail.Card.Id}"
                 HeightRequest="260"
+                Prefers3D="True"
                 PrimaryMuscles="{Binding Detail.Card.PrimaryMuscles}"
                 SecondaryMuscles="{Binding Detail.Card.SecondaryMuscles}" />
             <Label Style="{StaticResource Overline}" Text="{Binding Detail.Card.Level}" />

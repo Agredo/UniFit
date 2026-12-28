@@ -1,5 +1,18 @@
 namespace UniFit.Services.Settings;
 
+public enum FigureStyle
+{
+    Flat,
+    Male,
+    Female,
+}
+
+/// <summary>What the figure can look like in this build.</summary>
+public interface IFigureSupport
+{
+    bool Has3D { get; }
+}
+
 public interface IAppSettings
 {
     /// <summary>Two-letter code, or empty to follow the device.</summary>
@@ -16,4 +29,7 @@ public interface IAppSettings
 
     /// <summary>Reads an exercise aloud as soon as it is opened.</summary>
     bool ReadExercises { get; set; }
+
+    /// <summary>The figure on the large views. Only has an effect where <see cref="IFigureSupport.Has3D"/> is true.</summary>
+    FigureStyle Figure { get; set; }
 }
