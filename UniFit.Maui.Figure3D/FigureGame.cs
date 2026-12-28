@@ -48,6 +48,7 @@ internal sealed class FigureGame : Game
 
     private volatile FigureFrame? newest;
     private bool isLoaded;
+    private bool hasPicture;
     private FigureFrame? shown;
     private MotionClip? framedClip;
     private float focusDepth;
@@ -63,6 +64,9 @@ internal sealed class FigureGame : Game
         GraphicsDeviceManager.PreferredDepthStencilFormat = PixelFormat.D24_UNorm_S8_UInt;
         GraphicsDeviceManager.PreferredColorSpace = ColorSpace.Linear;
     }
+
+    /// <summary>The first picture is on screen. Until then the engine translates its shaders. Raised on the game thread.</summary>
+    public event Action? FirstPictureShown;
 
     /// <summary>Called from the UI thread.</summary>
     public void Show(FigureFrame frame) => newest = frame;
@@ -102,6 +106,16 @@ internal sealed class FigureGame : Game
         }
 
         base.Update(gameTime);
+    }
+
+    protected override void EndDraw(bool present)
+    {
+        base.EndDraw(present);
+        if (present && shown is not null && !hasPicture)
+        {
+            hasPicture = true;
+            FirstPictureShown?.Invoke();
+        }
     }
 
     private static GraphicsCompositor CreateCompositor(CameraComponent camera)

@@ -23,6 +23,7 @@ public sealed class StrideFigureRenderer : IFigureRenderer
     private readonly FigureStyle style;
     private readonly ILogger logger;
     private readonly StrideView strideView = new();
+    private readonly ActivityIndicator progress = new() { HorizontalOptions = LayoutOptions.Center, VerticalOptions = LayoutOptions.Center, InputTransparent = true };
     private readonly Grid root = [];
     private SkiaFigureRenderer? fallback;
     private FigureGame? game;
@@ -36,7 +37,10 @@ public sealed class StrideFigureRenderer : IFigureRenderer
         strideView.GameStopped += OnGameStopped;
         strideView.Loaded += OnLoaded;
         strideView.Unloaded += OnUnloaded;
+        EngineLog.ShaderFailed += OnShaderFailed;
+        EngineLog.Attach(logger);
         root.Add(strideView);
+        root.Add(progress);
     }
 
     public View View => root;
@@ -55,6 +59,7 @@ public sealed class StrideFigureRenderer : IFigureRenderer
 
     public void Dispose()
     {
+        EngineLog.ShaderFailed -= OnShaderFailed;
         strideView.Loaded -= OnLoaded;
         strideView.Unloaded -= OnUnloaded;
         strideView.GameStopped -= OnGameStopped;
@@ -95,7 +100,15 @@ public sealed class StrideFigureRenderer : IFigureRenderer
             return;
         }
 
-        game = new FigureGame(style);
+        var next = game = new FigureGame(style);
+        progress.IsRunning = true;
+        next.FirstPictureShown += () => MainThread.BeginInvokeOnMainThread(() =>
+        {
+            if (ReferenceEquals(game, next))
+            {
+                progress.IsRunning = false;
+            }
+        });
         if (frame is not null)
         {
             game.Show(frame);
@@ -103,6 +116,16 @@ public sealed class StrideFigureRenderer : IFigureRenderer
 
         strideView.Start(game);
     }
+
+    // Stride draws nothing where a shader is missing, and carries on.
+    private void OnShaderFailed(string message) => MainThread.BeginInvokeOnMainThread(() =>
+    {
+        if (game is not null)
+        {
+            StopGame();
+            OnGameFaulted(this, new InvalidOperationException(message));
+        }
+    });
 
     private void OnGameFaulted(object? sender, Exception error)
     {
