@@ -133,7 +133,7 @@ internal sealed class FigureGame : Game
         secondary = loader.CreateMaterial(SecondaryColor, 0, .6f);
 
         var names = file.Materials.Select(material => material.Name).ToList();
-        muscleSlots = [.. Enum.GetNames<Muscle>().Select(names.IndexOf)];
+        muscleSlots = [.. Enum.GetNames<Muscle>().Select(name => names.IndexOf(name))];
         for (var i = 0; i < file.Bones.Count; i++)
         {
             bones[file.Bones[i].Name] = i + 1;
