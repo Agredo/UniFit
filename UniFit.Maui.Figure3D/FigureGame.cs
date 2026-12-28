@@ -46,6 +46,7 @@ internal sealed class FigureGame : Game
     private Material secondary = null!;
 
     private volatile FigureFrame? newest;
+    private bool isLoaded;
     private FigureFrame? shown;
     private MotionClip? framedClip;
     private float focusDepth;
@@ -82,11 +83,13 @@ internal sealed class FigureGame : Game
         LoadFigure(loader);
         LoadEquipment(loader);
         SceneSystem.SceneInstance = new SceneInstance(Services, scene);
+        isLoaded = true;
     }
 
     protected override void Update(GameTime gameTime)
     {
-        if (newest is { } frame)
+        // Stride updates once before the content is loaded.
+        if (isLoaded && newest is { } frame)
         {
             if (!ReferenceEquals(frame, shown))
             {
