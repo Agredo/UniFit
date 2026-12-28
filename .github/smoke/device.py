@@ -53,7 +53,13 @@ def shot(name):
 
 def check():
     if not adb("shell", "pidof", APP).strip():
-        everything = adb("logcat", "-d")
+        # An emulator that hangs gives no answer either, that is not a crash of the app.
+        try:
+            if adb("shell", "echo", "alive").strip() != "alive":
+                sys.exit("The emulator does not answer any more.")
+            everything = adb("logcat", "-d", "-t", "5000")
+        except subprocess.TimeoutExpired:
+            sys.exit("The emulator does not answer any more.")
         open(f"{OUT}/crash.txt", "w").write(everything)
         # The system logs far more than the app, so pick what belongs to the crash.
         words = ("AndroidRuntime", "DOTNET", "monodroid", "mono-rt", "DEBUG   :", "libc    :", "stride", "Stride", "vulkan", APP)
