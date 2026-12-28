@@ -11,6 +11,9 @@ public enum FigureStyle
 public interface IFigureSupport
 {
     bool Has3D { get; }
+
+    /// <summary>What the 3D figure needs and what this device has instead, or null if the build has no 3D at all.</summary>
+    (string Needs, string Has)? Missing => null;
 }
 
 public interface IAppSettings

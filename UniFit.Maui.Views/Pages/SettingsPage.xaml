@@ -35,6 +35,13 @@
                 </VerticalStackLayout>
             </Border>
 
+            <Border IsVisible="{Binding HasFigureHint}" Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="4">
+                    <Label Style="{StaticResource CardTitle}" Text="{loc:Translate Settings_Figure}" />
+                    <Label Style="{StaticResource Secondary}" Text="{Binding FigureHint}" />
+                </VerticalStackLayout>
+            </Border>
+
             <Border Style="{StaticResource Card}">
                 <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
                     <VerticalStackLayout Spacing="4">

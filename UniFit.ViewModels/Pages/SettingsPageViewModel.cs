@@ -39,6 +39,13 @@ public partial class SettingsPageViewModel : PageViewModel
     /// <summary>Only a build with a 3D engine has something to choose from.</summary>
     public bool CanChooseFigure => figureSupport.Has3D;
 
+    /// <summary>Why this device has no 3D figure.</summary>
+    public string? FigureHint => !figureSupport.Has3D && figureSupport.Missing is var (needs, has)
+        ? string.Format(localization["Settings_FigureNeeds"], needs, has)
+        : null;
+
+    public bool HasFigureHint => FigureHint is not null;
+
     [ObservableProperty]
     private IReadOnlyList<FigureOption> figures = [];
 
@@ -69,6 +76,7 @@ public partial class SettingsPageViewModel : PageViewModel
             new(FigureStyle.Flat, localization["Settings_FigureFlat"]),
         ];
         SelectedFigure = Figures.FirstOrDefault(figure => figure.Style == settings.Figure) ?? Figures[0];
+        OnPropertyChanged(nameof(FigureHint));
         OnlineAccess = settings.OnlineAccess;
         Haptics = settings.Haptics;
         VoiceCues = settings.VoiceCues;

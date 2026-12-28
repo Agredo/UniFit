@@ -1164,6 +1164,9 @@
   <data name="Settings_FigureFemale" xml:space="preserve">
     <value>3D, female</value>
   </data>
+  <data name="Settings_FigureNeeds" xml:space="preserve">
+    <value>The 3D figure needs {0}. This device has {1}, so it stays with 2D.</value>
+  </data>
   <data name="Settings_FigureFlat" xml:space="preserve">
     <value>2D</value>
   </data>

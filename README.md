@@ -81,7 +81,7 @@ Exercises, pages and view models stay as they are.
 
 ### The 3D figure
 
-On Windows, Android and iOS, the exercise and workout pages show a 3D figure, drawn by Stride 4.6 inside MAUI. It is a preview with nightly packages, details are in `UniFit.Maui.Figure3D/README.md`. Lists and the Mac keep the 2D figure. The settings offer male, female and 2D. Drag to turn the figure. It needs Android 13 or iOS 18, older devices show 2D.
+On Windows, Android and iOS, the exercise and workout pages show a 3D figure, drawn by Stride 4.6 inside MAUI. It is a preview with nightly packages, details are in `UniFit.Maui.Figure3D/README.md`. Lists and the Mac keep the 2D figure. The settings offer male, female and 2D. Drag to turn the figure. It needs Android 13 with Vulkan 1.3, or iOS 18. Other devices show 2D, and the settings say why.
 
 ```
 MotionClip → PoseSolver → SkeletonPose → FigureRig    → bones of the figure
