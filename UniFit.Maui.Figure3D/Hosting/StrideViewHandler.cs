@@ -50,20 +50,26 @@ public partial class StrideViewHandler : ViewHandler<StrideView, NativeStrideVie
     {
     }
 
+    // UniFit: PlatformView and VirtualView of ViewHandler<,> throw instead of returning null. MAUI clears
+    // PlatformView before it calls DisconnectHandler, so leaving a page with a running game crashed the app.
+    private NativeStrideView? NativeView => ((ElementHandler)this).PlatformView as NativeStrideView;
+
+    private StrideView? View => ((ElementHandler)this).VirtualView as StrideView;
+
     /// <summary>
     /// Gets a value indicating whether a game is currently running.
     /// </summary>
-    public bool IsRunning => PlatformView?.IsRunning ?? false;
+    public bool IsRunning => NativeView?.IsRunning ?? false;
 
     /// <summary>
     /// Gets the game currently hosted by the control, or <see langword="null"/>.
     /// </summary>
-    public Game? CurrentGame => PlatformView?.CurrentGame ?? pendingGame;
+    public Game? CurrentGame => NativeView?.CurrentGame ?? pendingGame;
 
     /// <summary>
     /// Gets the last exception that stopped the game, or <see langword="null"/>.
     /// </summary>
-    public Exception? LastError => PlatformView?.LastError ?? lastError;
+    public Exception? LastError => NativeView?.LastError ?? lastError;
 
     /// <summary>
     /// Stops the running game.
@@ -73,7 +79,7 @@ public partial class StrideViewHandler : ViewHandler<StrideView, NativeStrideVie
         RunOnMainThread(() =>
         {
             pendingGame = null;
-            PlatformView?.Stop();
+            NativeView?.Stop();
         });
     }
 
@@ -92,7 +98,7 @@ public partial class StrideViewHandler : ViewHandler<StrideView, NativeStrideVie
     {
         RunOnMainThread(() =>
         {
-            if (handler.PlatformView is { } platformView)
+            if (handler.NativeView is { } platformView)
                 platformView.InitializeDatabase = view.InitializeDatabase;
         });
     }
@@ -119,7 +125,7 @@ public partial class StrideViewHandler : ViewHandler<StrideView, NativeStrideVie
         platformView.GameStopped -= OnPlatformGameStopped;
         platformView.GameFaulted -= OnPlatformGameFaulted;
 
-        if (VirtualView is { } virtualView && virtualView.Game != null)
+        if (View is { } virtualView && virtualView.Game != null)
             virtualView.Game = null;
         if (platformView.IsRunning || platformView.CurrentGame != null)
             platformView.Stop();
@@ -137,8 +143,8 @@ public partial class StrideViewHandler : ViewHandler<StrideView, NativeStrideVie
 
     private void UpdateGame()
     {
-        var platformView = PlatformView;
-        var game = VirtualView?.Game;
+        var platformView = NativeView;
+        var game = View?.Game;
         if (platformView == null)
             return;
 
@@ -165,7 +171,7 @@ public partial class StrideViewHandler : ViewHandler<StrideView, NativeStrideVie
 
     private void StartPlatformGame(NativeStrideView platformView, Game game)
     {
-        if (VirtualView is { } view)
+        if (View is { } view)
             platformView.InitializeDatabase = view.InitializeDatabase;
 
         try
@@ -177,22 +183,22 @@ public partial class StrideViewHandler : ViewHandler<StrideView, NativeStrideVie
         {
             startedGame = null;
             lastError = e;
-            VirtualView?.RaiseGameFaulted(e);
+            View?.RaiseGameFaulted(e);
         }
     }
 
     private void OnPlatformGameStarted(object? sender, EventArgs e)
     {
         lastError = null;
-        VirtualView?.RaiseGameStarted();
+        View?.RaiseGameStarted();
     }
 
     private void OnPlatformGameStopped(object? sender, EventArgs e)
     {
-        var platformView = PlatformView;
+        var platformView = NativeView;
         var pending = pendingGame;
         pendingGame = null;
-        if (pending != null && platformView != null && ReferenceEquals(VirtualView?.Game, pending))
+        if (pending != null && platformView != null && ReferenceEquals(View?.Game, pending))
         {
             StartPlatformGame(platformView, pending);
             return;
@@ -200,18 +206,18 @@ public partial class StrideViewHandler : ViewHandler<StrideView, NativeStrideVie
 
         if (platformView != null && !platformView.IsRunning && platformView.CurrentGame == null)
         {
-            var virtualView = VirtualView;
+            var virtualView = View;
             if (virtualView != null && startedGame != null && ReferenceEquals(virtualView.Game, startedGame))
                 virtualView.Game = null;
             startedGame = null;
         }
 
-        VirtualView?.RaiseGameStopped();
+        View?.RaiseGameStopped();
     }
 
     private void OnPlatformGameFaulted(object? sender, Exception error)
     {
         lastError = error;
-        VirtualView?.RaiseGameFaulted(error);
+        View?.RaiseGameFaulted(error);
     }
 }
