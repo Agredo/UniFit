@@ -98,7 +98,11 @@ public sealed class StrideFigureRenderer : IFigureRenderer
         root.Add(fallback.View);
         root.Add(new Label
         {
-            Text = $"3D: {error.GetType().Name}: {error.Message}",
+#if DEBUG
+            Text = $"3D: {error}",
+#else
+            Text = $"3D: {error.Message}",
+#endif
             FontSize = 11,
             MaxLines = 4,
             VerticalOptions = LayoutOptions.End,
