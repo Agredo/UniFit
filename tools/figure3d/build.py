@@ -122,7 +122,7 @@ def equipment_models():
         meshes.append({"name": name, "primitives": primitives})
     glb.json |= {
         "scene": 0, "scenes": [{"nodes": list(range(len(nodes)))}], "nodes": nodes, "meshes": meshes,
-        "materials": [material(k, c, metal=1. if k == "Metal" else 0., rough=.35 if k == "Metal" else .65)
+        "materials": [material(k, c, metal=1. if k == "Metal" else 0., rough=.35 if k == "Metal" else 1. if k in ("Floor", "Wall") else .65)
                       for k, c in equipment.COLORS.items()]}
     return glb
 

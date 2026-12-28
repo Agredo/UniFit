@@ -65,8 +65,13 @@ public sealed class StrideFigureRenderer : IFigureRenderer
     // The native view stops its game when it leaves the screen.
     private void OnUnloaded(object? sender, EventArgs e) => game = null;
 
-    // Coming back to a page can be faster than the old game stops.
-    private void OnGameStopped(object? sender, EventArgs e) => StartGame();
+    // The view can be moved within the page, for example under a tour, or come back before the old game has
+    // stopped. A stopped game cannot run again.
+    private void OnGameStopped(object? sender, EventArgs e)
+    {
+        game = null;
+        StartGame();
+    }
 
     private void StartGame()
     {

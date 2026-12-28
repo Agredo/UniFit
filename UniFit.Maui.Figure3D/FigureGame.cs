@@ -27,10 +27,10 @@ internal sealed class FigureGame : Game
     private const float MaximumPitch = 60;
     private const float MinimumPitch = -4;
 
-    // Colours of the app, see SkiaFigureRenderer and Colors.xaml.
-    private static readonly Color4 Background = new Color4(12 / 255f, 18 / 255f, 14 / 255f, 1f).ToLinear();
-    private static readonly Vector4 PrimaryColor = new(1f, .102f, .115f, 1f);
-    private static readonly Vector4 SecondaryColor = new(1f, .434f, .074f, 1f);
+    // Colours of the app in sRGB, see SkiaFigureRenderer and Colors.xaml. Stride converts them itself.
+    private static readonly Color4 Background = new(12 / 255f, 18 / 255f, 14 / 255f, 1f);
+    private static readonly Color4 PrimaryColor = new(1f, 90 / 255f, 95 / 255f, 1f);
+    private static readonly Color4 SecondaryColor = new(1f, 176 / 255f, 77 / 255f, 1f);
 
     private readonly FigureStyle style;
     private readonly Dictionary<string, List<ModelComponent>> equipment = [];
@@ -75,9 +75,9 @@ internal sealed class FigureGame : Game
 
         scene = new Scene();
         scene.Entities.Add(new Entity("Camera") { camera });
-        AddLight("Ambient", new LightAmbient { Color = new ColorRgbProvider(new Color3(.80f, .92f, .85f)) }, .55f, Vector3.UnitY);
-        AddLight("Sun", new LightDirectional { Color = new ColorRgbProvider(new Color3(1f, 1f, 1f)), Shadow = { Enabled = true } }, 2.4f, new Vector3(.5f, 1f, .75f));
-        AddLight("Rim", new LightDirectional { Color = new ColorRgbProvider(new Color3(.62f, 1f, .82f)) }, .8f, new Vector3(-.8f, .5f, -.7f));
+        AddLight("Ambient", new LightAmbient { Color = new ColorRgbProvider(new Color3(.80f, .92f, .85f)) }, .38f, Vector3.UnitY);
+        AddLight("Sun", new LightDirectional { Color = new ColorRgbProvider(new Color3(1f, 1f, 1f)), Shadow = { Enabled = true } }, .85f, new Vector3(.5f, 1f, .75f));
+        AddLight("Rim", new LightDirectional { Color = new ColorRgbProvider(new Color3(.62f, 1f, .82f)) }, .30f, new Vector3(-.8f, .5f, -.7f));
 
         var loader = new ModelLoader(GraphicsDevice);
         LoadFigure(loader);
@@ -134,7 +134,7 @@ internal sealed class FigureGame : Game
     private void LoadFigure(ModelLoader loader)
     {
         var file = ModelLoader.Read(style == FigureStyle.Female ? "unifit-figure-female.glb" : "unifit-figure-male.glb");
-        figureMaterials = [.. file.Materials.Select(material => loader.CreateMaterial(material.LinearColor, material.Metallic, material.Roughness))];
+        figureMaterials = [.. file.Materials.Select(material => loader.CreateMaterial(material))];
         primary = loader.CreateMaterial(PrimaryColor, 0, .6f);
         secondary = loader.CreateMaterial(SecondaryColor, 0, .6f);
 
@@ -160,7 +160,7 @@ internal sealed class FigureGame : Game
     private void LoadEquipment(ModelLoader loader)
     {
         var file = ModelLoader.Read("unifit-equipment.glb");
-        var materials = file.Materials.Select(material => loader.CreateMaterial(material.LinearColor, material.Metallic, material.Roughness)).ToList();
+        var materials = file.Materials.Select(material => loader.CreateMaterial(material)).ToList();
         foreach (var node in file.Nodes.Where(node => node.Mesh is not null))
         {
             equipmentModels[node.Name] = loader.CreateModel(file, file.Meshes[node.Mesh!.Value], materials);
@@ -249,7 +249,7 @@ internal sealed class FigureGame : Game
         var size = GraphicsDevice.Presenter?.BackBuffer;
         var aspect = size is { Height: > 0 } ? size.Width / (float)size.Height : 1;
         var tangent = MathF.Tan(FieldOfView / 2 * MathF.PI / 180);
-        var distance = (MathF.Max((bounds.MaxY - bounds.MinY) / 2, (bounds.MaxX - bounds.MinX) / 2 / aspect) / tangent) + .35f;
+        var distance = (MathF.Max((bounds.MaxY - bounds.MinY) / 2, (bounds.MaxX - bounds.MinX) / 2 / aspect) / tangent) + .2f;
 
         (right, up, back) = AxesOf(frame.Camera.Yaw + yaw, frame.Camera.Pitch + pitch);
         camera.Entity.Transform.Position = focus + (back * distance);

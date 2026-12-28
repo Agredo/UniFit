@@ -78,15 +78,22 @@ Nur `IFigureRenderer` kennt eine Grafik-Engine. Für 3D sind zwei Dinge nötig:
 
 Übungen, Seiten und ViewModels bleiben unverändert.
 
-### Das 3D-Modell
+### Die 3D-Figur
 
-`assets/figure/unifit-figure.glb` ist der Körper für den 3D-Renderer. In der App steckt er noch nicht. Dafür braucht es eine Grafik-Engine, geplant ist Stride 4.6 mit seiner MAUI-Einbettung.
+Unter Windows zeigen die Übungs- und die Trainingsseite eine 3D-Figur, gezeichnet von Stride 4.6 innerhalb von MAUI. Sie ist eine Vorschau mit Nightly-Paketen, Einzelheiten stehen in `UniFit.Maui.Figure3D/README.md`. Listen und die anderen Plattformen behalten die 2D-Figur. In den Einstellungen wählst du zwischen männlich, weiblich und 2D. Ziehen dreht die Figur.
 
-- **Knochen** heißen wie die Werte von `Segment` und sind nicht verschachtelt. `FigureRig.BoneOf(pose, segment)` liefert zu jedem die Weltmatrix. Damit bewegt schon jetzt jede Übung aus `animations.json` das Modell.
-- **Muskeln** sind eigene Materialien und heißen wie die Werte von `Muscle`. Zum Hervorheben tauschst du das Material. Dazu kommen `Body`, `Hair` und `Shoes`.
+```
+MotionClip → PoseSolver → SkeletonPose → FigureRig    → Knochen der Figur
+                                       → EquipmentRig → Gewichte, Bank, Stange, Wand
+```
+
+Die Modelle liegen in `assets/figure` und hängen nicht von Stride ab:
+
+- **`unifit-figure-male.glb`, `unifit-figure-female.glb`:** Beide haben dasselbe Skelett, daher passt jede Übung zu beiden. Knochen heißen wie die Werte von `Segment`, dazu kommen zwei für die Finger jeder Hand. Sie sind nicht verschachtelt. Muskeln sind eigene Materialien und heißen wie die Werte von `Muscle`. Zum Hervorheben tauschst du das Material.
+- **`unifit-equipment.glb`:** Kurzhantel, Langhantel, SZ-Stange, Kettlebell, Bank, Kasten, Klimmzugstange, Wand und Boden, je ein Knoten.
 - **Achsen und Einheiten** sind die von `UniFit.Motion`: Meter, x = Blickrichtung, y = oben, z = rechte Körperseite.
 
-Das Modell wird per Skript erzeugt und steht unter der Lizenz dieses Repositorys. Um die Form zu ändern, bearbeitest du `sculpt.py` und startest:
+Die Modelle werden per Skript erzeugt und stehen unter der Lizenz dieses Repositorys. Um sie zu ändern, bearbeitest du `sculpt.py` oder `equipment.py` und startest:
 
 ```
 pip install -r tools/figure3d/requirements.txt

@@ -30,12 +30,18 @@ internal sealed class ModelLoader(GraphicsDevice device)
         return GlbFile.Load(stream);
     }
 
-    public Material CreateMaterial(Vector4 linearColor, float metallic, float roughness) =>
+    /// <summary>glTF colours are linear, Stride expects sRGB.</summary>
+    public Material CreateMaterial(GlbMaterial material) => CreateMaterial(
+        new Color4(material.LinearColor.X, material.LinearColor.Y, material.LinearColor.Z, material.LinearColor.W).ToSRgb(),
+        material.Metallic,
+        material.Roughness);
+
+    public Material CreateMaterial(Color4 color, float metallic, float roughness) =>
         Material.New(device, new MaterialDescriptor
         {
             Attributes =
             {
-                Diffuse = new MaterialDiffuseMapFeature(new ComputeColor(new Color4(linearColor.X, linearColor.Y, linearColor.Z, linearColor.W))),
+                Diffuse = new MaterialDiffuseMapFeature(new ComputeColor(color)),
                 DiffuseModel = new MaterialDiffuseLambertModelFeature(),
                 MicroSurface = new MaterialGlossinessMapFeature(new ComputeFloat(1 - roughness)),
                 Specular = new MaterialMetalnessMapFeature(new ComputeFloat(metallic)),

@@ -78,15 +78,22 @@ Only `IFigureRenderer` knows a graphics engine. Going 3D takes two steps:
 
 Exercises, pages and view models stay as they are.
 
-### The 3D model
+### The 3D figure
 
-`assets/figure/unifit-figure.glb` is the body for the 3D renderer. It is not part of the app yet. That needs a graphics engine, planned with Stride 4.6 and its MAUI embedding.
+On Windows, the exercise and workout pages show a 3D figure, drawn by Stride 4.6 inside MAUI. It is a preview with nightly packages, details are in `UniFit.Maui.Figure3D/README.md`. Lists and the other platforms keep the 2D figure. The settings offer male, female and 2D. Drag to turn the figure.
 
-- **Bones** are named like the values of `Segment` and are not nested. `FigureRig.BoneOf(pose, segment)` returns the world matrix of each one, so every exercise in `animations.json` already moves the model.
-- **Muscles** are separate materials, named like the values of `Muscle`. To light one up, swap its material. `Body`, `Hair` and `Shoes` are the rest.
+```
+MotionClip → PoseSolver → SkeletonPose → FigureRig    → bones of the figure
+                                       → EquipmentRig → weights, bench, bar, wall
+```
+
+The models are in `assets/figure` and do not depend on Stride:
+
+- **`unifit-figure-male.glb`, `unifit-figure-female.glb`:** Both share the same skeleton, so every exercise fits both. Bones are named like the values of `Segment`, plus two for the fingers of each hand, and are not nested. Muscles are separate materials, named like the values of `Muscle`. To light one up, swap its material.
+- **`unifit-equipment.glb`:** dumbbell, barbell, curl bar, kettlebell, bench, box, pull-up bar, wall and floor, one node each.
 - **Axes and units** are those of `UniFit.Motion`: metres, x = where the figure looks, y = up, z = its right side.
 
-The model is generated, not drawn, and falls under the licence of this repository. To change its shape, edit `sculpt.py` and run:
+The models are generated, not drawn, and fall under the licence of this repository. To change them, edit `sculpt.py` or `equipment.py` and run:
 
 ```
 pip install -r tools/figure3d/requirements.txt
