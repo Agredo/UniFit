@@ -40,6 +40,7 @@ internal sealed class FigureGame : Game
     private Scene scene = null!;
     private CameraComponent camera = null!;
     private ModelComponent figure = null!;
+    private Entity floor = null!;
     private Material[] figureMaterials = [];
     private int[] muscleSlots = [];
     private Material primary = null!;
@@ -166,7 +167,8 @@ internal sealed class FigureGame : Game
             equipmentModels[node.Name] = loader.CreateModel(file, file.Meshes[node.Mesh!.Value], materials);
         }
 
-        scene.Entities.Add(new Entity("Floor") { new ModelComponent(equipmentModels["Floor"]) });
+        floor = new Entity("Floor") { new ModelComponent(equipmentModels["Floor"]) };
+        scene.Entities.Add(floor);
     }
 
     private void Apply(FigureFrame frame)
@@ -246,10 +248,12 @@ internal sealed class FigureGame : Game
         var (right, up, back) = AxesOf(frame.Camera.Yaw, frame.Camera.Pitch);
         var focus = (right * ((bounds.MinX + bounds.MaxX) / 2)) + (up * ((bounds.MinY + bounds.MaxY) / 2)) + (back * focusDepth);
 
+        floor.Transform.Position = new Vector3(focus.X, 0, focus.Z);
+
         var size = GraphicsDevice.Presenter?.BackBuffer;
         var aspect = size is { Height: > 0 } ? size.Width / (float)size.Height : 1;
         var tangent = MathF.Tan(FieldOfView / 2 * MathF.PI / 180);
-        var distance = (MathF.Max((bounds.MaxY - bounds.MinY) / 2, (bounds.MaxX - bounds.MinX) / 2 / aspect) / tangent) + .2f;
+        var distance = (MathF.Max((bounds.MaxY - bounds.MinY) / 2, (bounds.MaxX - bounds.MinX) / 2 / aspect) / tangent) + .4f;
 
         (right, up, back) = AxesOf(frame.Camera.Yaw + yaw, frame.Camera.Pitch + pitch);
         camera.Entity.Transform.Position = focus + (back * distance);

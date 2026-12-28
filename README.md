@@ -42,6 +42,7 @@ The pictures come from the Android app and show example data.
 UniFit.Maui            → app head: DI, shell, styles, platform code
 UniFit.Maui.Views      → pages (XAML), converters, {loc:Translate}
 UniFit.Maui.Controls   → custom controls with [BindableProperty], figure and renderer
+UniFit.Maui.Figure3D   → 3D figure with Stride, Windows only (preview)
 UniFit.Maui.Services   → platform services (timer, notifications, speech)
 UniFit.ViewModels      → state and commands, no logic
 UniFit.Services        → training logic, workout flow, texts, settings
@@ -63,7 +64,7 @@ dotnet run --project UniFit.Maui/UniFit.Maui.csproj -f net11.0-windows10.0.26100
 dotnet build UniFit.Maui/UniFit.Maui.csproj -f net11.0-android -t:Run
 ```
 
-## The figure: 2D today, 3D later
+## The figure
 
 `animations.json` describes every exercise in metres and in 3D: pelvis, spine and the targets of hands and feet. `PoseSolver` works out elbows and knees.
 
@@ -71,10 +72,10 @@ dotnet build UniFit.Maui/UniFit.Maui.csproj -f net11.0-android -t:Run
 MotionClip → ClipSampler → PoseSolver → SkeletonPose (3D) → IFigureRenderer → View
 ```
 
-Only `IFigureRenderer` knows a graphics engine. Going 3D takes two steps:
+Only `IFigureRenderer` knows a graphics engine. Another one takes two steps:
 
 1. Implement `IFigureRenderer` and `IFigureRendererFactory` with the new engine. `FigureFrame` provides joints, orientation of the body parts, muscles and camera.
-2. Swap the factory in `MauiProgram.RegisterControls`.
+2. Register the factory, as `UseFigure3D` does.
 
 Exercises, pages and view models stay as they are.
 
