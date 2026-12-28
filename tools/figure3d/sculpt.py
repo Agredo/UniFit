@@ -316,8 +316,8 @@ def surface_fields(p):
     q = mirrored(p)
     out = np.stack([merge(q, [s for s in SOLIDS if s.surface == name]) for name in SURFACES], 1)
     out[:, SURFACES.index("Body")] += .0015
-    # Shorts: the skin between the muscles of the hips. build.py gives those the same colour.
-    out[:, SURFACES.index("Shorts")] = out[:, SURFACES.index("Body")] + np.maximum(np.abs(q[:, 1] - .92) - .085, q[:, 2] - .25)
+    # Shorts: only the skin between the muscles of the hips, never a muscle. build.py gives those the same colour.
+    out[:, SURFACES.index("Shorts")] = out[:, SURFACES.index("Body")] + np.maximum(np.maximum(np.abs(q[:, 1] - .92) - .085, q[:, 2] - .25), -.0008)
     top, chest = SURFACES.index("Top"), SURFACES.index("Chest")
     skin = np.delete(out, [top, chest], 1).min(1)
     out[:, top] = np.minimum(skin, out[:, chest]) + cloth(q, out[:, chest], skin)
