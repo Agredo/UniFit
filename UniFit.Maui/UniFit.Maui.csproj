@@ -83,6 +83,8 @@
 	     scripts/build-android.ps1 does all of it. Without the keystore the debug key signs. -->
 	<PropertyGroup Condition="$(TargetFramework.Contains('-android')) And '$(Configuration)' == 'Release'">
 		<AndroidPackageFormat Condition="'$(AndroidPackageFormat)' == ''">apk</AndroidPackageFormat>
+		<!-- The libraries below Stride (Silk.NET) find parts of themselves by name, which trimming removes. -->
+		<PublishTrimmed Condition="'$(HasFigure3D)' == 'true'">false</PublishTrimmed>
 	</PropertyGroup>
 	<PropertyGroup Condition="$(TargetFramework.Contains('-android')) And '$(Configuration)' == 'Release' And Exists('unifit.keystore')">
 		<AndroidKeyStore>true</AndroidKeyStore>
