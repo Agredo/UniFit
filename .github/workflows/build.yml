@@ -39,6 +39,10 @@ jobs:
           global-json-file: global.json
       - run: dotnet workload install maui-android
       - run: dotnet build UniFit.Maui/UniFit.Maui.csproj -p:MauiTargetFrameworks=net11.0-android
+        # The asset compiler of Stride checks package signatures, which dotnet itself does not do on Linux
+        # because the certificates are missing there.
+        env:
+          DOTNET_NUGET_SIGNATURE_VERIFICATION: false
 
   windows:
     runs-on: windows-latest

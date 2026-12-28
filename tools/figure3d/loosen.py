@@ -17,7 +17,7 @@ from scipy.optimize import least_squares
 import clearance
 import pose
 
-SAMPLES = 10
+SAMPLES = 16
 MIRROR = np.array([1, 1, -1.])
 # How far a value may go for the same price, in metres, or degrees for the feet.
 ROOM = {"pelvis": .035, "hand": .06, "ankle": .045, "elbow": .4, "knee": .3, "foot": 12., "lift": .07}
@@ -146,7 +146,7 @@ def worst(clip, bodies):
     for body in bodies:
         for key, (depth, _) in clearance.scan(body, clip).items():
             out[key] = max(out.get(key, 0), depth)
-    return max(out.items(), key=lambda item: item[1])
+    return max(out.items(), key=lambda item: item[1], default=(("nothing", ""), 0))
 
 
 def main():
