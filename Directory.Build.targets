@@ -128,4 +128,31 @@
 				 Importance="normal"
 				 Text="UniFit architecture guard: @(_UniFitCheckedBinary->'%(Filename)%(Extension) [%(PeArchitecture)]', ', ') match Platform $(Platform) ($(_UniFitExpectedArchitecture))." />
 	</Target>
+
+	<!-- Stride's SPIRV-Tools package ships a dynamic library in runtimes/ios-arm64/native.
+	     Microsoft.iOS copies NuGet dylibs to the app root, which App Store Connect rejects
+	     with 90171. Feed it through the SDK's dylib-to-framework conversion like the runtime
+	     libraries: the framework lands in Frameworks/ and the linker binds to it via @rpath. -->
+	<Target Name="UniFitConvertStrideDylibToFramework"
+			BeforeTargets="_ComputePublishLocation"
+			DependsOnTargets="_ComputeVariables"
+			Condition="'$(HasFigure3D)' == 'true' And '$(TargetFramework)' != '' And $(TargetFramework.Contains('-ios'))">
+		<ItemGroup>
+			<_UniFitStrideDylib Include="@(ResolvedFileToPublish)"
+							   Condition="'%(ResolvedFileToPublish.NuGetPackageId)' == 'Stride.Dependencies.SPIRVTools' And '%(ResolvedFileToPublish.Extension)' == '.dylib'" />
+			<ResolvedFileToPublish Remove="@(_UniFitStrideDylib)" />
+			<_DylibsToConvertToFrameworks Include="@(_UniFitStrideDylib)" />
+		</ItemGroup>
+		<Message Condition="'@(_UniFitStrideDylib)' != ''"
+				 Importance="normal"
+				 Text="UniFit: converting @(_UniFitStrideDylib->'%(Filename)%(Extension)', ', ') to a framework (App Store rule 90171)." />
+	</Target>
+
+	<!-- The SDK derives the framework identifier from the file name. The underscores in
+	     libstride_spirv_tools are not allowed there (App Store rule 90049). -->
+	<Target Name="UniFitFixStrideFrameworkIdentifier"
+			AfterTargets="_CreateFrameworksForDylibs"
+			Condition="'$(HasFigure3D)' == 'true' And '$(TargetFramework)' != '' And $(TargetFramework.Contains('-ios')) And Exists('$(DeviceSpecificIntermediateOutputPath)dylibtoframework/libstride_spirv_tools.framework/Info.plist')">
+		<Exec Command="/usr/libexec/PlistBuddy -c &quot;Set :CFBundleIdentifier com.agredoapplication.unifit.libstride-spirv-tools&quot; &quot;$(DeviceSpecificIntermediateOutputPath)dylibtoframework/libstride_spirv_tools.framework/Info.plist&quot;" />
+	</Target>
 </Project>

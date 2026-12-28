@@ -10,7 +10,7 @@
 		<ApplicationTitle>UniFit</ApplicationTitle>
 		<ApplicationId>com.agredoapplication.unifit</ApplicationId>
 		<ApplicationDisplayVersion>0.1.1</ApplicationDisplayVersion>
-		<ApplicationVersion>2</ApplicationVersion>
+		<ApplicationVersion>3</ApplicationVersion>
 		<Version>$(ApplicationDisplayVersion)</Version>
 		<DefaultLanguage>en-US</DefaultLanguage>
 
