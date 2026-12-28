@@ -42,7 +42,7 @@ Die Bilder stammen aus der Android-App und zeigen Beispieldaten.
 UniFit.Maui            → App-Head: DI, Shell, Styles, Plattform-Code
 UniFit.Maui.Views      → Seiten (XAML), Converter, {loc:Translate}
 UniFit.Maui.Controls   → Custom Controls mit [BindableProperty], Figur und Renderer
-UniFit.Maui.Figure3D   → 3D-Figur mit Stride, nur Windows (Vorschau)
+UniFit.Maui.Figure3D   → 3D-Figur mit Stride, Windows und Android (Vorschau)
 UniFit.Maui.Services   → Plattform-Services (Timer, Benachrichtigungen, Sprachausgabe)
 UniFit.ViewModels      → Zustand und Commands, keine Logik
 UniFit.Services        → Trainingslogik, Trainingsablauf, Texte, Einstellungen
@@ -81,7 +81,7 @@ Nur `IFigureRenderer` kennt eine Grafik-Engine. Für eine weitere sind zwei Ding
 
 ### Die 3D-Figur
 
-Unter Windows zeigen die Übungs- und die Trainingsseite eine 3D-Figur, gezeichnet von Stride 4.6 innerhalb von MAUI. Sie ist eine Vorschau mit Nightly-Paketen, Einzelheiten stehen in `UniFit.Maui.Figure3D/README.md`. Listen und die anderen Plattformen behalten die 2D-Figur. In den Einstellungen wählst du zwischen männlich, weiblich und 2D. Ziehen dreht die Figur.
+Unter Windows und Android zeigen die Übungs- und die Trainingsseite eine 3D-Figur, gezeichnet von Stride 4.6 innerhalb von MAUI. Sie ist eine Vorschau mit Nightly-Paketen, Einzelheiten stehen in `UniFit.Maui.Figure3D/README.md`. Listen und die anderen Plattformen behalten die 2D-Figur. In den Einstellungen wählst du zwischen männlich, weiblich und 2D. Ziehen dreht die Figur.
 
 ```
 MotionClip → PoseSolver → SkeletonPose → FigureRig    → Knochen der Figur

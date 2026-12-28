@@ -62,8 +62,12 @@ public sealed class StrideFigureRenderer : IFigureRenderer
 
     private void OnLoaded(object? sender, EventArgs e) => StartGame();
 
-    // The native view stops its game when it leaves the screen.
-    private void OnUnloaded(object? sender, EventArgs e) => game = null;
+    // On Windows the native view stops its game when it leaves the screen, on Android it would run on.
+    private void OnUnloaded(object? sender, EventArgs e)
+    {
+        game = null;
+        strideView.Stop();
+    }
 
     // The view can be moved within the page, for example under a tour, or come back before the old game has
     // stopped. A stopped game cannot run again.

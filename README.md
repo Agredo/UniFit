@@ -42,7 +42,7 @@ The pictures come from the Android app and show example data.
 UniFit.Maui            → app head: DI, shell, styles, platform code
 UniFit.Maui.Views      → pages (XAML), converters, {loc:Translate}
 UniFit.Maui.Controls   → custom controls with [BindableProperty], figure and renderer
-UniFit.Maui.Figure3D   → 3D figure with Stride, Windows only (preview)
+UniFit.Maui.Figure3D   → 3D figure with Stride, Windows and Android (preview)
 UniFit.Maui.Services   → platform services (timer, notifications, speech)
 UniFit.ViewModels      → state and commands, no logic
 UniFit.Services        → training logic, workout flow, texts, settings
@@ -81,7 +81,7 @@ Exercises, pages and view models stay as they are.
 
 ### The 3D figure
 
-On Windows, the exercise and workout pages show a 3D figure, drawn by Stride 4.6 inside MAUI. It is a preview with nightly packages, details are in `UniFit.Maui.Figure3D/README.md`. Lists and the other platforms keep the 2D figure. The settings offer male, female and 2D. Drag to turn the figure.
+On Windows and Android, the exercise and workout pages show a 3D figure, drawn by Stride 4.6 inside MAUI. It is a preview with nightly packages, details are in `UniFit.Maui.Figure3D/README.md`. Lists and the other platforms keep the 2D figure. The settings offer male, female and 2D. Drag to turn the figure.
 
 ```
 MotionClip → PoseSolver → SkeletonPose → FigureRig    → bones of the figure

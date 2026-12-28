@@ -19,12 +19,15 @@
 	</PropertyGroup>
 
 	<!-- The 3D figure is a preview with a nightly build of Stride. Turn it off with -p:UseStride=false. -->
-	<PropertyGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows' And '$(UseStride)' != 'false'">
-		<UseStride>true</UseStride>
+	<PropertyGroup>
+		<HasFigure3D Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows' And '$(UseStride)' != 'false'">true</HasFigure3D>
+		<HasFigure3D Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android' And '$(UseStride)' != 'false'">true</HasFigure3D>
+	</PropertyGroup>
+	<PropertyGroup Condition="'$(HasFigure3D)' == 'true'">
 		<DefineConstants>$(DefineConstants);FIGURE3D</DefineConstants>
 	</PropertyGroup>
 
-	<ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows' And '$(UseStride)' == 'true'">
+	<ItemGroup Condition="'$(HasFigure3D)' == 'true'">
 		<ProjectReference Include="..\UniFit.Maui.Figure3D\UniFit.Maui.Figure3D.csproj" />
 		<!-- Puts the shaders of the engine into the data folder of the app. -->
 		<PackageReference Include="Stride.AssetCompiler" Version="$(StrideVersion)" IncludeAssets="build;buildTransitive" PrivateAssets="all" />

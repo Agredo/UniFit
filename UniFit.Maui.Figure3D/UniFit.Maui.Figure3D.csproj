@@ -1,19 +1,20 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-	<!-- The 3D figure with the Stride engine. Windows only so far, see README.md in this folder. -->
+	<!-- The 3D figure with the Stride engine. Windows and Android, see README.md in this folder. -->
 	<PropertyGroup>
-		<TargetFramework>net11.0-windows10.0.26100.0</TargetFramework>
-		<EnableWindowsTargeting>true</EnableWindowsTargeting>
+		<TargetFrameworks Condition="$(MauiTargetFrameworks.Contains('-android'))">net11.0-android</TargetFrameworks>
+		<TargetFrameworks Condition="$(MauiTargetFrameworks.Contains('-windows'))">$(TargetFrameworks);net11.0-windows10.0.26100.0</TargetFrameworks>
 		<UseMaui>true</UseMaui>
 		<SingleProject>true</SingleProject>
 		<!-- Read by the files in Hosting, which come from the Stride repository. -->
-		<DefineConstants>$(DefineConstants);STRIDE_MAUI_WINDOWS</DefineConstants>
+		<DefineConstants Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">$(DefineConstants);STRIDE_MAUI_WINDOWS</DefineConstants>
+		<DefineConstants Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">$(DefineConstants);STRIDE_PLATFORM_ANDROID</DefineConstants>
 	</PropertyGroup>
 
 	<ItemGroup>
 		<PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
 		<PackageReference Include="Stride.Engine" Version="$(StrideVersion)" />
-		<PackageReference Include="Stride.WinUI" Version="$(StrideVersion)" />
+		<PackageReference Include="Stride.WinUI" Version="$(StrideVersion)" Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'" />
 	</ItemGroup>
 
 	<ItemGroup>

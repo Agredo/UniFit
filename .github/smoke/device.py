@@ -32,6 +32,9 @@ def nodes():
         box = list(map(int, re.findall(r"\d+", get("bounds"))))
         if len(box) == 4:
             found.append((html.unescape(get("text")), html.unescape(get("content-desc")), box))
+    failure = next((label for label, _, _ in found if label.startswith("3D: ")), None)
+    if failure:
+        sys.exit(f"The 3D figure failed. {failure}")
     return found
 
 
