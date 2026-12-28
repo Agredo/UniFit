@@ -1,14 +1,16 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-	<!-- The 3D figure with the Stride engine. Windows and Android, see README.md in this folder. -->
+	<!-- The 3D figure with the Stride engine. Windows, Android and iOS, see README.md in this folder. -->
 	<PropertyGroup>
 		<TargetFrameworks Condition="$(MauiTargetFrameworks.Contains('-android'))">net11.0-android</TargetFrameworks>
+		<TargetFrameworks Condition="$(MauiTargetFrameworks.Contains('-ios'))">$(TargetFrameworks);net11.0-ios</TargetFrameworks>
 		<TargetFrameworks Condition="$(MauiTargetFrameworks.Contains('-windows'))">$(TargetFrameworks);net11.0-windows10.0.26100.0</TargetFrameworks>
 		<UseMaui>true</UseMaui>
 		<SingleProject>true</SingleProject>
 		<!-- Read by the files in Hosting, which come from the Stride repository. -->
 		<DefineConstants Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">$(DefineConstants);STRIDE_MAUI_WINDOWS</DefineConstants>
 		<DefineConstants Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">$(DefineConstants);STRIDE_PLATFORM_ANDROID</DefineConstants>
+		<DefineConstants Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">$(DefineConstants);STRIDE_PLATFORM_IOS</DefineConstants>
 	</PropertyGroup>
 
 	<ItemGroup>

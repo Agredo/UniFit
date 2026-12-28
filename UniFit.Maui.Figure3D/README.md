@@ -1,6 +1,6 @@
 # UniFit.Maui.Figure3D
 
-Draws the training figure with the [Stride](https://github.com/stride3d/stride) engine. A preview for Stride 4.6 on Windows (Direct3D 11) and Android (Vulkan). iOS would need `StrideMetalView` from Stride as well.
+Draws the training figure with the [Stride](https://github.com/stride3d/stride) engine. A preview for Stride 4.6 on Windows (Direct3D 11), Android (Vulkan) and iOS (Vulkan through MoltenVK). Stride has no Mac Catalyst build, so the Mac keeps the 2D figure.
 
 - **Packages:** the nightly feed of Stride (`NuGet.config`), version `StrideVersion` in `Directory.Build.props`. Old nightlies get deleted from the feed. If the restore fails, enter a newer version there.
 - **`Hosting`:** `Stride.Maui` is part of Stride, but not on the feed yet. These files are an unchanged copy from `sources/plugins/Embedding` (`Stride.Maui` and `Shared`) at commit 80b367d, MIT licence. Once there is a package, delete the folder and reference it.

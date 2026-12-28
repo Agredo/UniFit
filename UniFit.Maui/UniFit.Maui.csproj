@@ -22,6 +22,9 @@
 	<PropertyGroup>
 		<HasFigure3D Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows' And '$(UseStride)' != 'false'">true</HasFigure3D>
 		<HasFigure3D Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android' And '$(UseStride)' != 'false'">true</HasFigure3D>
+		<HasFigure3D Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios' And '$(UseStride)' != 'false'">true</HasFigure3D>
+		<!-- The app keeps its own scene manifest in Info.plist. -->
+		<StrideUISceneManifest>false</StrideUISceneManifest>
 	</PropertyGroup>
 	<PropertyGroup Condition="'$(HasFigure3D)' == 'true'">
 		<DefineConstants>$(DefineConstants);FIGURE3D</DefineConstants>
