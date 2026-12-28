@@ -16,6 +16,7 @@ public enum Segment
     Lumbar, Thorax, Head,
     UpperArmR, ForearmR, ThighR, ShinR,
     UpperArmL, ForearmL, ThighL, ShinL,
+    HandR, FootR, HandL, FootL,
 }
 
 /// <summary>Orientation of a segment: where it points and which way its front faces.</summary>
@@ -43,7 +44,9 @@ public static class Proportions
         Segment.Head => Neck,
         Segment.UpperArmR or Segment.UpperArmL => UpperArm,
         Segment.ForearmR or Segment.ForearmL => Forearm,
+        Segment.HandR or Segment.HandL => Hand,
         Segment.ThighR or Segment.ThighL => Thigh,
+        Segment.FootR or Segment.FootL => Foot,
         _ => Shin,
     };
 }
@@ -84,6 +87,10 @@ public sealed class SkeletonPose
         Segment.ThighR => Joint.HipR,
         Segment.ThighL => Joint.HipL,
         Segment.ShinR => Joint.KneeR,
+        Segment.HandR => Joint.WristR,
+        Segment.HandL => Joint.WristL,
+        Segment.FootR => Joint.AnkleR,
+        Segment.FootL => Joint.AnkleL,
         _ => Joint.KneeL,
     };
 }

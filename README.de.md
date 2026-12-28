@@ -78,6 +78,21 @@ Nur `IFigureRenderer` kennt eine Grafik-Engine. Für 3D sind zwei Dinge nötig:
 
 Übungen, Seiten und ViewModels bleiben unverändert.
 
+### Das 3D-Modell
+
+`assets/figure/unifit-figure.glb` ist der Körper für den 3D-Renderer. In der App steckt er noch nicht. Dafür braucht es eine Grafik-Engine, geplant ist Stride 4.6 mit seiner MAUI-Einbettung.
+
+- **Knochen** heißen wie die Werte von `Segment` und sind nicht verschachtelt. `FigureRig.BoneOf(pose, segment)` liefert zu jedem die Weltmatrix. Damit bewegt schon jetzt jede Übung aus `animations.json` das Modell.
+- **Muskeln** sind eigene Materialien und heißen wie die Werte von `Muscle`. Zum Hervorheben tauschst du das Material. Dazu kommen `Body`, `Hair` und `Shoes`.
+- **Achsen und Einheiten** sind die von `UniFit.Motion`: Meter, x = Blickrichtung, y = oben, z = rechte Körperseite.
+
+Das Modell wird per Skript erzeugt und steht unter der Lizenz dieses Repositorys. Um die Form zu ändern, bearbeitest du `sculpt.py` und startest:
+
+```
+pip install -r tools/figure3d/requirements.txt
+python tools/figure3d/build.py
+```
+
 ## Trainingslogik
 
 Alle Regeln stehen in `ProgressionService`.

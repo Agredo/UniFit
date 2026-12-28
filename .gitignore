@@ -7,3 +7,4 @@
 *.pfx
 *.key
 /dist/
+__pycache__/

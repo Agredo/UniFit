@@ -78,6 +78,21 @@ Only `IFigureRenderer` knows a graphics engine. Going 3D takes two steps:
 
 Exercises, pages and view models stay as they are.
 
+### The 3D model
+
+`assets/figure/unifit-figure.glb` is the body for the 3D renderer. It is not part of the app yet. That needs a graphics engine, planned with Stride 4.6 and its MAUI embedding.
+
+- **Bones** are named like the values of `Segment` and are not nested. `FigureRig.BoneOf(pose, segment)` returns the world matrix of each one, so every exercise in `animations.json` already moves the model.
+- **Muscles** are separate materials, named like the values of `Muscle`. To light one up, swap its material. `Body`, `Hair` and `Shoes` are the rest.
+- **Axes and units** are those of `UniFit.Motion`: metres, x = where the figure looks, y = up, z = its right side.
+
+The model is generated, not drawn, and falls under the licence of this repository. To change its shape, edit `sculpt.py` and run:
+
+```
+pip install -r tools/figure3d/requirements.txt
+python tools/figure3d/build.py
+```
+
 ## Training logic
 
 All rules live in `ProgressionService`.

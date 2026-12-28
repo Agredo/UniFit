@@ -53,6 +53,10 @@ public static class PoseSolver
         // The biceps sits on the inside of the bend, hence the opposite of the elbow direction.
         pose[isRight ? Segment.UpperArmR : Segment.UpperArmL] = new SegmentFrame(SafeNormalize(elbow - shoulder, -Vector3.UnitY), -bend);
         pose[isRight ? Segment.ForearmR : Segment.ForearmL] = new SegmentFrame(forearm, -bend);
+
+        // The front of a hand is its thumb side. A placed hand lies flat with the thumb inwards.
+        var thumb = key.Palm is null ? TurnFront(forearm, -bend, hand) : right * (isRight ? -1 : 1);
+        pose[isRight ? Segment.HandR : Segment.HandL] = new SegmentFrame(hand, thumb);
     }
 
     private static void SolveLeg(SkeletonPose pose, MotionClip clip, PoseKey key, Vector3 up, Vector3 right, Vector3 pelvis, bool isRight)
@@ -62,13 +66,16 @@ public static class PoseSolver
         var pole = Orient(clip.FootSpace, up, right, isRight ? key.KneeR : key.KneeL);
 
         var (knee, ankle, bend) = Bend(pose, hip, target, Proportions.Thigh, Proportions.Shin, pole);
+        var shin = SafeNormalize(ankle - knee, -Vector3.UnitY);
+        var foot = Direction(isRight ? key.FootR : key.FootL);
 
         pose[isRight ? Joint.HipR : Joint.HipL] = hip;
         pose[isRight ? Joint.KneeR : Joint.KneeL] = knee;
         pose[isRight ? Joint.AnkleR : Joint.AnkleL] = ankle;
-        pose[isRight ? Joint.ToeR : Joint.ToeL] = ankle + (Direction(isRight ? key.FootR : key.FootL) * Proportions.Foot);
+        pose[isRight ? Joint.ToeR : Joint.ToeL] = ankle + (foot * Proportions.Foot);
         pose[isRight ? Segment.ThighR : Segment.ThighL] = new SegmentFrame(SafeNormalize(knee - hip, -Vector3.UnitY), bend);
-        pose[isRight ? Segment.ShinR : Segment.ShinL] = new SegmentFrame(SafeNormalize(ankle - knee, -Vector3.UnitY), bend);
+        pose[isRight ? Segment.ShinR : Segment.ShinL] = new SegmentFrame(shin, bend);
+        pose[isRight ? Segment.FootR : Segment.FootL] = new SegmentFrame(foot, TurnFront(shin, bend, foot));
     }
 
     private static (Vector3 Middle, Vector3 End, Vector3 Bend) Bend(SkeletonPose pose, Vector3 root, Vector3 target, float first, float second, Vector3 pole)
@@ -87,6 +94,21 @@ public static class PoseSolver
             SafeNormalize(Vector3.Cross(axis, Vector3.UnitZ), Vector3.UnitX));
 
         return (root + (axis * along) + (bend * height), root + (axis * distance), bend);
+    }
+
+    /// <summary>Carries the front of a segment over to the next one along the shortest turn between them.</summary>
+    private static Vector3 TurnFront(Vector3 from, Vector3 front, Vector3 to)
+    {
+        front = SafeNormalize(front - (from * Vector3.Dot(front, from)), Vector3.UnitX);
+        var axis = Vector3.Cross(from, to);
+        var sin = axis.Length();
+        var cos = Vector3.Dot(from, to);
+        if (sin < 1e-5f)
+        {
+            return cos > 0 ? front : -front;
+        }
+
+        return Vector3.Transform(front, Quaternion.CreateFromAxisAngle(axis / sin, MathF.Atan2(sin, cos)));
     }
 
     private static Vector3 Place(EffectorSpace space, Vector3 origin, Vector3 up, Vector3 right, float[] value) =>
