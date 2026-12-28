@@ -39,7 +39,8 @@ internal sealed class ModelLoader(GraphicsDevice device)
                 DiffuseModel = new MaterialDiffuseLambertModelFeature(),
                 MicroSurface = new MaterialGlossinessMapFeature(new ComputeFloat(1 - roughness)),
                 Specular = new MaterialMetalnessMapFeature(new ComputeFloat(metallic)),
-                SpecularModel = new MaterialSpecularMicrofacetModelFeature(),
+                // The default environment needs a texture from the asset database.
+                SpecularModel = new MaterialSpecularMicrofacetModelFeature { Environment = new MaterialSpecularMicrofacetEnvironmentGGXPolynomial() },
             },
         });
 

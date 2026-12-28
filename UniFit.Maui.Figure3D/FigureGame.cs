@@ -111,7 +111,10 @@ internal sealed class FigureGame : Game
         if (compositor.SingleView is ForwardRenderer { PostEffects: PostProcessingEffects effects })
         {
             effects.ColorTransforms.Transforms.Clear();
-            effects.Antialiasing = new FXAAEffect();
+            effects.Antialiasing.Enabled = true;
+
+            // Smooth the finished picture. The other order needs an effect that CreateDefault turns off, and stays black.
+            effects.Bloom.StableConvolution = false;
         }
 
         return compositor;
