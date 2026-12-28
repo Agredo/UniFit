@@ -33,17 +33,17 @@ public static class ClipSampler
     private static PoseKey Blend(PoseKey a, PoseKey b, float u) => new()
     {
         T = Lerp(a.T, b.T, u),
-        Pelvis = Lerp(a.Pelvis, b.Pelvis, u),
+        Pelvis = Lerp(a.Pelvis, b.Pelvis, u, a.Lift?.Pelvis),
         Spine = Lerp(a.Spine, b.Spine, u),
         Head = Lerp(a.Head, b.Head, u),
         Roll = Lerp(a.Roll, b.Roll, u),
         Twist = Lerp(a.Twist, b.Twist, u),
-        HandR = Lerp(a.HandR, b.HandR, u),
-        HandL = Lerp(a.HandL, b.HandL, u),
+        HandR = Lerp(a.HandR, b.HandR, u, a.Lift?.HandR),
+        HandL = Lerp(a.HandL, b.HandL, u, a.Lift?.HandL),
         ElbowR = Lerp(a.ElbowR, b.ElbowR, u),
         ElbowL = Lerp(a.ElbowL, b.ElbowL, u),
-        AnkleR = Lerp(a.AnkleR, b.AnkleR, u),
-        AnkleL = Lerp(a.AnkleL, b.AnkleL, u),
+        AnkleR = Lerp(a.AnkleR, b.AnkleR, u, a.Lift?.AnkleR),
+        AnkleL = Lerp(a.AnkleL, b.AnkleL, u, a.Lift?.AnkleL),
         KneeR = Lerp(a.KneeR, b.KneeR, u),
         KneeL = Lerp(a.KneeL, b.KneeL, u),
         FootR = Lerp(a.FootR, b.FootR, u),
@@ -53,12 +53,13 @@ public static class ClipSampler
 
     private static float Lerp(float a, float b, float u) => a + ((b - a) * u);
 
-    private static float[] Lerp(float[] a, float[] b, float u)
+    private static float[] Lerp(float[] a, float[] b, float u, float[]? lift = null)
     {
+        var bulge = 4 * u * (1 - u); // 0 at both keys, 1 halfway.
         var result = new float[a.Length];
         for (var i = 0; i < a.Length; i++)
         {
-            result[i] = Lerp(a[i], b[i], u);
+            result[i] = Lerp(a[i], b[i], u) + (lift is null ? 0 : lift[i] * bulge);
         }
 
         return result;

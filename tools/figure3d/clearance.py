@@ -22,18 +22,51 @@ NEIGHBOURS = {frozenset(p) for p in (
 LIMBS = ["UpperArm", "Forearm", "Hand", "Thigh", "Shin", "Foot"]
 
 
+class Grid:
+    """Distances to a part on a 1 cm grid, looked up instead of computed."""
+
+    STEP = .01
+    REACH = .10
+
+    def __init__(self, solids, axial):
+        boxes = [s.box(self.REACH) for s in solids]
+        self.low = np.min([b[0] for b in boxes], 0)
+        high = np.max([b[1] for b in boxes], 0)
+        if axial:
+            self.low[2] = 0
+        n = np.ceil((high - self.low) / self.STEP).astype(int) + 1
+        points = np.stack(np.meshgrid(*[self.low[i] + self.STEP * np.arange(n[i]) for i in range(3)], indexing="ij"), -1)
+        self.values = sculpt.merge(points.reshape(-1, 3), solids).reshape(n)
+
+    def __call__(self, p):
+        q = (p - self.low) / self.STEP
+        inside = ((q >= 0) & (q <= np.array(self.values.shape) - 1.001)).all(1)
+        out = np.full(len(p), self.REACH)
+        q = q[inside]
+        i = q.astype(int)
+        f = q - i
+        total = np.zeros(len(q))
+        for corner in np.ndindex(2, 2, 2):
+            w = np.prod(np.where(corner, f, 1 - f), 1)
+            total += w * self.values[i[:, 0] + corner[0], i[:, 1] + corner[1], i[:, 2] + corner[2]]
+        out[inside] = total
+        return out
+
+
 class Body:
-    def __init__(self, body):
+    def __init__(self, body, triangles=2600):
         sculpt.use(body)
-        self.v = mesh.build(step=.008, triangles=2600)[0]
+        self.v = mesh.build(step=.008, triangles=triangles)[0]
         joints, weights = rig.weights(self.v)
         self.main = joints[np.arange(len(self.v)), weights.argmax(1)]
         self.sure = weights.max(1) > .9
         self.joints, self.weights = joints, weights
         self.inverse = np.linalg.inv(rig.bind())
+        self.sides = np.array([b[-1] if b[:-1] in sculpt.BIND else "" for b in rig.BONES])
+        self.parts = np.array([self.part(i) for i in range(len(rig.BONES))])
         self.solids = {}
         for name in ["Axial"] + LIMBS:
-            self.solids[name] = [s for s in sculpt.SOLIDS if s.limb == name]
+            self.solids[name] = Grid([s for s in sculpt.SOLIDS if s.limb == name], name == "Axial")
 
     def part(self, bone):
         return "Axial" if bone < 3 else rig.BONES[bone][:-1].replace("FingerTips", "Hand").replace("Fingers", "Hand")
@@ -47,11 +80,11 @@ class Body:
         """Distance of points to a part in its pose; negative inside."""
         if part != "Axial":
             q = self.to_bind(points, matrices, part + side)
-            return sculpt.merge(q * ([1, 1, -1] if side == "L" else [1, 1, 1]), self.solids[part])
+            return self.solids[part](q * ([1, 1, -1] if side == "L" else [1, 1, 1]))
         out = np.full(len(points), 1e3)
         for bone, low, high in (("Lumbar", -9, 1.17), ("Thorax", 1.17, 1.46), ("Head", 1.46, 9)):
             q = self.to_bind(points, matrices, bone)
-            d = sculpt.merge(sculpt.mirrored(q), self.solids["Axial"])
+            d = self.solids["Axial"](sculpt.mirrored(q))
             d = np.maximum(d, np.maximum(low - q[:, 1], q[:, 1] - high))
             out = np.minimum(out, d)
         return out
@@ -76,18 +109,16 @@ def gear_points(name):
     return GEAR[name]
 
 
-def check(body, clip, phase):
-    """{(what, into what): depth in mm} for one moment."""
-    m = pose.bones(clip, phase)
+def check(body, clip, phase, matrices=None):
+    """{(what, into what): depth in mm} for one moment; 0 where nothing touches."""
+    m = pose.bones(clip, phase) if matrices is None else matrices
     skin = body.skin(m)
     found = {}
 
     def note(what, part, depth):
-        if depth > 0:
-            found[(what, part)] = max(found.get((what, part), 0), depth * 1000)
+        found[(what, part)] = max(found.get((what, part), 0), depth * 1000)
 
-    sides = np.array([b[-1] if b[:-1] in sculpt.BIND else "" for b in rig.BONES])
-    parts = np.array([body.part(i) for i in range(len(rig.BONES))])
+    sides, parts = body.sides, body.parts
     for part in ["Axial"] + LIMBS:
         for side in ([""] if part == "Axial" else ["R", "L"]):
             for other in LIMBS:
@@ -119,7 +150,7 @@ def check(body, clip, phase):
                 length = 1.04 if name == "Bench" else .46
                 inside = np.minimum.reduce([local[:, 0], length - local[:, 0], .145 - np.abs(local[:, 2]), .4 - local[:, 1], local[:, 1] - .3])
             worst = inside.argmax()
-            note(str(rig.BONES[body.main[worst]]), name, inside[worst])
+            note("Skin", name, inside[worst])
             continue
         p = gear_points(name) @ world[:3, :3].T + world[:3, 3]
         for part in ["Axial"] + LIMBS:

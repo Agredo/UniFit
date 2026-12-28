@@ -21,10 +21,14 @@ def sample(clip, phase):
             u = u * u * (3 - 2 * u)
             out = {}
             for name in a:
+                if name == "lift":
+                    continue
                 if a[name] is None or b[name] is None:
                     out[name] = a[name] if u < .5 else b[name]
                 else:
                     out[name] = np.array(a[name], float) * (1 - u) + np.array(b[name], float) * u
+            for name, offset in (a.get("lift") or {}).items():
+                out[name] = out[name] + np.array(offset, float) * 4 * u * (1 - u)
             return out
     return keys[-1]
 
@@ -43,7 +47,7 @@ def turn(v, axis, deg):
     return v * np.cos(a) + np.cross(axis, v) * np.sin(a) + axis * (axis @ v) * (1 - np.cos(a))
 
 
-def bones(clip, phase):
+def bones(clip, phase, with_reach=False):
     """World matrices in the order of rig.BONES, like FigureRig.Place."""
     k = sample(clip, phase)
     lower, upper, up_head = direction(k["spine"][0]), direction(k["spine"][1]), direction(k["head"])
@@ -57,12 +61,15 @@ def bones(clip, phase):
            "Thorax": rig.frame(waist, upper, np.cross(upper, shoulder_right)),
            "Head": rig.frame(chest, up_head, np.cross(up_head, head_right))}
 
+    reach = []
+
     def limb(space, root, up, right, target, pole, l1, l2):
         orient = (lambda v: np.array(v, float)) if space == "world" else (
             lambda v: up * v[0] + np.cross(up, right) * v[1] + right * v[2])
         target = np.array(target, float) if space == "world" else root + orient(target)
         pole = orient(pole)
         axis = safe(target - root, -Y)
+        reach.append(np.linalg.norm(target - root) - l1 - l2)
         d = np.clip(np.linalg.norm(target - root), abs(l1 - l2) + .001, l1 + l2 - .001)
         along = (l1 * l1 - l2 * l2 + d * d) / (2 * d)
         bend = safe(pole - axis * (pole @ axis), safe(np.cross(axis, Z), X))
@@ -91,7 +98,8 @@ def bones(clip, phase):
         out["Thigh" + side] = rig.frame(hip, knee - hip, bend)
         out["Shin" + side] = rig.frame(knee, shin, bend)
         out["Foot" + side] = rig.frame(ankle, foot, bent_front(shin, bend, foot))
-    return np.stack([out[b] for b in rig.BONES])
+    result = np.stack([out[b] for b in rig.BONES])
+    return (result, max(reach)) if with_reach else result
 
 
 def grips(clip, side="R"):

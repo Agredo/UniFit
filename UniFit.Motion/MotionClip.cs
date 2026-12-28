@@ -99,4 +99,20 @@ public sealed class PoseKey
 
     /// <summary>Direction of the hands; null lets them continue the forearm.</summary>
     public float? Palm { get; set; }
+
+    /// <summary>Detours on the way to the next key; null goes straight there.</summary>
+    public MotionLift? Lift { get; set; }
+}
+
+/// <summary>
+/// How far hands, ankles and pelvis swing out halfway to the next key, in metres. Leads them around
+/// whatever is in the way: hands over the thighs, a barbell past the knees.
+/// </summary>
+public sealed class MotionLift
+{
+    public float[]? Pelvis { get; set; }
+    public float[]? HandR { get; set; }
+    public float[]? HandL { get; set; }
+    public float[]? AnkleR { get; set; }
+    public float[]? AnkleL { get; set; }
 }
