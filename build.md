@@ -276,6 +276,22 @@ Architekturen aus und installiert die passende.
 6. Der Store signiert das Paket mit einem Microsoft-Zertifikat neu; das selbst-signierte
    Entwicklerzertifikat ist nur für Sideload/Tests relevant.
 
+## Android-APK
+
+Zum direkten Installieren, signiert wie bei Penban und UniTracks mit einem eigenen Schlüssel:
+
+```powershell
+pwsh -File scripts\build-android.ps1 -CreateKeystore   # nur beim allerersten Mal
+pwsh -File scripts\build-android.ps1
+```
+
+- Ergebnis: `dist\UniFit-<Version>-android.apk` (arm64 und x86_64). Läuft auch auf dem Mac.
+- Schlüssel: `UniFit.Maui\unifit.keystore`, Alias `unifit`, nur lokal. **Zusammen mit dem Passwort
+  sichern**, denn Android verweigert das Update einer App, deren Schlüssel sich geändert hat.
+- Das Passwort steht nicht in der `.csproj`, weil dieses Repo öffentlich ist. Das Skript fragt danach oder
+  nimmt `UNIFIT_KEYSTORE_PASSWORD`.
+- Windows- und Android-Build nacheinander laufen lassen, nie gleichzeitig.
+
 ## Gelernte Fallstricke (aus Penban/Nexile übernommen)
 
 - **Architekturgebundene Agredo-Pakete:** `AgredoApplication.Maui.Tutorial/Onboarding 0.1.1`

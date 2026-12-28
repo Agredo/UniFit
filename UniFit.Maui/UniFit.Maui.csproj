@@ -77,6 +77,21 @@
 		<SatelliteResourceLanguages>en;de</SatelliteResourceLanguages>
 	</PropertyGroup>
 
+	<!-- Android Release builds a signed APK to install directly, like Penban and UniTracks. unifit.keystore sits
+	     next to this project, is gitignored and only exists locally: back it up, Android refuses to update an
+	     app whose key changed. The password comes from the environment because this repository is public.
+	     scripts/build-android.ps1 does all of it. Without the keystore the debug key signs. -->
+	<PropertyGroup Condition="$(TargetFramework.Contains('-android')) And '$(Configuration)' == 'Release'">
+		<AndroidPackageFormat Condition="'$(AndroidPackageFormat)' == ''">apk</AndroidPackageFormat>
+	</PropertyGroup>
+	<PropertyGroup Condition="$(TargetFramework.Contains('-android')) And '$(Configuration)' == 'Release' And Exists('unifit.keystore')">
+		<AndroidKeyStore>true</AndroidKeyStore>
+		<AndroidSigningKeyStore>unifit.keystore</AndroidSigningKeyStore>
+		<AndroidSigningKeyAlias>unifit</AndroidSigningKeyAlias>
+		<AndroidSigningStorePass>env:UNIFIT_KEYSTORE_PASSWORD</AndroidSigningStorePass>
+		<AndroidSigningKeyPass>env:UNIFIT_KEYSTORE_PASSWORD</AndroidSigningKeyPass>
+	</PropertyGroup>
+
 	<ItemGroup>
 		<MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#0C120E" />
 		<MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#0C120E" BaseSize="128,128" />
