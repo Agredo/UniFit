@@ -8,3 +8,5 @@
 *.key
 /dist/
 __pycache__/
+BundleArtifacts/
+AppPackages/

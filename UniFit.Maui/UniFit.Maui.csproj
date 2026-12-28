@@ -9,8 +9,9 @@
 
 		<ApplicationTitle>UniFit</ApplicationTitle>
 		<ApplicationId>com.agredoapplication.unifit</ApplicationId>
-		<ApplicationDisplayVersion>0.1</ApplicationDisplayVersion>
-		<ApplicationVersion>1</ApplicationVersion>
+		<ApplicationDisplayVersion>0.1.1</ApplicationDisplayVersion>
+		<ApplicationVersion>2</ApplicationVersion>
+		<Version>$(ApplicationDisplayVersion)</Version>
 		<DefaultLanguage>en-US</DefaultLanguage>
 
 		<WindowsPackageType>None</WindowsPackageType>
@@ -35,6 +36,46 @@
 		<!-- Puts the shaders of the engine into the data folder of the app. -->
 		<PackageReference Include="Stride.AssetCompiler" Version="$(StrideVersion)" IncludeAssets="build;buildTransitive" PrivateAssets="all" />
 	</ItemGroup>
+
+	<!-- Opt-in MSIX packaging for the Windows Store build (see build.md):
+	       dotnet build UniFit.Maui.csproj -f net11.0-windows10.0.26100.0 -c Release -p:UniFitMsix=true
+	     The normal Debug/Windows build stays unpackaged (WindowsPackageType=None). The single-project
+	     MSIX tooling needs EnableMsixTooling and GenerateAppxPackageOnBuild; these have to be set in
+	     the project file because the MSIX targets read them during evaluation.
+	     The package version in Platforms\Windows\Package.appxmanifest is NOT derived from
+	     ApplicationDisplayVersion and has to be kept in sync by hand (0.1.0 -> 0.1.0.0).
+	     The architecture comes from -p:Platform alone; Directory.Build.props turns it into
+	     RuntimeIdentifier/PlatformTarget and Directory.Build.targets checks the result. -->
+	<PropertyGroup Condition="$(TargetFramework.Contains('-windows')) And '$(UniFitMsix)' == 'true'">
+		<WindowsPackageType>MSIX</WindowsPackageType>
+		<EnableMsixTooling>true</EnableMsixTooling>
+		<GenerateAppxPackageOnBuild>true</GenerateAppxPackageOnBuild>
+		<AppxBundle>Always</AppxBundle>
+
+		<!-- Keeps the German satellite assemblies inside the package instead of dropping them as a
+		     separate per-language resource package that never gets generated (WindowsAppSDK#5869). -->
+		<AppxBundleAutoResourcePackageQualifiers>Scale|DXFeatureLevel</AppxBundleAutoResourcePackageQualifiers>
+
+		<!-- StoreAndSideload writes both the .msixbundle and the .msixupload Partner Center wants. -->
+		<UapAppxPackageBuildMode Condition="'$(UapAppxPackageBuildMode)' == ''">StoreAndSideload</UapAppxPackageBuildMode>
+
+		<!-- Symbol packages need mspdbcmf.exe from Visual Studio, which the dotnet CLI does not
+		     resolve. Partner Center does not require symbols. -->
+		<AppxSymbolPackageEnabled>false</AppxSymbolPackageEnabled>
+
+		<AppxPackageSigningEnabled>true</AppxPackageSigningEnabled>
+		<PackageCertificateThumbprint>727E15C7BE0E2740F464383F1D81FE6314C1F357</PackageCertificateThumbprint>
+
+		<!-- .NET runtime stays inside the package (Store policy 10.2.4 for undeclared runtimes),
+		     but the Windows App SDK comes from the framework package declared as a PackageDependency
+		     in the manifest. That removes ~30 MB per architecture of WinUI/AI/ML/Search binaries
+		     from the bundle; the Store installs the framework dependency automatically. -->
+		<SelfContained>true</SelfContained>
+		<WindowsAppSDKSelfContained>false</WindowsAppSDKSelfContained>
+
+		<!-- The app speaks English and German; drop the other ~30 satellite languages. -->
+		<SatelliteResourceLanguages>en;de</SatelliteResourceLanguages>
+	</PropertyGroup>
 
 	<ItemGroup>
 		<MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#0C120E" />
