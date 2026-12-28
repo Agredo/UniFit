@@ -101,6 +101,8 @@ pip install -r tools/figure3d/requirements.txt
 python tools/figure3d/build.py
 ```
 
+In einer Übung darf nichts durch etwas anderes hindurchgehen. `ClearanceTests` prüft das mit einfachen Formen. Für eine neue Bewegung misst `python tools/figure3d/clearance.py <id>` beide vollständigen Figuren auf den Millimeter, und `loosen.py <id>` verschiebt die Posen so wenig wie möglich, bis alles frei ist. Es kennt nur Abstände, prüfe danach also die Technik. Mit `"lift"` nehmen Hände, Füße, Becken oder Wirbelsäule auf dem Weg zur nächsten Pose einen Umweg, zum Beispiel eine Langhantel um die Knie.
+
 ## Trainingslogik
 
 Alle Regeln stehen in `ProgressionService`.

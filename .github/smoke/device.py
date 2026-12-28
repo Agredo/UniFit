@@ -53,10 +53,13 @@ def shot(name):
 
 def check():
     if not adb("shell", "pidof", APP).strip():
-        log = adb("logcat", "-d", "-b", "crash,main", "-t", "400")
-        open(f"{OUT}/crash.txt", "w").write(log)
+        everything = adb("logcat", "-d")
+        open(f"{OUT}/crash.txt", "w").write(everything)
+        # The system logs far more than the app, so pick what belongs to the crash.
+        words = ("AndroidRuntime", "DOTNET", "monodroid", "mono-rt", "DEBUG   :", "libc    :", "stride", "Stride", "vulkan", APP)
+        log = "\n".join(line for line in everything.splitlines() if any(word in line for word in words))
         shot("crash")
-        sys.exit("The app is not running any more.\n" + log[-6000:])
+        sys.exit("The app is not running any more.\n" + log[-12000:])
 
 
 def tap(text, scroll=True, instead=None):

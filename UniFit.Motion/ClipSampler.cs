@@ -34,7 +34,7 @@ public static class ClipSampler
     {
         T = Lerp(a.T, b.T, u),
         Pelvis = Lerp(a.Pelvis, b.Pelvis, u, a.Lift?.Pelvis),
-        Spine = Lerp(a.Spine, b.Spine, u),
+        Spine = Lerp(a.Spine, b.Spine, u, a.Lift?.Spine),
         Head = Lerp(a.Head, b.Head, u),
         Roll = Lerp(a.Roll, b.Roll, u),
         Twist = Lerp(a.Twist, b.Twist, u),

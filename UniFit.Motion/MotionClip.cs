@@ -105,12 +105,13 @@ public sealed class PoseKey
 }
 
 /// <summary>
-/// How far hands, ankles and pelvis swing out halfway to the next key, in metres. Leads them around
+/// How far hands, ankles and pelvis swing out halfway to the next key, in metres, and the spine in degrees. Leads them around
 /// whatever is in the way: hands over the thighs, a barbell past the knees.
 /// </summary>
 public sealed class MotionLift
 {
     public float[]? Pelvis { get; set; }
+    public float[]? Spine { get; set; }
     public float[]? HandR { get; set; }
     public float[]? HandL { get; set; }
     public float[]? AnkleR { get; set; }

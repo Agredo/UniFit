@@ -119,10 +119,15 @@ def check(body, clip, phase, matrices=None):
         found[(what, part)] = max(found.get((what, part), 0), depth * 1000)
 
     sides, parts = body.sides, body.parts
+    # Two hands around one short handle overlap on purpose.
+    held = clip.get("held")
+    shared = held is not None and held["kind"] in ("dumbbell", "kettlebell") and not held.get("oneHand")
     for part in ["Axial"] + LIMBS:
         for side in ([""] if part == "Axial" else ["R", "L"]):
             for other in LIMBS:
                 for s in "RL":
+                    if shared and part == other == "Hand":
+                        continue
                     if (part, side) == (other, s) or (side in ("", s) and frozenset((part, other)) in NEIGHBOURS):
                         continue
                     mine = body.sure & (parts[body.main] == other) & (sides[body.main] == s)

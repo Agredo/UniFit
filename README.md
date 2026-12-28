@@ -101,6 +101,8 @@ pip install -r tools/figure3d/requirements.txt
 python tools/figure3d/build.py
 ```
 
+Nothing may pass through anything else in an exercise. `ClearanceTests` checks that with simple shapes. For a new clip, `python tools/figure3d/clearance.py <id>` measures both full figures to the millimetre, and `loosen.py <id>` moves the key poses as little as possible until everything is clear. It only knows distances, so check the technique afterwards. `"lift"` in a key lets hands, ankles, pelvis or spine take a detour on the way to the next one, for example a barbell past the knees.
+
 ## Training logic
 
 All rules live in `ProgressionService`.

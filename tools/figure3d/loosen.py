@@ -150,7 +150,7 @@ def worst(clip, bodies):
 
 
 def main():
-    bodies = [clearance.Body("male", 1400)]
+    bodies = [clearance.Body("male", 1400), clearance.Body("female", 1400)]
     for clip_id in sys.argv[1:]:
         clip = pose.CLIPS[clip_id]
         problem = Problem(clip)
