@@ -70,7 +70,16 @@ function OpenExercise($name, $shot) {
     $edit.GetCurrentPattern([Windows.Automation.ValuePattern]::Pattern).SetValue($name)
     Start-Sleep 3
     Tap $name
-    foreach ($wait in 1..4) { Start-Sleep 12; Shot "$shot-$wait" }
+
+    # The tour of the page scrolls down and covers the figure
+    Start-Sleep 3
+    if (Elements | Where-Object { $_.Current.Name -eq 'Got it' }) { Tap 'Got it' }
+    foreach ($element in Elements) {
+        $scroll = $null
+        if ($element.TryGetCurrentPattern([Windows.Automation.ScrollPattern]::Pattern, [ref]$scroll) -and $scroll.Current.VerticallyScrollable) { $scroll.SetScrollPercent(-1, 0) }
+    }
+
+    foreach ($wait in 1..3) { Start-Sleep 20; Shot "$shot-$wait" }
     $failure = Elements | Where-Object { $_.Current.Name -like '3D: *' } | Select-Object -First 1
     if ($failure) { throw "The 3D figure failed: $($failure.Current.Name)" }
     Tap 'Back'
@@ -104,7 +113,9 @@ Tap 'As fast as possible'
 Shot 'goal'
 Tap 'Save target'
 
-# The 3D figure
+# The 3D figure. The last menu entries are only within reach in a large window.
+$window.GetCurrentPattern([Windows.Automation.WindowPattern]::Pattern).SetWindowVisualState([Windows.Automation.WindowVisualState]::Maximized)
+Start-Sleep 2
 OpenMenu 2
 OpenExercise 'Push-up' '3d-male'
 OpenMenu 8
