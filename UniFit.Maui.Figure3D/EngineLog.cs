@@ -1,5 +1,6 @@
 using Microsoft.Extensions.Logging;
 using Stride.Core.Diagnostics;
+using ILogger = Microsoft.Extensions.Logging.ILogger;
 
 namespace UniFit.Maui.Figure3D;
 

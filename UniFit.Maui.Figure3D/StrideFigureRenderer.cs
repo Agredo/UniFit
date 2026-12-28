@@ -20,11 +20,15 @@ public sealed class StrideFigureRendererFactory(IAppSettings settings, ILogger<S
 /// </summary>
 public sealed class StrideFigureRenderer : IFigureRenderer
 {
+    private static readonly TimeSpan Settle = TimeSpan.FromMilliseconds(150);
+
     private readonly FigureStyle style;
     private readonly ILogger logger;
-    private readonly StrideView strideView = new();
     private readonly ActivityIndicator progress = new() { HorizontalOptions = LayoutOptions.Center, VerticalOptions = LayoutOptions.Center, InputTransparent = true };
     private readonly Grid root = [];
+    private readonly IDispatcherTimer timer;
+    private StrideView? view;
+    private StrideView? closing;
     private SkiaFigureRenderer? fallback;
     private FigureGame? game;
     private FigureFrame? frame;
@@ -33,22 +37,19 @@ public sealed class StrideFigureRenderer : IFigureRenderer
     {
         this.style = style;
         this.logger = logger;
-        strideView.GameFaulted += OnGameFaulted;
-        strideView.GameStopped += OnGameStopped;
-        strideView.Loaded += OnLoaded;
-        strideView.Unloaded += OnUnloaded;
-        EngineLog.ShaderFailed += OnShaderFailed;
         EngineLog.Attach(logger);
-        root.Add(strideView);
+        EngineLog.ShaderFailed += OnShaderFailed;
+        timer = root.Dispatcher.CreateTimer();
+        timer.Interval = Settle;
+        timer.Tick += OnTimer;
+        root.Loaded += OnPlaceChanged;
+        root.Unloaded += OnPlaceChanged;
         root.Add(progress);
     }
 
     public View View => root;
 
     public bool IsInteractive => true;
-
-    /// <summary>Without its native view, every member of the Stride view that asks for the game throws.</summary>
-    private bool HasNativeView => strideView.Handler?.PlatformView is not null;
 
     public void Render(FigureFrame next)
     {
@@ -60,48 +61,46 @@ public sealed class StrideFigureRenderer : IFigureRenderer
     public void Dispose()
     {
         EngineLog.ShaderFailed -= OnShaderFailed;
-        strideView.Loaded -= OnLoaded;
-        strideView.Unloaded -= OnUnloaded;
-        strideView.GameStopped -= OnGameStopped;
-        strideView.GameFaulted -= OnGameFaulted;
-        StopGame();
+        root.Loaded -= OnPlaceChanged;
+        root.Unloaded -= OnPlaceChanged;
+        timer.Stop();
+        Close();
         fallback?.Dispose();
     }
 
-    private void OnLoaded(object? sender, EventArgs e) => StartGame();
-
-    // On Windows the native view stops its game when it leaves the screen, on Android it would run on.
-    private void OnUnloaded(object? sender, EventArgs e)
+    // A page that opens, or a tour that starts on it, takes the view out of the window and puts it back. Windows
+    // may report that in the wrong order: loaded, then unloaded. The Stride view then waits forever to be
+    // loaded. So every change gets a new view, once the page has settled.
+    private void OnPlaceChanged(object? sender, EventArgs e)
     {
-        game = null;
-        StopGame();
-    }
-
-    private void StopGame()
-    {
-        if (HasNativeView)
+        Close();
+        if (fallback is null)
         {
-            strideView.Stop();
+            progress.IsRunning = true;
+            timer.Stop();
+            timer.Start();
         }
     }
 
-    // The view can be moved within the page, for example under a tour, or come back before the old game has
-    // stopped. A stopped game cannot run again.
-    private void OnGameStopped(object? sender, EventArgs e)
+    private void OnTimer(object? sender, EventArgs e)
     {
-        game = null;
-        StartGame();
-    }
-
-    private void StartGame()
-    {
-        if (game is not null || fallback is not null || !strideView.IsLoaded || !HasNativeView || strideView.IsRunning)
+        // Two engines at once would share their files.
+        if (root.IsLoaded && closing?.IsRunning == true)
         {
             return;
         }
 
-        var next = game = new FigureGame(style);
-        progress.IsRunning = true;
+        timer.Stop();
+        closing = null;
+        if (root.IsLoaded && view is null && fallback is null)
+        {
+            Open();
+        }
+    }
+
+    private void Open()
+    {
+        var next = new FigureGame(style);
         next.FirstPictureShown += () => MainThread.BeginInvokeOnMainThread(() =>
         {
             if (ReferenceEquals(game, next))
@@ -111,10 +110,29 @@ public sealed class StrideFigureRenderer : IFigureRenderer
         });
         if (frame is not null)
         {
-            game.Show(frame);
+            next.Show(frame);
         }
 
-        strideView.Start(game);
+        game = next;
+        view = new StrideView();
+        view.GameFaulted += OnGameFaulted;
+        root.Insert(0, view);
+        view.Start(next);
+    }
+
+    private void Close()
+    {
+        game = null;
+        if (view is null)
+        {
+            return;
+        }
+
+        view.GameFaulted -= OnGameFaulted;
+        view.Stop();
+        root.Remove(view);
+        closing = view;
+        view = null;
     }
 
     // Stride draws nothing where a shader is missing, and carries on.
@@ -122,7 +140,6 @@ public sealed class StrideFigureRenderer : IFigureRenderer
     {
         if (game is not null)
         {
-            StopGame();
             OnGameFaulted(this, new InvalidOperationException(message));
         }
     });
@@ -130,12 +147,13 @@ public sealed class StrideFigureRenderer : IFigureRenderer
     private void OnGameFaulted(object? sender, Exception error)
     {
         logger.LogError(error, "The 3D figure failed.");
-        game = null;
         if (fallback is not null)
         {
             return;
         }
 
+        Close();
+        progress.IsRunning = false;
         fallback = new SkiaFigureRenderer();
         root.Clear();
         root.Add(fallback.View);
