@@ -145,7 +145,10 @@ public sealed class BackupService(
             && plan.Plan.Workouts.All(workout => workout.Items.Count > 0))
         && backup.ActivePlans.All(plan => IsDay(plan.StartedDay) && IsDay(plan.LastWorkoutDay ?? 0) && plan.CompletedWorkouts >= 0)
         && backup.Weights.All(weight => IsDay(weight.Day))
-        && backup.Reminders.All(reminder => reminder is { Hour: >= 0 and < 24, Minute: >= 0 and < 60 });
+        && backup.Reminders.All(reminder => IsTime(reminder.Hour, reminder.Minute)
+            && reminder.DayTimes.All(time => IsTime(time.Hour, time.Minute)));
+
+    private static bool IsTime(int hour, int minute) => hour is >= 0 and < 24 && minute is >= 0 and < 60;
 
     private static bool IsDay(int day) => day >= 0 && day <= DateOnly.MaxValue.DayNumber;
 

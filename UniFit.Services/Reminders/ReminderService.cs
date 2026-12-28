@@ -108,7 +108,7 @@ public sealed class ReminderService : IReminderService, IDisposable
             .Select(offset => now.Date.AddDays(offset))
             .SelectMany(day => active
                 .Where(reminder => reminder.Days.Contains(day.DayOfWeek))
-                .Select(reminder => day.AddHours(reminder.Hour).AddMinutes(reminder.Minute)))
+                .Select(reminder => day.Add(reminder.TimeOn(day.DayOfWeek))))
             .Where(at => at > now)
             .Distinct()
             .Order()

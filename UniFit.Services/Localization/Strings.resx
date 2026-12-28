@@ -1395,4 +1395,10 @@
   <data name="Backup_Unreadable" xml:space="preserve">
     <value>The file is not a UniFit backup, or it is damaged. Your data has not changed.</value>
   </data>
+  <data name="Nav_Reminder" xml:space="preserve">
+    <value>Reminder</value>
+  </data>
+  <data name="Reminders_DayTimes" xml:space="preserve">
+    <value>A time of its own for each day</value>
+  </data>
 </root>

@@ -40,7 +40,7 @@ public sealed class BackupTests : IDisposable
         await old.SaveAsync(new UserProfile { BirthYear = 1990, HeightCm = 180.5 });
         await old.SaveAsync(new WeightEntry { Day = 740000, Kilograms = 81.3 });
         await old.SaveAsync(new EquipmentItem { Type = EquipmentType.Kettlebell, Kilograms = 16, Count = 2 });
-        await old.SaveAsync(new Reminder { Hour = 7, Minute = 30, Days = [DayOfWeek.Monday, DayOfWeek.Friday] });
+        await old.SaveAsync(new Reminder { Hour = 7, Minute = 30, Days = [DayOfWeek.Monday, DayOfWeek.Friday], UsesDayTimes = true, DayTimes = [new DayTime { Day = DayOfWeek.Friday, Hour = 9 }] });
         Assert.True(await Service(old, new FakeSettings { Language = "de", VoiceCues = true, OnlineAccess = true, Figure = FigureStyle.Female }).ExportAsync());
         Assert.Equal("UniFit-2026-01-05-1200.json", files.Name);
 
@@ -62,7 +62,9 @@ public sealed class BackupTests : IDisposable
         Assert.Equal(180.5, (await fresh.FindAsync<UserProfile>(UserProfile.SingleId))!.HeightCm);
         Assert.Equal(81.3, Assert.Single(await fresh.GetAllAsync<WeightEntry>()).Kilograms);
         Assert.Equal(EquipmentType.Kettlebell, Assert.Single(await fresh.GetAllAsync<EquipmentItem>()).Type);
-        Assert.Equal([DayOfWeek.Monday, DayOfWeek.Friday], Assert.Single(await fresh.GetAllAsync<Reminder>()).Days);
+        var reminder = Assert.Single(await fresh.GetAllAsync<Reminder>());
+        Assert.Equal([DayOfWeek.Monday, DayOfWeek.Friday], reminder.Days);
+        Assert.Equal((new TimeSpan(7, 30, 0), new TimeSpan(9, 0, 0)), (reminder.TimeOn(DayOfWeek.Monday), reminder.TimeOn(DayOfWeek.Friday)));
         Assert.Equal(("de", true, FigureStyle.Female), (settings.Language, settings.VoiceCues, settings.Figure));
         Assert.False(settings.OnlineAccess);
         Assert.Equal(1, reminders.Refreshed);

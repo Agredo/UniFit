@@ -3,6 +3,7 @@
 <ResourceDictionary
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:ios="clr-namespace:Microsoft.Maui.Controls.PlatformConfiguration.iOSSpecific;assembly=Microsoft.Maui.Controls"
     xmlns:cards="clr-namespace:UniFit.Services.Presentation;assembly=UniFit.Services">
 
     <!--  ============ TEXT ============  -->
@@ -169,6 +170,10 @@
     </Style>
 
     <Style TargetType="TimePicker">
+        <!--  The iPhone would otherwise only take the time over with "Done", and drop it after a tap beside the wheel.  -->
+        <Setter Property="ios:TimePicker.UpdateMode" Value="Immediately" />
+        <Setter Property="BackgroundColor" Value="{StaticResource CardAlt}" />
+        <Setter Property="MinimumWidthRequest" Value="120" />
         <Setter Property="TextColor" Value="{StaticResource TextPrimary}" />
         <Setter Property="FontFamily" Value="OpenSansSemibold" />
         <Setter Property="FontSize" Value="24" />

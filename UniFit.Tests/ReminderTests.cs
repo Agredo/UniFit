@@ -51,6 +51,26 @@ public class ReminderTests
     }
 
     [Fact]
+    public async Task Every_day_can_have_its_own_time()
+    {
+        var reminder = new Reminder
+        {
+            Hour = 18,
+            Days = [DayOfWeek.Monday, DayOfWeek.Wednesday, DayOfWeek.Saturday],
+            UsesDayTimes = true,
+            DayTimes = [new DayTime { Day = DayOfWeek.Monday, Hour = 20, Minute = 15 }, new DayTime { Day = DayOfWeek.Saturday, Hour = 9 }],
+        };
+        await reminders.SaveAsync(reminder);
+        Assert.Equal(
+            [new DateTime(2026, 1, 5, 20, 15, 0), new DateTime(2026, 1, 7, 18, 0, 0), new DateTime(2026, 1, 10, 9, 0, 0)],
+            scheduler.Planned.Take(3).Select(planned => planned.At));
+
+        reminder.UsesDayTimes = false;
+        await reminders.SaveAsync(reminder);
+        Assert.All(scheduler.Planned, planned => Assert.Equal(18, planned.At.Hour));
+    }
+
+    [Fact]
     public async Task Today_is_skipped_once_everything_is_done()
     {
         await goals.CreateAsync(new GoalDraft("situp", 50, 20));
