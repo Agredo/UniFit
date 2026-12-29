@@ -81,7 +81,7 @@ Nur `IFigureRenderer` kennt eine Grafik-Engine. Für eine weitere sind zwei Ding
 
 ### Die 3D-Figur
 
-Unter Windows, Android und iOS zeigen die Übungs- und die Trainingsseite eine 3D-Figur, gezeichnet von Stride 4.6 innerhalb von MAUI. Sie ist eine Vorschau mit Nightly-Paketen, Einzelheiten stehen in `UniFit.Maui.Figure3D/README.md`. Listen und der Mac behalten die 2D-Figur. In den Einstellungen wählst du zwischen männlich, weiblich und 2D. Ziehen dreht die Figur. Nötig sind Android 13 oder iOS 18, ältere Geräte zeigen 2D.
+Unter Windows, Android und iOS zeigen die Übungs- und die Trainingsseite eine 3D-Figur, gezeichnet von Stride 4.6 innerhalb von MAUI. Sie ist eine Vorschau mit Nightly-Paketen, Einzelheiten stehen in `UniFit.Maui.Figure3D/README.md`. Listen und der Mac behalten die 2D-Figur. In den Einstellungen wählst du zwischen männlich, weiblich und 2D. Ziehen dreht die Figur. Nötig sind Android 13 mit Vulkan 1.3 oder iOS 18. Andere Geräte zeigen 2D, und die Einstellungen nennen den Grund.
 
 ```
 MotionClip → PoseSolver → SkeletonPose → FigureRig    → Knochen der Figur
@@ -219,6 +219,17 @@ Wird die App lange nicht geöffnet, enden die Erinnerungen, sobald die geplanten
 ## Datenschutz
 
 UniFit ruft keine Daten aus dem Internet ab; Links zu Studien öffnen den Browser. Der Schalter „Online-Funktionen“ ist für die spätere Lebensmittelsuche vorbereitet und standardmäßig aus. Jede Online-Funktion muss `IAppSettings.OnlineAccess` prüfen.
+
+**Datensicherung:** In den Einstellungen speicherst du alles in einer JSON-Datei und spielst sie auf demselben oder einem anderen Gerät wieder ein, auch unter einem anderen System. Das Einspielen ersetzt die vorhandenen Daten, ganz oder gar nicht. Die Datei ist nicht verschlüsselt. Neue Datenarten gehören in `BackupContent`, ein Test achtet darauf.
+
+**Geräte abgleichen:** Zwei Geräte im selben Netzwerk tauschen ihre Daten direkt aus, verschlüsselt und ohne Server ([AgredoApplication.Maui.Nearby](https://github.com/Agredo/AgredoApplication.Maui.Nearby)). Sie sind nur sichtbar, solange die Seite „Geräte abgleichen“ offen ist, und werden einmal über eine Nummer gekoppelt.
+
+- **Zusammenführen:** Beide haben danach alles von beiden. Wurde dasselbe auf beiden geändert, gilt die neuere Änderung. Gelöschtes bleibt gelöscht, außer das andere Gerät hat es danach noch geändert. Es kann nur ein Plan laufen, der mit mehr erledigten Trainings bleibt.
+- **Ersetzen:** Ein Gerät bekommt genau den Stand des anderen. Wer seine Daten verliert, muss auf diesem Gerät zustimmen.
+- Erinnerungen und Einstellungen gehören zum Gerät und werden nicht übertragen.
+- Eine eingespielte Sicherung gilt als alt: Beim Zusammenführen gewinnt, was auf dem anderen Gerät danach geändert oder gelöscht wurde.
+
+Die Regeln stehen in `SyncMerger`. Den Zeitpunkt jeder Änderung merkt sich `LiteDbRepository` selbst.
 
 ## Hinweis
 

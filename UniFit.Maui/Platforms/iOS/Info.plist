@@ -6,6 +6,12 @@
 	<true/>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Finds your other devices with UniFit to sync your training data.</string>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_unifit._tcp</string>
+	</array>
 	<key>UIDeviceFamily</key>
 	<array>
 		<integer>1</integer>

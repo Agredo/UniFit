@@ -83,7 +83,8 @@ public partial class ReminderRow : ObservableObject
         TimeFormat = timeFormat;
         time = new TimeSpan(reminder.Hour, reminder.Minute, 0);
         isEnabled = reminder.IsEnabled;
-        Days = weekdays.Select(day => new ReminderDay(day, reminder.Days.Contains(day.Day))).ToList();
+        usesDayTimes = reminder.UsesDayTimes;
+        Days = weekdays.Select(day => new ReminderDay(day, reminder.Days.Contains(day.Day), reminder.TimeOn(day.Day), timeFormat, SaveDayTime)).ToList();
     }
 
     public Reminder Reminder { get; }
@@ -99,6 +100,12 @@ public partial class ReminderRow : ObservableObject
 
     [ObservableProperty]
     private bool isEnabled;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(UsesOneTime))]
+    private bool usesDayTimes;
+
+    public bool UsesOneTime => !UsesDayTimes;
 
     partial void OnTimeChanged(TimeSpan? value)
     {
@@ -116,6 +123,17 @@ public partial class ReminderRow : ObservableObject
         _ = save(this);
     }
 
+    partial void OnUsesDayTimesChanged(bool value)
+    {
+        Reminder.UsesDayTimes = value;
+        foreach (var day in Days)
+        {
+            day.Time = Reminder.TimeOn(day.Weekday.Day);
+        }
+
+        _ = save(this);
+    }
+
     [RelayCommand]
     private Task ToggleDayAsync(ReminderDay day)
     {
@@ -123,12 +141,38 @@ public partial class ReminderRow : ObservableObject
         Reminder.Days = Days.Where(d => d.IsSelected).Select(d => d.Weekday.Day).ToList();
         return save(this);
     }
+
+    private void SaveDayTime(DayOfWeek day, TimeSpan chosen)
+    {
+        // Also called while the general time is only copied into the rows.
+        if (!Reminder.UsesDayTimes || Reminder.TimeOn(day) == chosen)
+        {
+            return;
+        }
+
+        Reminder.DayTimes.RemoveAll(time => time.Day == day);
+        Reminder.DayTimes.Add(new DayTime { Day = day, Hour = chosen.Hours, Minute = chosen.Minutes });
+        _ = save(this);
+    }
 }
 
-public partial class ReminderDay(WeekdayText weekday, bool isSelected) : ObservableObject
+public partial class ReminderDay(WeekdayText weekday, bool isSelected, TimeSpan time, string timeFormat, Action<DayOfWeek, TimeSpan> save) : ObservableObject
 {
     public WeekdayText Weekday { get; } = weekday;
 
+    public string TimeFormat { get; } = timeFormat;
+
     [ObservableProperty]
     private bool isSelected = isSelected;
+
+    [ObservableProperty]
+    private TimeSpan? time = time;
+
+    partial void OnTimeChanged(TimeSpan? value)
+    {
+        if (value is { } chosen)
+        {
+            save(Weekday.Day, new TimeSpan(chosen.Hours, chosen.Minutes, 0));
+        }
+    }
 }

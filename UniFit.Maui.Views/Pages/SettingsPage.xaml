@@ -35,6 +35,13 @@
                 </VerticalStackLayout>
             </Border>
 
+            <Border IsVisible="{Binding HasFigureHint}" Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="4">
+                    <Label Style="{StaticResource CardTitle}" Text="{loc:Translate Settings_Figure}" />
+                    <Label Style="{StaticResource Secondary}" Text="{Binding FigureHint}" />
+                </VerticalStackLayout>
+            </Border>
+
             <Border Style="{StaticResource Card}">
                 <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
                     <VerticalStackLayout Spacing="4">
@@ -90,6 +97,36 @@
                         SemanticProperties.Description="{loc:Translate Settings_Read}"
                         VerticalOptions="Center" />
                 </Grid>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="12">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Style="{StaticResource CardTitle}" Text="{loc:Translate Sync_Title}" />
+                        <Label Style="{StaticResource Secondary}" Text="{loc:Translate Sync_SettingsText}" />
+                    </VerticalStackLayout>
+                    <Button
+                        Command="{Binding OpenSyncCommand}"
+                        Style="{StaticResource SecondaryButton}"
+                        Text="{loc:Translate Sync_Open}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="12">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Style="{StaticResource CardTitle}" Text="{loc:Translate Backup_Title}" />
+                        <Label Style="{StaticResource Secondary}" Text="{loc:Translate Backup_Text}" />
+                    </VerticalStackLayout>
+                    <Button
+                        Command="{Binding ExportCommand}"
+                        Style="{StaticResource SecondaryButton}"
+                        Text="{loc:Translate Backup_Export}" />
+                    <Button
+                        Command="{Binding ImportCommand}"
+                        Style="{StaticResource SecondaryButton}"
+                        Text="{loc:Translate Backup_Import}" />
+                </VerticalStackLayout>
             </Border>
 
             <Button

@@ -1,3 +1,4 @@
+using AgredoApplication.Maui.Nearby;
 using AgredoApplication.MVVM.Services.Abstractions.Navigation;
 using AgredoApplication.MVVM.Services.Abstractions.UI;
 using AgredoApplication.SportScience.Estimation;
@@ -26,6 +27,7 @@ using UniFit.Services.Profile;
 using UniFit.Services.Reminders;
 using UniFit.Services.Settings;
 using UniFit.Services.Statistics;
+using UniFit.Services.Sync;
 using UniFit.Services.Time;
 using UniFit.Services.Training;
 using UniFit.ViewModels.Navigation;
@@ -45,6 +47,7 @@ public static class MauiProgram
             .UseMauiCommunityToolkit()
             .UseSkiaSharp()
             .UseUniFitGuidance()
+            .UseAgredoNearby("_unifit._tcp")
             .ConfigureFonts(fonts =>
             {
                 fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
@@ -105,6 +108,10 @@ public static class MauiProgram
         services.AddSingleton<INotificationScheduler, NotificationScheduler>();
         services.AddSingleton<IReminderService, ReminderService>();
         services.AddSingleton<IProfileService, ProfileService>();
+        services.AddSingleton<UniFit.Services.Backup.IBackupFiles, UniFit.Maui.Services.Backup.BackupFiles>();
+        services.AddSingleton<UniFit.Services.Backup.BackupCheck>();
+        services.AddSingleton<ISyncService, SyncService>();
+        services.AddSingleton<UniFit.Services.Backup.IBackupService, UniFit.Services.Backup.BackupService>();
         services.AddSingleton<IStatisticsService, StatisticsService>();
         services.AddSingleton<IGamificationService, GamificationService>();
         services.AddSingleton(EstimationEngine.CreateDefault());
@@ -160,6 +167,7 @@ public static class MauiProgram
         services.AddTransient<PlanEditorPage>().AddTransient<PlanEditorPageViewModel>();
         services.AddTransient<ExercisePickerPage>().AddTransient<ExercisePickerPageViewModel>();
         services.AddTransient<RemindersPage>().AddTransient<RemindersPageViewModel>();
+        services.AddTransient<SyncPage>().AddTransient<SyncPageViewModel>();
         services.AddTransient<SciencePage>().AddTransient<SciencePageViewModel>();
     }
 }

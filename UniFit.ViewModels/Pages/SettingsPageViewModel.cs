@@ -1,6 +1,8 @@
 using AgredoApplication.MVVM.Services.Abstractions.Navigation;
+using AgredoApplication.MVVM.Services.Abstractions.UI;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using UniFit.Services.Backup;
 using UniFit.Services.Guidance;
 using UniFit.Services.Localization;
 using UniFit.Services.Settings;
@@ -19,15 +21,19 @@ public partial class SettingsPageViewModel : PageViewModel
     private readonly IWelcomeService welcome;
     private readonly INavigationService navigation;
     private readonly IFigureSupport figureSupport;
+    private readonly IBackupService backups;
+    private readonly IDialogService dialogs;
     private bool isLoading;
 
-    public SettingsPageViewModel(IAppSettings settings, ILocalizationService localization, IWelcomeService welcome, INavigationService navigation, IFigureSupport figureSupport)
+    public SettingsPageViewModel(IAppSettings settings, ILocalizationService localization, IWelcomeService welcome, INavigationService navigation, IFigureSupport figureSupport, IBackupService backups, IDialogService dialogs)
     {
         this.settings = settings;
         this.localization = localization;
         this.welcome = welcome;
         this.navigation = navigation;
         this.figureSupport = figureSupport;
+        this.backups = backups;
+        this.dialogs = dialogs;
     }
 
     [ObservableProperty]
@@ -38,6 +44,13 @@ public partial class SettingsPageViewModel : PageViewModel
 
     /// <summary>Only a build with a 3D engine has something to choose from.</summary>
     public bool CanChooseFigure => figureSupport.Has3D;
+
+    /// <summary>Why this device has no 3D figure.</summary>
+    public string? FigureHint => !figureSupport.Has3D && figureSupport.Missing is var (needs, has)
+        ? string.Format(localization["Settings_FigureNeeds"], needs, has)
+        : null;
+
+    public bool HasFigureHint => FigureHint is not null;
 
     [ObservableProperty]
     private IReadOnlyList<FigureOption> figures = [];
@@ -69,6 +82,7 @@ public partial class SettingsPageViewModel : PageViewModel
             new(FigureStyle.Flat, localization["Settings_FigureFlat"]),
         ];
         SelectedFigure = Figures.FirstOrDefault(figure => figure.Style == settings.Figure) ?? Figures[0];
+        OnPropertyChanged(nameof(FigureHint));
         OnlineAccess = settings.OnlineAccess;
         Haptics = settings.Haptics;
         VoiceCues = settings.VoiceCues;
@@ -84,6 +98,62 @@ public partial class SettingsPageViewModel : PageViewModel
         await welcome.ShowAgainAsync();
         await navigation.GoToAsync(Routes.TodayRoot);
     }
+
+    [RelayCommand]
+    private Task OpenSyncAsync() => navigation.GoToAsync(Routes.Sync);
+
+    [RelayCommand]
+    private async Task ExportAsync()
+    {
+        try
+        {
+            if (await backups.ExportAsync())
+            {
+                await TellAsync("Backup_SavedTitle", localization["Backup_SavedText"]);
+            }
+        }
+        catch (Exception exception)
+        {
+            // Full storage, a cloud folder without a connection: the reason only comes from the system.
+            await TellAsync("Backup_FailedTitle", exception.Message);
+        }
+    }
+
+    [RelayCommand]
+    private async Task ImportAsync()
+    {
+        try
+        {
+            if (await backups.OpenAsync() is not { } backup)
+            {
+                return;
+            }
+
+            var confirmed = await dialogs.ConfirmAsync(
+                localization["Backup_ReplaceTitle"],
+                localization.Format("Backup_ReplaceText", backup.CreatedAt.LocalDateTime, backup.Workouts.Count, backup.Goals.Count, backup.Plans.Count),
+                localization["Backup_Replace"],
+                localization["Common_Cancel"]);
+            if (!confirmed)
+            {
+                return;
+            }
+
+            await backups.RestoreAsync(backup);
+            await TellAsync("Backup_RestoredTitle", localization["Backup_RestoredText"]);
+            await navigation.GoToAsync(Routes.TodayRoot);
+        }
+        catch (BackupException exception)
+        {
+            await TellAsync("Backup_FailedTitle", localization[exception.Problem == BackupProblem.TooNew ? "Backup_TooNew" : "Backup_Unreadable"]);
+        }
+        catch (Exception exception)
+        {
+            await TellAsync("Backup_FailedTitle", exception.Message);
+        }
+    }
+
+    private Task TellAsync(string title, string text) => dialogs.AlertAsync(localization[title], text, localization["Common_Close"]);
 
     partial void OnSelectedLanguageChanged(LanguageOption? value)
     {

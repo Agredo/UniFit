@@ -505,7 +505,7 @@
     <value>Sagt Übung und Umfang an.</value>
   </data>
   <data name="Settings_Privacy" xml:space="preserve">
-    <value>Deine Trainingsdaten und dein Profil liegen nur auf diesem Gerät.</value>
+    <value>Deine Trainingsdaten und dein Profil liegen nur auf diesem Gerät und auf denen, mit denen du es abgleichst.</value>
   </data>
   <data name="Science_Intro" xml:space="preserve">
     <value>Darauf stützt sich UniFit. Prozentwerte und Steigerungen in den Plänen sind vorsichtige Faustregeln, keine Studienergebnisse.</value>
@@ -1164,6 +1164,9 @@
   <data name="Settings_FigureFemale" xml:space="preserve">
     <value>3D, weiblich</value>
   </data>
+  <data name="Settings_FigureNeeds" xml:space="preserve">
+    <value>Die 3D-Figur braucht {0}. Dieses Gerät hat {1}, deshalb bleibt es bei 2D.</value>
+  </data>
   <data name="Settings_FigureFlat" xml:space="preserve">
     <value>2D</value>
   </data>
@@ -1349,5 +1352,173 @@
   </data>
   <data name="Science_Open" xml:space="preserve">
     <value>Quelle öffnen</value>
+  </data>
+  <data name="Backup_Title" xml:space="preserve">
+    <value>Datensicherung</value>
+  </data>
+  <data name="Backup_Text" xml:space="preserve">
+    <value>Speichert Trainings, Ziele, eigene Pläne, Profil, Gewichte, Ausrüstung, Erinnerungen und Einstellungen in einer Datei. Sie ist nicht verschlüsselt, bewahre sie also sicher auf.</value>
+  </data>
+  <data name="Backup_Export" xml:space="preserve">
+    <value>Daten sichern</value>
+  </data>
+  <data name="Backup_Import" xml:space="preserve">
+    <value>Sicherung einspielen</value>
+  </data>
+  <data name="Backup_SavedTitle" xml:space="preserve">
+    <value>Gesichert</value>
+  </data>
+  <data name="Backup_SavedText" xml:space="preserve">
+    <value>Deine Daten sind gespeichert.</value>
+  </data>
+  <data name="Backup_FailedTitle" xml:space="preserve">
+    <value>Das hat nicht geklappt</value>
+  </data>
+  <data name="Backup_ReplaceTitle" xml:space="preserve">
+    <value>Alle Daten ersetzen?</value>
+  </data>
+  <data name="Backup_ReplaceText" xml:space="preserve">
+    <value>Sicherung vom {0:g}. Trainings: {1}, Ziele: {2}, eigene Pläne: {3}. Alles, was jetzt auf diesem Gerät ist, wird dadurch ersetzt.</value>
+  </data>
+  <data name="Backup_Replace" xml:space="preserve">
+    <value>Ersetzen</value>
+  </data>
+  <data name="Backup_RestoredTitle" xml:space="preserve">
+    <value>Eingespielt</value>
+  </data>
+  <data name="Backup_RestoredText" xml:space="preserve">
+    <value>Deine Daten sind wieder da.</value>
+  </data>
+  <data name="Backup_TooNew" xml:space="preserve">
+    <value>Die Sicherung stammt aus einer neueren UniFit-Version. Aktualisiere die App und versuche es noch einmal.</value>
+  </data>
+  <data name="Backup_Unreadable" xml:space="preserve">
+    <value>Die Datei ist keine UniFit-Sicherung oder beschädigt. An deinen Daten hat sich nichts geändert.</value>
+  </data>
+  <data name="Nav_Reminder" xml:space="preserve">
+    <value>Erinnerung</value>
+  </data>
+  <data name="Reminders_DayTimes" xml:space="preserve">
+    <value>Eigene Uhrzeit für jeden Tag</value>
+  </data>
+  <data name="Sync_Title" xml:space="preserve">
+    <value>Geräte abgleichen</value>
+  </data>
+  <data name="Sync_SettingsText" xml:space="preserve">
+    <value>Tauscht deine Trainingsdaten mit deinen anderen Geräten im selben Netzwerk aus, verschlüsselt und ohne Internet.</value>
+  </data>
+  <data name="Sync_Open" xml:space="preserve">
+    <value>Geräte abgleichen</value>
+  </data>
+  <data name="Sync_Intro" xml:space="preserve">
+    <value>Öffne diese Seite auf beiden Geräten und lass sie geöffnet. Beide müssen im selben WLAN oder Netzwerk sein.</value>
+  </data>
+  <data name="Sync_Scope" xml:space="preserve">
+    <value>Erinnerungen und Einstellungen bleiben auf jedem Gerät, wie sie sind.</value>
+  </data>
+  <data name="Sync_Searching" xml:space="preserve">
+    <value>Suche nach Geräten …</value>
+  </data>
+  <data name="Sync_Busy" xml:space="preserve">
+    <value>Einen Moment …</value>
+  </data>
+  <data name="Sync_Paired" xml:space="preserve">
+    <value>Gekoppelt</value>
+  </data>
+  <data name="Sync_NotPaired" xml:space="preserve">
+    <value>Noch nicht gekoppelt</value>
+  </data>
+  <data name="Sync_Pair" xml:space="preserve">
+    <value>Koppeln</value>
+  </data>
+  <data name="Sync_Sync" xml:space="preserve">
+    <value>Abgleichen</value>
+  </data>
+  <data name="Sync_Forget" xml:space="preserve">
+    <value>Kopplung aufheben</value>
+  </data>
+  <data name="Sync_PairTitle" xml:space="preserve">
+    <value>Mit „{0}“ koppeln?</value>
+  </data>
+  <data name="Sync_PairText" xml:space="preserve">
+    <value>Zeigt das andere Gerät auch die Nummer {0}? Koppeln nur, wenn beide gleich sind.</value>
+  </data>
+  <data name="Sync_PairYes" xml:space="preserve">
+    <value>Ja, koppeln</value>
+  </data>
+  <data name="Sync_PairNo" xml:space="preserve">
+    <value>Nein</value>
+  </data>
+  <data name="Sync_ModeTitle" xml:space="preserve">
+    <value>Wie mit „{0}“ abgleichen?</value>
+  </data>
+  <data name="Sync_Merge" xml:space="preserve">
+    <value>Zusammenführen: beide behalten alles</value>
+  </data>
+  <data name="Sync_ReplaceThere" xml:space="preserve">
+    <value>Ersetzen: Daten von hier nach dort</value>
+  </data>
+  <data name="Sync_ReplaceHere" xml:space="preserve">
+    <value>Ersetzen: Daten von dort nach hier</value>
+  </data>
+  <data name="Sync_ReplaceTitle" xml:space="preserve">
+    <value>Alle Daten ersetzen?</value>
+  </data>
+  <data name="Sync_ReplaceHereText" xml:space="preserve">
+    <value>Deine Trainings, Ziele und Pläne auf diesem Gerät werden gelöscht und durch die von „{0}“ ersetzt.</value>
+  </data>
+  <data name="Sync_ReplaceThereText" xml:space="preserve">
+    <value>Trainings, Ziele und Pläne auf „{0}“ werden gelöscht und durch die von diesem Gerät ersetzt. Du musst das dort noch bestätigen.</value>
+  </data>
+  <data name="Sync_ReplaceAskedText" xml:space="preserve">
+    <value>„{0}“ möchte alle Trainings, Ziele und Pläne auf diesem Gerät löschen und durch seine ersetzen.</value>
+  </data>
+  <data name="Sync_DoneTitle" xml:space="preserve">
+    <value>Abgeglichen</value>
+  </data>
+  <data name="Sync_DoneText" xml:space="preserve">
+    <value>Neu auf diesem Gerät: {0}, geändert: {1}, entfernt: {2}.</value>
+  </data>
+  <data name="Sync_DoneNothing" xml:space="preserve">
+    <value>Auf diesem Gerät war schon alles aktuell.</value>
+  </data>
+  <data name="Sync_DoneThere" xml:space="preserve">
+    <value>„{0}“ hat jetzt die Daten von diesem Gerät.</value>
+  </data>
+  <data name="Sync_ReceivedTitle" xml:space="preserve">
+    <value>Abgeglichen mit „{0}“</value>
+  </data>
+  <data name="Sync_FailedTitle" xml:space="preserve">
+    <value>Das hat nicht geklappt</value>
+  </data>
+  <data name="Sync_OutOfTime" xml:space="preserve">
+    <value>Das andere Gerät ist nicht mehr da. Es wurde nichts geändert.</value>
+  </data>
+  <data name="Sync_Refused" xml:space="preserve">
+    <value>Auf dem anderen Gerät wurde abgelehnt. Es wurde nichts geändert.</value>
+  </data>
+  <data name="Sync_TooNew" xml:space="preserve">
+    <value>Die beiden Geräte haben verschiedene UniFit-Versionen. Aktualisiere die App auf beiden.</value>
+  </data>
+  <data name="Sync_ClocksDiffer" xml:space="preserve">
+    <value>Die Uhren der Geräte gehen auseinander, deshalb ist nicht klar, welche Änderung neuer ist. Stelle auf beiden die Uhrzeit automatisch ein.</value>
+  </data>
+  <data name="Sync_Unreadable" xml:space="preserve">
+    <value>Die Daten sind unvollständig angekommen. Versuche es noch einmal.</value>
+  </data>
+  <data name="Sync_NotReachable" xml:space="preserve">
+    <value>Das Gerät antwortet nicht. Öffne dort diese Seite und prüfe, ob beide im selben Netzwerk sind.</value>
+  </data>
+  <data name="Sync_MustPair" xml:space="preserve">
+    <value>Eines der Geräte kennt das andere nicht mehr. Hebe die Kopplung auf und kopple sie neu.</value>
+  </data>
+  <data name="Sync_ConnectionLost" xml:space="preserve">
+    <value>Die Verbindung ist abgebrochen. Gleiche die Geräte noch einmal ab.</value>
+  </data>
+  <data name="Sync_PermissionDenied" xml:space="preserve">
+    <value>UniFit darf das lokale Netzwerk nicht benutzen. Erlaube es in den Einstellungen des Systems.</value>
+  </data>
+  <data name="Sync_Unavailable" xml:space="preserve">
+    <value>Dieses Gerät kann gerade nicht suchen. Prüfe, ob WLAN oder Netzwerk eingeschaltet ist.</value>
   </data>
 </root>

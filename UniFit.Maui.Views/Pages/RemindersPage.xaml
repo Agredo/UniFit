@@ -29,10 +29,7 @@
                         <Border Style="{StaticResource Card}">
                             <VerticalStackLayout Spacing="12">
                                 <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
-                                    <TimePicker
-                                        Format="{Binding TimeFormat}"
-                                        SemanticProperties.Description="{loc:Translate Reminders_Time}"
-                                        Time="{Binding Time}" />
+                                    <Label Style="{StaticResource CardTitle}" Text="{loc:Translate Nav_Reminder}" VerticalOptions="Center" />
                                     <Switch
                                         Grid.Column="1"
                                         IsToggled="{Binding IsEnabled}"
@@ -59,6 +56,36 @@
                                         </DataTemplate>
                                     </BindableLayout.ItemTemplate>
                                 </FlexLayout>
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                    <Label Text="{loc:Translate Reminders_DayTimes}" VerticalOptions="Center" />
+                                    <Switch
+                                        Grid.Column="1"
+                                        IsToggled="{Binding UsesDayTimes}"
+                                        SemanticProperties.Description="{loc:Translate Reminders_DayTimes}"
+                                        VerticalOptions="Center" />
+                                </Grid>
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" IsVisible="{Binding UsesOneTime}">
+                                    <Label Text="{loc:Translate Reminders_Time}" VerticalOptions="Center" />
+                                    <TimePicker
+                                        Grid.Column="1"
+                                        Format="{Binding TimeFormat}"
+                                        SemanticProperties.Description="{loc:Translate Reminders_Time}"
+                                        Time="{Binding Time}" />
+                                </Grid>
+                                <VerticalStackLayout BindableLayout.ItemsSource="{Binding Days}" IsVisible="{Binding UsesDayTimes}" Spacing="8">
+                                    <BindableLayout.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:ReminderDay">
+                                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" IsVisible="{Binding IsSelected}">
+                                                <Label Text="{Binding Weekday.Name}" VerticalOptions="Center" />
+                                                <TimePicker
+                                                    Grid.Column="1"
+                                                    Format="{Binding TimeFormat}"
+                                                    SemanticProperties.Description="{Binding Weekday.Name}"
+                                                    Time="{Binding Time}" />
+                                            </Grid>
+                                        </DataTemplate>
+                                    </BindableLayout.ItemTemplate>
+                                </VerticalStackLayout>
                                 <Button
                                     Command="{Binding DeleteCommand, Source={RelativeSource AncestorType={x:Type vm:RemindersPageViewModel}}, x:DataType=vm:RemindersPageViewModel}"
                                     CommandParameter="{Binding .}"

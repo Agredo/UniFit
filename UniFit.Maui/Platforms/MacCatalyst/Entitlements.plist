@@ -9,6 +9,12 @@
         <!-- When App Sandbox is enabled, this value is required to open outgoing network connections. -->
         <key>com.apple.security.network.client</key>
         <true/>
+        <!-- Other devices connect to this one for syncing. -->
+        <key>com.apple.security.network.server</key>
+        <true/>
+        <!-- Save and open a backup where the user chooses. -->
+        <key>com.apple.security.files.user-selected.read-write</key>
+        <true/>
     </dict>
 </plist>
 
