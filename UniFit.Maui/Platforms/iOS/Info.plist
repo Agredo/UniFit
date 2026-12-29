@@ -8,6 +8,8 @@
 	<false/>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>Finds your other devices with UniFit to sync your training data.</string>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>Finds nearby devices with UniFit to share plans and training data.</string>
 	<key>NSBonjourServices</key>
 	<array>
 		<string>_unifit._tcp</string>

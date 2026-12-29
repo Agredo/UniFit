@@ -1,1 +1,2 @@
 "NSLocalNetworkUsageDescription" = "Finds your other devices with UniFit to sync your training data.";
+"NSBluetoothAlwaysUsageDescription" = "Finds nearby devices with UniFit to share plans and training data.";
