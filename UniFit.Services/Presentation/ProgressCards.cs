@@ -1,3 +1,7 @@
+using AgredoApplication.SportScience.Volume;
+using UniFit.Services.Localization;
+using UniFit.Services.Statistics;
+
 namespace UniFit.Services.Presentation;
 
 public sealed record LevelCard(string Title, string PointsText, double Progress, string NextText);
@@ -10,7 +14,13 @@ public sealed record GoalProgressCard(GoalCard Card, IReadOnlyList<double> Value
     public bool HasChart => Values.Count > 1;
 }
 
-public sealed record MuscleRow(string Name, string SetsText, double Progress);
+public sealed record MuscleRow(string Name, string SetsText, double Progress)
+{
+    internal static MuscleRow Of(MuscleVolume volume, IDisplayTextService texts, ILocalizationService localization) => new(
+        texts.Muscles([volume.Muscle]),
+        localization.Format("Progress_Sets", volume.Sets.ToString("0.#", localization.Culture), localization[$"Band_{volume.Band}"]),
+        Math.Clamp(volume.Sets / WeeklyVolume.HighFrom, 0, 1));
+}
 
 public sealed record GuidelineCard(string EnduranceText, double EnduranceShare, string StrengthText, double StrengthShare);
 

@@ -1644,4 +1644,97 @@
   <data name="Share_Unreadable" xml:space="preserve">
     <value>In der Datei ist kein Plan und keine Ausrüstung von UniFit, oder sie ist beschädigt.</value>
   </data>
+  <data name="Exercise_Details" xml:space="preserve">
+    <value>Details</value>
+  </data>
+  <data name="PlanDetail_Body" xml:space="preserve">
+    <value>Das trainierst du</value>
+  </data>
+  <data name="PlanDetail_Turn" xml:space="preserve">
+    <value>Zieh an der Figur, um sie zu drehen.</value>
+  </data>
+  <data name="PlanDetail_Facts" xml:space="preserve">
+    <value>Der Plan in Zahlen</value>
+  </data>
+  <data name="PlanDetail_FactsNote" xml:space="preserve">
+    <value>Die Zeiten sind geschätzt: 3 Sekunden pro Wiederholung und die eingestellten Pausen.</value>
+  </data>
+  <data name="PlanDetail_Sets" xml:space="preserve">
+    <value>Sätze pro Muskel und Woche</value>
+  </data>
+  <data name="PlanDetail_RatingNote" xml:space="preserve">
+    <value>Durchschnitt der Übungen, eingeordnet von der UniFit-Redaktion von 0 bis 5. Kein Messwert.</value>
+  </data>
+  <data name="PlanDetail_Workouts" xml:space="preserve">
+    <value>Trainings</value>
+  </data>
+  <data name="PlanFact_Workout" xml:space="preserve">
+    <value>Dauer pro Training</value>
+  </data>
+  <data name="PlanFact_MinutesRange" xml:space="preserve">
+    <value>Etwa {0} bis {1} Minuten</value>
+  </data>
+  <data name="PlanFact_LastWeek" xml:space="preserve">
+    <value>Dauer in der letzten Woche</value>
+  </data>
+  <data name="PlanFact_LastWeekText" xml:space="preserve">
+    <value>Etwa {0} Minuten pro Training, weil der Plan steigert</value>
+  </data>
+  <data name="PlanFact_Week" xml:space="preserve">
+    <value>Pro Woche</value>
+  </data>
+  <data name="PlanFact_WeekText" xml:space="preserve">
+    <value>Trainings: {0}, zusammen etwa {1} Minuten</value>
+  </data>
+  <data name="PlanFact_Total" xml:space="preserve">
+    <value>Insgesamt</value>
+  </data>
+  <data name="PlanFact_TotalText" xml:space="preserve">
+    <value>Trainings: {0}, Wochen: {1}, zusammen etwa {2} Std.</value>
+  </data>
+  <data name="PlanFact_End" xml:space="preserve">
+    <value>Voraussichtlich fertig</value>
+  </data>
+  <data name="PlanFact_EndNew" xml:space="preserve">
+    <value>Etwa am {0}, wenn du heute anfängst</value>
+  </data>
+  <data name="PlanFact_EndActive" xml:space="preserve">
+    <value>Etwa am {0}, wenn du so weitermachst wie geplant</value>
+  </data>
+  <data name="PlanFact_Content" xml:space="preserve">
+    <value>Inhalt</value>
+  </data>
+  <data name="PlanFact_ContentText" xml:space="preserve">
+    <value>Verschiedene Übungen: {0}, Sätze pro Woche: {1}</value>
+  </data>
+  <data name="PlanFact_Increase" xml:space="preserve">
+    <value>Steigerung</value>
+  </data>
+  <data name="PlanFact_IncreaseText" xml:space="preserve">
+    <value>{0} % mehr pro Woche. Bei Übungen mit Gewicht steigt stattdessen das Gewicht.</value>
+  </data>
+  <data name="PlanFact_IncreaseNone" xml:space="preserve">
+    <value>Der Umfang bleibt jede Woche gleich.</value>
+  </data>
+  <data name="PlanFact_Strength" xml:space="preserve">
+    <value>Krafttraining</value>
+  </data>
+  <data name="PlanFact_StrengthText" xml:space="preserve">
+    <value>Tage pro Woche: {0}. Die WHO empfiehlt mindestens {1}.</value>
+  </data>
+  <data name="PlanFact_Endurance" xml:space="preserve">
+    <value>Ausdauer</value>
+  </data>
+  <data name="PlanFact_EnduranceText" xml:space="preserve">
+    <value>Etwa {0} Minuten pro Woche, anstrengende zählen doppelt. Die WHO empfiehlt mindestens {1}.</value>
+  </data>
+  <data name="PlanFact_Energy" xml:space="preserve">
+    <value>Energieverbrauch</value>
+  </data>
+  <data name="PlanFact_EnergyText" xml:space="preserve">
+    <value>Etwa {0} kcal pro Training, grob geschätzt aus Übungsart, Dauer und deinem Gewicht.</value>
+  </data>
+  <data name="PlanFact_Untrained" xml:space="preserve">
+    <value>Nicht dabei: {0}</value>
+  </data>
 </root>

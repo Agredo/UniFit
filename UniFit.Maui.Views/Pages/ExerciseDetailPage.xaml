@@ -39,7 +39,7 @@
                 Text="{loc:Translate Equipment_Enter}" />
             <Button
                 Command="{Binding TrainCommand}"
-                IsVisible="{Binding Detail.HasWeight}"
+                IsVisible="{Binding CanTrain}"
                 Text="{loc:Translate Exercise_Train}" />
 
             <Border Style="{StaticResource Card}">

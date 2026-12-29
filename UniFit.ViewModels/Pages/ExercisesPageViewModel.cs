@@ -42,6 +42,14 @@ public partial class ExercisesPageViewModel(ICatalogPresenter catalog, INavigati
     [RelayCommand]
     private Task OpenAsync(ExerciseCard card) => OnOpenAsync(card);
 
+    /// <summary>A tap on the card does something else, so the details need a button of their own.</summary>
+    public virtual bool HasDetailsButton => false;
+
+    [RelayCommand]
+    private Task ShowDetailsAsync(ExerciseCard card) => OnShowDetailsAsync(card);
+
+    protected virtual Task OnShowDetailsAsync(ExerciseCard card) => navigation.LookAtExerciseAsync(card.Id);
+
     protected INavigationService Navigation => navigation;
 
     protected virtual Task OnOpenAsync(ExerciseCard card) => navigation.GoToAsync(Routes.ExerciseDetail, card.Id);

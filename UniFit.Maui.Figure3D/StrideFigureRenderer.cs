@@ -22,6 +22,12 @@ public sealed class StrideFigureRenderer : IFigureRenderer
 {
     private static readonly TimeSpan Settle = TimeSpan.FromMilliseconds(150);
 
+    // How often to look whether the engine of another page has ended.
+    private const int MaximumWaits = 20;
+
+    // The newest view of all pages. A page that is covered by another one ends its engine a little later.
+    private static StrideView? newest;
+
     private readonly FigureStyle style;
     private readonly ILogger logger;
     private readonly ActivityIndicator progress = new() { HorizontalOptions = LayoutOptions.Center, VerticalOptions = LayoutOptions.Center, InputTransparent = true };
@@ -32,6 +38,7 @@ public sealed class StrideFigureRenderer : IFigureRenderer
     private SkiaFigureRenderer? fallback;
     private FigureGame? game;
     private FigureFrame? frame;
+    private int waits;
 
     public StrideFigureRenderer(FigureStyle style, ILogger logger)
     {
@@ -77,6 +84,7 @@ public sealed class StrideFigureRenderer : IFigureRenderer
         if (fallback is null)
         {
             progress.IsRunning = true;
+            waits = 0;
             timer.Stop();
             timer.Start();
         }
@@ -86,6 +94,11 @@ public sealed class StrideFigureRenderer : IFigureRenderer
     {
         // Two engines at once would share their files.
         if (root.IsLoaded && closing?.IsRunning == true)
+        {
+            return;
+        }
+
+        if (root.IsLoaded && view is null && newest?.IsRunning == true && waits++ < MaximumWaits)
         {
             return;
         }
@@ -114,7 +127,7 @@ public sealed class StrideFigureRenderer : IFigureRenderer
         }
 
         game = next;
-        view = new StrideView();
+        view = newest = new StrideView();
         view.GameFaulted += OnGameFaulted;
         root.Insert(0, view);
         view.Start(next);

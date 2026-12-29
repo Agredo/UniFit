@@ -33,7 +33,7 @@
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="cards:ExerciseCard">
                     <Border MaximumWidthRequest="720" Style="{StaticResource Card}">
-                        <Grid ColumnDefinitions="120,*" ColumnSpacing="12">
+                        <Grid ColumnDefinitions="120,*" ColumnSpacing="12" RowDefinitions="Auto,Auto">
                             <figure:ExerciseFigureView
                                 ClipId="{Binding Id}"
                                 HeightRequest="84"
@@ -54,6 +54,16 @@
                                 CommandParameter="{Binding .}"
                                 SemanticProperties.Description="{Binding Name}"
                                 Style="{StaticResource CardButton}" />
+                            <Button
+                                Grid.Row="1"
+                                Grid.Column="1"
+                                Command="{Binding ShowDetailsCommand, Source={RelativeSource AncestorType={x:Type vm:ExercisesPageViewModel}}, x:DataType=vm:ExercisesPageViewModel}"
+                                CommandParameter="{Binding .}"
+                                HorizontalOptions="Start"
+                                IsVisible="{Binding HasDetailsButton, Source={RelativeSource AncestorType={x:Type vm:ExercisesPageViewModel}}, x:DataType=vm:ExercisesPageViewModel}"
+                                SemanticProperties.Hint="{Binding Name}"
+                                Style="{StaticResource QuietButton}"
+                                Text="{loc:Translate Exercise_Details}" />
                         </Grid>
                     </Border>
                 </DataTemplate>

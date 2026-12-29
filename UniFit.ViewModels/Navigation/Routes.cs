@@ -26,12 +26,23 @@ public static class Routes
     public const string ProfileRoot = "//profile";
 
     private const string IdParameter = "id";
+    private const string LookParameter = "look";
 
     public static Task GoToAsync(this INavigationService navigation, string route) =>
         navigation.ShellNavigationTo(route, new Dictionary<string, object>());
 
     public static Task GoToAsync(this INavigationService navigation, string route, string id) =>
         navigation.ShellNavigationTo(route, new Dictionary<string, object> { { IdParameter, id } });
+
+    /// <summary>
+    /// Shows an exercise in the middle of something else. The page then offers nothing that leads away, because the
+    /// unsaved plan below it would be lost.
+    /// </summary>
+    public static Task LookAtExerciseAsync(this INavigationService navigation, string id) =>
+        navigation.ShellNavigationTo(ExerciseDetail, new Dictionary<string, object> { { IdParameter, id }, { LookParameter, true } });
+
+    /// <summary>Whether the page was opened with <see cref="LookAtExerciseAsync"/>.</summary>
+    public static bool IsOnlyLooking(this INavigationService navigation) => navigation.Parameters?.ContainsKey(LookParameter) == true;
 
     /// <summary>The id the page was opened with.</summary>
     public static string GetId(this INavigationService navigation) =>
