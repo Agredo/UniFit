@@ -3,7 +3,7 @@ from datetime import datetime, timedelta
 import sys
 import time
 
-from device import APP, adb, back, check, enter, find, menu, nodes, shot, swipe, tap
+from device import APP, adb, back, check, enter, find, finish, menu, nodes, shot, swipe, tap
 
 adb("install", "-r", "-g" if "--grant" in sys.argv else "-t", sys.argv[1])
 adb("shell", "am", "start", "-n", adb("shell", "cmd", "package", "resolve-activity", "--brief", APP).split()[-1])
@@ -31,23 +31,21 @@ if not find("First steps"):
 if not find("First steps"):
     sys.exit("The first steps are missing.")
 
-# A goal and its first workout
-tap("Add target")
+# A goal for the running plan and the first workout
+tap("Add goal")
 shot("goal-editor")
-tap("Save target")
+tap("Save goal")
 shot("today-with-goal")
-for _ in range(3):  # The plan above has a button with the same text.
-    swipe(1700, 500)
+tap("Add goals to the plan")
+for _ in range(4):
+    swipe(500, 1900)
 time.sleep(1)
+shot("today-plan")
 tap("Start")
 shot("workout")
 tap("Set done")
 shot("rest")
-# On a slow emulator a rest can be over before it is skipped, so press whatever is there.
-for _ in range(20):
-    if find("Just right"):
-        break
-    tap("Skip rest", instead="Set done")
+finish("Just right", ["Skip rest", "Set done", "Good", "Stop", "Start timer"])
 shot("finished")
 tap("Just right")
 shot("reward")
@@ -71,19 +69,23 @@ back()
 # An own plan
 tap("Plans")
 shot("plans")
-tap("Create your own plan")
+tap("Create a plan")
+shot("plan-question")
+tap("Suggestion by UniFit", scroll=False)
 shot("new-plan")
 tap("Suggest a plan")
+shot("plan-preview")
+tap("Adjust")
 shot("plan-editor")
 tap("Add exercise")
 shot("picker")
 tap("Push-up")
-tap("Save plan")
-shot("plans-with-own")
-tap("My plan: Strength")
+tap("Save plan", scroll=False)
 shot("own-plan")
 tap("Start this plan")
-back()
+shot("plan-change")
+tap("End plan", scroll=False)
+shot("today-own-plan")
 tap("Progress")
 shot("progress")
 for part in ("load", "week", "bests"):
@@ -122,11 +124,11 @@ tap("With weights", scroll=False)
 shot("exercises-weights")
 tap("Goblet squat")
 shot("goblet-squat")
-tap("Set as daily target")
+tap("Set as goal")
 shot("goal-editor-weight")
-if not any("10 kg" in label or "10 kg" in description for label, description, _ in nodes()):
-    sys.exit("The target has no weight.")
-tap("Save target")
+if not any(" kg" in label or " kg" in description for label, description, _ in nodes()):
+    sys.exit("The goal has no weight.")
+tap("Save goal")
 for _ in range(4):  # The page is still at its end, the button is further up.
     swipe(500, 1900)
 time.sleep(1)
@@ -150,7 +152,7 @@ if not find("Goblet squat"):
         if find("Goblet squat"):
             break
     else:
-        sys.exit("The target with a weight is missing.")
+        sys.exit("The goal with a weight is missing.")
 shot("today-weight-goal")
 
 # Details about the user

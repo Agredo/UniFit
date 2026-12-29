@@ -20,7 +20,7 @@ public sealed class WorkoutPresenter(
         var step = isResting ? runner.NextStep : runner.Step;
         if (workout is null || step is null)
         {
-            return new WorkoutView(string.Empty, string.Empty, 0, string.Empty, string.Empty, string.Empty, string.Empty, string.Empty, string.Empty, [], [], 0, false, false, false, false, false, string.Empty, false, [], null, string.Empty);
+            return new WorkoutView(string.Empty, string.Empty, 0, string.Empty, string.Empty, string.Empty, string.Empty, string.Empty, string.Empty, [], [], 0, false, false, false, false, false, false, string.Empty, false, [], null, string.Empty);
         }
 
         var exercise = exercises.Get(step.ExerciseId);
@@ -38,6 +38,7 @@ public sealed class WorkoutPresenter(
             {
                 WorkoutPhase.Resting or WorkoutPhase.Timing => texts.Clock(runner.Seconds),
                 WorkoutPhase.Finished => texts.Clock(runner.ElapsedSeconds),
+                _ when step is { IsOpenEnded: true, IsMeasuring: true } => localization["Workout_Measure"],
                 _ when step.IsOpenEnded => localization["Workout_Max"],
                 _ => texts.Amount(step.Amount, step.Unit),
             },
@@ -49,6 +50,7 @@ public sealed class WorkoutPresenter(
             exercise.SecondaryMuscles,
             step.Amount,
             ShowAmount: runner.Phase == WorkoutPhase.Ready && !isTimed,
+            ShowFeel: runner.Phase == WorkoutPhase.Ready && !isTimed && step is { IsMeasuring: true, Kilograms: not null },
             ShowStartTimer: runner.Phase == WorkoutPhase.Ready && isTimed,
             ShowStopTimer: runner.Phase == WorkoutPhase.Timing,
             ShowRest: isResting,
@@ -77,6 +79,8 @@ public sealed class WorkoutPresenter(
     {
         WorkoutPhase.Resting => localization["Workout_Rest"],
         WorkoutPhase.Finished => localization["Workout_EffortQuestion"],
+        _ when step is { IsMeasuring: true, Kilograms: not null } => localization["Workout_MeasureWeight"],
+        _ when step.IsMeasuring => localization.Format(step.Unit == MeasureUnit.Seconds ? "Workout_MeasureSeconds" : "Workout_MeasureReps", RepProgression.ReserveOf(step.Unit)),
         _ when step.IsOpenEnded => localization["DayHint_Test"],
         _ => localization.Format("Workout_Mistake", localization.Pick(exercise.Mistake) ?? string.Empty),
     };

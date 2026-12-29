@@ -2,11 +2,11 @@
 
 [English](README.md) · **Deutsch**
 
-Fitness-App für zu Hause, mit und ohne Geräte. Du setzt dir ein Tagesziel wie „50 Situps am Stück“, UniFit plant den Weg dorthin und passt ihn nach jedem Training an. Alle Daten bleiben auf dem Gerät.
+Fitness-App für zu Hause, mit und ohne Geräte. Du startest einen Plan, auf Wunsch mit einem Ziel wie „50 Situps am Stück“. UniFit findet heraus, was du schaffst, und passt den Plan nach jedem Training an. Alle Daten bleiben auf dem Gerät.
 
 Gebaut mit **.NET 11** und **.NET MAUI** für Android, iOS, Mac und Windows, auf Deutsch und Englisch.
 
-> Stand 0.1: Tagesziele, 74 animierte Übungen zum Ansehen und Anhören, 20 fertige und eigene Pläne, Training mit Hanteln und Kettlebells, Erinnerungen, Profil, Statistik und Auszeichnungen. Die Ernährung folgt.
+> Stand 0.1: Pläne mit Zielen, 74 animierte Übungen zum Ansehen und Anhören, 20 fertige Pläne und eigene, Training mit Hanteln und Kettlebells, Erinnerungen, Profil, Statistik und Auszeichnungen. Die Ernährung folgt.
 
 ## So sieht es aus
 
@@ -16,7 +16,7 @@ Die Bilder stammen aus der Android-App und zeigen Beispieldaten.
 |:---:|:---:|:---:|
 | <img src="docs/screenshots/de/today.webp" width="260" alt="Heute"> | <img src="docs/screenshots/de/workout.webp" width="260" alt="Training"> | <img src="docs/screenshots/de/progress.webp" width="260" alt="Fortschritt"> |
 
-- **Heute** zeigt, was ansteht: die nächste Einheit deines Plans und deine Tagesziele. Zu jedem Ziel steht dort die heutige Aufgabe, dein bester Satz und eine Schätzung, wie lange es noch dauert.
+- **Heute** zeigt das eine Training, das ansteht, mit allen Übungen, Wiederholungen und Gewichten. Darunter steht zu jedem Ziel, wie weit du bist und wann die nächste Etappe kommt.
 - **Training** führt Satz für Satz durch die Einheit. Die Figur macht die Bewegung vor, die arbeitenden Muskeln leuchten rot und orange. Danach gibst du an, wie viele es waren, und die nächste Einheit passt sich an.
 - **Fortschritt** fasst Einheiten, Belastung, Ziele und Sätze pro Muskel zusammen und vergleicht deine Woche mit der Empfehlung der WHO.
 
@@ -32,7 +32,8 @@ Die Bilder stammen aus der Android-App und zeigen Beispieldaten.
 |:---:|:---:|:---:|
 | <img src="docs/screenshots/de/plans.webp" width="260" alt="Pläne"> | <img src="docs/screenshots/de/equipment.webp" width="260" alt="Ausrüstung"> | <img src="docs/screenshots/de/badges.webp" width="260" alt="Auszeichnungen"> |
 
-- **Pläne:** 20 fertige Pläne von Bauch in 10 Minuten bis Langhantel, dazu eigene Pläne mit Vorschlag nach Zeit, Niveau und Ausrüstung.
+- **Pläne:** 20 fertige Pläne von Bauch in 10 Minuten bis Langhantel. Für einen eigenen Plan macht UniFit einen Vorschlag nach Schwerpunkten, Zielen, Zeit und Ausrüstung, oder du stellst ihn selbst zusammen. Die Übersicht zeigt zu jeder Übung Start, heutigen Stand und Ziel.
+- **Startwerte:** UniFit nimmt, was du zuletzt geschafft hast oder selbst einträgst. Sonst misst es der erste Satz: bei Übungen mit dem eigenen Körper bis kurz vor Schluss, bei Gewichten über „Leicht“, „Passt“ oder „Schwer“. Wer feste Zahlen will, schaltet das Anpassen aus.
 - **Ausrüstung:** Du trägst ein, was zu Hause liegt. UniFit schlägt nur Gewichte vor, die du wirklich zusammenstellen kannst.
 - **Auszeichnungen** belohnen Regelmäßigkeit. Punkte sind pro Tag begrenzt, damit sich zu viel Training nicht lohnt.
 
@@ -105,23 +106,34 @@ In einer Übung darf nichts durch etwas anderes hindurchgehen. `ClearanceTests` 
 
 ## Trainingslogik
 
-Alle Regeln stehen in `ProgressionService`.
+Ein Plan nennt Übungen und Runden. `WorkoutPlanner` macht daraus die Zahlen für diesen Menschen, in dieser Reihenfolge:
 
-| | Höchste Erfolgsaussicht | Möglichst schnell |
+1. Ein **Ziel** auf die Übung gibt die Wiederholungen oder das Gewicht vor.
+2. Der **Verlauf** der letzten sechs Wochen: Gelingt ein Training, wird es beim nächsten Mal etwas mehr, sonst nicht (`RepProgression`, `LoadProgression`).
+3. Was man **selbst einträgt**, solange danach noch nichts trainiert wurde.
+4. Sonst **misst** es der erste Satz: ohne Gewicht bis etwa zwei Wiederholungen vor Schluss, mit Gewicht über „Leicht“, „Passt“ oder „Schwer“. Der `WorkoutRunner` passt die restlichen Sätze sofort an.
+
+Bei Plänen mit festen Zahlen („An meine Leistung anpassen“ ist aus) gilt nur, was im Plan steht. Yoga behält seine Zeiten immer.
+
+Die Regeln für Ziele stehen in `ProgressionService`.
+
+| | Sicher | Schnell |
 |---|---|---|
-| Aufbautag | 4 Sätze mit 60 % des Maximums | 5 Sätze mit 70 % |
+| Aufbautag | 60 % des Maximums | 70 % |
 | Tag danach | 1 Satz mit 40 % | 2 Sätze mit 50 % |
 | Neuer Test | nach 6 Aufbautagen | nach 4 Aufbautagen |
 
 - Wer weniger als 5 saubere Wiederholungen schafft, trainiert zuerst eine leichtere Variante.
 - Ziele mit Gewicht, etwa „10 Ausfallschritte mit 2 × 15 kg“, plant `WeightProgressionService`: jeden zweiten Tag eine Einheit, erst mehr Wiederholungen, dann das nächste Gewicht, das du hast. Erreicht ist das Ziel mit einem vollen Satz beim Zielgewicht. Bei einseitigen Übungen zählt die schwächere Seite.
-- „Über den Tag verteilt“ ist optional und nur für Ziele ohne Gewicht. Dann zählt die Tagessumme.
+- Wie viele Sätze es an einem Aufbautag sind, sagt der Plan.
+- Ältere Ziele, die „über den Tag verteilt“ sind, laufen weiter. Bei ihnen zählt die Tagessumme.
 - Die Prozentwerte sind vorsichtige Faustregeln und stammen nicht aus Studien. Die Studien hinter den Grundsätzen stehen in `sources.json` und in der App unter „Wissenschaft“.
 
 ## Eigene Pläne
 
-- `PlanSuggestionService` stellt aus Schwerpunkt, Niveau, Tagen und Minuten einen Plan zusammen. Ab vier Krafttagen wechseln sich Ober- und Unterkörper ab.
-- `PlanEditorService` hält den Entwurf. Eingebaute Pläne werden beim Bearbeiten kopiert.
+- `PlanSuggestionService` stellt aus bis zu drei Schwerpunkten, Zielen, Niveau, Tagen und Minuten einen Plan zusammen. Ziele stehen in jedem Training vorn. Mit genug Tagen bekommt jeder Schwerpunkt eigene Trainings, sonst teilen sie sich jedes. Ab vier Krafttagen wechseln sich Ober- und Unterkörper ab.
+- `PlanEditorService` hält den Entwurf und nennt eine große Muskelgruppe, die noch fehlt. Eingebaute Pläne werden beim Bearbeiten kopiert.
+- `PlanFlow` stellt die Fragen beim Erstellen, Starten und Beenden, damit kein Fortschritt versehentlich verloren geht.
 - Eigene Pläne liegen als `UserPlan` in LiteDB und laufen über denselben Code wie die eingebauten.
 
 ## Hanteln und Gewichte

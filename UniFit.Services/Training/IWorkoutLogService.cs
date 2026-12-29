@@ -14,7 +14,8 @@ public interface IWorkoutLogService
     /// <summary>All workouts, newest first.</summary>
     Task<IReadOnlyList<WorkoutRecord>> GetAllAsync();
 
-    Task<int> GetDoneAsync(DateOnly day, string exerciseId, Guid goalId);
+    /// <summary>Repetitions or seconds of a day, no matter which workout they came from.</summary>
+    Task<int> GetDoneAsync(DateOnly day, string exerciseId);
 
     /// <param name="weeks">How many weeks <see cref="TrainingStats.WorkoutsPerWeek"/> covers, oldest first.</param>
     Task<TrainingStats> GetStatsAsync(int weeks);

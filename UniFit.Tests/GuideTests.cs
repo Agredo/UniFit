@@ -1,12 +1,7 @@
 using UniFit.Data.Content;
-using UniFit.Services.Exercises;
 using UniFit.Services.Feedback;
 using UniFit.Services.Localization;
-using UniFit.Services.Plans;
-using UniFit.Services.Profile;
-using UniFit.Services.Equipment;
 using UniFit.Services.Presentation;
-using UniFit.Services.Training;
 using Xunit;
 
 namespace UniFit.Tests;
@@ -22,16 +17,9 @@ public class GuideTests
 
     public GuideTests()
     {
-        localization = new LocalizationService(settings);
-        var exercises = new ExerciseService(content, localization);
-        var workouts = new WorkoutFactory(exercises, localization);
-        var repository = new MemoryRepository();
-        var texts = new DisplayTextService(localization);
-        var time = new FakeTime();
-        var plans = new PlanService(content, repository, workouts, time);
-        var analyzer = new PlanAnalyzer(exercises, workouts, plans, new ProfileService(repository, time));
-        var catalog = new CatalogPresenter(exercises, plans, workouts, new EquipmentService(repository), analyzer, texts, localization, time);
-        guides = new GuidePresenter(exercises, catalog, texts, localization);
+        var app = new TestApp();
+        localization = app.Localization;
+        guides = new GuidePresenter(app.Exercises, app.Catalog, app.Texts, localization);
         reader = new GuideReader(speech, settings);
     }
 

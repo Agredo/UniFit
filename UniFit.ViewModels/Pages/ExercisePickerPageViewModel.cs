@@ -8,6 +8,7 @@ namespace UniFit.ViewModels.Pages;
 public sealed class ExercisePickerPageViewModel(ICatalogPresenter catalog, INavigationService navigation, IExercisePicker picker)
     : ExercisesPageViewModel(catalog, navigation)
 {
+    private readonly HashSet<string>? candidates = picker.IsForGoal ? catalog.GoalCandidates().Select(card => card.Id).ToHashSet() : null;
     private bool isLooking;
 
     public override bool HasDetailsButton => true;
@@ -26,6 +27,9 @@ public sealed class ExercisePickerPageViewModel(ICatalogPresenter catalog, INavi
             picker.Complete(null);
         }
     }
+
+    protected override IReadOnlyList<ExerciseCard> Select(IReadOnlyList<ExerciseCard> cards) =>
+        candidates is null ? cards : cards.Where(card => candidates.Contains(card.Id)).ToList();
 
     protected override Task OnShowDetailsAsync(ExerciseCard card)
     {

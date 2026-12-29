@@ -141,7 +141,7 @@ public class WeightTests
     [Fact]
     public void Suggestions_use_what_is_there_and_nothing_else()
     {
-        var plans = new PlanService(content, repository, workouts, time);
+        var plans = new PlanService(content, repository, time);
         var suggestions = new PlanSuggestionService(content, workouts, plans, new DisplayTextService(localization), localization);
         var inventory = new Inventory([new EquipmentItem { Type = EquipmentType.Dumbbell, Kilograms = 10, Count = 2 }]);
 

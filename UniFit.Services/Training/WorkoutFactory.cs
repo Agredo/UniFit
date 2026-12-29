@@ -15,58 +15,75 @@ public sealed class WorkoutFactory(IExerciseService exercises, ILocalizationServ
     private const int SingleSeconds = 30;
     private const int SingleRest = 90;
 
-    public Workout FromPrescription(Goal goal, Prescription prescription)
-    {
-        var exercise = exercises.Get(prescription.ExerciseId);
-        var steps = new List<WorkoutStep>();
-        for (var set = 1; set <= prescription.Sets; set++)
-        {
-            AddSet(steps, exercise, prescription.Amount, prescription.RestSeconds, set, prescription.Sets, prescription.Kind == DayKind.Test, prescription.Kilograms);
-        }
-
-        return new Workout(exercises.NameOf(exercise.Id), WithoutFinalRest(steps), goal.Id, prescription.Kind);
-    }
-
     public Workout FromExercise(string exerciseId)
     {
         var exercise = exercises.Get(exerciseId);
         var steps = new List<WorkoutStep>();
         for (var set = 1; set <= SingleSets; set++)
         {
-            AddSet(steps, exercise, exercise.Measure == MeasureUnit.Seconds ? SingleSeconds : SingleReps, SingleRest, set, SingleSets, isTest: false);
+            AddSet(steps, exercise, exercise.Measure == MeasureUnit.Seconds ? SingleSeconds : SingleReps, SingleRest, set, SingleSets, isOpen: false);
         }
 
         return new Workout(exercises.NameOf(exerciseId), WithoutFinalRest(steps));
     }
 
-    public Workout FromPlan(TrainingPlan plan, PlanWorkout workout, int week)
+    public Workout FromPlan(TrainingPlan plan, PlanWorkout workout) => FromTargets(plan, workout, workout.Items.Select(item =>
     {
-        var growth = Math.Pow(1 + (plan.WeeklyIncreasePercent / 100d), Math.Clamp(week, 0, Math.Max(0, plan.Weeks - 1)));
+        var exercise = exercises.Get(item.ExerciseId);
+        return new ExerciseTarget(exercise.Id, exercise.Measure, exercise.PerSide, workout.Rounds, item.Amount, null, TargetSource.Fixed);
+    }).ToList());
+
+    public Workout FromTargets(TrainingPlan plan, PlanWorkout workout, IReadOnlyList<ExerciseTarget> targets)
+    {
         var steps = new List<WorkoutStep>();
-        for (var round = 1; round <= workout.Rounds; round++)
+        for (var round = 1; round <= targets.Max(target => target.Sets); round++)
         {
-            foreach (var item in workout.Items)
+            foreach (var target in targets.Where(target => round <= target.Sets))
             {
-                // With weights the progress comes from the last session, not from the calendar.
-                var exercise = exercises.Get(item.ExerciseId);
-                var amount = exercise.Load == LoadKind.None ? (int)Math.Round(item.Amount * growth, MidpointRounding.AwayFromZero) : item.Amount;
-                AddSet(steps, exercise, amount, workout.RestSeconds, round, workout.Rounds, isTest: false);
+                // Without a weight one open set shows what is possible. With a weight the user says how it felt.
+                var isFirst = round == 1;
+                var isOpen = isFirst && (target.IsTest || (target.IsMeasured && target.Kilograms is null));
+                AddSet(
+                    steps,
+                    exercises.Get(target.ExerciseId),
+                    target.Amount,
+                    workout.RestSeconds,
+                    round,
+                    target.Sets,
+                    isOpen,
+                    target.Kilograms,
+                    isFirst && target.IsMeasured,
+                    target.Goal?.Id,
+                    target.Kind);
             }
         }
 
         return new Workout(localization.Pick(workout.Name) ?? plan.Id, WithoutFinalRest(steps), PlanId: plan.Id);
     }
 
-    private static void AddSet(List<WorkoutStep> steps, Exercise exercise, int amount, int rest, int number, int count, bool isTest, double? kilograms = null)
+    private static void AddSet(
+        List<WorkoutStep> steps,
+        Exercise exercise,
+        int amount,
+        int rest,
+        int number,
+        int count,
+        bool isOpen,
+        double? kilograms = null,
+        bool isMeasuring = false,
+        Guid? goalId = null,
+        DayKind? kind = null)
     {
-        if (exercise.PerSide)
+        var step = new WorkoutStep(exercise.Id, exercise.Measure, amount, rest, number, count, 0, isOpen, kilograms, isMeasuring, goalId, kind);
+        if (!exercise.PerSide)
         {
-            steps.Add(new WorkoutStep(exercise.Id, exercise.Measure, amount, ChangeSideSeconds, number, count, Side: 1, IsOpenEnded: isTest, Kilograms: kilograms));
-            steps.Add(new WorkoutStep(exercise.Id, exercise.Measure, amount, rest, number, count, Side: 2, IsOpenEnded: isTest, Kilograms: kilograms));
+            steps.Add(step);
             return;
         }
 
-        steps.Add(new WorkoutStep(exercise.Id, exercise.Measure, amount, rest, number, count, IsOpenEnded: isTest, Kilograms: kilograms));
+        // How a weight felt is asked once, after both sides.
+        steps.Add(step with { RestAfterSeconds = ChangeSideSeconds, Side = 1, IsMeasuring = isMeasuring && kilograms is null });
+        steps.Add(step with { Side = 2 });
     }
 
     private static IReadOnlyList<WorkoutStep> WithoutFinalRest(List<WorkoutStep> steps)

@@ -3,6 +3,7 @@
     x:Class="UniFit.Maui.Views.Pages.TodayPage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:converter="clr-namespace:UniFit.Maui.Views.Converter"
     xmlns:figure="clr-namespace:UniFit.Maui.Controls.Figure;assembly=UniFit.Maui.Controls"
     xmlns:loc="clr-namespace:UniFit.Maui.Views.Localization"
     xmlns:tutorial="clr-namespace:AgredoApplication.Maui.Tutorial;assembly=AgredoApplication.Maui.Tutorial"
@@ -11,6 +12,11 @@
     xmlns:vm="clr-namespace:UniFit.ViewModels.Pages;assembly=UniFit.ViewModels"
     Title="{loc:Translate Nav_Today}"
     x:DataType="vm:TodayPageViewModel">
+
+    <ContentPage.Resources>
+        <converter:HasTextConverter x:Key="HasText" />
+        <converter:InvertConverter x:Key="Invert" />
+    </ContentPage.Resources>
 
     <ScrollView>
         <VerticalStackLayout Padding="16" MaximumWidthRequest="720" Spacing="16">
@@ -25,91 +31,147 @@
                 </VerticalStackLayout>
             </Border>
 
-            <!--  Active plan  -->
+            <!--  The one workout of today  -->
             <Border
                 tutorial:TutorialTarget.Name="today.plan"
                 IsVisible="{Binding HasPlan}"
                 Style="{StaticResource AccentCard}">
                 <VerticalStackLayout Spacing="8">
-                    <Label Style="{StaticResource Overline}" Text="{Binding Plan.WeekText}" />
+                    <Label Style="{StaticResource Overline}" Text="{Binding Plan.Overline}" />
                     <Label Style="{StaticResource CardTitle}" Text="{Binding Plan.Name}" />
-                    <Label Style="{StaticResource Secondary}" Text="{Binding Plan.NextName}" />
-                    <Label Style="{StaticResource Secondary}" Text="{Binding Plan.NextText}" />
                     <ProgressBar Progress="{Binding Plan.Progress}" />
-                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
-                        <Button Command="{Binding StartPlanCommand}" Text="{loc:Translate Common_Start}" />
-                        <Button
-                            Grid.Column="1"
-                            Command="{Binding OpenPlanCommand}"
-                            Style="{StaticResource SecondaryButton}"
-                            Text="{loc:Translate Nav_Plans}" />
-                    </Grid>
+                    <Label Style="{StaticResource Secondary}" Text="{Binding Plan.ProgressText}" />
+
+                    <VerticalStackLayout IsVisible="{Binding IsRunning}" Spacing="4">
+                        <Label
+                            Margin="0,8,0,0"
+                            Style="{StaticResource CardTitle}"
+                            Text="{Binding Plan.NextName}" />
+                        <Label Style="{StaticResource Secondary}" Text="{Binding Plan.TimeText}" />
+                        <Label
+                            IsVisible="{Binding Plan.NoteText, Converter={StaticResource HasText}}"
+                            Style="{StaticResource WarningTitle}"
+                            Text="{Binding Plan.NoteText}" />
+                        <VerticalStackLayout BindableLayout.ItemsSource="{Binding Plan.Exercises}">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="cards:PlanExerciseRow">
+                                    <Grid
+                                        Padding="0,4"
+                                        ColumnDefinitions="72,*"
+                                        ColumnSpacing="12">
+                                        <figure:ExerciseFigureView
+                                            ClipId="{Binding ExerciseId}"
+                                            HeightRequest="52"
+                                            IsStill="True" />
+                                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                            <Label Text="{Binding Name}" />
+                                            <Label Style="{StaticResource Secondary}" Text="{Binding NowText}" />
+                                            <Label
+                                                IsVisible="{Binding GoalText, Converter={StaticResource HasText}}"
+                                                Style="{StaticResource Overline}"
+                                                Text="{Binding GoalText}" />
+                                        </VerticalStackLayout>
+                                        <Button
+                                            Grid.ColumnSpan="2"
+                                            Margin="0"
+                                            Command="{Binding OpenExerciseCommand, Source={RelativeSource AncestorType={x:Type vm:TodayPageViewModel}}, x:DataType=vm:TodayPageViewModel}"
+                                            CommandParameter="{Binding .}"
+                                            SemanticProperties.Description="{Binding Name}"
+                                            SemanticProperties.Hint="{Binding NowText}"
+                                            Style="{StaticResource CardButton}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+
+                    <Button
+                        Command="{Binding StartPlanCommand}"
+                        IsVisible="{Binding CanStart}"
+                        Text="{loc:Translate Common_Start}" />
+                    <Label
+                        IsVisible="{Binding IsCompleted}"
+                        Text="{loc:Translate Today_CompletedText}" />
+                    <Button
+                        Command="{Binding CreatePlanCommand}"
+                        IsVisible="{Binding IsCompleted}"
+                        Text="{loc:Translate Today_NextPlan}" />
+                    <Button
+                        Command="{Binding StartPlanCommand}"
+                        IsVisible="{Binding IsDone}"
+                        Style="{StaticResource SecondaryButton}"
+                        Text="{loc:Translate Today_TrainAgain}" />
+                    <Button
+                        Command="{Binding OpenPlanCommand}"
+                        Style="{StaticResource SecondaryButton}"
+                        Text="{loc:Translate Today_ShowPlan}" />
                 </VerticalStackLayout>
             </Border>
 
-            <Label Style="{StaticResource Headline}" Text="{loc:Translate Today_Goals}" />
-
-            <!--  First start  -->
-            <Border IsVisible="{Binding IsEmpty}" Style="{StaticResource Card}">
+            <Border IsVisible="{Binding HasNoPlan}" Style="{StaticResource AccentCard}">
                 <VerticalStackLayout Spacing="8">
                     <figure:ExerciseFigureView ClipId="situp" HeightRequest="180" />
-                    <Label Style="{StaticResource CardTitle}" Text="{loc:Translate Today_EmptyTitle}" />
-                    <Label Style="{StaticResource Secondary}" Text="{loc:Translate Today_EmptyText}" />
+                    <Label Style="{StaticResource CardTitle}" Text="{loc:Translate Today_NoPlanTitle}" />
+                    <Label Style="{StaticResource Secondary}" Text="{Binding NoPlanText}" />
+                    <Button Command="{Binding CreatePlanCommand}" Text="{loc:Translate NewPlan_Title}" />
+                    <Button
+                        Command="{Binding ChoosePlanCommand}"
+                        Style="{StaticResource SecondaryButton}"
+                        Text="{loc:Translate Today_ChoosePlan}" />
                 </VerticalStackLayout>
             </Border>
 
-            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Goals}" Spacing="16">
+            <!--  The plan leads there, so a goal only shows how far it is.  -->
+            <Label Style="{StaticResource Headline}" Text="{loc:Translate Today_Goals}" />
+            <Label
+                IsVisible="{Binding HasGoals, Converter={StaticResource Invert}}"
+                Style="{StaticResource Secondary}"
+                Text="{loc:Translate Today_NoGoals}" />
+
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Goals}" Spacing="12">
                 <BindableLayout.ItemTemplate>
                     <DataTemplate x:DataType="cards:GoalCard">
                         <Border Style="{StaticResource Card}">
-                            <VerticalStackLayout Spacing="10">
-                                <Grid ColumnDefinitions="*,120" ColumnSpacing="12">
-                                    <VerticalStackLayout Spacing="4">
-                                        <Label Style="{StaticResource Overline}" Text="{Binding DayTitle}" />
-                                        <Label Style="{StaticResource CardTitle}" Text="{Binding Name}" />
-                                        <Label Style="{StaticResource Secondary}" Text="{Binding TargetText}" />
+                            <VerticalStackLayout Spacing="8">
+                                <Grid>
+                                    <VerticalStackLayout Spacing="8">
+                                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                            <Label Style="{StaticResource CardTitle}" Text="{Binding Name}" />
+                                            <Label
+                                                Grid.Column="1"
+                                                Style="{StaticResource CardTitle}"
+                                                Text="{Binding ValueText}" />
+                                        </Grid>
+                                        <ProgressBar Progress="{Binding Progress}" />
+                                        <Label Style="{StaticResource Secondary}" Text="{Binding NextText}" />
+                                        <Label
+                                            IsVisible="{Binding StatusText, Converter={StaticResource HasText}}"
+                                            Style="{StaticResource WarningTitle}"
+                                            Text="{Binding StatusText}" />
                                     </VerticalStackLayout>
-                                    <figure:ExerciseFigureView
-                                        Grid.Column="1"
-                                        ClipId="{Binding ExerciseId}"
-                                        HeightRequest="90"
-                                        IsStill="True" />
+                                    <Button
+                                        Command="{Binding OpenGoalCommand, Source={RelativeSource AncestorType={x:Type vm:TodayPageViewModel}}, x:DataType=vm:TodayPageViewModel}"
+                                        CommandParameter="{Binding .}"
+                                        SemanticProperties.Description="{Binding Name}"
+                                        SemanticProperties.Hint="{Binding TargetText}"
+                                        Style="{StaticResource CardButton}" />
                                 </Grid>
-                                <Label Style="{StaticResource Lead}" Text="{Binding Prescription}" />
-                                <Label Style="{StaticResource Secondary}" Text="{Binding Hint}" />
-                                <ProgressBar Progress="{Binding Progress}" />
-                                <Label Style="{StaticResource Secondary}" Text="{Binding ProgressText}" />
-                                <Label Style="{StaticResource Secondary}" Text="{Binding ForecastText}" />
-                                <Button
-                                    Command="{Binding StartGoalCommand, Source={RelativeSource AncestorType={x:Type vm:TodayPageViewModel}}, x:DataType=vm:TodayPageViewModel}"
-                                    CommandParameter="{Binding .}"
-                                    IsVisible="{Binding CanStart}"
-                                    Text="{loc:Translate Common_Start}" />
                                 <Button
                                     Command="{Binding RaiseGoalCommand, Source={RelativeSource AncestorType={x:Type vm:TodayPageViewModel}}, x:DataType=vm:TodayPageViewModel}"
                                     CommandParameter="{Binding .}"
                                     IsVisible="{Binding IsReached}"
                                     Style="{StaticResource SecondaryButton}"
                                     Text="{Binding RaiseText}" />
-                                <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
-                                    <Button
-                                        Command="{Binding OpenExerciseCommand, Source={RelativeSource AncestorType={x:Type vm:TodayPageViewModel}}, x:DataType=vm:TodayPageViewModel}"
-                                        CommandParameter="{Binding .}"
-                                        Style="{StaticResource QuietButton}"
-                                        Text="{loc:Translate Exercise_Steps}" />
-                                    <Button
-                                        Grid.Column="1"
-                                        Command="{Binding DeleteGoalCommand, Source={RelativeSource AncestorType={x:Type vm:TodayPageViewModel}}, x:DataType=vm:TodayPageViewModel}"
-                                        CommandParameter="{Binding .}"
-                                        Style="{StaticResource QuietButton}"
-                                        Text="{loc:Translate Common_Delete}" />
-                                </Grid>
                             </VerticalStackLayout>
                         </Border>
                     </DataTemplate>
                 </BindableLayout.ItemTemplate>
             </VerticalStackLayout>
 
+            <Button
+                Command="{Binding TakeGoalsCommand}"
+                IsVisible="{Binding CanTakeGoals}"
+                Text="{loc:Translate Today_TakeGoals}" />
             <Button
                 tutorial:TutorialTarget.Name="today.add-goal"
                 Command="{Binding AddGoalCommand}"

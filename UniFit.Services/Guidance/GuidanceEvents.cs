@@ -8,7 +8,6 @@ public static class GuidanceEvents
     public const string WeightsOwned = "weights.owned";
     public const string WeightsEntered = "weights.entered";
     public const string PlanStarted = "plan.started";
-    public const string GoalAdded = "goal.added";
     public const string WorkoutFinished = "workout.finished";
     public const string ExerciseOpened = "exercise.opened";
     public const string ExerciseRead = "exercise.read";

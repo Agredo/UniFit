@@ -1,7 +1,6 @@
 using UniFit.Data.Repository;
 using UniFit.Models.Exercises;
 using UniFit.Models.Goals;
-using UniFit.Models.Training;
 using UniFit.Services.Equipment;
 using UniFit.Services.Exercises;
 using UniFit.Services.Time;
@@ -20,7 +19,7 @@ public sealed class GoalService(
 {
     private const int Sides = 2;
 
-    public async Task<IReadOnlyList<GoalDay>> GetTodayAsync()
+    public async Task<IReadOnlyList<GoalDay>> GetAllAsync()
     {
         var goals = (await repository.GetAllAsync<Goal>()).OrderBy(goal => goal.CreatedDay).ToList();
         if (goals.Count == 0)
@@ -28,19 +27,35 @@ public sealed class GoalService(
             return [];
         }
 
-        var today = time.Today();
         var inventory = await equipment.GetInventoryAsync();
-        var records = await log.GetAllAsync();
-        var result = new List<GoalDay>();
-        foreach (var goal in goals)
-        {
-            result.Add(goal.TargetKilograms is { } target ? WithWeight(goal, target, today, inventory, records) : await WithoutWeightAsync(goal, today));
-        }
-
-        return result;
+        return goals.Select(goal => goal.TargetKilograms is { } target ? WithWeight(goal, target, inventory) : WithoutWeight(goal)).ToList();
     }
 
+    public Task<Goal?> FindAsync(Guid goalId) => repository.FindAsync<Goal>(goalId);
+
     public Task CreateAsync(GoalDraft draft) => repository.SaveAsync(Create(draft));
+
+    public async Task UpdateAsync(Guid goalId, GoalDraft draft, bool hasNewLevel)
+    {
+        if (await repository.FindAsync<Goal>(goalId) is not { } goal)
+        {
+            return;
+        }
+
+        if (hasNewLevel)
+        {
+            // Another level means another way to the target, so the calculation starts again.
+            var fresh = Create(draft);
+            (fresh.Id, fresh.CreatedDay) = (goal.Id, goal.CreatedDay);
+            await repository.SaveAsync(fresh);
+            return;
+        }
+
+        (goal.Target, goal.TargetKilograms, goal.Pace) = (draft.Target, draft.TargetKilograms, draft.Pace);
+        var isReached = goal.BestSet >= goal.Target && goal.BestKilograms >= (goal.TargetKilograms ?? 0);
+        goal.ReachedDay = isReached ? goal.ReachedDay ?? time.Today().DayNumber : null;
+        await repository.SaveAsync(goal);
+    }
 
     public GoalForecast Preview(GoalDraft draft)
     {
@@ -100,28 +115,49 @@ public sealed class GoalService(
 
     private Goal Create(GoalDraft draft) =>
         exercises.Get(draft.ExerciseId).Load == LoadKind.None
-            ? progression.Create(draft.ExerciseId, draft.Target, draft.CurrentMax, draft.Pace, draft.Style, time.Today())
+            ? draft.IsUnknown
+                ? progression.CreateUnmeasured(draft.ExerciseId, draft.Target, draft.Pace, time.Today())
+                : progression.Create(draft.ExerciseId, draft.Target, draft.CurrentMax, draft.Pace, draft.Style, time.Today())
             : weightProgression.Create(draft, time.Today());
 
-    private async Task<GoalDay> WithoutWeightAsync(Goal goal, DateOnly today) => new(
+    private GoalDay WithoutWeight(Goal goal) => new(
         goal,
-        progression.Prescribe(goal, today, await DoneAsync(goal, today)),
         progression.Forecast(goal),
-        goal.ReachedDay is not null ? 1 : Math.Clamp(goal.BestSet / (double)goal.Target, 0, 1));
-
-    private GoalDay WithWeight(Goal goal, double target, DateOnly today, Inventory inventory, IEnumerable<WorkoutRecord> records)
+        goal.ReachedDay is not null ? 1 : Math.Clamp(goal.BestSet / (double)goal.Target, 0, 1))
     {
-        // Sessions from plans count as well. The muscles do not care where the work came from.
+        Milestone = MilestoneOf(goal),
+    };
+
+    private GoalMilestone? MilestoneOf(Goal goal)
+    {
+        if (goal.ReachedDay is not null || Milestones.Next(goal.BestSet, goal.Target, exercises.Get(goal.ExerciseId).Measure) is not { } amount)
+        {
+            return null;
+        }
+
+        return new GoalMilestone(amount, progression.Forecast(new Goal
+        {
+            ExerciseId = goal.ExerciseId,
+            TrainingExerciseId = goal.TrainingExerciseId,
+            Target = amount,
+            Pace = goal.Pace,
+            Style = goal.Style,
+            StartMax = goal.StartMax,
+            EstimatedMax = goal.EstimatedMax,
+            BestSet = goal.BestSet,
+            LastBuildDay = goal.LastBuildDay,
+            TestDue = goal.TestDue,
+        }));
+    }
+
+    private GoalDay WithWeight(Goal goal, double target, Inventory inventory)
+    {
         var load = exercises.Get(goal.ExerciseId).Load;
-        var last = LoadHistory.Last(records.Where(record => record.Day >= goal.CreatedDay), goal.ExerciseId);
         var weights = inventory.OptionsFor(load).Select(option => option.Kilograms).ToList();
-        var work = weightProgression.Prescribe(goal, today, last, weights);
         return new GoalDay(
             goal,
-            work,
             weightProgression.Forecast(goal),
             weightProgression.ProgressOf(goal),
-            IsRestDay: work is null && last?.Day != today.DayNumber,
             NextWeight(target, load, inventory),
             weights.Count > 0 && weights[^1] < target ? weights[^1] : null);
     }
@@ -132,7 +168,7 @@ public sealed class GoalService(
     /// <summary>Both sides are logged on their own, but the target means one side.</summary>
     private async Task<int> DoneAsync(Goal goal, DateOnly day)
     {
-        var done = await log.GetDoneAsync(day, goal.TrainingExerciseId, goal.Id);
+        var done = await log.GetDoneAsync(day, goal.TrainingExerciseId);
         return exercises.Get(goal.TrainingExerciseId).PerSide ? done / Sides : done;
     }
 }

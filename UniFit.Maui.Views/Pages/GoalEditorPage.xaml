@@ -10,7 +10,7 @@
     xmlns:cards="clr-namespace:UniFit.Services.Presentation;assembly=UniFit.Services"
     xmlns:views="clr-namespace:UniFit.Maui.Views"
     xmlns:vm="clr-namespace:UniFit.ViewModels.Pages;assembly=UniFit.ViewModels"
-    Title="{loc:Translate GoalEditor_Title}"
+    Title="{Binding Title}"
     x:DataType="vm:GoalEditorPageViewModel">
 
     <ContentPage.Resources>
@@ -27,11 +27,12 @@
                         HeightRequest="180"
                         PrimaryMuscles="{Binding SelectedExercise.PrimaryMuscles}"
                         SecondaryMuscles="{Binding SelectedExercise.SecondaryMuscles}" />
-                    <Picker
-                        Title="{loc:Translate GoalEditor_Exercise}"
-                        ItemDisplayBinding="{Binding Name, x:DataType=cards:ExerciseCard}"
-                        ItemsSource="{Binding Exercises}"
-                        SelectedItem="{Binding SelectedExercise}" />
+                    <Label Style="{StaticResource CardTitle}" Text="{Binding SelectedExercise.Name}" />
+                    <Button
+                        Command="{Binding ChooseExerciseCommand}"
+                        IsVisible="{Binding CanChooseExercise}"
+                        Style="{StaticResource SecondaryButton}"
+                        Text="{loc:Translate GoalEditor_OtherExercise}" />
                 </VerticalStackLayout>
             </Border>
 
@@ -58,21 +59,41 @@
                         IsVisible="{Binding Preview.HasWarning}"
                         Style="{StaticResource WarningTitle}"
                         Text="{Binding Preview.WarningText}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="12">
                     <Label Style="{StaticResource CardTitle}" Text="{loc:Translate GoalEditor_Current}" />
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                        <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                            <Label Text="{loc:Translate GoalEditor_Unknown}" />
+                            <Label Style="{StaticResource Secondary}" Text="{loc:Translate GoalEditor_UnknownText}" />
+                        </VerticalStackLayout>
+                        <Switch
+                            Grid.Column="1"
+                            IsToggled="{Binding IsUnknown}"
+                            SemanticProperties.Description="{loc:Translate GoalEditor_Unknown}"
+                            VerticalOptions="Center" />
+                    </Grid>
                     <controls:AmountPicker
                         ButtonStyle="{StaticResource SecondaryButton}"
                         DisplayText="{Binding Preview.CurrentText}"
+                        IsVisible="{Binding IsKnown}"
                         MinusDescription="{loc:Translate Common_Less}"
                         PlusDescription="{loc:Translate Common_More}"
                         Value="{Binding CurrentMax}" />
                     <Picker
                         Title="{loc:Translate GoalEditor_CurrentWeight}"
-                        IsVisible="{Binding Form.HasWeight}"
+                        IsVisible="{Binding ShowsCurrentWeight}"
                         ItemDisplayBinding="{Binding Text, x:DataType=cards:WeightChoice}"
                         ItemsSource="{Binding CurrentWeights}"
                         SelectedItem="{Binding CurrentWeight}"
                         SemanticProperties.Description="{loc:Translate GoalEditor_CurrentWeight}" />
-                    <Label Style="{StaticResource Secondary}" Text="{loc:Translate GoalEditor_CurrentHint}" />
+                    <Label
+                        IsVisible="{Binding IsKnown}"
+                        Style="{StaticResource Secondary}"
+                        Text="{loc:Translate GoalEditor_CurrentHint}" />
                 </VerticalStackLayout>
             </Border>
 
@@ -88,6 +109,7 @@
                     <VerticalStackLayout Spacing="4">
                         <Label Style="{StaticResource CardTitle}" Text="{loc:Translate GoalEditor_Reliable}" />
                         <Label Style="{StaticResource Secondary}" Text="{loc:Translate GoalEditor_ReliableText}" />
+                        <Label Text="{Binding ReliableForecast}" />
                         <Label
                             IsVisible="{Binding IsFast, Converter={StaticResource Invert}}"
                             Style="{StaticResource Overline}"
@@ -110,6 +132,7 @@
                     <VerticalStackLayout Spacing="4">
                         <Label Style="{StaticResource CardTitle}" Text="{loc:Translate GoalEditor_Fast}" />
                         <Label Style="{StaticResource Secondary}" Text="{loc:Translate GoalEditor_FastText}" />
+                        <Label Text="{Binding FastForecast}" />
                         <Label
                             IsVisible="{Binding IsFast}"
                             Style="{StaticResource Overline}"
@@ -122,21 +145,6 @@
                 </Grid>
             </Border>
 
-            <Border IsVisible="{Binding Form.HasWeight, Converter={StaticResource Invert}}" Style="{StaticResource Card}">
-                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
-                    <VerticalStackLayout Spacing="4">
-                        <Label Style="{StaticResource CardTitle}" Text="{loc:Translate GoalEditor_Spread}" />
-                        <Label Style="{StaticResource Secondary}" Text="{loc:Translate GoalEditor_SpreadText}" />
-                    </VerticalStackLayout>
-                    <Switch
-                        Grid.Column="1"
-                        IsToggled="{Binding IsDistributed}"
-                        SemanticProperties.Description="{loc:Translate GoalEditor_Spread}"
-                        VerticalOptions="Center" />
-                </Grid>
-            </Border>
-
-            <Label Style="{StaticResource Lead}" Text="{Binding Preview.ForecastText}" />
             <Button Command="{Binding SaveCommand}" Text="{loc:Translate GoalEditor_Save}" />
             <Label Style="{StaticResource Secondary}" Text="{loc:Translate GoalEditor_Safety}" />
         </VerticalStackLayout>

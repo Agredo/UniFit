@@ -81,6 +81,16 @@ public partial class WorkoutPageViewModel : PageViewModel
     [RelayCommand]
     private void CompleteSet() => runner.CompleteSet(Amount);
 
+    /// <summary>After a set that looks for the right weight. The answer decides about the next one.</summary>
+    [RelayCommand]
+    private void CompleteEasySet() => runner.CompleteSet(Amount, Effort.Easy);
+
+    [RelayCommand]
+    private void CompleteRightSet() => runner.CompleteSet(Amount, Effort.Right);
+
+    [RelayCommand]
+    private void CompleteHardSet() => runner.CompleteSet(Amount, Effort.Hard);
+
     [RelayCommand]
     private void StartTimer() => runner.StartTimer();
 

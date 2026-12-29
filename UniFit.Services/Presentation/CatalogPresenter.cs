@@ -13,13 +13,15 @@ namespace UniFit.Services.Presentation;
 public sealed class CatalogPresenter(
     IExerciseService exercises,
     IPlanService plans,
-    IWorkoutFactory workouts,
+    IWorkoutPlanner planner,
     IEquipmentService equipment,
     IPlanAnalyzer analyzer,
     IDisplayTextService texts,
     ILocalizationService localization,
     TimeProvider time) : ICatalogPresenter
 {
+    private readonly PlanRows rows = new(planner, exercises, texts, localization);
+
     private const string OwnPlansKey = "own";
     private const string NoEquipmentKey = "none";
     private const string WeightsKey = "weights";
@@ -67,23 +69,34 @@ public sealed class CatalogPresenter(
         PlanCategory? category = Enum.TryParse<PlanCategory>(filterKey, out var parsed) ? parsed : null;
         return (await plans.GetPlansAsync())
             .Where(plan => filterKey == OwnPlansKey ? plans.IsUserPlan(plan.Id) : category is null || plan.Category == category)
+            .OrderByDescending(plan => plan.Id == active)
             .Select(plan => ToCard(plan, plan.Id == active)).ToList();
     }
 
-    public async Task<PlanDetail?> PlanAsync(string id)
-    {
-        if (await plans.FindAsync(id) is not { } plan)
-        {
-            return null;
-        }
+    public async Task<PlanDetail?> PlanAsync(string id) => await plans.FindAsync(id) is { } plan ? await DescribeAsync(plan) : null;
 
-        var active = await plans.GetActiveAsync();
-        var isActive = active?.Plan.Id == id;
-        var week = isActive ? active!.Week - 1 : 0;
-        var analysis = await analyzer.AnalyzeAsync(plan, active is { } running && isActive ? running.State.CompletedWorkouts : 0);
+    public async Task<PlanDetail> DescribeAsync(TrainingPlan plan)
+    {
+        var running = await plans.GetActiveAsync() is { } day && day.Plan.Id == plan.Id ? day : null;
+        var isActive = running is not null;
+        var state = await planner.LoadAsync();
+        var next = state.Rested();
+        var analysis = await analyzer.AnalyzeAsync(plan, next, running?.State.CompletedWorkouts ?? 0);
+        var measured = plan.Workouts.SelectMany(workout => planner.TargetsOf(plan, workout, next)).Where(target => target.IsMeasured).DistinctBy(target => target.ExerciseId).Count();
         return new PlanDetail(
             ToCard(plan, isActive),
-            plan.Workouts.Select(workout => ToCard(plan, workout, week)).ToList(),
+            plan.Workouts.Select((workout, index) => new PlanWorkoutCard(
+                localization.Pick(workout.Name) ?? plan.Id,
+                localization.Format("Plan_Rounds", workout.Rounds, plans.EstimateMinutes(planner.Build(plan, workout, next))),
+                rows.Of(plan, workout, next, running?.State).Select(WithLabels).ToList(),
+                planner.Build(plan, workout, state),
+                running is { IsCompleted: false } && index == running.State.CompletedWorkouts % plan.Workouts.Count)).ToList(),
+            running is null ? null : new PlanStateCard(
+                running.IsCompleted ? localization["Plan_Completed"] : localization.Format("Plan_Week", running.Week, plan.Weeks),
+                localization.Format("Plan_WorkoutsDone", Math.Min(running.State.CompletedWorkouts, running.Total), running.Total),
+                Math.Clamp(running.State.CompletedWorkouts / (double)running.Total, 0, 1),
+                running.IsCompleted ? string.Empty : localization.Format("Plan_NextWorkout", localization.Pick(running.Next.Name) ?? plan.Id)),
+            measured > 0 ? localization.Format("Plan_Measured", measured) : string.Empty,
             !ExercisesOf(plan).All((await equipment.GetInventoryAsync()).CanDo),
             FactsOf(plan, analysis, isActive),
             analysis.Primary,
@@ -99,38 +112,38 @@ public sealed class CatalogPresenter(
             analysis.Rating.Mobility);
     }
 
+    /// <summary>Before the first workout there is only a start. After it, both start and today count.</summary>
+    private PlanExerciseRow WithLabels(PlanExerciseRow row) => row.StartText.Length == 0
+        ? row with { NowText = localization.Format("Plan_Start", row.NowText) }
+        : row with { StartText = localization.Format("Plan_Start", row.StartText), NowText = localization.Format("Plan_Now", row.NowText) };
+
     private List<FactRow> FactsOf(TrainingPlan plan, PlanAnalysis analysis, bool isActive)
     {
         var (shortest, longest) = (MinutesOf(analysis.ShortestSeconds), MinutesOf(analysis.LongestSeconds));
-        var rows = new List<FactRow>
+        var facts = new List<FactRow>
         {
             Row("Workout", shortest == longest ? localization.Format("Plan_Minutes", longest) : localization.Format("PlanFact_MinutesRange", shortest, longest)),
         };
-        if (MinutesOf(analysis.LastWeekSeconds) > MinutesOf(analysis.FirstWeekSeconds))
-        {
-            rows.Add(Row("LastWeek", localization.Format("PlanFact_LastWeekText", MinutesOf(analysis.LastWeekSeconds))));
-        }
-
-        rows.Add(Row("Week", localization.Format("PlanFact_WeekText", plan.DaysPerWeek, MinutesOf(analysis.FirstWeekSeconds * plan.DaysPerWeek))));
-        rows.Add(Row("Total", localization.Format("PlanFact_TotalText", analysis.Workouts, plan.Weeks, Math.Max(1, Math.Round(analysis.TotalSeconds / 3600)))));
+        facts.Add(Row("Week", localization.Format("PlanFact_WeekText", plan.DaysPerWeek, MinutesOf(analysis.AverageSeconds * plan.DaysPerWeek))));
+        facts.Add(Row("Total", localization.Format("PlanFact_TotalText", analysis.Workouts, plan.Weeks, Math.Max(1, Math.Round(analysis.TotalSeconds / 3600)))));
         if (analysis.DaysLeft > 0)
         {
             var end = time.Today().AddDays(analysis.DaysLeft).ToString("d", localization.Culture);
-            rows.Add(Row("End", localization.Format(isActive ? "PlanFact_EndActive" : "PlanFact_EndNew", end)));
+            facts.Add(Row("End", localization.Format(isActive ? "PlanFact_EndActive" : "PlanFact_EndNew", end)));
         }
 
-        rows.Add(Row("Content", localization.Format("PlanFact_ContentText", analysis.Exercises, Math.Round(analysis.SetsPerWeek))));
-        rows.Add(Row("Increase", plan.WeeklyIncreasePercent > 0 ? localization.Format("PlanFact_IncreaseText", plan.WeeklyIncreasePercent) : localization["PlanFact_IncreaseNone"]));
-        rows.Add(Row("Strength", localization.Format("PlanFact_StrengthText", analysis.StrengthDays.ToString("0.#", localization.Culture), WhoGuideline.StrengthDays)));
+        facts.Add(Row("Content", localization.Format("PlanFact_ContentText", analysis.Exercises, Math.Round(analysis.SetsPerWeek))));
+        facts.Add(Row("Increase", localization[plan.IsAdaptive() ? "PlanFact_IncreaseText" : "PlanFact_IncreaseNone"]));
+        facts.Add(Row("Strength", localization.Format("PlanFact_StrengthText", analysis.StrengthDays.ToString("0.#", localization.Culture), WhoGuideline.StrengthDays)));
         if (analysis.EnduranceMinutes >= 1)
         {
-            rows.Add(Row("Endurance", localization.Format("PlanFact_EnduranceText", Math.Round(analysis.EnduranceMinutes), WhoGuideline.EnduranceMinutes)));
+            facts.Add(Row("Endurance", localization.Format("PlanFact_EnduranceText", Math.Round(analysis.EnduranceMinutes), WhoGuideline.EnduranceMinutes)));
         }
 
-        rows.Add(Row("Energy", analysis.EnergyKcal is { } energy
+        facts.Add(Row("Energy", analysis.EnergyKcal is { } energy
             ? localization.Format("PlanFact_EnergyText", Math.Max(10, Math.Round(energy / 10) * 10))
             : localization["Progress_EnergyMissing"]));
-        return rows;
+        return facts;
     }
 
     private FactRow Row(string key, string text) => new(localization[$"PlanFact_{key}"], text);
@@ -140,23 +153,6 @@ public sealed class CatalogPresenter(
     public IReadOnlyList<SourceCard> Sources() => exercises.AllSources.Select(ToCard).ToList();
 
     public SourceCard Source(string id) => ToCard(exercises.AllSources.First(source => source.Id == id));
-
-    private PlanWorkoutCard ToCard(TrainingPlan plan, PlanWorkout planWorkout, int week)
-    {
-        var workout = workouts.FromPlan(plan, planWorkout, week);
-        var rows = workout.Steps
-            .Where(step => step.SetNumber == 1 && step.Side != 2)
-            .Select(step => new PlanExerciseRow(
-                step.ExerciseId,
-                exercises.NameOf(step.ExerciseId),
-                step.Side == 0 ? texts.Amount(step.Amount, step.Unit) : localization.Format("Unit_PerSide", texts.Amount(step.Amount, step.Unit))))
-            .ToList();
-        return new PlanWorkoutCard(
-            workout.Title,
-            localization.Format("Plan_Rounds", planWorkout.Rounds, plans.EstimateMinutes(workout)),
-            rows,
-            workout);
-    }
 
     private PlanCard ToCard(TrainingPlan plan, bool isActive) => new(
         plan.Id,

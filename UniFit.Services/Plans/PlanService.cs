@@ -11,7 +11,6 @@ namespace UniFit.Services.Plans;
 public sealed class PlanService(
     IContentCatalog content,
     IRepository repository,
-    IWorkoutFactory workouts,
     TimeProvider time) : IPlanService
 {
     private const int SecondsPerRep = 3;
@@ -57,13 +56,13 @@ public sealed class PlanService(
             return null;
         }
 
-        // Progress follows completed workouts, not the calendar: a missed week does not raise the load.
+        // Progress follows completed workouts, not the calendar: a missed week does not lose anything.
         var week = state.CompletedWorkouts / plan.DaysPerWeek;
         var next = plan.Workouts[state.CompletedWorkouts % plan.Workouts.Count];
         return new ActivePlanDay(
             plan,
             state,
-            workouts.FromPlan(plan, next, week),
+            next,
             Math.Min(week + 1, plan.Weeks),
             state.LastWorkoutDay == time.Today().DayNumber,
             week >= plan.Weeks);
@@ -80,6 +79,15 @@ public sealed class PlanService(
         foreach (var state in await repository.GetAllAsync<ActivePlan>())
         {
             await repository.DeleteAsync<ActivePlan>(state.Id);
+        }
+    }
+
+    public async Task ContinueWithAsync(string planId)
+    {
+        if (await FindStateAsync() is { } state && state.PlanId != planId)
+        {
+            state.PlanId = planId;
+            await repository.SaveAsync(state);
         }
     }
 

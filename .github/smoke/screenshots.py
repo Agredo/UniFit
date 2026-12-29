@@ -10,7 +10,7 @@ import time
 import xml.etree.ElementTree as xml
 
 import device
-from device import APP, adb, back, enter, find, menu, nodes, swipe, tap
+from device import APP, adb, back, enter, find, finish, menu, nodes, swipe, tap
 
 LANGUAGES = {"en": "en-US", "de": "de-DE"}
 
@@ -64,10 +64,7 @@ def choose(label, value):
 
 
 def finish_workout(texts):
-    for _ in range(30):
-        if find(texts["Workout_Right"]):
-            break
-        tap(texts["Workout_SkipRest"] if find(texts["Workout_SkipRest"]) else texts["Workout_SetDone"])
+    finish(texts["Workout_Right"], [texts[f"Workout_{name}"] for name in ("SkipRest", "SetDone", "FeelRight", "StopTimer", "StartTimer")])
     tap(texts["Workout_Right"])
     if find(texts["Common_Great"]):  # Only shown when there is something new to celebrate.
         tap(texts["Common_Great"])
@@ -85,7 +82,7 @@ def record(language):
     adb("shell", "pm", "grant", APP, "android.permission.POST_NOTIFICATIONS")
     adb("shell", "cmd", "locale", "set-app-locales", APP, "--user", "0", "--locales", LANGUAGES[language])
 
-    # The first day: a target, a plan and the equipment
+    # The first day: a goal, a plan and the equipment
     set_day(DAYS[0][0])
     start()
     tap(SKIP[language], scroll=False)
@@ -100,6 +97,7 @@ def record(language):
     tap(texts["Nav_Plans"], scroll=False)
     tap(texts["dumbbell-start"])
     tap(texts["Plan_Activate"])
+    tap(texts["PlanFlow_TakeGoals"], scroll=False)
     adb("shell", "am", "force-stop", APP)
     start()
     menu(texts["Nav_Equipment"])

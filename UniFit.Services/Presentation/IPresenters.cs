@@ -1,5 +1,6 @@
 using UniFit.Models.Exercises;
 using UniFit.Models.Goals;
+using UniFit.Models.Plans;
 using UniFit.Services.Gamification;
 using UniFit.Services.Training;
 
@@ -41,6 +42,9 @@ public interface ICatalogPresenter
     IReadOnlyList<FilterOption> PlanFilters();
     Task<IReadOnlyList<PlanCard>> PlansAsync(string? filterKey);
     Task<PlanDetail?> PlanAsync(string id);
+
+    /// <summary>The same for a plan that is not saved yet.</summary>
+    Task<PlanDetail> DescribeAsync(TrainingPlan plan);
 
     IReadOnlyList<SourceCard> Sources();
     SourceCard Source(string id);

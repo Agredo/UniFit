@@ -22,6 +22,22 @@ public static class LoadProgression
     private const int MaximumReps = 30;
     private const int MaximumSeconds = 120;
 
+    /// <summary>The first session of somebody who knows what works: a weight that surely fits, never above the known one.</summary>
+    /// <param name="kilograms">The known weight.</param>
+    /// <param name="maximum">Repetitions or seconds that work with it.</param>
+    /// <param name="amount">What a set should have.</param>
+    /// <param name="reserve">What should be left over after a set.</param>
+    /// <param name="unit">Repetitions or seconds.</param>
+    /// <param name="weights">Weights that are there, from light to heavy. At least one.</param>
+    public static NextLoad Start(double kilograms, int maximum, int amount, int reserve, MeasureUnit unit, IReadOnlyList<double> weights)
+    {
+        var strength = LoadStrength.Of(kilograms, maximum, unit);
+        var fitting = weights.Where(weight => weight <= kilograms && LoadStrength.AmountWith(strength, weight, unit) >= amount + reserve).ToList();
+        return fitting.Count > 0
+            ? new NextLoad(fitting[^1], amount)
+            : new NextLoad(weights[0], Math.Clamp(LoadStrength.AmountWith(strength, weights[0], unit) - reserve, 1, amount));
+    }
+
     /// <param name="last">The latest session of the exercise, or null for the first time.</param>
     /// <param name="from">Lower end of the range, the amount of the plan.</param>
     /// <param name="unit">Repetitions or seconds.</param>

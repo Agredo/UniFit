@@ -1,5 +1,7 @@
 using UniFit.Models.Exercises;
 using UniFit.Models.Goals;
+using UniFit.Models.Plans;
+using UniFit.Models.Training;
 using UniFit.Services.Exercises;
 using UniFit.Services.Gamification;
 using UniFit.Services.Goals;
@@ -12,45 +14,53 @@ namespace UniFit.Services.Presentation;
 public sealed class TodayPresenter(
     IGoalService goals,
     IPlanService plans,
-    IWorkoutFactory workouts,
+    IWorkoutPlanner planner,
     IGamificationService gamification,
     IExerciseService exercises,
     IDisplayTextService texts,
     ILocalizationService localization) : ITodayPresenter
 {
+    private readonly PlanRows rows = new(planner, exercises, texts, localization);
+
     public async Task<TodayOverview> GetTodayAsync()
     {
-        return new TodayOverview(await GetGoalCardsAsync(), await ActivePlanAsync(), WeekTargetText.Of(await gamification.GetStatusAsync(), localization));
+        var cards = await GetGoalCardsAsync();
+        return new TodayOverview(cards, await ActivePlanAsync(), WeekTargetText.Of(await gamification.GetStatusAsync(), localization));
     }
 
-    public async Task<IReadOnlyList<GoalCard>> GetGoalCardsAsync() =>
-        (await goals.GetTodayAsync()).Select(ToCard).ToList();
+    public async Task<IReadOnlyList<GoalCard>> GetGoalCardsAsync()
+    {
+        var plan = await plans.GetActiveAsync() is { IsCompleted: false } active ? active.Plan : null;
+        return (await goals.GetAllAsync()).Select(day => ToCard(day, plan)).ToList();
+    }
 
-    private GoalCard ToCard(GoalDay day)
+    private GoalCard ToCard(GoalDay day, TrainingPlan? plan)
     {
         var goal = day.Goal;
         var exercise = exercises.Get(goal.ExerciseId);
-        var isVariation = goal.TrainingExerciseId != goal.ExerciseId;
-        var hint = HintOf(day);
-        if (isVariation)
-        {
-            hint = localization.Format("Goal_Variation", exercises.NameOf(goal.TrainingExerciseId)) + " " + hint;
-        }
+        var isReached = goal.ReachedDay is not null;
+        var isPaused = plan is not null && !isReached && !goal.IsIn(plan);
 
+        // Somebody who wants fixed numbers gets them, so only other plans can take the goal in.
+        var canTake = isPaused && (plan!.IsAdaptive() || !plans.IsUserPlan(plan.Id));
         return new GoalCard(
             goal.Id,
-            goal.TrainingExerciseId,
+            goal.ExerciseId,
             exercises.NameOf(goal.ExerciseId),
             TargetText(goal, exercise),
-            day.Prescription is { } p ? texts.DayTitle(p.Kind) : localization[day.IsRestDay ? "Day_Rest" : "Day_Done"],
-            day.Prescription is { } todo ? texts.Prescription(todo, exercises.Get(todo.ExerciseId)) : localization[day.IsRestDay ? "Prescription_Rest" : "Prescription_Done"],
-            hint,
+            ValueText(goal, exercise),
+            isReached
+                ? localization["Forecast_Reached"]
+                : day.Milestone is { Forecast.IsUnknown: false } milestone
+                    ? localization.Format("Goal_Milestone", texts.Amount(milestone.Amount, exercise), texts.Forecast(milestone.Forecast))
+                    : texts.Forecast(day.Forecast),
+            isPaused ? localization[canTake ? "Goal_NotInPlan" : "Goal_Paused"] : StatusOf(day, exercise),
             day.Progress,
-            localization.Format("Goal_Best", AmountOf(goal.BestSet, goal.BestKilograms, exercise)),
+            goal.BestSet > 0 ? localization.Format("Goal_Best", AmountOf(goal.BestSet, goal.BestKilograms, exercise)) : localization["Goal_NoBest"],
             texts.Forecast(day.Forecast),
-            goal.ReachedDay is not null,
+            isReached,
             localization.Format("Goal_Raise", day.NextKilograms is { } next ? texts.Weight(next, exercise.Load) : texts.Amount(goals.SuggestNextTarget(goal), exercise)),
-            day.Prescription is { } work ? workouts.FromPrescription(goal, work) : null);
+            canTake);
     }
 
     private string TargetText(Goal goal, Exercise exercise) => goal switch
@@ -60,28 +70,23 @@ public sealed class TodayPresenter(
         _ => localization.Format("Goal_TargetSpread", texts.Amount(goal.Target, exercise)),
     };
 
+    private string ValueText(Goal goal, Exercise exercise) => goal.TargetKilograms is { } kilograms
+        ? localization.Format("Goal_Value", goal.BestKilograms > 0 ? texts.Weight(goal.BestKilograms, exercise.Load) : "0", texts.Weight(kilograms, exercise.Load))
+        : localization.Format("Goal_Value", goal.BestSet, texts.Amount(goal.Target, exercise.Measure));
+
     private string AmountOf(int amount, double kilograms, Exercise exercise) =>
         exercise.Load == LoadKind.None
             ? texts.Amount(amount, exercise)
             : localization.Format("Amount_WithWeight", texts.Amount(amount, exercise), texts.Weight(kilograms, exercise.Load));
 
-    private string HintOf(GoalDay day)
+    private string StatusOf(GoalDay day, Exercise exercise)
     {
-        var hint = day switch
+        if (day is { HeaviestKilograms: { } heaviest, Goal.TargetKilograms: { } target })
         {
-            { IsRestDay: true } => localization["DayHint_Rest"],
-            { Prescription: null } => localization["DayHint_Done"],
-            { Prescription: { Kind: DayKind.Maintain, Kilograms: not null } } => localization["DayHint_MaintainWeight"],
-            _ => texts.DayHint(day.Prescription!.Kind),
-        };
-
-        if (day is not { HeaviestKilograms: { } heaviest, Goal.TargetKilograms: { } target })
-        {
-            return hint;
+            return localization.Format("Goal_MissingWeight", texts.Weight(heaviest, exercise.Load), texts.Weight(target, exercise.Load));
         }
 
-        var load = exercises.Get(day.Goal.ExerciseId).Load;
-        return $"{hint} {localization.Format("Goal_MissingWeight", texts.Weight(heaviest, load), texts.Weight(target, load))}";
+        return day.Goal.TrainingExerciseId != day.Goal.ExerciseId ? localization.Format("Goal_Variation", exercises.NameOf(day.Goal.TrainingExerciseId)) : string.Empty;
     }
 
     private async Task<ActivePlanCard?> ActivePlanAsync()
@@ -91,15 +96,28 @@ public sealed class TodayPresenter(
             return null;
         }
 
-        var total = day.Plan.Weeks * day.Plan.DaysPerWeek;
+        // After today's workout the card already shows the next one, with recovered muscles.
+        var now = await planner.LoadAsync();
+        var state = day.DoneToday ? now.Rested() : now;
+        var workout = planner.Build(day.Plan, day.Next, state);
         return new ActivePlanCard(
             day.Plan.Id,
             localization.Pick(day.Plan.Name) ?? day.Plan.Id,
-            day.IsCompleted ? localization["Plan_Completed"] : localization.Format("Plan_Week", day.Week, day.Plan.Weeks),
-            day.Next.Title,
-            day.DoneToday ? localization["Plan_DoneToday"] : localization.Format("Plan_Minutes", plans.EstimateMinutes(day.Next)),
-            Math.Clamp(day.State.CompletedWorkouts / (double)total, 0, 1),
+            day.IsCompleted ? localization["Plan_Completed"] : day.DoneToday ? localization["Plan_DoneToday"] : localization.Format("Plan_Week", day.Week, day.Plan.Weeks),
+            day.DoneToday ? localization.Format("Plan_NextWorkout", workout.Title) : workout.Title,
+            localization.Format("Plan_Minutes", plans.EstimateMinutes(workout)),
+            day.DoneToday ? string.Empty : NoteOf(workout),
+            Math.Clamp(day.State.CompletedWorkouts / (double)day.Total, 0, 1),
+            localization.Format("Plan_WorkoutsDone", Math.Min(day.State.CompletedWorkouts, day.Total), day.Total),
             day.IsCompleted,
-            day.Next);
+            day.DoneToday,
+            rows.Of(day.Plan, day.Next, state, null),
+            planner.Build(day.Plan, day.Next, now));
     }
+
+    private string NoteOf(Workout workout) =>
+        workout.Steps.Any(step => step.IsMeasuring) ? localization["Plan_MeasuresToday"]
+        : workout.Steps.Any(step => step.Kind == DayKind.Test) ? localization["Plan_TestsToday"]
+        : workout.Steps.Any(step => step.Kind == DayKind.Light) ? localization["Plan_LightToday"]
+        : string.Empty;
 }

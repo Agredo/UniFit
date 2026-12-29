@@ -101,7 +101,7 @@ public sealed class ProgressPresenter(
     {
         var cards = (await today.GetGoalCardsAsync()).ToDictionary(card => card.Id);
         var result = new List<GoalProgressCard>();
-        foreach (var goal in (await goals.GetTodayAsync()).Select(day => day.Goal))
+        foreach (var goal in (await goals.GetAllAsync()).Select(day => day.Goal))
         {
             var history = await statistics.GetGoalHistoryAsync(goal);
             result.Add(new GoalProgressCard(

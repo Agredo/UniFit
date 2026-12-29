@@ -54,5 +54,8 @@ public partial class ExercisesPageViewModel(ICatalogPresenter catalog, INavigati
 
     protected virtual Task OnOpenAsync(ExerciseCard card) => navigation.GoToAsync(Routes.ExerciseDetail, card.Id);
 
-    private void Load() => Exercises = catalog.Exercises(SearchText, SelectedFilter?.Key);
+    private void Load() => Exercises = Select(catalog.Exercises(SearchText, SelectedFilter?.Key));
+
+    /// <summary>Lets a list with a purpose leave out what does not fit.</summary>
+    protected virtual IReadOnlyList<ExerciseCard> Select(IReadOnlyList<ExerciseCard> cards) => cards;
 }

@@ -42,7 +42,7 @@ public sealed class StatisticsService(
     public async Task<GoalHistory> GetGoalHistoryAsync(Goal goal)
     {
         var exercise = exercises.Get(goal.ExerciseId);
-        var days = (await log.GetAllAsync()).Where(record => record.GoalId == goal.Id).GroupBy(record => record.Day).OrderBy(day => day.Key).ToList();
+        var days = (await log.GetAllAsync()).Where(record => record.Day >= goal.CreatedDay && record.Sets.Any(set => set.ExerciseId == goal.ExerciseId)).GroupBy(record => record.Day).OrderBy(day => day.Key).ToList();
         if (goal.TargetKilograms is not null)
         {
             return new GoalHistory(BestPerDay(days, exercise, _ => true, set => EqualWeight(set, goal.Target, exercise.Measure)).Select(best => best.Value).ToList(), null);

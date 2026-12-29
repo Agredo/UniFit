@@ -40,7 +40,7 @@ public enum SyncAnswer
 public sealed class SyncMessage
 {
     /// <summary>Raise it when an older app could no longer read the message correctly.</summary>
-    public const int CurrentFormat = 2;
+    public const int CurrentFormat = 3;
 
     public int Format { get; set; } = CurrentFormat;
 

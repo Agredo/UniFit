@@ -415,7 +415,7 @@ public sealed class SyncTests : IAsyncDisposable
         var localization = new LocalizationService(settings);
         var check = new BackupCheck(new ContentCatalog());
         var equipment = new EquipmentService(data);
-        var plans = new PlanService(new ContentCatalog(), data, new WorkoutFactory(new ExerciseService(new ContentCatalog(), localization), localization), time);
+        var plans = new PlanService(new ContentCatalog(), data, time);
         var sharing = new SharingService(plans, equipment, files, files, check, localization);
         var sync = new SyncService(nearby, data, check, new WorkoutRunner(new FakeTicker(), time, new SilentCues()), new NoReminders(), new FakeScheduler(), sharing, settings, new SettingsTransfer(settings, localization), time);
         var device = new Device(data, nearby, sync, time, settings, sharing, plans, new Person());
@@ -502,14 +502,5 @@ public sealed class SyncTests : IAsyncDisposable
 
             return Task.CompletedTask;
         }
-    }
-
-    private sealed class NoReminders : IReminderService
-    {
-        public Task<IReadOnlyList<Reminder>> GetAllAsync() => throw new NotSupportedException();
-        public Task<Reminder?> AddAsync() => throw new NotSupportedException();
-        public Task<bool> SaveAsync(Reminder reminder) => throw new NotSupportedException();
-        public Task DeleteAsync(Guid id) => throw new NotSupportedException();
-        public Task RefreshAsync() => Task.CompletedTask;
     }
 }

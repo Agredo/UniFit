@@ -41,7 +41,7 @@ public class GuidanceTests
     public GuidanceTests()
     {
         var exercises = new ExerciseService(content, localization);
-        plans = new PlanService(content, repository, new WorkoutFactory(exercises, localization), time);
+        plans = new PlanService(content, repository, time);
         equipment = new EquipmentService(repository);
         profiles = new ProfileService(repository, time);
         log = new WorkoutLogService(repository, time);

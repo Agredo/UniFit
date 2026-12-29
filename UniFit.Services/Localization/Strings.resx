@@ -153,71 +153,14 @@
   <data name="Muscle_Calves" xml:space="preserve">
     <value>Calves</value>
   </data>
-  <data name="Day_Test" xml:space="preserve">
-    <value>Test</value>
-  </data>
-  <data name="Day_Build" xml:space="preserve">
-    <value>Build</value>
-  </data>
-  <data name="Day_Light" xml:space="preserve">
-    <value>Light day</value>
-  </data>
-  <data name="Day_Spread" xml:space="preserve">
-    <value>Through the day</value>
-  </data>
-  <data name="Day_Maintain" xml:space="preserve">
-    <value>Maintain</value>
-  </data>
-  <data name="Day_Done" xml:space="preserve">
-    <value>Done</value>
-  </data>
-  <data name="Day_Rest" xml:space="preserve">
-    <value>Rest day</value>
-  </data>
   <data name="DayHint_Test" xml:space="preserve">
     <value>As many clean reps or seconds as you can. Stop as soon as your form slips.</value>
-  </data>
-  <data name="DayHint_Build" xml:space="preserve">
-    <value>The sets end before you are fully exhausted. That is intended.</value>
-  </data>
-  <data name="DayHint_Light" xml:space="preserve">
-    <value>Short and easy, so your muscles recover and the habit stays.</value>
-  </data>
-  <data name="DayHint_Spread" xml:space="preserve">
-    <value>Small sets with long breaks in between.</value>
-  </data>
-  <data name="DayHint_Maintain" xml:space="preserve">
-    <value>Target reached. One set a day keeps your level.</value>
-  </data>
-  <data name="DayHint_MaintainWeight" xml:space="preserve">
-    <value>Target reached. One set every few days keeps your level.</value>
-  </data>
-  <data name="DayHint_Rest" xml:space="preserve">
-    <value>Your muscles are recovering. You will continue with weights soon.</value>
-  </data>
-  <data name="DayHint_Done" xml:space="preserve">
-    <value>All done for today.</value>
   </data>
   <data name="Prescription_Test" xml:space="preserve">
     <value>Test your maximum</value>
   </data>
-  <data name="Prescription_Spread" xml:space="preserve">
-    <value>Now {0}, {1} in total today</value>
-  </data>
-  <data name="Prescription_OneSet" xml:space="preserve">
-    <value>1 set of {0}</value>
-  </data>
-  <data name="Prescription_Sets" xml:space="preserve">
-    <value>{0} sets of {1}</value>
-  </data>
-  <data name="Prescription_Done" xml:space="preserve">
-    <value>Done for today</value>
-  </data>
-  <data name="Prescription_Rest" xml:space="preserve">
-    <value>Take a break today</value>
-  </data>
   <data name="Forecast_Reached" xml:space="preserve">
-    <value>Target reached</value>
+    <value>Goal reached</value>
   </data>
   <data name="Forecast_Weeks" xml:space="preserve">
     <value>Estimate: about {0} weeks to go</value>
@@ -226,28 +169,22 @@
     <value>Estimate: {0} to {1} weeks to go</value>
   </data>
   <data name="Today_Goals" xml:space="preserve">
-    <value>Daily targets</value>
+    <value>Your goals</value>
   </data>
   <data name="Today_AddGoal" xml:space="preserve">
-    <value>Add target</value>
-  </data>
-  <data name="Today_EmptyTitle" xml:space="preserve">
-    <value>Set your first target</value>
-  </data>
-  <data name="Today_EmptyText" xml:space="preserve">
-    <value>For example 50 sit-ups in one go. UniFit plans the way there.</value>
+    <value>Add goal</value>
   </data>
   <data name="Goal_TargetSingle" xml:space="preserve">
-    <value>Target: {0} in one go</value>
+    <value>Goal: {0} in one go</value>
   </data>
   <data name="Goal_TargetSpread" xml:space="preserve">
-    <value>Target: {0} spread over the day</value>
+    <value>Goal: {0} spread over the day</value>
   </data>
   <data name="Goal_TargetWeight" xml:space="preserve">
-    <value>Target: {0}</value>
+    <value>Goal: {0}</value>
   </data>
   <data name="Goal_MissingWeight" xml:space="preserve">
-    <value>Your heaviest weight is {0}. The target needs {1}.</value>
+    <value>Your heaviest weight is {0}. The goal needs {1}.</value>
   </data>
   <data name="Goal_Best" xml:space="preserve">
     <value>Best set: {0}</value>
@@ -256,19 +193,16 @@
     <value>You are training “{0}” until you are strong enough for the full exercise.</value>
   </data>
   <data name="Goal_Raise" xml:space="preserve">
-    <value>Raise target to {0}</value>
+    <value>Raise goal to {0}</value>
   </data>
   <data name="Goal_DeleteTitle" xml:space="preserve">
-    <value>Delete target?</value>
+    <value>Delete goal?</value>
   </data>
   <data name="Goal_DeleteMessage" xml:space="preserve">
-    <value>The target “{0}” will be removed. Your workouts stay saved.</value>
+    <value>The goal “{0}” will be removed. Your workouts stay saved.</value>
   </data>
   <data name="GoalEditor_Title" xml:space="preserve">
-    <value>New target</value>
-  </data>
-  <data name="GoalEditor_Exercise" xml:space="preserve">
-    <value>Exercise</value>
+    <value>New goal</value>
   </data>
   <data name="GoalEditor_Target" xml:space="preserve">
     <value>What do you want to achieve?</value>
@@ -292,28 +226,22 @@
     <value>Enter your weights under “Equipment”. Then UniFit only plans with what you have.</value>
   </data>
   <data name="GoalEditor_Pace" xml:space="preserve">
-    <value>How do you want to train?</value>
+    <value>How do you want to get there?</value>
   </data>
   <data name="GoalEditor_Reliable" xml:space="preserve">
-    <value>Best chance of success</value>
+    <value>Steady</value>
   </data>
   <data name="GoalEditor_ReliableText" xml:space="preserve">
     <value>Moderate sets with easy days or rest days in between. Easy to stick with.</value>
   </data>
   <data name="GoalEditor_Fast" xml:space="preserve">
-    <value>As fast as possible</value>
+    <value>Fast</value>
   </data>
   <data name="GoalEditor_FastText" xml:space="preserve">
     <value>More sets, closer to your maximum. More demanding.</value>
   </data>
-  <data name="GoalEditor_Spread" xml:space="preserve">
-    <value>Spread over the day</value>
-  </data>
-  <data name="GoalEditor_SpreadText" xml:space="preserve">
-    <value>The daily total counts instead of one single set.</value>
-  </data>
   <data name="GoalEditor_Save" xml:space="preserve">
-    <value>Save target</value>
+    <value>Save goal</value>
   </data>
   <data name="GoalEditor_Safety" xml:space="preserve">
     <value>If you have pain, a medical condition or are pregnant, please check with a doctor first.</value>
@@ -325,7 +253,7 @@
     <value>About {0} minutes</value>
   </data>
   <data name="Plan_DoneToday" xml:space="preserve">
-    <value>Already trained today</value>
+    <value>Done for today</value>
   </data>
   <data name="Plan_Completed" xml:space="preserve">
     <value>Plan completed</value>
@@ -353,9 +281,6 @@
   </data>
   <data name="Exercises_None" xml:space="preserve">
     <value>No matching exercise found.</value>
-  </data>
-  <data name="Exercise_Steps" xml:space="preserve">
-    <value>How to do it</value>
   </data>
   <data name="Exercise_Muscles" xml:space="preserve">
     <value>Muscles</value>
@@ -388,7 +313,7 @@
     <value>Harder</value>
   </data>
   <data name="Exercise_CreateGoal" xml:space="preserve">
-    <value>Set as daily target</value>
+    <value>Set as goal</value>
   </data>
   <data name="Workout_Step" xml:space="preserve">
     <value>{0} of {1}</value>
@@ -469,7 +394,7 @@
     <value>Workouts per week</value>
   </data>
   <data name="Progress_Goals" xml:space="preserve">
-    <value>Targets</value>
+    <value>Goals</value>
   </data>
   <data name="Progress_History" xml:space="preserve">
     <value>Recent workouts</value>
@@ -538,7 +463,7 @@
     <value>My plan: {0}</value>
   </data>
   <data name="NewPlan_Title" xml:space="preserve">
-    <value>Create your own plan</value>
+    <value>Create a plan</value>
   </data>
   <data name="NewPlan_Focus" xml:space="preserve">
     <value>What do you want to train?</value>
@@ -553,10 +478,7 @@
     <value>Suggest a plan</value>
   </data>
   <data name="NewPlan_SuggestText" xml:space="preserve">
-    <value>You can still change the suggestion afterwards.</value>
-  </data>
-  <data name="NewPlan_Empty" xml:space="preserve">
-    <value>Start empty</value>
+    <value>You see the plan first and can still adjust it.</value>
   </data>
   <data name="Editor_Title" xml:space="preserve">
     <value>Edit plan</value>
@@ -581,12 +503,6 @@
   </data>
   <data name="Editor_Days" xml:space="preserve">
     <value>Workouts per week</value>
-  </data>
-  <data name="Editor_Increase" xml:space="preserve">
-    <value>Increase every week</value>
-  </data>
-  <data name="Editor_IncreaseText" xml:space="preserve">
-    <value>Reps and seconds grow by about 5% per week.</value>
   </data>
   <data name="Editor_Rounds" xml:space="preserve">
     <value>Rounds</value>
@@ -742,7 +658,7 @@
     <value>Based on your tests: about {0} to {1} more weeks.</value>
   </data>
   <data name="Trend_Unclear" xml:space="preserve">
-    <value>Your tests do not show a clear trend towards the target yet.</value>
+    <value>Your tests do not show a clear trend towards the goal yet.</value>
   </data>
   <data name="History_Partial" xml:space="preserve">
     <value>{0}, ended early</value>
@@ -751,7 +667,7 @@
     <value>Delete workout?</value>
   </data>
   <data name="History_DeleteMessage" xml:space="preserve">
-    <value>"{0}" from {1} will be removed from history, statistics, points and badges. The state of your targets and plans does not change.</value>
+    <value>"{0}" from {1} will be removed from history, statistics, points and badges. The state of your goals and plans does not change.</value>
   </data>
   <data name="Reward_Title" xml:space="preserve">
     <value>Well done</value>
@@ -823,7 +739,7 @@
     <value>Goal getter</value>
   </data>
   <data name="BadgeText_Goals" xml:space="preserve">
-    <value>Targets reached</value>
+    <value>Goals reached</value>
   </data>
   <data name="Badge_Comeback" xml:space="preserve">
     <value>Back again</value>
@@ -922,7 +838,7 @@
     <value>Delete your details?</value>
   </data>
   <data name="Profile_DeleteMessage" xml:space="preserve">
-    <value>Your profile and weight history will be deleted. Workouts and targets stay.</value>
+    <value>Your profile and weight history will be deleted. Workouts and goals stay.</value>
   </data>
   <data name="Profile_OutOfRange" xml:space="preserve">
     <value>{0}: please enter a number from {1} to {2}.</value>
@@ -1273,7 +1189,7 @@
     <value>No plan yet</value>
   </data>
   <data name="Welcome_NoPlanText" xml:space="preserve">
-    <value>I want to look around first or set a daily target.</value>
+    <value>I want to look around first.</value>
   </data>
   <data name="Welcome_ReminderTitle" xml:space="preserve">
     <value>Shall we remind you?</value>
@@ -1306,13 +1222,13 @@
     <value>Your plan</value>
   </data>
   <data name="Tour_PlanText" xml:space="preserve">
-    <value>The next session is ready. Press “Start” to begin.</value>
+    <value>This is your workout for today. “Start” gets you going.</value>
   </data>
   <data name="Tour_GoalTitle" xml:space="preserve">
-    <value>A daily target</value>
+    <value>A goal, if you like</value>
   </data>
   <data name="Tour_GoalText" xml:space="preserve">
-    <value>For example 50 sit-ups in one go. UniFit plans the way there, alongside a plan as well.</value>
+    <value>For example 50 sit-ups in one go. Your plan then works towards it.</value>
   </data>
   <data name="Tour_MenuTitle" xml:space="preserve">
     <value>There is more to discover</value>
@@ -1336,7 +1252,7 @@
     <value>First steps</value>
   </data>
   <data name="Steps_Choose" xml:space="preserve">
-    <value>Choose a plan or a daily target</value>
+    <value>Start a plan</value>
   </data>
   <data name="Steps_Weights" xml:space="preserve">
     <value>Enter your weights</value>
@@ -1674,12 +1590,6 @@
   <data name="PlanFact_MinutesRange" xml:space="preserve">
     <value>About {0} to {1} minutes</value>
   </data>
-  <data name="PlanFact_LastWeek" xml:space="preserve">
-    <value>Time in the last week</value>
-  </data>
-  <data name="PlanFact_LastWeekText" xml:space="preserve">
-    <value>About {0} minutes per workout, because the plan increases</value>
-  </data>
   <data name="PlanFact_Week" xml:space="preserve">
     <value>Per week</value>
   </data>
@@ -1711,10 +1621,10 @@
     <value>Increase</value>
   </data>
   <data name="PlanFact_IncreaseText" xml:space="preserve">
-    <value>{0} % more per week. Exercises with weights increase the weight instead.</value>
+    <value>Follows you: when a workout goes well, the next one asks for a little more, otherwise not.</value>
   </data>
   <data name="PlanFact_IncreaseNone" xml:space="preserve">
-    <value>The amount stays the same every week.</value>
+    <value>None. The numbers stay exactly as they are in the plan.</value>
   </data>
   <data name="PlanFact_Strength" xml:space="preserve">
     <value>Strength training</value>
@@ -1736,5 +1646,257 @@
   </data>
   <data name="PlanFact_Untrained" xml:space="preserve">
     <value>Not included: {0}</value>
+  </data>
+  <data name="Today_NoGoals" xml:space="preserve">
+    <value>A goal is optional, for example 50 sit-ups in one go. Your plan then works towards it.</value>
+  </data>
+  <data name="Today_NoPlanTitle" xml:space="preserve">
+    <value>No plan yet</value>
+  </data>
+  <data name="Today_NoPlanText" xml:space="preserve">
+    <value>A plan tells you what to do on every training day. The numbers follow what you can do.</value>
+  </data>
+  <data name="Today_NoPlanWithGoals" xml:space="preserve">
+    <value>Create a plan. UniFit builds your goals right into it.</value>
+  </data>
+  <data name="Today_ChoosePlan" xml:space="preserve">
+    <value>See ready-made plans</value>
+  </data>
+  <data name="Today_ShowPlan" xml:space="preserve">
+    <value>See the whole plan</value>
+  </data>
+  <data name="Today_TrainAgain" xml:space="preserve">
+    <value>Train once more today</value>
+  </data>
+  <data name="Today_CompletedText" xml:space="preserve">
+    <value>Well done, you have finished every workout. A new plan continues from where you are now.</value>
+  </data>
+  <data name="Today_NextPlan" xml:space="preserve">
+    <value>Create the next plan</value>
+  </data>
+  <data name="Today_TakeGoals" xml:space="preserve">
+    <value>Add goals to the plan</value>
+  </data>
+  <data name="Goal_Value" xml:space="preserve">
+    <value>{0} of {1}</value>
+  </data>
+  <data name="Goal_NoBest" xml:space="preserve">
+    <value>No set yet</value>
+  </data>
+  <data name="Goal_Milestone" xml:space="preserve">
+    <value>Next milestone: {0}. {1}</value>
+  </data>
+  <data name="Goal_NotInPlan" xml:space="preserve">
+    <value>Your plan does not train this right now.</value>
+  </data>
+  <data name="Goal_Paused" xml:space="preserve">
+    <value>Paused, because your plan has fixed numbers.</value>
+  </data>
+  <data name="Goal_Edit" xml:space="preserve">
+    <value>Edit goal</value>
+  </data>
+  <data name="Goal_ShowExercise" xml:space="preserve">
+    <value>See the exercise</value>
+  </data>
+  <data name="Forecast_Unknown" xml:space="preserve">
+    <value>There will be an estimate after the first workout</value>
+  </data>
+  <data name="GoalEditor_EditTitle" xml:space="preserve">
+    <value>Edit goal</value>
+  </data>
+  <data name="GoalEditor_OtherExercise" xml:space="preserve">
+    <value>Choose another exercise</value>
+  </data>
+  <data name="GoalEditor_Unknown" xml:space="preserve">
+    <value>I do not know</value>
+  </data>
+  <data name="GoalEditor_UnknownText" xml:space="preserve">
+    <value>UniFit measures it in your first workout.</value>
+  </data>
+  <data name="Plan_NextWorkout" xml:space="preserve">
+    <value>Next: {0}</value>
+  </data>
+  <data name="Plan_IsNext" xml:space="preserve">
+    <value>Next</value>
+  </data>
+  <data name="Plan_WorkoutsDone" xml:space="preserve">
+    <value>{0} of {1} workouts</value>
+  </data>
+  <data name="Plan_Measured" xml:space="preserve">
+    <value>Still to measure: {0}. In the first workout one set shows what you can do. After that your numbers appear here.</value>
+  </data>
+  <data name="Plan_MeasuresToday" xml:space="preserve">
+    <value>Today UniFit gets to know you: the first set shows what you can do.</value>
+  </data>
+  <data name="Plan_TestsToday" xml:space="preserve">
+    <value>With a test today: as many as possible, once.</value>
+  </data>
+  <data name="Plan_LightToday" xml:space="preserve">
+    <value>Partly lighter today, so your muscles can recover.</value>
+  </data>
+  <data name="Plan_Start" xml:space="preserve">
+    <value>Start: {0}</value>
+  </data>
+  <data name="Plan_Now" xml:space="preserve">
+    <value>Now: {0}</value>
+  </data>
+  <data name="Plan_Goal" xml:space="preserve">
+    <value>Goal: {0}</value>
+  </data>
+  <data name="Plan_GoalWithBest" xml:space="preserve">
+    <value>Goal: {0}, so far {1}</value>
+  </data>
+  <data name="Plan_Adjust" xml:space="preserve">
+    <value>Adjust</value>
+  </data>
+  <data name="Plan_SaveOnly" xml:space="preserve">
+    <value>Save only</value>
+  </data>
+  <data name="Plan_SwitchTitle" xml:space="preserve">
+    <value>Change plan?</value>
+  </data>
+  <data name="Plan_EndTitle" xml:space="preserve">
+    <value>End plan?</value>
+  </data>
+  <data name="Plan_EndText" xml:space="preserve">
+    <value>You will lose your place in “{0}” ({1} of {2} workouts). Your workouts and goals are kept.</value>
+  </data>
+  <data name="Plan_EndConfirm" xml:space="preserve">
+    <value>End plan</value>
+  </data>
+  <data name="PlanFlow_Title" xml:space="preserve">
+    <value>How do you want to begin?</value>
+  </data>
+  <data name="PlanFlow_Suggestion" xml:space="preserve">
+    <value>Suggestion by UniFit</value>
+  </data>
+  <data name="PlanFlow_Own" xml:space="preserve">
+    <value>Put it together myself</value>
+  </data>
+  <data name="PlanFlow_Goals" xml:space="preserve">
+    <value>Not in this plan: {0}. What about these goals?</value>
+  </data>
+  <data name="PlanFlow_TakeGoals" xml:space="preserve">
+    <value>Add them to the plan</value>
+  </data>
+  <data name="PlanFlow_PauseGoals" xml:space="preserve">
+    <value>Pause them for now</value>
+  </data>
+  <data name="NewPlan_FocusText" xml:space="preserve">
+    <value>Up to three. Without a choice the plan follows your goals.</value>
+  </data>
+  <data name="NewPlan_Goals" xml:space="preserve">
+    <value>Goals (optional)</value>
+  </data>
+  <data name="NewPlan_GoalsText" xml:space="preserve">
+    <value>The plan works towards every goal that is switched on, for example 50 sit-ups in one go.</value>
+  </data>
+  <data name="NewPlan_TooManyTitle" xml:space="preserve">
+    <value>Three are enough</value>
+  </data>
+  <data name="NewPlan_TooMany" xml:space="preserve">
+    <value>More than {0} at once do little in one plan. Take another one out first.</value>
+  </data>
+  <data name="NewPlan_Advice" xml:space="preserve">
+    <value>{0} × {1} minutes are tight for {2} areas. With more time or fewer areas you get ahead faster.</value>
+  </data>
+  <data name="NewPlan_NothingTitle" xml:space="preserve">
+    <value>What do you want to train?</value>
+  </data>
+  <data name="NewPlan_Nothing" xml:space="preserve">
+    <value>Choose at least one area or a goal.</value>
+  </data>
+  <data name="Focus_Strength" xml:space="preserve">
+    <value>Strength, whole body</value>
+  </data>
+  <data name="Target_Sets" xml:space="preserve">
+    <value>{0} × {1}</value>
+  </data>
+  <data name="Target_Seconds" xml:space="preserve">
+    <value>{0} sec</value>
+  </data>
+  <data name="Target_Measured" xml:space="preserve">
+    <value>measured in the workout</value>
+  </data>
+  <data name="Target_MeasuredWeight" xml:space="preserve">
+    <value>looks for the right weight, from {0}</value>
+  </data>
+  <data name="Editor_Adaptive" xml:space="preserve">
+    <value>Follow what I can do</value>
+  </data>
+  <data name="Editor_AdaptiveText" xml:space="preserve">
+    <value>UniFit finds your numbers and adjusts them after every workout.</value>
+  </data>
+  <data name="Editor_FixedText" xml:space="preserve">
+    <value>Exactly your numbers count. UniFit measures and changes nothing, goals pause.</value>
+  </data>
+  <data name="Editor_WorkoutFacts" xml:space="preserve">
+    <value>Rounds: {0} · Rest: {1} sec · Change</value>
+  </data>
+  <data name="Editor_Change" xml:space="preserve">
+    <value>Open and change</value>
+  </data>
+  <data name="Editor_Steered" xml:space="preserve">
+    <value>Your goal sets the numbers here.</value>
+  </data>
+  <data name="Editor_Known" xml:space="preserve">
+    <value>I know what I can do</value>
+  </data>
+  <data name="Editor_KnownText" xml:space="preserve">
+    <value>Then the first workout does not have to measure it.</value>
+  </data>
+  <data name="Editor_KnownAmount" xml:space="preserve">
+    <value>The most I can do in one go</value>
+  </data>
+  <data name="Editor_Duration" xml:space="preserve">
+    <value>About {0} min per workout</value>
+  </data>
+  <data name="Editor_DurationRange" xml:space="preserve">
+    <value>About {0} to {1} min per workout</value>
+  </data>
+  <data name="Editor_Empty" xml:space="preserve">
+    <value>Add the first exercise</value>
+  </data>
+  <data name="Editor_Gap" xml:space="preserve">
+    <value>Not included yet: {0}</value>
+  </data>
+  <data name="Editor_CloseGap" xml:space="preserve">
+    <value>Add {0}</value>
+  </data>
+  <data name="Editor_LeaveTitle" xml:space="preserve">
+    <value>Discard changes?</value>
+  </data>
+  <data name="Editor_LeaveText" xml:space="preserve">
+    <value>You have not saved the plan yet.</value>
+  </data>
+  <data name="Editor_Discard" xml:space="preserve">
+    <value>Discard</value>
+  </data>
+  <data name="Editor_KeepEditing" xml:space="preserve">
+    <value>Keep editing</value>
+  </data>
+  <data name="Workout_Measure" xml:space="preserve">
+    <value>Find your level</value>
+  </data>
+  <data name="Workout_MeasureReps" xml:space="preserve">
+    <value>Stop when about {0} more clean reps would be possible.</value>
+  </data>
+  <data name="Workout_MeasureSeconds" xml:space="preserve">
+    <value>Stop when you could hold it cleanly for about {0} more seconds.</value>
+  </data>
+  <data name="Workout_MeasureWeight" xml:space="preserve">
+    <value>We are looking for your weight. How was this set? The next weight follows from it.</value>
+  </data>
+  <data name="Workout_FeelEasy" xml:space="preserve">
+    <value>Easy</value>
+  </data>
+  <data name="Workout_FeelRight" xml:space="preserve">
+    <value>Good</value>
+  </data>
+  <data name="Workout_FeelHard" xml:space="preserve">
+    <value>Hard</value>
+  </data>
+  <data name="Welcome_FocusText" xml:space="preserve">
+    <value>You can choose more than one.</value>
   </data>
 </root>

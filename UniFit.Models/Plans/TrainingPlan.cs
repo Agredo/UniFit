@@ -20,10 +20,14 @@ public sealed class TrainingPlan
     public int Level { get; set; } = 1;
     public int Weeks { get; set; }
     public int DaysPerWeek { get; set; }
+
+    /// <summary>0 = the user wants exactly these numbers. Otherwise they follow what the user can do.</summary>
     public int WeeklyIncreasePercent { get; set; }
     public Dictionary<string, string> Name { get; set; } = [];
     public Dictionary<string, string> Summary { get; set; } = [];
     public List<PlanWorkout> Workouts { get; set; } = [];
+
+    public bool IsAdaptive() => WeeklyIncreasePercent > 0;
 }
 
 public sealed class PlanWorkout
@@ -38,8 +42,20 @@ public sealed class PlanItem
 {
     public string ExerciseId { get; set; } = string.Empty;
 
-    /// <summary>Repetitions or seconds, depending on the exercise.</summary>
+    /// <summary>
+    /// Repetitions or seconds, depending on the exercise. Only a first guess: what the user has done, entered or
+    /// shown in the first workout counts more.
+    /// </summary>
     public int Amount { get; set; }
+
+    /// <summary>What the user says works in one clean set, or null.</summary>
+    public int? KnownMax { get; set; }
+
+    /// <summary>The weight of <see cref="KnownMax"/>, or null without one.</summary>
+    public double? KnownKilograms { get; set; }
+
+    /// <summary>The day it was entered. A later workout counts more.</summary>
+    public int? KnownDay { get; set; }
 }
 
 /// <summary>The plan the user is following. At most one exists.</summary>

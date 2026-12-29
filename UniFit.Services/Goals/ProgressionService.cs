@@ -64,6 +64,26 @@ public sealed class ProgressionService(IExerciseService exercises) : IProgressio
         return goal;
     }
 
+    public Goal CreateUnmeasured(string exerciseId, int target, GoalPace pace, DateOnly today)
+    {
+        ArgumentOutOfRangeException.ThrowIfLessThan(target, 1);
+        var unit = exercises.Get(exerciseId).Measure;
+        return new Goal
+        {
+            ExerciseId = exerciseId,
+            TrainingExerciseId = exerciseId,
+            Target = target,
+            Pace = pace,
+            Style = GoalStyle.SingleSet,
+            CreatedDay = today.DayNumber,
+            EstimatedMax = MinimumForTraining(unit),
+            StepUpAt = StepUpThreshold(unit),
+            TestDue = true,
+        };
+    }
+
+    public Prescription Light(Goal goal) => Block(goal, exercises.Get(goal.TrainingExerciseId), DayKind.Light);
+
     public Prescription? Prescribe(Goal goal, DateOnly today, int doneToday)
     {
         var exercise = exercises.Get(goal.TrainingExerciseId);
@@ -136,7 +156,7 @@ public sealed class ProgressionService(IExerciseService exercises) : IProgressio
         switch (outcome.Kind)
         {
             case DayKind.Test:
-                ApplyTest(goal, best, outcome.Day);
+                ApplyTest(goal, best + outcome.Reserve, outcome.Day);
                 break;
 
             case DayKind.Build:
@@ -163,6 +183,11 @@ public sealed class ProgressionService(IExerciseService exercises) : IProgressio
         if (goal.ReachedDay is not null)
         {
             return new GoalForecast(0, 0, true);
+        }
+
+        if (goal.IsUnmeasured())
+        {
+            return new GoalForecast(0, 0, false);
         }
 
         var rules = RulesOf(goal.Pace);

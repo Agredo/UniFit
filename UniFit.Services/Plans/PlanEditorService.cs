@@ -3,6 +3,7 @@ using UniFit.Models.Plans;
 using UniFit.Services.Equipment;
 using UniFit.Services.Exercises;
 using UniFit.Services.Localization;
+using UniFit.Services.Statistics;
 
 namespace UniFit.Services.Plans;
 
@@ -14,6 +15,12 @@ public sealed class PlanEditorService(
     ILocalizationService localization) : IPlanEditorService
 {
     private const int DefaultIncreasePercent = 5;
+    private const int StrengthExercisesForAdvice = 3;
+    private const int MinimumLevelForAdvice = 2;
+
+    /// <summary>What a plan for strength should not leave out. One muscle of each group is enough.</summary>
+    private static readonly Muscle[][] LargeMuscles =
+        [[Muscle.UpperBack, Muscle.Lats], [Muscle.Chest, Muscle.Shoulders], [Muscle.Quads, Muscle.Glutes, Muscle.Hamstrings], [Muscle.Abs, Muscle.Obliques], [Muscle.LowerBack]];
 
     // A suggested or copied plan already has a category. Only an empty one gets it from its exercises.
     private bool derivesCategory;
@@ -84,7 +91,49 @@ public sealed class PlanEditorService(
 
     public bool CanSave(IEnumerable<PlanWorkout> workouts) => workouts.Any(workout => workout.Items.Count > 0);
 
-    public async Task<string> SaveAsync(string name, int weeks, int daysPerWeek, bool increaseWeekly, IEnumerable<PlanWorkout> workouts)
+    public Task<string> SaveDraftAsync() => plans.SaveUserPlanAsync(Draft);
+
+    public async Task<string> SaveWithGoalsAsync(string planId, IReadOnlyList<string> exerciseIds)
+    {
+        await StartFromPlanAsync(planId);
+
+        // In front, while the muscles are fresh. The goals decide about the repetitions.
+        foreach (var workout in Draft.Workouts)
+        {
+            workout.Items.InsertRange(0, exerciseIds.Where(id => workout.Items.All(item => item.ExerciseId != id)).Select(CreateItem).ToList());
+        }
+
+        Draft.WeeklyIncreasePercent = Math.Max(Draft.WeeklyIncreasePercent, DefaultIncreasePercent);
+        return await SaveDraftAsync();
+    }
+
+    public async Task<PlanGap?> FindGapAsync(IReadOnlyList<PlanWorkout> workouts)
+    {
+        var used = workouts.SelectMany(workout => workout.Items).Select(item => exercises.Get(item.ExerciseId)).Where(exercise => ExerciseEffort.IsStrength(exercise.Category)).Distinct().ToList();
+        if (used.Count < StrengthExercisesForAdvice)
+        {
+            return null; // A plan for yoga or cardio does not have to train everything.
+        }
+
+        var trained = used.SelectMany(exercise => exercise.PrimaryMuscles).ToHashSet();
+        var ids = used.Select(exercise => exercise.Id).ToHashSet();
+        var level = Math.Max(MinimumLevelForAdvice, used.Max(exercise => exercise.Level));
+        var inventory = await equipment.GetInventoryAsync();
+        foreach (var group in LargeMuscles.Where(group => !group.Any(trained.Contains)))
+        {
+            foreach (var muscle in group)
+            {
+                if (suggestions.ExerciseFor(muscle, level, inventory, ids) is { } exerciseId)
+                {
+                    return new PlanGap(muscle, exerciseId);
+                }
+            }
+        }
+
+        return null;
+    }
+
+    public async Task<string> SaveAsync(string name, int weeks, int daysPerWeek, bool isAdaptive, IEnumerable<PlanWorkout> workouts)
     {
         var filled = workouts.Where(workout => workout.Items.Count > 0).ToList();
         if (filled.Count == 0)
@@ -96,7 +145,7 @@ public sealed class PlanEditorService(
         Draft.Name = new() { [LocalizationService.AnyLanguage] = string.IsNullOrWhiteSpace(name) ? localization["Editor_DefaultName"] : name.Trim() };
         Draft.Weeks = Math.Max(1, weeks);
         Draft.DaysPerWeek = Math.Clamp(daysPerWeek, 1, 7);
-        Draft.WeeklyIncreasePercent = increaseWeekly ? Math.Max(Draft.WeeklyIncreasePercent, DefaultIncreasePercent) : 0;
+        Draft.WeeklyIncreasePercent = isAdaptive ? Math.Max(Draft.WeeklyIncreasePercent, DefaultIncreasePercent) : 0;
         Draft.Workouts = filled;
         Draft.Level = used.Max(exercise => exercise.Level);
         if (derivesCategory)
@@ -115,7 +164,14 @@ public sealed class PlanEditorService(
         Name = { [LocalizationService.AnyLanguage] = localization.Pick(source.Name) ?? string.Empty },
         Rounds = source.Rounds,
         RestSeconds = source.RestSeconds,
-        Items = source.Items.Select(item => new PlanItem { ExerciseId = item.ExerciseId, Amount = item.Amount }).ToList(),
+        Items = source.Items.Select(item => new PlanItem
+        {
+            ExerciseId = item.ExerciseId,
+            Amount = item.Amount,
+            KnownMax = item.KnownMax,
+            KnownKilograms = item.KnownKilograms,
+            KnownDay = item.KnownDay,
+        }).ToList(),
     };
 
     private static PlanCategory CategoryOf(ExerciseCategory category) => category switch

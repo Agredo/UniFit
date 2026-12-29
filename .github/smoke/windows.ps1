@@ -108,10 +108,10 @@ Shot 'tour-goal'
 Tap 'Next'
 Tap 'Done'
 Shot 'today'
-Tap 'Add target'
-Tap 'As fast as possible'
+Tap 'Add goal'
+Tap 'Fast'
 Shot 'goal'
-Tap 'Save target'
+Tap 'Save goal'
 
 # The 3D figure. The last menu entries are only within reach in a large window.
 $window.GetCurrentPattern([Windows.Automation.WindowPattern]::Pattern).SetWindowVisualState([Windows.Automation.WindowVisualState]::Maximized)

@@ -10,25 +10,22 @@ using UniFit.Services.Training;
 
 namespace UniFit.Services.Plans;
 
-public sealed class PlanAnalyzer(IExerciseService exercises, IWorkoutFactory workouts, IPlanService plans, IProfileService profiles) : IPlanAnalyzer
+public sealed class PlanAnalyzer(IExerciseService exercises, IWorkoutPlanner planner, IPlanService plans, IProfileService profiles) : IPlanAnalyzer
 {
     private const int DaysPerWeek = 7;
 
     /// <summary>Ten years. A shared file can contain any number.</summary>
     private const int MaximumWeeks = 520;
 
-    public async Task<PlanAnalysis> AnalyzeAsync(TrainingPlan plan, int completedWorkouts = 0)
+    public async Task<PlanAnalysis> AnalyzeAsync(TrainingPlan plan, TrainingState state, int completedWorkouts = 0)
     {
         var weeks = Math.Clamp(plan.Weeks, 1, MaximumWeeks);
         var perWeek = Math.Clamp(plan.DaysPerWeek, 1, DaysPerWeek);
         var total = weeks * perWeek;
-        var first = SecondsOf(plan, 0);
-        var last = SecondsOf(plan, weeks - 1);
+        var seconds = plan.Workouts.Select(workout => plans.EstimateSeconds(planner.Build(plan, workout, state))).ToList();
 
         // The workouts take turns, no matter where a week ends.
-        var totalSeconds = Enumerable.Range(0, weeks)
-            .Select(week => (Week: week, Seconds: SecondsOf(plan, week)))
-            .Sum(entry => Enumerable.Range(entry.Week * perWeek, perWeek).Sum(number => entry.Seconds[number % entry.Seconds.Count]));
+        var totalSeconds = Enumerable.Range(0, total).Sum(number => seconds[number % seconds.Count]);
 
         var left = Math.Max(0, total - completedWorkouts);
         var turns = perWeek / (double)plan.Workouts.Count;
@@ -41,10 +38,9 @@ public sealed class PlanAnalyzer(IExerciseService exercises, IWorkoutFactory wor
 
         return new PlanAnalysis(
             total,
-            first.Min(),
-            first.Max(),
-            first.Average(),
-            last.Average(),
+            seconds.Min(),
+            seconds.Max(),
+            seconds.Average(),
             totalSeconds,
             (int)Math.Ceiling(left * DaysPerWeek / (double)perWeek),
             used.Count,
@@ -59,12 +55,9 @@ public sealed class PlanAnalyzer(IExerciseService exercises, IWorkoutFactory wor
                 Mobility = Average(items, rating => rating.Mobility),
             },
             strengthWorkouts * turns,
-            EnduranceOf(plan, first, turns),
-            weight is { } kilograms ? plan.Workouts.Select((workout, index) => EnergyOf(workout, first[index], kilograms)).Average() : null);
+            EnduranceOf(plan, seconds, turns),
+            weight is { } kilograms ? plan.Workouts.Select((workout, index) => EnergyOf(workout, seconds[index], kilograms)).Average() : null);
     }
-
-    private List<double> SecondsOf(TrainingPlan plan, int week) =>
-        plan.Workouts.Select(workout => plans.EstimateSeconds(workouts.FromPlan(plan, workout, week))).ToList();
 
     private static Dictionary<Muscle, double> SetsOf(IEnumerable<(Exercise Exercise, double Sets)> items) => items
         .Where(item => ExerciseEffort.IsStrength(item.Exercise.Category))
