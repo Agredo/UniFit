@@ -3,6 +3,7 @@ using UniFit.Services.Exercises;
 using UniFit.Services.Feedback;
 using UniFit.Services.Localization;
 using UniFit.Services.Plans;
+using UniFit.Services.Profile;
 using UniFit.Services.Equipment;
 using UniFit.Services.Presentation;
 using UniFit.Services.Training;
@@ -26,7 +27,10 @@ public class GuideTests
         var workouts = new WorkoutFactory(exercises, localization);
         var repository = new MemoryRepository();
         var texts = new DisplayTextService(localization);
-        var catalog = new CatalogPresenter(exercises, new PlanService(content, repository, workouts, new FakeTime()), workouts, new EquipmentService(repository), texts, localization);
+        var time = new FakeTime();
+        var plans = new PlanService(content, repository, workouts, time);
+        var analyzer = new PlanAnalyzer(exercises, workouts, plans, new ProfileService(repository, time));
+        var catalog = new CatalogPresenter(exercises, plans, workouts, new EquipmentService(repository), analyzer, texts, localization, time);
         guides = new GuidePresenter(exercises, catalog, texts, localization);
         reader = new GuideReader(speech, settings);
     }

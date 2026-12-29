@@ -27,4 +27,6 @@ public interface IPlanService
 
     /// <summary>Rough length of a workout in minutes.</summary>
     int EstimateMinutes(Workout workout);
+
+    double EstimateSeconds(Workout workout);
 }

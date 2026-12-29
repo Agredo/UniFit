@@ -94,8 +94,10 @@ public sealed class PlanService(
     }
 
     public int EstimateMinutes(Workout workout) =>
-        Math.Max(1, (int)Math.Round(workout.Steps.Sum(step =>
-            step.RestAfterSeconds + (step.Unit == MeasureUnit.Seconds ? step.Amount : step.Amount * SecondsPerRep)) / 60d));
+        Math.Max(1, (int)Math.Round(EstimateSeconds(workout) / 60));
+
+    public double EstimateSeconds(Workout workout) =>
+        workout.Steps.Sum(step => step.RestAfterSeconds + (step.Amount * (step.Unit == MeasureUnit.Seconds ? 1d : SecondsPerRep)));
 
     private static Guid? UserPlanId(string id) =>
         id.StartsWith(UserPlanPrefix, StringComparison.Ordinal) && Guid.TryParse(id.AsSpan(UserPlanPrefix.Length), out var key) ? key : null;

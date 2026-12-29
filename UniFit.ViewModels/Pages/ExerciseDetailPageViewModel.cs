@@ -18,6 +18,7 @@ public partial class ExerciseDetailPageViewModel : PageViewModel
     private readonly IWorkoutStarter starter;
     private readonly INavigationService navigation;
     private readonly ITutorialEngine tutorial;
+    private readonly bool isOnlyLooking;
 
     public ExerciseDetailPageViewModel(ICatalogPresenter catalog, IGuidePresenter guides, IGuideReader reader, IWorkoutStarter starter, INavigationService navigation, ITutorialEngine tutorial)
     {
@@ -28,13 +29,14 @@ public partial class ExerciseDetailPageViewModel : PageViewModel
         this.navigation = navigation;
         this.tutorial = tutorial;
         detail = catalog.Exercise(navigation.GetId());
+        isOnlyLooking = navigation.IsOnlyLooking();
         sections = SectionsOf(detail);
         isAutomatic = reader.IsAutomatic;
         reader.Changed += (_, _) => ShowReading();
     }
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(HasEasier), nameof(HasHarder), nameof(HasPrimary), nameof(CanCreateGoal))]
+    [NotifyPropertyChangedFor(nameof(HasEasier), nameof(HasHarder), nameof(HasPrimary), nameof(CanCreateGoal), nameof(CanTrain))]
     private ExerciseDetail detail;
 
     [ObservableProperty]
@@ -61,12 +63,14 @@ public partial class ExerciseDetailPageViewModel : PageViewModel
 
     public bool HasPrimary => Detail.PrimaryText.Length > 0;
 
-    public bool CanCreateGoal => catalog.GoalCandidates().Any(card => card.Id == Detail.Card.Id);
+    public bool CanTrain => Detail.HasWeight && !isOnlyLooking;
+
+    public bool CanCreateGoal => !isOnlyLooking && catalog.GoalCandidates().Any(card => card.Id == Detail.Card.Id);
 
     public override async Task AppearingAsync()
     {
         reader.Open(Detail.Card.Id, Sections.Select(item => item.Section.Spoken).ToList());
-        IsMissingEquipment = await catalog.IsMissingEquipmentAsync(Detail.Card.Id);
+        IsMissingEquipment = !isOnlyLooking && await catalog.IsMissingEquipmentAsync(Detail.Card.Id);
         if (reader.IsReading)
         {
             tutorial.Report(GuidanceEvents.ExerciseRead); // It started by itself.

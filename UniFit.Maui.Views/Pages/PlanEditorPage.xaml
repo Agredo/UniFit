@@ -90,6 +90,14 @@
                                                         <Label Text="{Binding Name}" />
                                                         <Label Style="{StaticResource Secondary}" Text="{Binding Unit}" />
                                                     </VerticalStackLayout>
+                                                    <Button
+                                                        Grid.ColumnSpan="2"
+                                                        Margin="0"
+                                                        Command="{Binding ShowExerciseCommand, Source={RelativeSource AncestorType={x:Type vm:PlanEditorPageViewModel}}, x:DataType=vm:PlanEditorPageViewModel}"
+                                                        CommandParameter="{Binding .}"
+                                                        SemanticProperties.Description="{Binding Name}"
+                                                        SemanticProperties.Hint="{loc:Translate Exercise_Details}"
+                                                        Style="{StaticResource CardButton}" />
                                                 </Grid>
                                                 <controls:AmountPicker
                                                     ButtonStyle="{StaticResource SecondaryButton}"
@@ -113,6 +121,13 @@
                                                         Style="{StaticResource QuietButton}"
                                                         Text="↓"
                                                         WidthRequest="48" />
+                                                    <Button
+                                                        Grid.Column="2"
+                                                        Command="{Binding ShowExerciseCommand, Source={RelativeSource AncestorType={x:Type vm:PlanEditorPageViewModel}}, x:DataType=vm:PlanEditorPageViewModel}"
+                                                        CommandParameter="{Binding .}"
+                                                        SemanticProperties.Hint="{Binding Name}"
+                                                        Style="{StaticResource QuietButton}"
+                                                        Text="{loc:Translate Exercise_Details}" />
                                                     <Button
                                                         Grid.Column="3"
                                                         Command="{Binding RemoveExerciseCommand, Source={RelativeSource AncestorType={x:Type vm:PlanEditorPageViewModel}}, x:DataType=vm:PlanEditorPageViewModel}"

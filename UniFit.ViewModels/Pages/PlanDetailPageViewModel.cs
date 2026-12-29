@@ -7,6 +7,7 @@ using UniFit.Services.Guidance;
 using UniFit.Services.Localization;
 using UniFit.Services.Plans;
 using UniFit.Services.Presentation;
+using UniFit.Services.Settings;
 using UniFit.Services.Sharing;
 using UniFit.Services.Training;
 using UniFit.ViewModels.Navigation;
@@ -38,7 +39,9 @@ public partial class PlanDetailPageViewModel : PageViewModel
         ILocalizationService localization,
         ITutorialEngine tutorial,
         ISharingService sharing,
-        ShareFlow share)
+        ShareFlow share,
+        IFigureSupport figures,
+        IAppSettings settings)
     {
         this.catalog = catalog;
         this.plans = plans;
@@ -51,10 +54,26 @@ public partial class PlanDetailPageViewModel : PageViewModel
         this.share = share;
         this.navigation = navigation;
         planId = navigation.GetId();
+        Has3DBody = figures.Has3D && settings.Figure != FigureStyle.Flat;
     }
+
+    /// <summary>One figure to turn. Otherwise the front and the back stand side by side.</summary>
+    public bool Has3DBody { get; }
+
+    public bool HasFlatBody => !Has3DBody;
 
     [ObservableProperty]
     private PlanDetail? detail;
+
+    [ObservableProperty]
+    private bool hasPrimary;
+
+    [ObservableProperty]
+    private bool hasSecondary;
+
+    /// <summary>Plans with only cardio or yoga have no sets to count.</summary>
+    [ObservableProperty]
+    private bool hasMuscles;
 
     [ObservableProperty]
     private bool canActivate;
@@ -75,6 +94,9 @@ public partial class PlanDetailPageViewModel : PageViewModel
         CanDeactivate = Detail is { Card.IsActive: true };
         IsOwn = Detail is { Card.IsOwn: true };
         IsBuiltIn = Detail is { Card.IsOwn: false };
+        HasPrimary = Detail is { PrimaryMuscles.Count: > 0 };
+        HasSecondary = Detail is { SecondaryMuscles.Count: > 0 };
+        HasMuscles = Detail is { Muscles.Count: > 0 };
     }
 
     [RelayCommand]

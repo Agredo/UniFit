@@ -1,9 +1,11 @@
+using AgredoApplication.SportScience.Guidelines;
 using UniFit.Models.Exercises;
 using UniFit.Models.Plans;
 using UniFit.Services.Equipment;
 using UniFit.Services.Exercises;
 using UniFit.Services.Localization;
 using UniFit.Services.Plans;
+using UniFit.Services.Time;
 using UniFit.Services.Training;
 
 namespace UniFit.Services.Presentation;
@@ -13,8 +15,10 @@ public sealed class CatalogPresenter(
     IPlanService plans,
     IWorkoutFactory workouts,
     IEquipmentService equipment,
+    IPlanAnalyzer analyzer,
     IDisplayTextService texts,
-    ILocalizationService localization) : ICatalogPresenter
+    ILocalizationService localization,
+    TimeProvider time) : ICatalogPresenter
 {
     private const string OwnPlansKey = "own";
     private const string NoEquipmentKey = "none";
@@ -76,11 +80,62 @@ public sealed class CatalogPresenter(
         var active = await plans.GetActiveAsync();
         var isActive = active?.Plan.Id == id;
         var week = isActive ? active!.Week - 1 : 0;
+        var analysis = await analyzer.AnalyzeAsync(plan, active is { } running && isActive ? running.State.CompletedWorkouts : 0);
         return new PlanDetail(
             ToCard(plan, isActive),
             plan.Workouts.Select(workout => ToCard(plan, workout, week)).ToList(),
-            !ExercisesOf(plan).All((await equipment.GetInventoryAsync()).CanDo));
+            !ExercisesOf(plan).All((await equipment.GetInventoryAsync()).CanDo),
+            FactsOf(plan, analysis, isActive),
+            analysis.Primary,
+            analysis.Secondary,
+            texts.Muscles(analysis.Primary),
+            texts.Muscles(analysis.Secondary),
+            analysis.Muscles.Select(volume => MuscleRow.Of(volume, texts, localization)).ToList(),
+            analysis.Muscles.Count == 0
+                ? string.Empty
+                : localization.Format("PlanFact_Untrained", texts.Muscles(Enum.GetValues<Muscle>().Except(analysis.Primary).Except(analysis.Secondary))),
+            analysis.Rating.Strength,
+            analysis.Rating.Cardio,
+            analysis.Rating.Mobility);
     }
+
+    private List<FactRow> FactsOf(TrainingPlan plan, PlanAnalysis analysis, bool isActive)
+    {
+        var (shortest, longest) = (MinutesOf(analysis.ShortestSeconds), MinutesOf(analysis.LongestSeconds));
+        var rows = new List<FactRow>
+        {
+            Row("Workout", shortest == longest ? localization.Format("Plan_Minutes", longest) : localization.Format("PlanFact_MinutesRange", shortest, longest)),
+        };
+        if (MinutesOf(analysis.LastWeekSeconds) > MinutesOf(analysis.FirstWeekSeconds))
+        {
+            rows.Add(Row("LastWeek", localization.Format("PlanFact_LastWeekText", MinutesOf(analysis.LastWeekSeconds))));
+        }
+
+        rows.Add(Row("Week", localization.Format("PlanFact_WeekText", plan.DaysPerWeek, MinutesOf(analysis.FirstWeekSeconds * plan.DaysPerWeek))));
+        rows.Add(Row("Total", localization.Format("PlanFact_TotalText", analysis.Workouts, plan.Weeks, Math.Max(1, Math.Round(analysis.TotalSeconds / 3600)))));
+        if (analysis.DaysLeft > 0)
+        {
+            var end = time.Today().AddDays(analysis.DaysLeft).ToString("d", localization.Culture);
+            rows.Add(Row("End", localization.Format(isActive ? "PlanFact_EndActive" : "PlanFact_EndNew", end)));
+        }
+
+        rows.Add(Row("Content", localization.Format("PlanFact_ContentText", analysis.Exercises, Math.Round(analysis.SetsPerWeek))));
+        rows.Add(Row("Increase", plan.WeeklyIncreasePercent > 0 ? localization.Format("PlanFact_IncreaseText", plan.WeeklyIncreasePercent) : localization["PlanFact_IncreaseNone"]));
+        rows.Add(Row("Strength", localization.Format("PlanFact_StrengthText", analysis.StrengthDays.ToString("0.#", localization.Culture), WhoGuideline.StrengthDays)));
+        if (analysis.EnduranceMinutes >= 1)
+        {
+            rows.Add(Row("Endurance", localization.Format("PlanFact_EnduranceText", Math.Round(analysis.EnduranceMinutes), WhoGuideline.EnduranceMinutes)));
+        }
+
+        rows.Add(Row("Energy", analysis.EnergyKcal is { } energy
+            ? localization.Format("PlanFact_EnergyText", Math.Max(10, Math.Round(energy / 10) * 10))
+            : localization["Progress_EnergyMissing"]));
+        return rows;
+    }
+
+    private FactRow Row(string key, string text) => new(localization[$"PlanFact_{key}"], text);
+
+    private static int MinutesOf(double seconds) => Math.Max(1, (int)Math.Round(seconds / 60));
 
     public IReadOnlyList<SourceCard> Sources() => exercises.AllSources.Select(ToCard).ToList();
 

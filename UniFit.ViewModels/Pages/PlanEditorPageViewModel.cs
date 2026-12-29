@@ -81,6 +81,9 @@ public partial class PlanEditorPageViewModel : PageViewModel
     }
 
     [RelayCommand]
+    private Task ShowExerciseAsync(PlanItemRow item) => navigation.LookAtExerciseAsync(item.ExerciseId);
+
+    [RelayCommand]
     private void RemoveExercise(PlanItemRow item)
     {
         FindWorkout(item)?.Items.Remove(item);

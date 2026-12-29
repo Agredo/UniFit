@@ -47,7 +47,7 @@ public sealed class ProgressPresenter(
             stats.WorkoutsPerWeek,
             insights.LoadPerWeek,
             await GoalsAsync(),
-            insights.Muscles.Where(volume => volume.Sets > 0).Select(ToRow).ToList(),
+            insights.Muscles.Where(volume => volume.Sets > 0).Select(volume => MuscleRow.Of(volume, texts, localization)).ToList(),
             localization.Format("Progress_Untrained", texts.Muscles(insights.Muscles.Where(volume => volume.Band == VolumeBand.None).Select(volume => volume.Muscle))),
             GuidelineOf(insights.Guideline),
             insights.EnergyKcal is { } energy
@@ -128,11 +128,6 @@ public sealed class ProgressPresenter(
 
     private string BestText(PersonalBest best) =>
         texts.AmountWithWeight(best.Amount, best.Unit, best.Kilograms, exercises.Get(best.ExerciseId).Load);
-
-    private MuscleRow ToRow(MuscleVolume volume) => new(
-        texts.Muscles([volume.Muscle]),
-        localization.Format("Progress_Sets", volume.Sets, localization[$"Band_{volume.Band}"]),
-        Math.Clamp(volume.Sets / WeeklyVolume.HighFrom, 0, 1));
 
     private GuidelineCard GuidelineOf(GuidelineProgress progress) => new(
         localization.Format("Guideline_Endurance", Math.Round(progress.EquivalentMinutes), WhoGuideline.EnduranceMinutes),

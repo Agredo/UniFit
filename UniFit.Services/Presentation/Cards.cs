@@ -58,7 +58,23 @@ public sealed record PlanExerciseRow(string ExerciseId, string Name, string Amou
 
 public sealed record PlanWorkoutCard(string Name, string Facts, IReadOnlyList<PlanExerciseRow> Exercises, Workout Workout);
 
-public sealed record PlanDetail(PlanCard Card, IReadOnlyList<PlanWorkoutCard> Workouts, bool IsMissingEquipment);
+/// <summary>One line of an overview, for example "Per workout" and "about 25 min.".</summary>
+public sealed record FactRow(string Name, string Text);
+
+public sealed record PlanDetail(
+    PlanCard Card,
+    IReadOnlyList<PlanWorkoutCard> Workouts,
+    bool IsMissingEquipment,
+    IReadOnlyList<FactRow> Facts,
+    IReadOnlyList<Muscle> PrimaryMuscles,
+    IReadOnlyList<Muscle> SecondaryMuscles,
+    string PrimaryText,
+    string SecondaryText,
+    IReadOnlyList<MuscleRow> Muscles,
+    string UntrainedText,
+    int Strength,
+    int Cardio,
+    int Mobility);
 
 /// <summary>One entry of a filter bar. <see cref="Key"/> is null for "all".</summary>
 public sealed record FilterOption(string? Key, string Name);
