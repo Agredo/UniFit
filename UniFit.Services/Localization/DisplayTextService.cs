@@ -2,6 +2,7 @@ using AgredoApplication.SportScience.Equipment;
 using UniFit.Models.Exercises;
 using UniFit.Models.Goals;
 using UniFit.Models.Plans;
+using UniFit.Services.Training;
 
 namespace UniFit.Services.Localization;
 
@@ -44,23 +45,6 @@ public sealed class DisplayTextService(ILocalizationService localization) : IDis
 
     public string Level(int level) => localization[$"Level_{Math.Clamp(level, 1, 3)}"];
 
-    public string DayTitle(DayKind kind) => localization[$"Day_{kind}"];
-
-    public string DayHint(DayKind kind) => localization[$"DayHint_{kind}"];
-
-    public string Prescription(Prescription prescription, Exercise exercise)
-    {
-        var amount = Amount(prescription.Amount, exercise);
-        var text = prescription.Kind switch
-        {
-            DayKind.Test => localization["Prescription_Test"],
-            DayKind.Spread => localization.Format("Prescription_Spread", amount, prescription.DayTotal),
-            _ when prescription.Sets == 1 => localization.Format("Prescription_OneSet", amount),
-            _ => localization.Format("Prescription_Sets", prescription.Sets, amount),
-        };
-        return prescription.Kilograms is { } kilograms ? $"{text} · {Weight(kilograms, exercise.Load)}" : text;
-    }
-
     public string Forecast(GoalForecast forecast)
     {
         if (forecast.IsReached)
@@ -68,9 +52,46 @@ public sealed class DisplayTextService(ILocalizationService localization) : IDis
             return localization["Forecast_Reached"];
         }
 
+        if (forecast.IsUnknown)
+        {
+            return localization["Forecast_Unknown"];
+        }
+
         return forecast.MinWeeks == forecast.MaxWeeks
             ? localization.Format("Forecast_Weeks", forecast.MaxWeeks)
             : localization.Format("Forecast_Range", forecast.MinWeeks, forecast.MaxWeeks);
+    }
+
+    public string Target(ExerciseTarget target)
+    {
+        var load = target.Kilograms is { } kilograms ? Weight(kilograms, target.Load) : null;
+        if (target.IsMeasured)
+        {
+            return load is null ? localization["Target_Measured"] : localization.Format("Target_MeasuredWeight", load);
+        }
+
+        if (target.IsTest)
+        {
+            return localization["Prescription_Test"];
+        }
+
+        return WithLoad(localization.Format("Target_Sets", target.Sets, Short(target.Amount, target.Unit, target.PerSide)), load);
+    }
+
+    public string Performed(IReadOnlyList<int> amounts, double? kilograms, Exercise exercise)
+    {
+        var sets = amounts.Distinct().Count() == 1
+            ? localization.Format("Target_Sets", amounts.Count, Short(amounts[0], exercise.Measure, exercise.PerSide))
+            : string.Join(", ", amounts.Take(amounts.Count - 1).Select(amount => amount.ToString(localization.Culture)).Append(Short(amounts[^1], exercise.Measure, exercise.PerSide)));
+        return WithLoad(sets, kilograms is { } weight ? Weight(weight, exercise.Load) : null);
+    }
+
+    private string WithLoad(string text, string? load) => load is null ? text : localization.Format("Amount_WithWeight", text, load);
+
+    private string Short(int amount, MeasureUnit unit, bool perSide)
+    {
+        var text = unit == MeasureUnit.Seconds ? localization.Format("Target_Seconds", amount) : amount.ToString(localization.Culture);
+        return perSide ? localization.Format("Unit_PerSide", text) : text;
     }
 
     public string UnitName(Exercise exercise)

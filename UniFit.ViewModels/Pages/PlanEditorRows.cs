@@ -1,27 +1,125 @@
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
+using UniFit.Models.Exercises;
 using UniFit.Models.Plans;
 using UniFit.Services.Localization;
+using UniFit.Services.Presentation;
 
 namespace UniFit.ViewModels.Pages;
 
-/// <summary>One exercise in the plan editor.</summary>
-public partial class PlanItemRow(string exerciseId, string name, string unit, int amount) : ObservableObject
+/// <summary>One exercise in the plan editor. Closed it is one line, open it shows what can be changed.</summary>
+public partial class PlanItemRow : ObservableObject
 {
-    public string ExerciseId { get; } = exerciseId;
+    private const int GuessedMaximum = 10;
 
-    public string Name { get; } = name;
+    private readonly PlanItem item;
+    private readonly bool isMeasurable;
+    private readonly int today;
+    private readonly Action changed;
+    private bool hasNewKnowledge;
 
-    public string Unit { get; } = unit;
+    /// <param name="item">What is stored in the plan.</param>
+    /// <param name="exercise">Its exercise.</param>
+    /// <param name="name">Name of the exercise.</param>
+    /// <param name="unit">What an amount counts.</param>
+    /// <param name="weights">The own weights that fit, or none.</param>
+    /// <param name="lastKilograms">What was used last time, to begin with.</param>
+    /// <param name="today">The day that is noted when the user enters what works.</param>
+    /// <param name="changed">Called after every change of a value.</param>
+    public PlanItemRow(PlanItem item, Exercise exercise, string name, string unit, IReadOnlyList<WeightChoice> weights, double? lastKilograms, int today, Action changed)
+    {
+        this.item = item;
+        this.today = today;
+        this.changed = changed;
+        isMeasurable = exercise.Category is not (ExerciseCategory.Yoga or ExerciseCategory.Cardio);
+        HasWeight = exercise.Load != LoadKind.None;
+        Name = name;
+        Unit = unit;
+        Weights = weights;
+        amount = item.Amount;
+        knowsMaximum = item.KnownMax is not null;
+        knownMaximum = item.KnownMax ?? GuessedMaximum;
+        knownWeight = weights.FirstOrDefault(weight => weight.Kilograms == (item.KnownKilograms ?? lastKilograms)) ?? weights.FirstOrDefault();
+    }
+
+    public string ExerciseId => item.ExerciseId;
+
+    public string Name { get; }
+
+    public string Unit { get; }
+
+    public bool HasWeight { get; }
+
+    public IReadOnlyList<WeightChoice> Weights { get; }
 
     [ObservableProperty]
-    private int amount = amount;
+    [NotifyPropertyChangedFor(nameof(Marker))]
+    private bool isExpanded;
 
-    public PlanItem ToItem() => new() { ExerciseId = ExerciseId, Amount = Amount };
+    /// <summary>What comes out of it for this user.</summary>
+    [ObservableProperty]
+    private string summary = string.Empty;
+
+    /// <summary>One of the user's goals decides about the amount.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowsAmount), nameof(CanKnow), nameof(ShowsKnown), nameof(ShowsWeight))]
+    private bool isSteered;
+
+    /// <summary>The plan follows what the user can do. Otherwise the numbers here are final.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowsAmount), nameof(CanKnow), nameof(ShowsKnown), nameof(ShowsWeight))]
+    private bool isAdaptive = true;
+
+    [ObservableProperty]
+    private int amount;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowsKnown), nameof(ShowsWeight))]
+    private bool knowsMaximum;
+
+    [ObservableProperty]
+    private int knownMaximum;
+
+    [ObservableProperty]
+    private WeightChoice? knownWeight;
+
+    public string Marker => IsExpanded ? "▲" : "▼";
+
+    /// <summary>Without a weight the amount comes from what the user can do, so there is nothing to enter.</summary>
+    public bool ShowsAmount => !IsSteered && (!IsAdaptive || HasWeight || !isMeasurable);
+
+    public bool CanKnow => !IsSteered && IsAdaptive && isMeasurable && (!HasWeight || Weights.Count > 0);
+
+    public bool ShowsKnown => CanKnow && KnowsMaximum;
+
+    public bool ShowsWeight => HasWeight && Weights.Count > 0 && !IsSteered && (!IsAdaptive || ShowsKnown);
+
+    partial void OnAmountChanged(int value) => changed();
+
+    partial void OnKnowsMaximumChanged(bool value) => OnKnowledgeChanged();
+
+    partial void OnKnownMaximumChanged(int value) => OnKnowledgeChanged();
+
+    partial void OnKnownWeightChanged(WeightChoice? value) => OnKnowledgeChanged();
+
+    public PlanItem ToItem() => new()
+    {
+        ExerciseId = ExerciseId,
+        Amount = Amount,
+        KnownMax = KnowsMaximum ? KnownMaximum : null,
+        KnownKilograms = HasWeight && (KnowsMaximum || !IsAdaptive) ? KnownWeight?.Kilograms : null,
+        KnownDay = hasNewKnowledge ? today : item.KnownDay,
+    };
+
+    private void OnKnowledgeChanged()
+    {
+        hasNewKnowledge = true;
+        changed();
+    }
 }
 
 /// <summary>One workout in the plan editor.</summary>
-public partial class PlanWorkoutRow(string name, int rounds, int restSeconds, IEnumerable<PlanItemRow> items) : ObservableObject
+public partial class PlanWorkoutRow(string name, int rounds, int restSeconds, IEnumerable<PlanItemRow> items, Action changed) : ObservableObject
 {
     [ObservableProperty]
     private string name = name;
@@ -32,7 +130,17 @@ public partial class PlanWorkoutRow(string name, int rounds, int restSeconds, IE
     [ObservableProperty]
     private int restSeconds = restSeconds;
 
+    [ObservableProperty]
+    private string summary = string.Empty;
+
+    [ObservableProperty]
+    private bool isExpanded;
+
     public ObservableCollection<PlanItemRow> Items { get; } = new(items);
+
+    partial void OnRoundsChanged(int value) => changed();
+
+    partial void OnRestSecondsChanged(int value) => changed();
 
     public PlanWorkout ToWorkout() => new()
     {

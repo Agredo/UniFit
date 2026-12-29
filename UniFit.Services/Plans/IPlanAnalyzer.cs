@@ -1,14 +1,14 @@
 using UniFit.Models.Exercises;
 using UniFit.Models.Plans;
 using UniFit.Services.Statistics;
+using UniFit.Services.Training;
 
 namespace UniFit.Services.Plans;
 
 /// <summary>What a plan means before it has been done. Times are estimates, a week is an average one.</summary>
-/// <param name="ShortestSeconds">The shortest workout of the first week.</param>
-/// <param name="LongestSeconds">The longest workout of the first week.</param>
-/// <param name="FirstWeekSeconds">Average of one workout in the first week.</param>
-/// <param name="LastWeekSeconds">Average of one workout in the last week, after all increases.</param>
+/// <param name="ShortestSeconds">The shortest workout.</param>
+/// <param name="LongestSeconds">The longest workout.</param>
+/// <param name="AverageSeconds">Average of one workout, with what the user can do now.</param>
 /// <param name="TotalSeconds">All workouts of the plan together.</param>
 /// <param name="DaysLeft">Until the last workout, if the days per week are kept. 0 when the plan is done.</param>
 /// <param name="Primary">Muscles that at least one exercise mainly trains, the most trained first.</param>
@@ -20,8 +20,7 @@ public sealed record PlanAnalysis(
     int Workouts,
     double ShortestSeconds,
     double LongestSeconds,
-    double FirstWeekSeconds,
-    double LastWeekSeconds,
+    double AverageSeconds,
     double TotalSeconds,
     int DaysLeft,
     int Exercises,
@@ -37,6 +36,7 @@ public sealed record PlanAnalysis(
 public interface IPlanAnalyzer
 {
     /// <param name="plan">Needs at least one workout with an exercise.</param>
+    /// <param name="state">What is known about the user.</param>
     /// <param name="completedWorkouts">How many the user has done, if it is the active plan.</param>
-    Task<PlanAnalysis> AnalyzeAsync(TrainingPlan plan, int completedWorkouts = 0);
+    Task<PlanAnalysis> AnalyzeAsync(TrainingPlan plan, TrainingState state, int completedWorkouts = 0);
 }

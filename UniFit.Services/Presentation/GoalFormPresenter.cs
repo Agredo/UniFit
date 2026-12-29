@@ -4,6 +4,7 @@ using UniFit.Services.Equipment;
 using UniFit.Services.Exercises;
 using UniFit.Services.Goals;
 using UniFit.Services.Localization;
+using UniFit.Services.Time;
 using UniFit.Services.Training;
 
 namespace UniFit.Services.Presentation;
@@ -14,11 +15,15 @@ public sealed class GoalFormPresenter(
     IEquipmentService equipment,
     IWorkoutLogService log,
     IDisplayTextService texts,
-    ILocalizationService localization) : IGoalFormPresenter
+    ILocalizationService localization,
+    TimeProvider time) : IGoalFormPresenter
 {
     private sealed record Numbers(int Target, int CurrentMax, int Step, int Minimum, int Maximum);
 
-    private static readonly Numbers WithoutWeight = new(50, 10, 5, 5, 999);
+    private const int RecentDays = 42;
+    private const int GuessedShare = 3;
+
+    private static readonly Numbers WithoutWeight = new(0, 0, 5, 5, 999);
 
     // Fewer than five repetitions would mean training close to the maximum weight, which is risky alone.
     private static readonly Numbers Repetitions = new(10, 8, 1, 5, 30);
@@ -32,7 +37,13 @@ public sealed class GoalFormPresenter(
             .Select(exercise => (exercise.Id, Last: LoadHistory.Last(records, exercise.Id)))
             .Where(entry => entry.Last is not null)
             .ToDictionary(entry => entry.Id, entry => entry.Last!);
-        return new GoalFormSource(await equipment.GetInventoryAsync(), sessions);
+        var recent = records.Where(record => record.Day >= time.Today().DayNumber - RecentDays).SelectMany(record => record.Sets).ToList();
+        var bests = exercises.GoalCandidates
+            .Where(exercise => exercise.Load == LoadKind.None)
+            .Select(exercise => (exercise.Id, Best: PerformedSets.Of(recent, exercise).Select(set => set.Amount).DefaultIfEmpty(0).Max()))
+            .Where(entry => entry.Best > 0)
+            .ToDictionary(entry => entry.Id, entry => entry.Best);
+        return new GoalFormSource(await equipment.GetInventoryAsync(), sessions, bests);
     }
 
     public GoalForm Describe(string exerciseId, GoalFormSource source)
@@ -40,7 +51,9 @@ public sealed class GoalFormPresenter(
         var exercise = exercises.Get(exerciseId);
         if (exercise.Load == LoadKind.None)
         {
-            return new GoalForm(false, WithoutWeight.Target, WithoutWeight.CurrentMax, WithoutWeight.Step, WithoutWeight.Minimum, WithoutWeight.Maximum, [], [], null, null);
+            int? best = source.Bests.TryGetValue(exerciseId, out var done) ? done : null;
+            var target = Milestones.SuggestTarget(best, exercise.Level, exercise.Measure);
+            return new GoalForm(false, target, best ?? target / GuessedShare, WithoutWeight.Step, WithoutWeight.Minimum, WithoutWeight.Maximum, [], [], null, null, best is not null);
         }
 
         var last = source.Sessions.GetValueOrDefault(exerciseId);
@@ -71,13 +84,14 @@ public sealed class GoalFormPresenter(
             targetWeights,
             currentWeights,
             TargetAbove(current.Kilograms, own, targetWeights),
-            current);
+            current,
+            last is not null);
     }
 
     public GoalPreview Preview(GoalDraft draft, GoalFormSource source)
     {
         var exercise = exercises.Get(draft.ExerciseId);
-        var isComplete = exercise.Load == LoadKind.None || draft is { TargetKilograms: not null, CurrentKilograms: not null };
+        var isComplete = exercise.Load == LoadKind.None || (draft.TargetKilograms is not null && (draft.IsUnknown || draft.CurrentKilograms is not null));
         return new GoalPreview(
             texts.Amount(draft.Target, exercise),
             texts.Amount(draft.CurrentMax, exercise),

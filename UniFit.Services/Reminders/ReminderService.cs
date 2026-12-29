@@ -1,7 +1,7 @@
 using System.Diagnostics;
 using UniFit.Data.Repository;
 using UniFit.Models.Reminders;
-using UniFit.Services.Goals;
+using UniFit.Models.Training;
 using UniFit.Services.Localization;
 using UniFit.Services.Plans;
 
@@ -20,7 +20,6 @@ public sealed class ReminderService : IReminderService, IDisposable
 
     private readonly IRepository repository;
     private readonly INotificationScheduler scheduler;
-    private readonly IGoalService goals;
     private readonly IPlanService plans;
     private readonly ILocalizationService localization;
     private readonly TimeProvider time;
@@ -29,14 +28,12 @@ public sealed class ReminderService : IReminderService, IDisposable
     public ReminderService(
         IRepository repository,
         INotificationScheduler scheduler,
-        IGoalService goals,
         IPlanService plans,
         ILocalizationService localization,
         TimeProvider time)
     {
         this.repository = repository;
         this.scheduler = scheduler;
-        this.goals = goals;
         this.plans = plans;
         this.localization = localization;
         this.time = time;
@@ -119,13 +116,9 @@ public sealed class ReminderService : IReminderService, IDisposable
 
     private async Task<bool> IsTodayDoneAsync()
     {
-        var today = await goals.GetTodayAsync();
-        var plan = await plans.GetActiveAsync();
-
-        // Without a goal or plan there is nothing to be done with, so the reminder still comes.
-        var hasWork = today.Count > 0 || plan is not null;
-        var isOpen = today.Any(goal => goal.Prescription is not null) || plan is { DoneToday: false, IsCompleted: false };
-        return hasWork && !isOpen;
+        var today = time.GetLocalNow().Date;
+        return (await repository.GetAllAsync<WorkoutRecord>()).Any(record => record.Day == DateOnly.FromDateTime(today).DayNumber)
+            || await plans.GetActiveAsync() is { IsCompleted: true };
     }
 
     private void OnLanguageChanged(object? sender, EventArgs e) => _ = RefreshAsync();

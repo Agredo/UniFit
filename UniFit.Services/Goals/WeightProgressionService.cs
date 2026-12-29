@@ -31,6 +31,20 @@ public sealed class WeightProgressionService(IExerciseService exercises) : IWeig
     {
         ArgumentOutOfRangeException.ThrowIfLessThan(draft.Target, 1);
         ArgumentOutOfRangeException.ThrowIfNegative(draft.CurrentMax);
+        if (draft is { IsUnknown: true, TargetKilograms: > 0 })
+        {
+            return new Goal
+            {
+                ExerciseId = draft.ExerciseId,
+                TrainingExerciseId = draft.ExerciseId,
+                Target = draft.Target,
+                TargetKilograms = draft.TargetKilograms,
+                Pace = draft.Pace,
+                Style = GoalStyle.SingleSet,
+                CreatedDay = today.DayNumber,
+            };
+        }
+
         if (draft is not { TargetKilograms: > 0, CurrentKilograms: > 0 })
         {
             throw new ArgumentException("A goal with a weight needs the target weight and the current one.", nameof(draft));
@@ -57,6 +71,11 @@ public sealed class WeightProgressionService(IExerciseService exercises) : IWeig
 
     public Prescription? Prescribe(Goal goal, DateOnly today, LastLoad? last, IReadOnlyList<double> available)
     {
+        if (last is null && goal.IsUnmeasured())
+        {
+            return null; // The first workout looks for the weight.
+        }
+
         var isReached = goal.ReachedDay is not null;
         if (last is not null && today.DayNumber - last.Day < (isReached ? DaysBetweenMaintenance : DaysBetweenSessions))
         {
@@ -110,6 +129,11 @@ public sealed class WeightProgressionService(IExerciseService exercises) : IWeig
             return new GoalForecast(0, 0, true);
         }
 
+        if (goal.IsUnmeasured())
+        {
+            return new GoalForecast(0, 0, false);
+        }
+
         var unit = exercises.Get(goal.ExerciseId).Measure;
         var ratio = Math.Max(1, TargetStrength(goal, unit) / BestStrength(goal, unit));
         var rules = RulesOf(goal.Pace);
@@ -139,15 +163,8 @@ public sealed class WeightProgressionService(IExerciseService exercises) : IWeig
     }
 
     /// <summary>The first session: a weight that surely works, never above the one that was entered.</summary>
-    private static NextLoad Start(Goal goal, MeasureUnit unit, PaceRules rules, List<double> weights)
-    {
-        var strength = LoadStrength.Of(goal.StartKilograms, goal.StartMax, unit);
-        var reserve = rules.Reserve * StepOf(unit);
-        var fitting = weights.Where(weight => weight <= goal.StartKilograms && LoadStrength.AmountWith(strength, weight, unit) >= goal.Target + reserve).ToList();
-        return fitting.Count > 0
-            ? new NextLoad(fitting[^1], goal.Target)
-            : new NextLoad(weights[0], Math.Clamp(LoadStrength.AmountWith(strength, weights[0], unit) - reserve, 1, goal.Target));
-    }
+    private static NextLoad Start(Goal goal, MeasureUnit unit, PaceRules rules, List<double> weights) =>
+        LoadProgression.Start(goal.StartKilograms, goal.StartMax, goal.Target, rules.Reserve * StepOf(unit), unit, weights);
 
     private static NextLoad Next(Goal goal, MeasureUnit unit, LastLoad last, List<double> weights)
     {

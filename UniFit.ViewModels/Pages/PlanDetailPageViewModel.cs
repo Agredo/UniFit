@@ -1,9 +1,7 @@
 using AgredoApplication.MVVM.Services.Abstractions.Navigation;
 using AgredoApplication.MVVM.Services.Abstractions.UI;
-using AgredoApplication.Tutorial;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using UniFit.Services.Guidance;
 using UniFit.Services.Localization;
 using UniFit.Services.Plans;
 using UniFit.Services.Presentation;
@@ -11,6 +9,7 @@ using UniFit.Services.Settings;
 using UniFit.Services.Sharing;
 using UniFit.Services.Training;
 using UniFit.ViewModels.Navigation;
+using UniFit.ViewModels.Plans;
 using UniFit.ViewModels.Sharing;
 
 namespace UniFit.ViewModels.Pages;
@@ -24,7 +23,7 @@ public partial class PlanDetailPageViewModel : PageViewModel
     private readonly ILocalizationService localization;
     private readonly IWorkoutStarter starter;
     private readonly INavigationService navigation;
-    private readonly ITutorialEngine tutorial;
+    private readonly PlanFlow flow;
     private readonly ISharingService sharing;
     private readonly ShareFlow share;
     private readonly string planId;
@@ -37,7 +36,7 @@ public partial class PlanDetailPageViewModel : PageViewModel
         INavigationService navigation,
         IDialogService dialogs,
         ILocalizationService localization,
-        ITutorialEngine tutorial,
+        PlanFlow flow,
         ISharingService sharing,
         ShareFlow share,
         IFigureSupport figures,
@@ -49,13 +48,19 @@ public partial class PlanDetailPageViewModel : PageViewModel
         this.dialogs = dialogs;
         this.localization = localization;
         this.starter = starter;
-        this.tutorial = tutorial;
+        this.flow = flow;
         this.sharing = sharing;
         this.share = share;
         this.navigation = navigation;
         planId = navigation.GetId();
+        IsDraft = planId == Routes.DraftId;
         Has3DBody = figures.Has3D && settings.Figure != FigureStyle.Flat;
     }
+
+    /// <summary>A suggestion that nobody has saved yet.</summary>
+    public bool IsDraft { get; }
+
+    public bool IsSaved => !IsDraft;
 
     /// <summary>One figure to turn. Otherwise the front and the back stand side by side.</summary>
     public bool Has3DBody { get; }
@@ -75,6 +80,10 @@ public partial class PlanDetailPageViewModel : PageViewModel
     [ObservableProperty]
     private bool hasMuscles;
 
+    /// <summary>The user follows the plan, so there is something to say about where they stand.</summary>
+    [ObservableProperty]
+    private bool hasState;
+
     [ObservableProperty]
     private bool canActivate;
 
@@ -89,11 +98,12 @@ public partial class PlanDetailPageViewModel : PageViewModel
 
     public override async Task AppearingAsync()
     {
-        Detail = await catalog.PlanAsync(planId);
+        Detail = IsDraft ? await catalog.DescribeAsync(editor.Draft) : await catalog.PlanAsync(planId);
+        HasState = Detail is { State: not null };
         CanActivate = Detail is { Card.IsActive: false };
         CanDeactivate = Detail is { Card.IsActive: true };
-        IsOwn = Detail is { Card.IsOwn: true };
-        IsBuiltIn = Detail is { Card.IsOwn: false };
+        IsOwn = IsSaved && Detail is { Card.IsOwn: true };
+        IsBuiltIn = IsSaved && Detail is { Card.IsOwn: false };
         HasPrimary = Detail is { PrimaryMuscles.Count: > 0 };
         HasSecondary = Detail is { SecondaryMuscles.Count: > 0 };
         HasMuscles = Detail is { Muscles.Count: > 0 };
@@ -102,23 +112,41 @@ public partial class PlanDetailPageViewModel : PageViewModel
     [RelayCommand]
     private async Task ActivateAsync()
     {
-        await plans.ActivateAsync(planId);
-        tutorial.Report(GuidanceEvents.PlanStarted);
-        await AppearingAsync();
+        if (IsDraft)
+        {
+            await flow.StartDraftAsync();
+        }
+        else if (await plans.FindAsync(planId) is { } plan)
+        {
+            await flow.StartAsync(plan);
+        }
     }
 
     [RelayCommand]
     private async Task DeactivateAsync()
     {
-        await plans.DeactivateAsync();
+        await flow.EndAsync();
         await AppearingAsync();
     }
 
-    /// <summary>Changes an own plan, copies a built-in one.</summary>
+    /// <summary>Keeps the suggestion for later.</summary>
+    [RelayCommand]
+    private async Task SaveAsync()
+    {
+        var id = await editor.SaveDraftAsync();
+        await navigation.ShellNavigationTo(Routes.PlansRoot);
+        await navigation.GoToAsync(Routes.PlanDetail, id);
+    }
+
+    /// <summary>Changes an own plan or the suggestion, copies a built-in plan.</summary>
     [RelayCommand]
     private async Task EditAsync()
     {
-        await editor.StartFromPlanAsync(planId);
+        if (IsSaved)
+        {
+            await editor.StartFromPlanAsync(planId);
+        }
+
         await navigation.GoToAsync(Routes.PlanEditor);
     }
 
@@ -151,5 +179,6 @@ public partial class PlanDetailPageViewModel : PageViewModel
     private Task OpenEquipmentAsync() => navigation.GoToAsync(Routes.EquipmentRoot);
 
     [RelayCommand]
-    private Task OpenExerciseAsync(PlanExerciseRow row) => navigation.GoToAsync(Routes.ExerciseDetail, row.ExerciseId);
+    private Task OpenExerciseAsync(PlanExerciseRow row) =>
+        IsDraft ? navigation.LookAtExerciseAsync(row.ExerciseId) : navigation.GoToAsync(Routes.ExerciseDetail, row.ExerciseId);
 }

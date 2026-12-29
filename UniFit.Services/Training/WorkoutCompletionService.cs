@@ -36,7 +36,6 @@ public sealed class WorkoutCompletionService(
             Day = time.Today().DayNumber,
             FinishedAtUnixSeconds = time.GetUtcNow().ToUnixTimeSeconds(),
             DurationSeconds = runner.ElapsedSeconds,
-            GoalId = workout.GoalId,
             PlanId = workout.PlanId,
             Effort = effort,
             IsPartial = runner.Results.Count < workout.Steps.Count,
@@ -55,16 +54,10 @@ public sealed class WorkoutCompletionService(
 
         // A workout that was ended early counts for the statistics. It says nothing reliable about
         // the current level, so goals and plans stay where they are.
-        if (!record.IsPartial && workout is { GoalId: { } goalId, Kind: { } kind })
+        if (!record.IsPartial && await ApplyToGoalsAsync(workout, record, effort))
         {
-            var first = workout.Steps[0];
-            var performed = PerformedSets.Of(record.Sets, exercises.Get(first.ExerciseId));
-            var outcome = new SessionOutcome(kind, first.ExerciseId, first.Amount, performed.Select(set => set.Amount).ToList(), effort, time.Today()) { Performed = performed };
-            if (await goals.ApplyAsync(goalId, outcome))
-            {
-                record.ReachedGoal = true;
-                await log.AddAsync(record);
-            }
+            record.ReachedGoal = true;
+            await log.AddAsync(record);
         }
 
         if (!record.IsPartial && workout.PlanId is { } planId)
@@ -77,5 +70,28 @@ public sealed class WorkoutCompletionService(
 
         await reminders.RefreshAsync();
         return gamification.Compare(statusBefore, await gamification.GetStatusAsync(), statistics.FindNewBests(earlier, record));
+    }
+
+    /// <returns>True when a goal was reached.</returns>
+    private async Task<bool> ApplyToGoalsAsync(Workout workout, WorkoutRecord record, Effort effort)
+    {
+        var hasReached = false;
+        foreach (var steps in workout.Steps.Where(step => step.GoalId is not null).GroupBy(step => step.GoalId!.Value))
+        {
+            var first = steps.First();
+            var performed = PerformedSets.Of(record.Sets, exercises.Get(first.ExerciseId));
+            if (performed.Count == 0)
+            {
+                continue;
+            }
+
+            hasReached |= await goals.ApplyAsync(steps.Key, new SessionOutcome(first.Kind ?? DayKind.Build, first.ExerciseId, first.Amount, performed.Select(set => set.Amount).ToList(), effort, time.Today())
+            {
+                Performed = performed,
+                Reserve = first is { IsMeasuring: true, Kilograms: null } ? RepProgression.ReserveOf(first.Unit) : 0,
+            });
+        }
+
+        return hasReached;
     }
 }

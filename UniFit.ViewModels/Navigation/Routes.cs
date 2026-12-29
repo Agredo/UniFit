@@ -25,6 +25,9 @@ public static class Routes
 
     public const string ProfileRoot = "//profile";
 
+    /// <summary>Opens <see cref="PlanDetail"/> with the plan that is not saved yet.</summary>
+    public const string DraftId = "draft";
+
     private const string IdParameter = "id";
     private const string LookParameter = "look";
 

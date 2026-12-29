@@ -17,10 +17,11 @@ public sealed class WelcomeFlow
     public const string PlanStep = "plan";
     public const string ReminderStep = "reminder";
 
-    /// <summary>The option of <see cref="PlanStep"/> for people who only want daily targets.</summary>
+    /// <summary>The option of <see cref="PlanStep"/> for people who want to look around first.</summary>
     public const string NoPlan = "none";
 
     private const string Strength = "strength";
+    private const int FewestPlans = 3;
     private const int FewestDays = 2;
     private const int MostDays = 6;
 
@@ -49,6 +50,8 @@ public sealed class WelcomeFlow
             new ChoiceStep(FocusStep, Focuses.Keys.Select(key => new ChoiceOption(key, Text($"Welcome_Focus_{key}"))).ToList())
             {
                 Title = Text("Welcome_FocusTitle"),
+                Text = Text("Welcome_FocusText"),
+                IsMultiple = true,
             },
             new ChoiceStep(LevelStep, Enumerable.Range(1, 3).Select(level => new ChoiceOption(level.ToString(), Text($"Welcome_Level{level}"), Text($"Welcome_Level{level}Text"))).ToList())
             {
@@ -99,10 +102,17 @@ public sealed class WelcomeFlow
 
     private IReadOnlyList<ChoiceOption> PlanOptions(OnboardingAnswers answers)
     {
-        var focus = answers.Get(FocusStep) ?? Strength;
-        var equipment = focus == Strength ? Read(answers) : [];
-        return plans
-            .Suggest(Focuses[focus], answers.GetNumber(LevelStep) ?? 1, answers.GetNumber(DaysStep) ?? UserProfile.DefaultWeeklyTarget, equipment)
+        var focuses = answers.All(FocusStep).DefaultIfEmpty(Strength).ToList();
+        var equipment = focuses.Contains(Strength) ? Read(answers) : [];
+        var level = answers.GetNumber(LevelStep) ?? 1;
+        var days = answers.GetNumber(DaysStep) ?? UserProfile.DefaultWeeklyTarget;
+
+        // In turns, so that every wish is represented.
+        return focuses
+            .SelectMany(focus => plans.Suggest(Focuses[focus], level, days, equipment).Select((plan, rank) => (Plan: plan, Rank: rank)))
+            .OrderBy(suggestion => suggestion.Rank)
+            .Select(suggestion => suggestion.Plan)
+            .Take(Math.Max(FewestPlans, focuses.Count))
             .Select(plan => new ChoiceOption(
                 plan.Id,
                 new StepText(() => localization.Pick(plan.Name) ?? plan.Id),

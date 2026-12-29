@@ -3,11 +3,12 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using UniFit.Services.Presentation;
 using UniFit.ViewModels.Navigation;
+using UniFit.ViewModels.Plans;
 using UniFit.ViewModels.Sharing;
 
 namespace UniFit.ViewModels.Pages;
 
-public partial class PlansPageViewModel(ICatalogPresenter catalog, INavigationService navigation, ShareFlow share) : PageViewModel
+public partial class PlansPageViewModel(ICatalogPresenter catalog, INavigationService navigation, PlanFlow flow, ShareFlow share) : PageViewModel
 {
     [ObservableProperty]
     private IReadOnlyList<FilterOption> filters = [];
@@ -38,7 +39,7 @@ public partial class PlansPageViewModel(ICatalogPresenter catalog, INavigationSe
     private Task OpenAsync(PlanCard card) => navigation.GoToAsync(Routes.PlanDetail, card.Id);
 
     [RelayCommand]
-    private Task CreateAsync() => navigation.GoToAsync(Routes.NewPlan);
+    private Task CreateAsync() => flow.CreateAsync();
 
     [RelayCommand]
     private async Task ImportAsync()

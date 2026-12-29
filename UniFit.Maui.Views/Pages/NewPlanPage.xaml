@@ -13,19 +13,69 @@
     <ScrollView>
         <VerticalStackLayout Padding="16" MaximumWidthRequest="720" Spacing="16">
             <Border Style="{StaticResource Card}">
-                <VerticalStackLayout Spacing="12">
+                <VerticalStackLayout Spacing="8">
                     <Label Style="{StaticResource CardTitle}" Text="{loc:Translate NewPlan_Focus}" />
-                    <Picker
-                        ItemDisplayBinding="{Binding Name, x:DataType=vm:FocusOption}"
-                        ItemsSource="{Binding FocusOptions}"
-                        SelectedItem="{Binding SelectedFocus}"
-                        SemanticProperties.Description="{loc:Translate NewPlan_Focus}" />
-                    <Label Style="{StaticResource CardTitle}" Text="{loc:Translate NewPlan_Level}" />
-                    <Picker
-                        ItemDisplayBinding="{Binding Name, x:DataType=vm:LevelOption}"
-                        ItemsSource="{Binding LevelOptions}"
-                        SelectedItem="{Binding SelectedLevel}"
-                        SemanticProperties.Description="{loc:Translate NewPlan_Level}" />
+                    <Label Style="{StaticResource Secondary}" Text="{loc:Translate NewPlan_FocusText}" />
+                    <FlexLayout BindableLayout.ItemsSource="{Binding FocusOptions}" Wrap="Wrap">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="vm:FocusOption">
+                                <Button
+                                    Margin="0,0,8,8"
+                                    Command="{Binding ToggleFocusCommand, Source={RelativeSource AncestorType={x:Type vm:NewPlanPageViewModel}}, x:DataType=vm:NewPlanPageViewModel}"
+                                    CommandParameter="{Binding .}"
+                                    Style="{StaticResource ChipButton}"
+                                    Text="{Binding Name}">
+                                    <Button.Triggers>
+                                        <DataTrigger Binding="{Binding IsSelected}" TargetType="Button" Value="True">
+                                            <Setter Property="BackgroundColor" Value="{StaticResource Accent}" />
+                                            <Setter Property="TextColor" Value="{StaticResource OnAccent}" />
+                                            <Setter Property="SemanticProperties.Hint" Value="{loc:Translate Common_Selected}" />
+                                        </DataTrigger>
+                                    </Button.Triggers>
+                                </Button>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </FlexLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Style="{StaticResource CardTitle}" Text="{loc:Translate NewPlan_Goals}" />
+                    <Label Style="{StaticResource Secondary}" Text="{loc:Translate NewPlan_GoalsText}" />
+                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding Goals}" Spacing="12">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="vm:GoalOption">
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                    <VerticalStackLayout VerticalOptions="Center">
+                                        <Label Text="{Binding Name}" />
+                                        <Label Style="{StaticResource Secondary}" Text="{Binding Text}" />
+                                    </VerticalStackLayout>
+                                    <Button
+                                        Margin="0"
+                                        Command="{Binding EditGoalCommand, Source={RelativeSource AncestorType={x:Type vm:NewPlanPageViewModel}}, x:DataType=vm:NewPlanPageViewModel}"
+                                        CommandParameter="{Binding .}"
+                                        SemanticProperties.Description="{Binding Name}"
+                                        SemanticProperties.Hint="{loc:Translate Goal_Edit}"
+                                        Style="{StaticResource CardButton}" />
+                                    <Switch
+                                        Grid.Column="1"
+                                        IsToggled="{Binding IsSelected}"
+                                        SemanticProperties.Description="{Binding Name}"
+                                        VerticalOptions="Center" />
+                                </Grid>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                    <Button
+                        Command="{Binding AddGoalCommand}"
+                        Style="{StaticResource SecondaryButton}"
+                        Text="{loc:Translate Today_AddGoal}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="12">
                     <Label Style="{StaticResource CardTitle}" Text="{loc:Translate Editor_Days}" />
                     <controls:AmountPicker
                         ButtonStyle="{StaticResource SecondaryButton}"
@@ -43,6 +93,16 @@
                         PlusDescription="{loc:Translate Common_More}"
                         Step="5"
                         Value="{Binding Minutes}" />
+                    <Label
+                        IsVisible="{Binding HasAdvice}"
+                        Style="{StaticResource WarningTitle}"
+                        Text="{Binding Advice}" />
+                    <Label Style="{StaticResource CardTitle}" Text="{loc:Translate NewPlan_Level}" />
+                    <Picker
+                        ItemDisplayBinding="{Binding Name, x:DataType=vm:LevelOption}"
+                        ItemsSource="{Binding LevelOptions}"
+                        SelectedItem="{Binding SelectedLevel}"
+                        SemanticProperties.Description="{loc:Translate NewPlan_Level}" />
                     <Grid
                         ColumnDefinitions="*,Auto"
                         ColumnSpacing="12"
@@ -60,10 +120,6 @@
             </Border>
             <Button Command="{Binding SuggestCommand}" Text="{loc:Translate NewPlan_Suggest}" />
             <Label Style="{StaticResource Secondary}" Text="{loc:Translate NewPlan_SuggestText}" />
-            <Button
-                Command="{Binding StartEmptyCommand}"
-                Style="{StaticResource SecondaryButton}"
-                Text="{loc:Translate NewPlan_Empty}" />
         </VerticalStackLayout>
     </ScrollView>
 

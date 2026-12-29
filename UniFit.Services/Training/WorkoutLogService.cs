@@ -15,9 +15,9 @@ public sealed class WorkoutLogService(IRepository repository, TimeProvider time)
     public async Task<IReadOnlyList<WorkoutRecord>> GetAllAsync() =>
         (await repository.GetAllAsync<WorkoutRecord>()).OrderByDescending(r => r.FinishedAtUnixSeconds).ToList();
 
-    public async Task<int> GetDoneAsync(DateOnly day, string exerciseId, Guid goalId) =>
+    public async Task<int> GetDoneAsync(DateOnly day, string exerciseId) =>
         (await repository.GetAllAsync<WorkoutRecord>())
-            .Where(record => record.Day == day.DayNumber && record.GoalId == goalId)
+            .Where(record => record.Day == day.DayNumber)
             .SelectMany(record => record.Sets)
             .Where(set => set.ExerciseId == exerciseId)
             .Sum(set => set.Done);

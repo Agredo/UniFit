@@ -84,6 +84,21 @@ def tap(text, scroll=True, instead=None):
     sys.exit(f"'{text}' is not on the screen. Visible: {[n[0] or n[1] for n in nodes() if n[0] or n[1]]}")
 
 
+def finish(done, buttons):
+    """Presses whatever the running workout offers until it is over. Timed sets and breaks can end by themselves."""
+    for _ in range(150):
+        seen = {text for label, description, _ in nodes() for text in (label, description)}
+        if done in seen:
+            return
+        button = next((text for text in buttons if text in seen), None)
+        box = button and find(button)
+        if box:
+            adb("shell", "input", "tap", str((box[0] + box[2]) // 2), str((box[1] + box[3]) // 2))
+        time.sleep(1)
+        check()
+    sys.exit("The workout does not end.")
+
+
 def enter(label, value):
     """Types into the field named by its description."""
     for _ in range(8):

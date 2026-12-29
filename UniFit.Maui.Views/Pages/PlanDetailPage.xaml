@@ -31,15 +31,38 @@
                 IsVisible="{Binding Detail.IsMissingEquipment}"
                 Style="{StaticResource SecondaryButton}"
                 Text="{loc:Translate Equipment_Enter}" />
+            <!--  Where the user stands  -->
+            <Border IsVisible="{Binding HasState}" Style="{StaticResource AccentCard}">
+                <VerticalStackLayout Spacing="6">
+                    <Label Style="{StaticResource Overline}" Text="{loc:Translate Plan_Active}" />
+                    <Label Style="{StaticResource CardTitle}" Text="{Binding Detail.State.WeekText}" />
+                    <ProgressBar Progress="{Binding Detail.State.Progress}" />
+                    <Label Style="{StaticResource Secondary}" Text="{Binding Detail.State.WorkoutsText}" />
+                    <Label
+                        IsVisible="{Binding Detail.State.NextText, Converter={StaticResource HasText}}"
+                        Style="{StaticResource Secondary}"
+                        Text="{Binding Detail.State.NextText}" />
+                </VerticalStackLayout>
+            </Border>
+
             <Button
                 Command="{Binding ActivateCommand}"
                 IsVisible="{Binding CanActivate}"
                 Text="{loc:Translate Plan_Activate}" />
-            <Button
-                Command="{Binding DeactivateCommand}"
-                IsVisible="{Binding CanDeactivate}"
-                Style="{StaticResource SecondaryButton}"
-                Text="{loc:Translate Plan_Deactivate}" />
+            <Grid
+                ColumnDefinitions="*,*"
+                ColumnSpacing="12"
+                IsVisible="{Binding IsDraft}">
+                <Button
+                    Command="{Binding EditCommand}"
+                    Style="{StaticResource SecondaryButton}"
+                    Text="{loc:Translate Plan_Adjust}" />
+                <Button
+                    Grid.Column="1"
+                    Command="{Binding SaveCommand}"
+                    Style="{StaticResource SecondaryButton}"
+                    Text="{loc:Translate Plan_SaveOnly}" />
+            </Grid>
             <Button
                 Command="{Binding EditCommand}"
                 IsVisible="{Binding IsBuiltIn}"
@@ -55,16 +78,73 @@
                     Text="{loc:Translate Plan_Edit}" />
                 <Button
                     Grid.Column="1"
-                    Command="{Binding DeleteCommand}"
-                    Style="{StaticResource QuietButton}"
-                    Text="{loc:Translate Common_Delete}" />
+                    Command="{Binding ShareCommand}"
+                    Style="{StaticResource SecondaryButton}"
+                    Text="{loc:Translate Share_Title}" />
             </Grid>
 
-            <Button
-                Command="{Binding ShareCommand}"
-                IsVisible="{Binding IsOwn}"
-                Style="{StaticResource SecondaryButton}"
-                Text="{loc:Translate Share_Title}" />
+            <Label Style="{StaticResource Headline}" Text="{loc:Translate PlanDetail_Workouts}" />
+            <Label
+                IsVisible="{Binding Detail.StartText, Converter={StaticResource HasText}}"
+                Style="{StaticResource Secondary}"
+                Text="{Binding Detail.StartText}" />
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Detail.Workouts}" Spacing="16">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="cards:PlanWorkoutCard">
+                        <Border Style="{StaticResource Card}">
+                            <VerticalStackLayout Spacing="8">
+                                <Label
+                                    IsVisible="{Binding IsNext}"
+                                    Style="{StaticResource Overline}"
+                                    Text="{loc:Translate Plan_IsNext}" />
+                                <Label Style="{StaticResource CardTitle}" Text="{Binding Name}" />
+                                <Label Style="{StaticResource Secondary}" Text="{Binding Facts}" />
+                                <VerticalStackLayout BindableLayout.ItemsSource="{Binding Exercises}">
+                                    <BindableLayout.ItemTemplate>
+                                        <DataTemplate x:DataType="cards:PlanExerciseRow">
+                                            <Grid
+                                                Padding="0,6"
+                                                ColumnDefinitions="88,*"
+                                                ColumnSpacing="12">
+                                                <figure:ExerciseFigureView
+                                                    ClipId="{Binding ExerciseId}"
+                                                    HeightRequest="60"
+                                                    IsStill="True" />
+                                                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                                    <Label Text="{Binding Name}" />
+                                                    <Label
+                                                        IsVisible="{Binding StartText, Converter={StaticResource HasText}}"
+                                                        Style="{StaticResource Secondary}"
+                                                        Text="{Binding StartText}" />
+                                                    <Label Text="{Binding NowText}" />
+                                                    <Label
+                                                        IsVisible="{Binding GoalText, Converter={StaticResource HasText}}"
+                                                        Style="{StaticResource Overline}"
+                                                        Text="{Binding GoalText}" />
+                                                </VerticalStackLayout>
+                                                <Button
+                                                    Grid.ColumnSpan="2"
+                                                    Margin="0"
+                                                    Command="{Binding OpenExerciseCommand, Source={RelativeSource AncestorType={x:Type vm:PlanDetailPageViewModel}}, x:DataType=vm:PlanDetailPageViewModel}"
+                                                    CommandParameter="{Binding .}"
+                                                    SemanticProperties.Description="{Binding Name}"
+                                                    SemanticProperties.Hint="{Binding NowText}"
+                                                    Style="{StaticResource CardButton}" />
+                                            </Grid>
+                                        </DataTemplate>
+                                    </BindableLayout.ItemTemplate>
+                                </VerticalStackLayout>
+                                <Button
+                                    Command="{Binding StartCommand, Source={RelativeSource AncestorType={x:Type vm:PlanDetailPageViewModel}}, x:DataType=vm:PlanDetailPageViewModel}"
+                                    CommandParameter="{Binding .}"
+                                    IsVisible="{Binding IsSaved, Source={RelativeSource AncestorType={x:Type vm:PlanDetailPageViewModel}}, x:DataType=vm:PlanDetailPageViewModel}"
+                                    Style="{StaticResource SecondaryButton}"
+                                    Text="{loc:Translate Plan_StartOnce}" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
 
             <Label Style="{StaticResource Headline}" Text="{loc:Translate PlanDetail_Body}" />
             <Border Style="{StaticResource Card}">
@@ -180,50 +260,17 @@
                 </Grid>
             </Border>
 
-            <Label Style="{StaticResource Headline}" Text="{loc:Translate PlanDetail_Workouts}" />
-            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Detail.Workouts}" Spacing="16">
-                <BindableLayout.ItemTemplate>
-                    <DataTemplate x:DataType="cards:PlanWorkoutCard">
-                        <Border Style="{StaticResource Card}">
-                            <VerticalStackLayout Spacing="8">
-                                <Label Style="{StaticResource CardTitle}" Text="{Binding Name}" />
-                                <Label Style="{StaticResource Secondary}" Text="{Binding Facts}" />
-                                <VerticalStackLayout BindableLayout.ItemsSource="{Binding Exercises}">
-                                    <BindableLayout.ItemTemplate>
-                                        <DataTemplate x:DataType="cards:PlanExerciseRow">
-                                            <Grid
-                                                Padding="0,6"
-                                                ColumnDefinitions="88,*"
-                                                ColumnSpacing="12">
-                                                <figure:ExerciseFigureView
-                                                    ClipId="{Binding ExerciseId}"
-                                                    HeightRequest="60"
-                                                    IsStill="True" />
-                                                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
-                                                    <Label Text="{Binding Name}" />
-                                                    <Label Style="{StaticResource Secondary}" Text="{Binding AmountText}" />
-                                                </VerticalStackLayout>
-                                                <Button
-                                                    Grid.ColumnSpan="2"
-                                                    Margin="0"
-                                                    Command="{Binding OpenExerciseCommand, Source={RelativeSource AncestorType={x:Type vm:PlanDetailPageViewModel}}, x:DataType=vm:PlanDetailPageViewModel}"
-                                                    CommandParameter="{Binding .}"
-                                                    SemanticProperties.Description="{Binding Name}"
-                                                    Style="{StaticResource CardButton}" />
-                                            </Grid>
-                                        </DataTemplate>
-                                    </BindableLayout.ItemTemplate>
-                                </VerticalStackLayout>
-                                <Button
-                                    Command="{Binding StartCommand, Source={RelativeSource AncestorType={x:Type vm:PlanDetailPageViewModel}}, x:DataType=vm:PlanDetailPageViewModel}"
-                                    CommandParameter="{Binding .}"
-                                    Style="{StaticResource SecondaryButton}"
-                                    Text="{loc:Translate Plan_StartOnce}" />
-                            </VerticalStackLayout>
-                        </Border>
-                    </DataTemplate>
-                </BindableLayout.ItemTemplate>
-            </VerticalStackLayout>
+            <!--  Ending and deleting are rare, so they stay out of the way  -->
+            <Button
+                Command="{Binding DeactivateCommand}"
+                IsVisible="{Binding CanDeactivate}"
+                Style="{StaticResource QuietButton}"
+                Text="{loc:Translate Plan_Deactivate}" />
+            <Button
+                Command="{Binding DeleteCommand}"
+                IsVisible="{Binding IsOwn}"
+                Style="{StaticResource QuietButton}"
+                Text="{loc:Translate Common_Delete}" />
         </VerticalStackLayout>
     </ScrollView>
 

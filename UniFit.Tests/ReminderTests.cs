@@ -1,10 +1,6 @@
 using UniFit.Data.Content;
-using UniFit.Models.Goals;
 using UniFit.Models.Reminders;
 using UniFit.Models.Training;
-using UniFit.Services.Equipment;
-using UniFit.Services.Exercises;
-using UniFit.Services.Goals;
 using UniFit.Services.Localization;
 using UniFit.Services.Plans;
 using UniFit.Services.Reminders;
@@ -19,18 +15,15 @@ public class ReminderTests
     private readonly MemoryRepository repository = new();
     private readonly FakeScheduler scheduler = new();
     private readonly LocalizationService localization = new(new FakeSettings());
-    private readonly GoalService goals;
     private readonly WorkoutLogService log;
     private readonly ReminderService reminders;
 
     public ReminderTests()
     {
         var content = new ContentCatalog();
-        var exercises = new ExerciseService(content, localization);
         log = new WorkoutLogService(repository, time);
-        goals = new GoalService(repository, new ProgressionService(exercises), new WeightProgressionService(exercises), log, new EquipmentService(repository), exercises, time);
-        var plans = new PlanService(content, repository, new WorkoutFactory(exercises, localization), time);
-        reminders = new ReminderService(repository, scheduler, goals, plans, localization, time);
+        var plans = new PlanService(content, repository, time);
+        reminders = new ReminderService(repository, scheduler, plans, localization, time);
     }
 
     [Fact]
@@ -71,14 +64,12 @@ public class ReminderTests
     }
 
     [Fact]
-    public async Task Today_is_skipped_once_everything_is_done()
+    public async Task Today_is_skipped_after_a_workout()
     {
-        await goals.CreateAsync(new GoalDraft("situp", 50, 20));
         await reminders.AddAsync();
         Assert.Equal(5, scheduler.Planned[0].At.Day);
 
-        var goal = (await goals.GetTodayAsync())[0].Goal;
-        await log.AddAsync(new WorkoutRecord { Day = DateOnly.FromDateTime(time.Now.Date).DayNumber, GoalId = goal.Id, Sets = [new SetRecord { ExerciseId = "situp", Done = 12 }] });
+        await log.AddAsync(new WorkoutRecord { Day = DateOnly.FromDateTime(time.Now.Date).DayNumber });
         await reminders.RefreshAsync();
         Assert.Equal(6, scheduler.Planned[0].At.Day);
     }

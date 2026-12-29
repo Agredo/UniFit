@@ -94,5 +94,5 @@ public sealed class WelcomeService(
     }
 
     private async Task<bool> IsInUseAsync() =>
-        (await log.GetAllAsync()).Count > 0 || (await goals.GetTodayAsync()).Count > 0 || await plans.GetActiveAsync() is not null;
+        (await log.GetAllAsync()).Count > 0 || (await goals.GetAllAsync()).Count > 0 || await plans.GetActiveAsync() is not null;
 }

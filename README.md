@@ -2,11 +2,11 @@
 
 **English** · [Deutsch](README.de.md)
 
-A fitness app for training at home, with or without equipment. You set a daily target such as “50 sit-ups in one go”, UniFit plans the way there and adjusts it after every workout. All data stays on your device.
+A fitness app for training at home, with or without equipment. You start a plan, with a goal such as “50 sit-ups in one go” if you like. UniFit finds out what you can do and adjusts the plan after every workout. All data stays on your device.
 
 Built with **.NET 11** and **.NET MAUI** for Android, iOS, Mac and Windows, in English and German.
 
-> Version 0.1: daily targets, 74 animated exercises to watch and listen to, 20 ready-made plans and your own, training with dumbbells, barbells and kettlebells, reminders, profile, statistics and badges. Nutrition comes next.
+> Version 0.1: plans with goals, 74 animated exercises to watch and listen to, 20 ready-made plans and your own, training with dumbbells, barbells and kettlebells, reminders, profile, statistics and badges. Nutrition comes next.
 
 ## What it looks like
 
@@ -16,9 +16,9 @@ The pictures come from the Android app and show example data.
 |:---:|:---:|:---:|
 | <img src="docs/screenshots/en/today.webp" width="260" alt="Today"> | <img src="docs/screenshots/en/workout.webp" width="260" alt="Workout"> | <img src="docs/screenshots/en/progress.webp" width="260" alt="Progress"> |
 
-- **Today** shows what is next: the coming session of your plan and your daily targets. Each target lists today's task, your best set and an estimate of how long it will still take.
+- **Today** shows the one workout that is next, with all exercises, repetitions and weights. Below, each goal tells how far you are and when the next milestone comes.
 - **Workout** guides you set by set. The figure shows the movement, and the working muscles light up in red and orange. Afterwards you enter how many you did, and the next session adapts.
-- **Progress** sums up sessions, load, targets and sets per muscle, and compares your week with the WHO recommendation.
+- **Progress** sums up sessions, load, goals and sets per muscle, and compares your week with the WHO recommendation.
 
 | See and hear an exercise | Mistakes and hints | Look up a source |
 |:---:|:---:|:---:|
@@ -32,7 +32,8 @@ The pictures come from the Android app and show example data.
 |:---:|:---:|:---:|
 | <img src="docs/screenshots/en/plans.webp" width="260" alt="Plans"> | <img src="docs/screenshots/en/equipment.webp" width="260" alt="Equipment"> | <img src="docs/screenshots/en/badges.webp" width="260" alt="Badges"> |
 
-- **Plans:** 20 ready-made plans from 10-minute abs to barbell training, plus your own plans with a suggestion based on time, level and equipment.
+- **Plans:** 20 ready-made plans from 10-minute abs to barbell training. For a plan of your own UniFit makes a suggestion based on areas, goals, time and equipment, or you put it together yourself. The overview shows start, current state and goal of every exercise.
+- **Starting point:** UniFit uses what you did lately or what you enter. Otherwise the first set measures it: with body weight until shortly before the end, with weights through “Easy”, “Good” or “Hard”. Whoever wants fixed numbers switches the adjusting off.
 - **Equipment:** enter what you have at home. UniFit only suggests weights you can really put together.
 - **Badges** reward consistency. Points are limited per day, so training too much gives no advantage.
 
@@ -105,17 +106,27 @@ Nothing may pass through anything else in an exercise. `ClearanceTests` checks t
 
 ## Training logic
 
-All rules live in `ProgressionService`.
+A plan names exercises and rounds. `WorkoutPlanner` turns them into numbers for this person, in this order:
 
-| | Highest chance of success | As fast as possible |
+1. A **goal** for the exercise sets the repetitions or the weight.
+2. The **history** of the last six weeks: when a workout goes well, the next one asks for a little more, otherwise not (`RepProgression`, `LoadProgression`).
+3. What the user **entered**, as long as nothing was trained since then.
+4. Otherwise the first set **measures** it: without a weight until about two repetitions before the end, with a weight through “Easy”, “Good” or “Hard”. `WorkoutRunner` fits the remaining sets right away.
+
+Plans with fixed numbers (“Follow what I can do” is off) use exactly what they say. Yoga always keeps its times.
+
+The rules for goals live in `ProgressionService`.
+
+| | Steady | Fast |
 |---|---|---|
-| Build day | 4 sets at 60% of your maximum | 5 sets at 70% |
+| Build day | 60% of your maximum | 70% |
 | Day after | 1 set at 40% | 2 sets at 50% |
 | New test | after 6 build days | after 4 build days |
 
 - If you manage fewer than 5 clean repetitions, you train an easier variation first.
-- Targets with a weight, such as “10 lunges with 2 × 15 kg”, follow `WeightProgressionService`: a session every other day, more repetitions first, then the next weight you own. The target counts as reached with one full set at the target weight. For one-sided exercises the weaker side counts.
-- “Spread over the day” is optional and only for targets without a weight. Then the total of the day counts.
+- Goals with a weight, such as “10 lunges with 2 × 15 kg”, follow `WeightProgressionService`: a session every other day, more repetitions first, then the next weight you own. The goal counts as reached with one full set at the target weight. For one-sided exercises the weaker side counts.
+- The plan says how many sets a build day has.
+- Older goals that are “spread over the day” keep running. For them the total of the day counts.
 - The percentages are careful rules of thumb and do not come from studies. The studies behind the principles are in `sources.json` and in the app under “Science”.
 
 ## Weights
@@ -160,8 +171,9 @@ What UniFit does with them is in `UniFit.Services/Guidance`:
 
 ## Your own plans
 
-- `PlanSuggestionService` builds a plan from focus, level, days, minutes and equipment. From four strength days on, upper and lower body alternate.
-- `PlanEditorService` holds the draft. Built-in plans are copied when edited.
+- `PlanSuggestionService` builds a plan from up to three areas, goals, level, days, minutes and equipment. Goals come first in every workout. With enough days each area gets workouts of its own, otherwise they share each one. From four strength days on, upper and lower body alternate.
+- `PlanEditorService` holds the draft and names a large muscle group that is still missing. Built-in plans are copied when edited.
+- `PlanFlow` asks the questions around creating, starting and ending, so that no progress gets lost by accident.
 - Your own plans are stored as `UserPlan` in LiteDB and run on the same code as the built-in ones.
 
 ## Profile, statistics and badges

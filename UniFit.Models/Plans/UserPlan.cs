@@ -8,5 +8,12 @@ public sealed class UserPlan : IEntity
 }
 
 /// <summary>What a suggested plan should look like.</summary>
-/// <param name=\"UseWeights\">Prefers exercises with the weights at home.</param>
-public sealed record PlanWish(PlanCategory Focus, int Level, int DaysPerWeek, int MinutesPerWorkout, bool UseWeights = false);
+/// <param name="UseWeights">Prefers exercises with the weights at home.</param>
+public sealed record PlanWish(PlanCategory Focus, int Level, int DaysPerWeek, int MinutesPerWorkout, bool UseWeights = false)
+{
+    /// <summary>Further focuses, at most two make sense.</summary>
+    public IReadOnlyList<PlanCategory> MoreFocuses { get; init; } = [];
+
+    /// <summary>The exercises of the user's goals. Every workout trains them first.</summary>
+    public IReadOnlyList<string> GoalExerciseIds { get; init; } = [];
+}

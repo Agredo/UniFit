@@ -33,7 +33,7 @@ public sealed class SharingService(
         }
 
         var content = SharedContent.Create();
-        content.Plans.Add(new UserPlan { Plan = plan });
+        content.Plans.Add(new UserPlan { Plan = WithoutPerson(plan) });
         return content;
     }
 
@@ -164,12 +164,30 @@ public sealed class SharingService(
 
     private static string TextOf(TrainingPlan plan)
     {
-        var id = plan.Id;
-        plan.Id = string.Empty;
-        var text = Convert.ToBase64String(BackupContent.From([new UserPlan { Id = Guid.Empty, Plan = plan }]).ToJson());
-        plan.Id = id;
-        return text;
+        var copy = WithoutPerson(plan);
+        copy.Id = string.Empty;
+        return Convert.ToBase64String(BackupContent.From([new UserPlan { Id = Guid.Empty, Plan = copy }]).ToJson());
     }
+
+    /// <summary>A copy without what the user entered about their own level.</summary>
+    private static TrainingPlan WithoutPerson(TrainingPlan plan) => new()
+    {
+        Id = plan.Id,
+        Category = plan.Category,
+        Level = plan.Level,
+        Weeks = plan.Weeks,
+        DaysPerWeek = plan.DaysPerWeek,
+        WeeklyIncreasePercent = plan.WeeklyIncreasePercent,
+        Name = plan.Name,
+        Summary = plan.Summary,
+        Workouts = plan.Workouts.Select(workout => new PlanWorkout
+        {
+            Name = workout.Name,
+            Rounds = workout.Rounds,
+            RestSeconds = workout.RestSeconds,
+            Items = workout.Items.Select(item => new PlanItem { ExerciseId = item.ExerciseId, Amount = item.Amount }).ToList(),
+        }).ToList(),
+    };
 
     private string NameOf(TrainingPlan plan) => localization.Pick(plan.Name) ?? plan.Name.Values.FirstOrDefault() ?? string.Empty;
 

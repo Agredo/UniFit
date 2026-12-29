@@ -104,7 +104,33 @@
                     MinusDescription="{loc:Translate Common_Less}"
                     PlusDescription="{loc:Translate Common_More}"
                     Value="{Binding Amount}" />
-                <Button Command="{Binding CompleteSetCommand}" Text="{loc:Translate Workout_SetDone}" />
+                <Button
+                    Command="{Binding CompleteSetCommand}"
+                    IsVisible="{Binding View.ShowSetDone}"
+                    Text="{loc:Translate Workout_SetDone}" />
+
+                <!--  Looking for the right weight  -->
+                <Grid
+                    ColumnDefinitions="*,*,*"
+                    ColumnSpacing="8"
+                    IsVisible="{Binding View.ShowFeel}">
+                    <Button
+                        Command="{Binding CompleteEasySetCommand}"
+                        Padding="8,12"
+                        Style="{StaticResource SecondaryButton}"
+                        Text="{loc:Translate Workout_FeelEasy}" />
+                    <Button
+                        Grid.Column="1"
+                        Command="{Binding CompleteRightSetCommand}"
+                        Padding="8,12"
+                        Text="{loc:Translate Workout_FeelRight}" />
+                    <Button
+                        Grid.Column="2"
+                        Command="{Binding CompleteHardSetCommand}"
+                        Padding="8,12"
+                        Style="{StaticResource SecondaryButton}"
+                        Text="{loc:Translate Workout_FeelHard}" />
+                </Grid>
             </VerticalStackLayout>
 
             <!--  Timed sets  -->

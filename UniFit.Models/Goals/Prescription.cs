@@ -31,8 +31,14 @@ public sealed record Prescription(
     int DayTotal,
     double? Kilograms = null);
 
-/// <summary>Estimated time to the target. A range, because nobody can promise a date.</summary>
-public sealed record GoalForecast(int MinWeeks, int MaxWeeks, bool IsReached);
+/// <summary>
+/// Estimated time to the target. A range, because nobody can promise a date. Both are 0 as long as nobody knows what
+/// the user can do.
+/// </summary>
+public sealed record GoalForecast(int MinWeeks, int MaxWeeks, bool IsReached)
+{
+    public bool IsUnknown => !IsReached && MaxWeeks == 0;
+}
 
 public enum Effort
 {
@@ -45,4 +51,7 @@ public sealed record SessionOutcome(DayKind Kind, string ExerciseId, int Prescri
 {
     /// <summary>The same sets with their weights.</summary>
     public IReadOnlyList<PerformedSet> Performed { get; init; } = [];
+
+    /// <summary>What was still possible after the best set, because a measuring set stops before the maximum.</summary>
+    public int Reserve { get; init; }
 }

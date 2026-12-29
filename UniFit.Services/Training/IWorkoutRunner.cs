@@ -1,3 +1,4 @@
+using UniFit.Models.Goals;
 using UniFit.Models.Training;
 
 namespace UniFit.Services.Training;
@@ -41,7 +42,9 @@ public interface IWorkoutRunner
     void StartTimer();
 
     /// <summary>Finishes a repetition set with the amount the user really did.</summary>
-    void CompleteSet(int amount);
+    /// <param name="amount">Repetitions.</param>
+    /// <param name="feel">How a measuring set with a weight felt. The next set gets a weight that fits.</param>
+    void CompleteSet(int amount, Effort? feel = null);
 
     /// <summary>Ends a timed set early; the seconds held so far count.</summary>
     void StopTimer();

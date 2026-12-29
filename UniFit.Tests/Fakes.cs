@@ -1,7 +1,9 @@
 using UniFit.Data.Repository;
 using UniFit.Models;
+using UniFit.Models.Reminders;
 using UniFit.Models.Training;
 using UniFit.Services.Feedback;
+using UniFit.Services.Reminders;
 using UniFit.Services.Settings;
 using UniFit.Services.Time;
 
@@ -77,4 +79,13 @@ internal sealed class MemoryRepository : IRepository
         items.Remove(id);
         return Task.CompletedTask;
     }
+}
+
+internal sealed class NoReminders : IReminderService
+{
+    public Task<IReadOnlyList<Reminder>> GetAllAsync() => throw new NotSupportedException();
+    public Task<Reminder?> AddAsync() => throw new NotSupportedException();
+    public Task<bool> SaveAsync(Reminder reminder) => throw new NotSupportedException();
+    public Task DeleteAsync(Guid id) => throw new NotSupportedException();
+    public Task RefreshAsync() => Task.CompletedTask;
 }

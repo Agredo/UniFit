@@ -2,6 +2,7 @@ using AgredoApplication.SportScience.Equipment;
 using UniFit.Models.Exercises;
 using UniFit.Models.Goals;
 using UniFit.Models.Plans;
+using UniFit.Services.Training;
 
 namespace UniFit.Services.Localization;
 
@@ -33,11 +34,14 @@ public interface IDisplayTextService
     string Category(ExerciseCategory category);
     string Category(PlanCategory category);
     string Level(int level);
-    string DayTitle(DayKind kind);
-    string DayHint(DayKind kind);
-    string Prescription(Prescription prescription, Exercise exercise);
     string Forecast(GoalForecast forecast);
     string Clock(int seconds);
+
+    /// <summary>Sets, amount and weight in short, for example "3 × 8 with 2 × 10 kg", or that it gets measured.</summary>
+    string Target(ExerciseTarget target);
+
+    /// <summary>The same for sets that were done. Different sets are listed one by one.</summary>
+    string Performed(IReadOnlyList<int> amounts, double? kilograms, Exercise exercise);
 
     /// <summary>What an amount of this exercise counts, for example "repetitions per side".</summary>
     string UnitName(Exercise exercise);

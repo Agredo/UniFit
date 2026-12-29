@@ -5,25 +5,43 @@ namespace UniFit.Services.Presentation;
 
 // Ready-to-show data. Every text is already in the current language.
 
+/// <param name="ValueText">In short how far it is, for example "3 of 50".</param>
+/// <param name="NextText">The next step and when it comes.</param>
+/// <param name="StatusText">What the user should know, for example that the plan does not train it. Can be empty.</param>
+/// <param name="CanTake">The running plan leaves it out, but could take it in.</param>
 public sealed record GoalCard(
     Guid Id,
     string ExerciseId,
     string Name,
     string TargetText,
-    string DayTitle,
-    string Prescription,
-    string Hint,
+    string ValueText,
+    string NextText,
+    string StatusText,
     double Progress,
     string ProgressText,
     string ForecastText,
     bool IsReached,
     string RaiseText,
-    Workout? Workout)
-{
-    public bool CanStart => Workout is not null;
-}
+    bool CanTake);
 
-public sealed record ActivePlanCard(string PlanId, string Name, string WeekText, string NextName, string NextText, double Progress, bool IsCompleted, Workout Workout);
+/// <param name="Overline">The week, or that today is done.</param>
+/// <param name="NoteText">What is special today, for example that something gets measured. Can be empty.</param>
+public sealed record ActivePlanCard(
+    string PlanId,
+    string Name,
+    string Overline,
+    string NextName,
+    string TimeText,
+    string NoteText,
+    double Progress,
+    string ProgressText,
+    bool IsCompleted,
+    bool IsDoneToday,
+    IReadOnlyList<PlanExerciseRow> Exercises,
+    Workout Workout)
+{
+    public bool IsOpen => !IsCompleted && !IsDoneToday;
+}
 
 public sealed record TodayOverview(IReadOnlyList<GoalCard> Goals, ActivePlanCard? Plan, WeekTargetCard Week);
 
@@ -54,9 +72,15 @@ public sealed record ExerciseDetail(
 
 public sealed record PlanCard(string Id, string Name, string Summary, string Category, string Facts, string CoverExerciseId, bool IsActive, bool IsOwn, string NeedsText);
 
-public sealed record PlanExerciseRow(string ExerciseId, string Name, string AmountText);
+/// <param name="NowText">What to do next time.</param>
+/// <param name="StartText">What the plan began with, or empty before the first workout.</param>
+/// <param name="GoalText">Target and best set of the goal behind it, or empty.</param>
+public sealed record PlanExerciseRow(string ExerciseId, string Name, string NowText, string StartText = "", string GoalText = "");
 
-public sealed record PlanWorkoutCard(string Name, string Facts, IReadOnlyList<PlanExerciseRow> Exercises, Workout Workout);
+public sealed record PlanWorkoutCard(string Name, string Facts, IReadOnlyList<PlanExerciseRow> Exercises, Workout Workout, bool IsNext);
+
+/// <summary>Where the user stands in the running plan.</summary>
+public sealed record PlanStateCard(string WeekText, string WorkoutsText, double Progress, string NextText);
 
 /// <summary>One line of an overview, for example "Per workout" and "about 25 min.".</summary>
 public sealed record FactRow(string Name, string Text);
@@ -64,6 +88,8 @@ public sealed record FactRow(string Name, string Text);
 public sealed record PlanDetail(
     PlanCard Card,
     IReadOnlyList<PlanWorkoutCard> Workouts,
+    PlanStateCard? State,
+    string StartText,
     bool IsMissingEquipment,
     IReadOnlyList<FactRow> Facts,
     IReadOnlyList<Muscle> PrimaryMuscles,
@@ -96,6 +122,7 @@ public sealed record WorkoutView(
     IReadOnlyList<Muscle> SecondaryMuscles,
     int SuggestedAmount,
     bool ShowAmount,
+    bool ShowFeel,
     bool ShowStartTimer,
     bool ShowStopTimer,
     bool ShowRest,
@@ -108,4 +135,5 @@ public sealed record WorkoutView(
 {
     public bool ShowWeight => Weights.Count > 0;
     public bool IsRunning => !IsFinished;
+    public bool ShowSetDone => ShowAmount && !ShowFeel;
 }

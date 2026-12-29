@@ -56,7 +56,7 @@ public static class UniFitTutorials
             [
                 new Checklist(
                     FirstSteps,
-                    new ChecklistItem("choose", When.Happened(GuidanceEvents.PlanStarted) | When.Happened(GuidanceEvents.GoalAdded)) { Title = Text("Steps_Choose"), Route = "//plans" },
+                    new ChecklistItem("choose", When.Happened(GuidanceEvents.PlanStarted)) { Title = Text("Steps_Choose"), Route = "//plans" },
                     new ChecklistItem("weights", When.Happened(GuidanceEvents.WeightsEntered))
                     {
                         Title = Text("Steps_Weights"),

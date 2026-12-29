@@ -15,7 +15,11 @@ public sealed record GoalDraft(
     GoalPace Pace = GoalPace.Reliable,
     GoalStyle Style = GoalStyle.SingleSet,
     double? TargetKilograms = null,
-    double? CurrentKilograms = null);
+    double? CurrentKilograms = null)
+{
+    /// <summary>The user does not know what works today. The first workout measures it.</summary>
+    public bool IsUnknown { get; init; }
+}
 
 /// <summary>One finished set. For one-sided exercises both sides together, the weaker one counts.</summary>
 public sealed record PerformedSet(int Amount, double? Kilograms);

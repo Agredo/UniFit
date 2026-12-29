@@ -1,4 +1,5 @@
 using UniFit.Models.Exercises;
+using UniFit.Models.Goals;
 using UniFit.Models.Training;
 using UniFit.Services.Feedback;
 using UniFit.Services.Time;
@@ -12,6 +13,7 @@ namespace UniFit.Services.Training;
 public sealed class WorkoutRunner : IWorkoutRunner
 {
     private const int CountdownCueSeconds = 3;
+    private const double NoticeablyHeavier = 1.2;
 
     private readonly ITicker ticker;
     private readonly TimeProvider time;
@@ -80,12 +82,12 @@ public sealed class WorkoutRunner : IWorkoutRunner
         ticker.Start();
     }
 
-    public void CompleteSet(int amount)
+    public void CompleteSet(int amount, Effort? feel = null)
     {
         if (Phase is WorkoutPhase.Ready or WorkoutPhase.Timing)
         {
             Resume();
-            FinishStep(Math.Max(0, amount));
+            FinishStep(Math.Max(0, amount), feel);
         }
     }
 
@@ -224,11 +226,15 @@ public sealed class WorkoutRunner : IWorkoutRunner
         Changed?.Invoke(this, EventArgs.Empty);
     }
 
-    private void FinishStep(int amount)
+    private void FinishStep(int amount, Effort? feel = null)
     {
         ticker.Stop();
         var step = Step!;
         results.Add(amount);
+        if (step.IsMeasuring)
+        {
+            Learn(step, amount, feel);
+        }
 
         if (NextStep is null)
         {
@@ -248,6 +254,33 @@ public sealed class WorkoutRunner : IWorkoutRunner
         Enter(WorkoutPhase.Resting);
         ticker.Start();
     }
+
+    /// <summary>Fits the sets that are still to come to what the measuring set has shown.</summary>
+    private void Learn(WorkoutStep measured, int amount, Effort? feel)
+    {
+        if (measured.Kilograms is not { } kilograms)
+        {
+            // Both sides are measured, the weaker one counts.
+            var weakest = Workout!.Steps.Zip(results).Where(done => done.First.IsMeasuring && done.First.ExerciseId == measured.ExerciseId).Min(done => done.Second);
+            var next = RepProgression.FromMeasured(weakest);
+            ChangeLater(measured, step => step.IsMeasuring ? step : step with { Amount = next });
+            return;
+        }
+
+        var weights = Workout!.Loads.TryGetValue(measured.ExerciseId, out var options) ? options.Select(option => option.Kilograms).ToList() : [];
+        var isTooHeavy = feel == Effort.Hard || amount < measured.Amount;
+        var better = isTooHeavy
+            ? weights.LastOrDefault(weight => weight < kilograms, kilograms)
+            : feel == Effort.Easy ? weights.FirstOrDefault(weight => weight >= kilograms * NoticeablyHeavier, weights.LastOrDefault(weight => weight > kilograms, kilograms)) : kilograms;
+
+        // Easy means that the right weight is not found yet, so the next set asks again.
+        ChangeLater(measured, step => step with { Kilograms = better, IsMeasuring = !isTooHeavy && better > kilograms && step.SetNumber == measured.SetNumber + 1 && step.Side != 1 });
+    }
+
+    private void ChangeLater(WorkoutStep measured, Func<WorkoutStep, WorkoutStep> change) => Workout = Workout! with
+    {
+        Steps = Workout.Steps.Select((step, index) => index > StepIndex && step.ExerciseId == measured.ExerciseId ? change(step) : step).ToList(),
+    };
 
     private void Finish()
     {

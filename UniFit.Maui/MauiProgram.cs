@@ -103,6 +103,7 @@ public static class MauiProgram
         services.AddSingleton<IGoalService, GoalService>();
         services.AddSingleton<IWorkoutFactory, WorkoutFactory>();
         services.AddSingleton<IPlanService, PlanService>();
+        services.AddSingleton<IWorkoutPlanner, WorkoutPlanner>();
         services.AddSingleton<IPlanAnalyzer, PlanAnalyzer>();
         services.AddSingleton<IPlanSuggestionService, PlanSuggestionService>();
         services.AddSingleton<IPlanEditorService, PlanEditorService>();
@@ -115,6 +116,7 @@ public static class MauiProgram
         services.AddSingleton<UniFit.Services.Sharing.IShareSheet, UniFit.Maui.Services.Sharing.ShareSheet>();
         services.AddSingleton<UniFit.Services.Sharing.ISharingService, UniFit.Services.Sharing.SharingService>();
         services.AddSingleton<UniFit.ViewModels.Sharing.ShareFlow>();
+        services.AddSingleton<UniFit.ViewModels.Plans.PlanFlow>();
         services.AddSingleton<ISyncService, SyncService>();
         services.AddSingleton<UniFit.Services.Backup.IBackupService, UniFit.Services.Backup.BackupService>();
         services.AddSingleton<IStatisticsService, StatisticsService>();
