@@ -5,10 +5,12 @@ using UniFit.Models.Equipment;
 using UniFit.Services.Equipment;
 using UniFit.Services.Guidance;
 using UniFit.Services.Presentation;
+using UniFit.Services.Sharing;
+using UniFit.ViewModels.Sharing;
 
 namespace UniFit.ViewModels.Pages;
 
-public partial class EquipmentPageViewModel(IEquipmentPresenter presenter, IEquipmentService equipment, ITutorialEngine tutorial) : PageViewModel
+public partial class EquipmentPageViewModel(IEquipmentPresenter presenter, IEquipmentService equipment, ITutorialEngine tutorial, ISharingService sharing, ShareFlow share) : PageViewModel
 {
     // Switches also report the values that are only being loaded.
     private bool isLoading;
@@ -79,6 +81,16 @@ public partial class EquipmentPageViewModel(IEquipmentPresenter presenter, IEqui
     private async Task DeleteAsync(EquipmentCard card)
     {
         await equipment.DeleteAsync(card.Id);
+        await LoadAsync();
+    }
+
+    [RelayCommand]
+    private async Task ShareAsync() => await share.ShareAsync(await sharing.FromEquipmentAsync());
+
+    [RelayCommand]
+    private async Task ImportAsync()
+    {
+        await share.ImportAsync();
         await LoadAsync();
     }
 

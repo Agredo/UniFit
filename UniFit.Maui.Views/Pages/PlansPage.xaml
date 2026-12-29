@@ -26,12 +26,18 @@
             SelectedItem="{Binding SelectedFilter}"
             SelectionMode="Single" />
 
-        <Button
-            Grid.Row="1"
-            tutorial:TutorialTarget.Name="plans.create"
-            Command="{Binding CreateCommand}"
-            Style="{StaticResource SecondaryButton}"
-            Text="{loc:Translate NewPlan_Title}" />
+        <Grid Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="12">
+            <Button
+                tutorial:TutorialTarget.Name="plans.create"
+                Command="{Binding CreateCommand}"
+                Style="{StaticResource SecondaryButton}"
+                Text="{loc:Translate NewPlan_Title}" />
+            <Button
+                Grid.Column="1"
+                Command="{Binding ImportCommand}"
+                Style="{StaticResource SecondaryButton}"
+                Text="{loc:Translate Share_Import}" />
+        </Grid>
 
         <CollectionView Grid.Row="2" ItemsSource="{Binding Plans}">
             <CollectionView.ItemsLayout>

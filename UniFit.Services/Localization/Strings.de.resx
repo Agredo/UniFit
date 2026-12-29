@@ -1414,7 +1414,7 @@
     <value>Öffne diese Seite auf beiden Geräten und lass sie geöffnet. Beide müssen im selben WLAN oder Netzwerk sein.</value>
   </data>
   <data name="Sync_Scope" xml:space="preserve">
-    <value>Erinnerungen und Einstellungen bleiben auf jedem Gerät, wie sie sind.</value>
+    <value>Deine Geräte sehen sich nur, solange diese Seite offen ist. Das andere Gerät wird vor jedem Abgleich gefragt.</value>
   </data>
   <data name="Sync_Searching" xml:space="preserve">
     <value>Suche nach Geräten …</value>
@@ -1449,9 +1449,6 @@
   <data name="Sync_PairNo" xml:space="preserve">
     <value>Nein</value>
   </data>
-  <data name="Sync_ModeTitle" xml:space="preserve">
-    <value>Wie mit „{0}“ abgleichen?</value>
-  </data>
   <data name="Sync_Merge" xml:space="preserve">
     <value>Zusammenführen: beide behalten alles</value>
   </data>
@@ -1462,16 +1459,16 @@
     <value>Ersetzen: Daten von dort nach hier</value>
   </data>
   <data name="Sync_ReplaceTitle" xml:space="preserve">
-    <value>Alle Daten ersetzen?</value>
+    <value>Daten ersetzen?</value>
   </data>
   <data name="Sync_ReplaceHereText" xml:space="preserve">
-    <value>Deine Trainings, Ziele und Pläne auf diesem Gerät werden gelöscht und durch die von „{0}“ ersetzt.</value>
+    <value>Auf diesem Gerät wird gelöscht und durch die Daten von „{0}“ ersetzt: {1}.</value>
   </data>
   <data name="Sync_ReplaceThereText" xml:space="preserve">
-    <value>Trainings, Ziele und Pläne auf „{0}“ werden gelöscht und durch die von diesem Gerät ersetzt. Du musst das dort noch bestätigen.</value>
+    <value>Auf „{0}“ wird gelöscht und durch die Daten von diesem Gerät ersetzt: {1}. Das andere Gerät fragt noch nach.</value>
   </data>
   <data name="Sync_ReplaceAskedText" xml:space="preserve">
-    <value>„{0}“ möchte alle Trainings, Ziele und Pläne auf diesem Gerät löschen und durch seine ersetzen.</value>
+    <value>„{0}“ möchte auf diesem Gerät löschen und durch seine Daten ersetzen: {1}.</value>
   </data>
   <data name="Sync_DoneTitle" xml:space="preserve">
     <value>Abgeglichen</value>
@@ -1520,5 +1517,131 @@
   </data>
   <data name="Sync_Unavailable" xml:space="preserve">
     <value>Dieses Gerät kann gerade nicht suchen. Prüfe, ob WLAN oder Netzwerk eingeschaltet ist.</value>
+  </data>
+  <data name="Sync_ChoiceTitle" xml:space="preserve">
+    <value>Mit „{0}“ abgleichen</value>
+  </data>
+  <data name="Sync_What" xml:space="preserve">
+    <value>Was?</value>
+  </data>
+  <data name="Sync_How" xml:space="preserve">
+    <value>Wie?</value>
+  </data>
+  <data name="Sync_Everything" xml:space="preserve">
+    <value>Alles</value>
+  </data>
+  <data name="Sync_RemindersHint" xml:space="preserve">
+    <value>Mit Erinnerungen klingeln danach beide Geräte.</value>
+  </data>
+  <data name="Sync_ChoiceEmptyTitle" xml:space="preserve">
+    <value>Nichts ausgewählt</value>
+  </data>
+  <data name="Sync_ChoiceEmpty" xml:space="preserve">
+    <value>Schalte mindestens einen Punkt ein.</value>
+  </data>
+  <data name="Sync_AskedTitle" xml:space="preserve">
+    <value>Abgleich erlauben?</value>
+  </data>
+  <data name="Sync_MergeAskedText" xml:space="preserve">
+    <value>„{0}“ möchte zusammenführen: {1}. Danach haben beide Geräte alles davon.</value>
+  </data>
+  <data name="Sync_GiveAskedText" xml:space="preserve">
+    <value>„{0}“ möchte von diesem Gerät bekommen: {1}. Hier ändert sich nichts.</value>
+  </data>
+  <data name="Sync_Allow" xml:space="preserve">
+    <value>Erlauben</value>
+  </data>
+  <data name="Sync_DoneSettings" xml:space="preserve">
+    <value>Die Einstellungen wurden übernommen.</value>
+  </data>
+  <data name="SyncPart_Workouts" xml:space="preserve">
+    <value>Trainings</value>
+  </data>
+  <data name="SyncPart_Goals" xml:space="preserve">
+    <value>Ziele</value>
+  </data>
+  <data name="SyncPart_Plans" xml:space="preserve">
+    <value>Pläne</value>
+  </data>
+  <data name="SyncPart_Profile" xml:space="preserve">
+    <value>Profil und Gewicht</value>
+  </data>
+  <data name="SyncPart_Equipment" xml:space="preserve">
+    <value>Ausrüstung</value>
+  </data>
+  <data name="SyncPart_Reminders" xml:space="preserve">
+    <value>Erinnerungen</value>
+  </data>
+  <data name="SyncPart_Settings" xml:space="preserve">
+    <value>Einstellungen</value>
+  </data>
+  <data name="Share_Title" xml:space="preserve">
+    <value>Teilen</value>
+  </data>
+  <data name="Share_Import" xml:space="preserve">
+    <value>Aus Datei</value>
+  </data>
+  <data name="Share_Plan" xml:space="preserve">
+    <value>Plan „{0}“</value>
+  </data>
+  <data name="Share_Equipment" xml:space="preserve">
+    <value>Ausrüstung ({0})</value>
+  </data>
+  <data name="Share_Nothing" xml:space="preserve">
+    <value>Es ist noch nichts eingetragen, das du teilen kannst.</value>
+  </data>
+  <data name="Share_Nearby" xml:space="preserve">
+    <value>Direkt an ein Gerät in der Nähe</value>
+  </data>
+  <data name="Share_File" xml:space="preserve">
+    <value>Als Datei verschicken</value>
+  </data>
+  <data name="Share_Save" xml:space="preserve">
+    <value>Als Datei speichern</value>
+  </data>
+  <data name="Share_Saved" xml:space="preserve">
+    <value>Die Datei ist gespeichert.</value>
+  </data>
+  <data name="Share_Choose" xml:space="preserve">
+    <value>Wähle unten das Gerät. Dort muss UniFit auf der Seite „Geräte abgleichen“ stehen.</value>
+  </data>
+  <data name="Share_Send" xml:space="preserve">
+    <value>Senden</value>
+  </data>
+  <data name="Share_SentTitle" xml:space="preserve">
+    <value>Gesendet</value>
+  </data>
+  <data name="Share_SentText" xml:space="preserve">
+    <value>„{0}“ hat bekommen: {1}.</value>
+  </data>
+  <data name="Share_ImportTitle" xml:space="preserve">
+    <value>Hinzufügen?</value>
+  </data>
+  <data name="Share_ReceiveTitle" xml:space="preserve">
+    <value>Etwas hinzufügen?</value>
+  </data>
+  <data name="Share_ReceiveText" xml:space="preserve">
+    <value>„{0}“ schickt dir: {1}. Deine eigenen Daten bleiben, wie sie sind.</value>
+  </data>
+  <data name="Share_Add" xml:space="preserve">
+    <value>Hinzufügen</value>
+  </data>
+  <data name="Share_AddedTitle" xml:space="preserve">
+    <value>Hinzugefügt</value>
+  </data>
+  <data name="Share_AddedText" xml:space="preserve">
+    <value>Neue Pläne: {0}, neue Ausrüstung: {1}.</value>
+  </data>
+  <data name="Share_AddedNothing" xml:space="preserve">
+    <value>Du hattest schon alles davon.</value>
+  </data>
+  <data name="Share_TooNew" xml:space="preserve">
+    <value>Die Datei stammt aus einer neueren UniFit-Version. Aktualisiere die App und versuche es noch einmal.</value>
+  </data>
+  <data name="Share_IsBackup" xml:space="preserve">
+    <value>Das ist eine vollständige Datensicherung. Du kannst sie in den Einstellungen einspielen.</value>
+  </data>
+  <data name="Share_Unreadable" xml:space="preserve">
+    <value>In der Datei ist kein Plan und keine Ausrüstung von UniFit, oder sie ist beschädigt.</value>
   </data>
 </root>

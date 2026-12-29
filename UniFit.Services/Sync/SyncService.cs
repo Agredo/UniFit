@@ -3,10 +3,14 @@ using System.Text.Json;
 using AgredoApplication.Nearby;
 using UniFit.Data.Backup;
 using UniFit.Data.Repository;
+using UniFit.Data.Sharing;
 using UniFit.Data.Sync;
 using UniFit.Models;
+using UniFit.Models.Reminders;
 using UniFit.Services.Backup;
 using UniFit.Services.Reminders;
+using UniFit.Services.Settings;
+using UniFit.Services.Sharing;
 using UniFit.Services.Training;
 
 namespace UniFit.Services.Sync;
@@ -28,18 +32,36 @@ public sealed class SyncService : ISyncService
     private readonly BackupCheck check;
     private readonly IWorkoutRunner runner;
     private readonly IReminderService reminders;
+    private readonly INotificationScheduler notifications;
+    private readonly ISharingService sharing;
+    private readonly IAppSettings settings;
+    private readonly SettingsTransfer transfer;
     private readonly TimeProvider time;
     private readonly SemaphoreSlim gate = new(1, 1);
     private SynchronizationContext? ui;
     private bool isWanted;
 
-    public SyncService(INearby nearby, IRepository repository, BackupCheck check, IWorkoutRunner runner, IReminderService reminders, TimeProvider time)
+    public SyncService(
+        INearby nearby,
+        IRepository repository,
+        BackupCheck check,
+        IWorkoutRunner runner,
+        IReminderService reminders,
+        INotificationScheduler notifications,
+        ISharingService sharing,
+        IAppSettings settings,
+        SettingsTransfer transfer,
+        TimeProvider time)
     {
         this.nearby = nearby;
         this.repository = repository;
         this.check = check;
         this.runner = runner;
         this.reminders = reminders;
+        this.notifications = notifications;
+        this.sharing = sharing;
+        this.settings = settings;
+        this.transfer = transfer;
         this.time = time;
         nearby.DevicesChanged += (_, _) => DevicesChanged?.Invoke(this, EventArgs.Empty);
         nearby.Connected = AnswerAsync;
@@ -49,17 +71,21 @@ public sealed class SyncService : ISyncService
 
     public event EventHandler<SyncReceived>? Received;
 
+    public event EventHandler<ImportResult>? ShareReceived;
+
     public IReadOnlyList<NearbyDevice> Devices => nearby.Devices;
 
     public NearbyError? Problem => nearby.DiscoveryError?.Error;
 
-    public ConfirmPairing? PairingRequested
+    public ISyncQuestions? Questions
     {
-        get => nearby.PairingRequested;
-        set => nearby.PairingRequested = value;
+        get;
+        set
+        {
+            field = value;
+            nearby.PairingRequested = value is null ? null : value.ConfirmNumberAsync;
+        }
     }
-
-    public Func<string, CancellationToken, Task<bool>>? ReplaceRequested { get; set; }
 
     public Task StartAsync()
     {
@@ -79,27 +105,41 @@ public sealed class SyncService : ISyncService
     public Task ResumeAsync() => isWanted ? nearby.StartAsync() : Task.CompletedTask;
 
     public Task PairAsync(NearbyDevice device) =>
-        nearby.PairAsync(device, PairingRequested ?? throw new InvalidOperationException("Nobody can confirm the number."));
+        nearby.PairAsync(device, (Questions ?? throw new InvalidOperationException("Nobody can confirm the number.")).ConfirmNumberAsync);
 
     public Task ForgetAsync(NearbyDevice device) => nearby.ForgetAsync(device);
 
-    public async Task<SyncResult> SyncAsync(NearbyDevice device, SyncMode mode, CancellationToken cancellation = default)
+    public async Task<SyncResult> SyncAsync(NearbyDevice device, SyncMode mode, SyncParts parts, CancellationToken cancellation = default)
+    {
+        var request = mode == SyncMode.ReplaceHere ? NewMessage() : await PackAsync(parts);
+        (request.Mode, request.Parts) = (mode, parts);
+        var answer = await AskOtherAsync(device, request, cancellation);
+        if (mode == SyncMode.ReplaceThere)
+        {
+            return new SyncResult(0, 0, 0);
+        }
+
+        CheckClock(answer);
+        return await ApplyAsync(answer, Unpack(answer), parts, isMerge: mode == SyncMode.Merge);
+    }
+
+    public async Task ShareAsync(NearbyDevice device, SharedContent content, CancellationToken cancellation = default)
+    {
+        var request = NewMessage();
+        request.Shared = content;
+        await AskOtherAsync(device, request, cancellation);
+    }
+
+    private async Task<SyncMessage> AskOtherAsync(NearbyDevice device, SyncMessage request, CancellationToken cancellation)
     {
         using var limit = CancellationTokenSource.CreateLinkedTokenSource(cancellation);
-        limit.CancelAfter(mode == SyncMode.ReplaceThere ? PatienceForPeople : Patience);
+        limit.CancelAfter(PatienceForPeople);
         try
         {
             await using var connection = await nearby.ConnectAsync(device, limit.Token);
-            var request = mode == SyncMode.ReplaceHere ? NewMessage() : await PackAsync();
-            request.Mode = mode;
             await connection.SendAsync(RequestTopic, request.ToJson(), limit.Token);
             var answer = await ReadAsync(await connection.ReceiveAsync(limit.Token), AnswerTopic, limit.Token);
-            if (answer.Answer != SyncAnswer.Done)
-            {
-                throw new SyncException(answer.Answer ?? SyncAnswer.Unreadable);
-            }
-
-            return mode == SyncMode.ReplaceThere ? new SyncResult(0, 0, 0) : await ApplyAsync(Unpack(answer), mode == SyncMode.Merge);
+            return answer.Answer == SyncAnswer.Done ? answer : throw new SyncException(answer.Answer ?? SyncAnswer.Unreadable);
         }
         catch (OperationCanceledException exception) when (!cancellation.IsCancellationRequested)
         {
@@ -114,35 +154,14 @@ public sealed class SyncService : ISyncService
     private async Task AnswerAsync(NearbyConnection connection, CancellationToken cancellation)
     {
         SyncMessage answer;
-        SyncResult? result = null;
         try
         {
             using var limit = CancellationTokenSource.CreateLinkedTokenSource(cancellation);
             limit.CancelAfter(Patience);
             var request = await ReadAsync(await connection.ReceiveAsync(limit.Token), RequestTopic, limit.Token);
-            switch (request.Mode)
-            {
-                case SyncMode.Merge:
-                    result = await ApplyAsync(Unpack(request), isMerge: true);
-                    answer = await PackAsync();
-                    break;
-                case SyncMode.ReplaceThere:
-                    var data = Unpack(request);
-                    if (!await AskAsync(connection, cancellation))
-                    {
-                        throw new SyncException(SyncAnswer.Refused);
-                    }
-
-                    result = await ApplyAsync(data, isMerge: false);
-                    answer = NewMessage();
-                    break;
-                case SyncMode.ReplaceHere:
-                    answer = await PackAsync();
-                    break;
-                default:
-                    throw new SyncException(SyncAnswer.TooNew);
-            }
-
+            answer = request.Shared is { } shared
+                ? await TakeAsync(connection, shared, cancellation)
+                : await SyncAsync(connection, request, cancellation);
             answer.Answer = SyncAnswer.Done;
         }
         catch (SyncException exception)
@@ -151,23 +170,61 @@ public sealed class SyncService : ISyncService
             answer.Answer = exception.Answer;
         }
 
-        if (result is not null)
+        await connection.SendAsync(AnswerTopic, answer.ToJson(), cancellation);
+    }
+
+    private async Task<SyncMessage> TakeAsync(NearbyConnection connection, SharedContent shared, CancellationToken cancellation)
+    {
+        try
         {
+            sharing.Check(shared);
+        }
+        catch (ShareException exception)
+        {
+            throw new SyncException(exception.Problem == ShareProblem.TooNew ? SyncAnswer.TooNew : SyncAnswer.Unreadable);
+        }
+
+        await AskHereAsync(connection, (questions, token) => questions.ConfirmShareAsync(connection.Device.Name, shared, token), cancellation);
+        var result = await sharing.ImportAsync(shared);
+        Post(() => ShareReceived?.Invoke(this, result));
+        return NewMessage();
+    }
+
+    private async Task<SyncMessage> SyncAsync(NearbyConnection connection, SyncMessage request, CancellationToken cancellation)
+    {
+        if (request.Mode is not { } mode || !Enum.IsDefined(mode) || request.Parts == SyncParts.None || (request.Parts & ~SyncParts.All) != 0)
+        {
+            throw new SyncException(SyncAnswer.Unreadable);
+        }
+
+        CheckClock(request);
+        var data = mode == SyncMode.ReplaceHere ? null : Unpack(request);
+        await AskHereAsync(connection, (questions, token) => questions.ConfirmSyncAsync(connection.Device.Name, mode, request.Parts, token), cancellation);
+        if (data is not null)
+        {
+            var result = await ApplyAsync(request, data, request.Parts, isMerge: mode == SyncMode.Merge);
+
             // The data is here already, whatever happens to the answer.
             Post(() => Received?.Invoke(this, new SyncReceived(connection.Device.Name, result)));
         }
 
-        await connection.SendAsync(AnswerTopic, answer.ToJson(), cancellation);
+        return mode == SyncMode.ReplaceThere ? NewMessage() : await PackAsync(request.Parts);
     }
 
     private SyncMessage NewMessage() => new() { Now = time.GetUtcNow().ToUnixTimeMilliseconds() };
 
-    private async Task<SyncMessage> PackAsync()
+    private async Task<SyncMessage> PackAsync(SyncParts parts)
     {
-        var snapshot = SyncMerger.Shared(await repository.ReadAllAsync());
+        var snapshot = SyncMerger.Select(await repository.ReadAllAsync(), parts);
         var message = NewMessage();
         message.Data = BackupContent.From(snapshot.Entities);
         message.Changes = [.. snapshot.Changes];
+        if (parts.HasFlag(SyncParts.Settings))
+        {
+            message.Data.Settings = transfer.Read();
+            message.SettingsChangedAt = settings.ChangedAt;
+        }
+
         return message;
     }
 
@@ -198,9 +255,16 @@ public sealed class SyncService : ISyncService
             throw new SyncException(SyncAnswer.TooNew);
         }
 
-        return (time.GetUtcNow() - DateTimeOffset.FromUnixTimeMilliseconds(Math.Clamp(content.Now, 0, DateTimeOffset.MaxValue.ToUnixTimeMilliseconds()))).Duration() > ClockTolerance
-            ? throw new SyncException(SyncAnswer.ClocksDiffer)
-            : content;
+        return content;
+    }
+
+    private void CheckClock(SyncMessage message)
+    {
+        var now = DateTimeOffset.FromUnixTimeMilliseconds(Math.Clamp(message.Now, 0, DateTimeOffset.MaxValue.ToUnixTimeMilliseconds()));
+        if ((time.GetUtcNow() - now).Duration() > ClockTolerance)
+        {
+            throw new SyncException(SyncAnswer.ClocksDiffer);
+        }
     }
 
     private RepositorySnapshot Unpack(SyncMessage message)
@@ -230,7 +294,7 @@ public sealed class SyncService : ISyncService
         static bool HasTwins(IEnumerable<Guid> ids) => ids.GroupBy(id => id).Any(group => group.Count() > 1);
     }
 
-    private async Task<SyncResult> ApplyAsync(RepositorySnapshot there, bool isMerge)
+    private async Task<SyncResult> ApplyAsync(SyncMessage message, RepositorySnapshot there, SyncParts parts, bool isMerge)
     {
         SyncResult? result = null;
         await gate.WaitAsync();
@@ -238,7 +302,7 @@ public sealed class SyncService : ISyncService
         {
             await repository.ChangeAllAsync(here =>
             {
-                var next = isMerge ? SyncMerger.Merge(here, there) : SyncMerger.Replace(here, there);
+                var next = isMerge ? SyncMerger.Merge(here, there, parts) : SyncMerger.Replace(here, there, parts);
                 result = Difference(here, next);
                 return next;
             });
@@ -248,14 +312,46 @@ public sealed class SyncService : ISyncService
             gate.Release();
         }
 
-        if (!isMerge && runner.Workout is not null)
+        if (!isMerge && (parts & (SyncParts.Goals | SyncParts.Plans)) != 0 && runner.Workout is not null)
         {
             // It belongs to goals and plans that may be gone now.
             Post(runner.Cancel);
         }
 
+        if (parts.HasFlag(SyncParts.Reminders) && (await repository.GetAllAsync<Reminder>()).Any(reminder => reminder.IsEnabled))
+        {
+            // On this device nobody may have asked for it yet.
+            await RunAsync(notifications.RequestPermissionAsync);
+        }
+
+        if (parts.HasFlag(SyncParts.Settings) && await RunAsync(() => Task.FromResult(TakeSettings(message, isMerge))))
+        {
+            result = result! with { HasNewSettings = true };
+        }
+
         await reminders.RefreshAsync();
         return result!;
+    }
+
+    private bool TakeSettings(SyncMessage message, bool isMerge)
+    {
+        var (here, there) = (transfer.Read(), message.Data!.Settings);
+        if (here == there)
+        {
+            settings.ChangedAt = Math.Max(settings.ChangedAt, message.SettingsChangedAt);
+            return false;
+        }
+
+        // Without a newer one both devices still have to choose the same.
+        var newer = message.SettingsChangedAt.CompareTo(settings.ChangedAt);
+        if (isMerge && (newer < 0 || (newer == 0 && string.CompareOrdinal(there.ToString(), here.ToString()) < 0)))
+        {
+            return false;
+        }
+
+        transfer.Apply(there);
+        settings.ChangedAt = message.SettingsChangedAt;
+        return true;
     }
 
     private static SyncResult Difference(RepositorySnapshot before, RepositorySnapshot after)
@@ -269,31 +365,20 @@ public sealed class SyncService : ISyncService
         static string TextOf(IEntity entity) => Convert.ToBase64String(BackupContent.From([entity]).ToJson());
     }
 
-    private async Task<bool> AskAsync(NearbyConnection connection, CancellationToken cancellation)
+    /// <exception cref="SyncException">The person said no, or there is nobody to ask.</exception>
+    private async Task AskHereAsync(NearbyConnection connection, Func<ISyncQuestions, CancellationToken, Task<bool>> ask, CancellationToken cancellation)
     {
-        if (ReplaceRequested is not { } ask)
+        if (Questions is not { } questions)
         {
-            return false;
+            throw new SyncException(SyncAnswer.Refused);
         }
 
         using var gone = CancellationTokenSource.CreateLinkedTokenSource(cancellation);
-        var answer = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
-        Post(async () =>
-        {
-            try
-            {
-                answer.TrySetResult(await ask(connection.Device.Name, gone.Token));
-            }
-            catch (Exception exception)
-            {
-                Trace.TraceWarning($"Nobody could be asked: {exception}");
-                answer.TrySetResult(false);
-            }
-        });
+        var answer = RunAsync(() => ask(questions, gone.Token));
 
         // The other device says nothing more. If something comes, it is the end of the connection.
         var end = connection.ReceiveAsync(cancellation);
-        if (await Task.WhenAny(answer.Task, end) == end)
+        if (await Task.WhenAny(answer, end) == end)
         {
             await gone.CancelAsync();
             await end;
@@ -301,7 +386,29 @@ public sealed class SyncService : ISyncService
         }
 
         _ = end.ContinueWith(task => task.Exception, TaskScheduler.Default);
-        return await answer.Task;
+        if (!await answer)
+        {
+            throw new SyncException(SyncAnswer.Refused);
+        }
+    }
+
+    /// <summary>Runs something on the UI thread. If it fails, that counts as a no.</summary>
+    private Task<bool> RunAsync(Func<Task<bool>> action)
+    {
+        var result = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+        Post(async () =>
+        {
+            try
+            {
+                result.TrySetResult(await action());
+            }
+            catch (Exception exception)
+            {
+                Trace.TraceWarning($"Syncing: {exception}");
+                result.TrySetResult(false);
+            }
+        });
+        return result.Task;
     }
 
     private static NearbyException Lost() => new(NearbyError.ConnectionLost, "The other device closed the connection.");

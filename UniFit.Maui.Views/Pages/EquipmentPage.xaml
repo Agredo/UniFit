@@ -20,6 +20,18 @@
         <VerticalStackLayout Padding="16" MaximumWidthRequest="720" Spacing="16">
             <Label Style="{StaticResource Lead}" Text="{loc:Translate Equipment_Intro}" />
 
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <Button
+                    Command="{Binding ShareCommand}"
+                    Style="{StaticResource SecondaryButton}"
+                    Text="{loc:Translate Share_Title}" />
+                <Button
+                    Grid.Column="1"
+                    Command="{Binding ImportCommand}"
+                    Style="{StaticResource SecondaryButton}"
+                    Text="{loc:Translate Share_Import}" />
+            </Grid>
+
             <Border Style="{StaticResource Card}">
                 <VerticalStackLayout Spacing="8">
                     <Label Style="{StaticResource CardTitle}" Text="{loc:Translate Equipment_Type}" />

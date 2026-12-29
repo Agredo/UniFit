@@ -1,10 +1,13 @@
 using UniFit.Data.Backup;
 using UniFit.Data.Repository;
+using UniFit.Data.Sync;
 using UniFit.Models;
 using UniFit.Models.Equipment;
+using UniFit.Models.Goals;
 using UniFit.Models.Plans;
 using UniFit.Models.Profile;
 using UniFit.Models.Reminders;
+using UniFit.Models.Training;
 
 namespace UniFit.Services.Sync;
 
@@ -15,9 +18,9 @@ namespace UniFit.Services.Sync;
 public static class SyncMerger
 {
     /// <summary>Everything of both. Where both changed the same thing, the newer change wins.</summary>
-    public static RepositorySnapshot Merge(RepositorySnapshot here, RepositorySnapshot there)
+    public static RepositorySnapshot Merge(RepositorySnapshot here, RepositorySnapshot there, SyncParts parts = SyncParts.All)
     {
-        var (own, other) = (VersionsOf(here), VersionsOf(there));
+        var (own, other) = (VersionsOf(here, parts), VersionsOf(there, parts));
         var merged = own.Keys.Union(other.Keys).ToDictionary(id => id, id =>
             !own.TryGetValue(id, out var left) ? other[id]
             : !other.TryGetValue(id, out var right) ? left
@@ -29,23 +32,37 @@ public static class SyncMerger
 
         // Only one plan can run. The one with more workouts wins, so a new phone does not end a plan of many weeks.
         KeepOne<ActivePlan, int>(merged, _ => 0, plan => plan.CompletedWorkouts);
-        return ToSnapshot(merged.Values, here);
+        return ToSnapshot(merged.Values, here, parts);
     }
 
-    /// <summary>Exactly what is there, together with the reminders of this device.</summary>
-    public static RepositorySnapshot Replace(RepositorySnapshot here, RepositorySnapshot there) => ToSnapshot(VersionsOf(there).Values, here);
+    /// <summary>Exactly what is there. The parts that were not chosen stay as they are here.</summary>
+    public static RepositorySnapshot Replace(RepositorySnapshot here, RepositorySnapshot there, SyncParts parts) =>
+        ToSnapshot(VersionsOf(there, parts).Values, here, parts);
 
-    /// <summary>What another device may know: everything but the reminders.</summary>
-    public static RepositorySnapshot Shared(RepositorySnapshot snapshot) => ToSnapshot(VersionsOf(snapshot).Values, new RepositorySnapshot([], []));
+    /// <summary>Only the chosen parts.</summary>
+    public static RepositorySnapshot Select(RepositorySnapshot snapshot, SyncParts parts) =>
+        ToSnapshot(VersionsOf(snapshot, parts).Values, new RepositorySnapshot([], []), parts);
+
+    /// <summary>The part that a type of entity belongs to, or none if this app does not know it.</summary>
+    public static SyncParts PartOf(string kind) => kind switch
+    {
+        nameof(WorkoutRecord) => SyncParts.Workouts,
+        nameof(Goal) => SyncParts.Goals,
+        nameof(UserPlan) or nameof(ActivePlan) => SyncParts.Plans,
+        nameof(UserProfile) or nameof(WeightEntry) => SyncParts.Profile,
+        nameof(EquipmentItem) => SyncParts.Equipment,
+        nameof(Reminder) => SyncParts.Reminders,
+        _ => SyncParts.None,
+    };
 
     private sealed record Version(Guid Id, string Kind, IEntity? Entity, long ChangedAt);
 
-    private static bool IsShared(string kind) => kind != nameof(Reminder);
+    private static bool IsChosen(string kind, SyncParts parts) => (PartOf(kind) & parts) != SyncParts.None;
 
-    private static Dictionary<Guid, Version> VersionsOf(RepositorySnapshot snapshot)
+    private static Dictionary<Guid, Version> VersionsOf(RepositorySnapshot snapshot, SyncParts parts)
     {
-        var changes = snapshot.Changes.Where(change => IsShared(change.Kind)).ToDictionary(change => change.Id);
-        var result = snapshot.Entities.Where(entity => IsShared(entity.GetType().Name))
+        var changes = snapshot.Changes.Where(change => IsChosen(change.Kind, parts)).ToDictionary(change => change.Id);
+        var result = snapshot.Entities.Where(entity => IsChosen(entity.GetType().Name, parts))
             .ToDictionary(entity => entity.Id, entity => new Version(entity.Id, entity.GetType().Name, entity, changes.GetValueOrDefault(entity.Id)?.ChangedAt ?? 0));
         foreach (var change in changes.Values.Where(change => change.IsDeleted))
         {
@@ -108,15 +125,15 @@ public static class SyncMerger
         }
     }
 
-    private static RepositorySnapshot ToSnapshot(IEnumerable<Version> versions, RepositorySnapshot here)
+    private static RepositorySnapshot ToSnapshot(IEnumerable<Version> versions, RepositorySnapshot here, SyncParts parts)
     {
         var all = versions.ToList();
         return new RepositorySnapshot(
-            [.. all.Where(version => version.Entity is not null).Select(version => version.Entity!), .. here.Entities.Where(entity => !IsShared(entity.GetType().Name))],
+            [.. all.Where(version => version.Entity is not null).Select(version => version.Entity!), .. here.Entities.Where(entity => !IsChosen(entity.GetType().Name, parts))],
             [
                 .. all.Where(version => version.ChangedAt > 0 || version.Entity is null)
                     .Select(version => new EntityChange { Id = version.Id, Kind = version.Kind, ChangedAt = version.ChangedAt, IsDeleted = version.Entity is null }),
-                .. here.Changes.Where(change => !IsShared(change.Kind)),
+                .. here.Changes.Where(change => !IsChosen(change.Kind, parts)),
             ]);
     }
 }

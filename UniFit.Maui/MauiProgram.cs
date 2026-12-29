@@ -110,6 +110,10 @@ public static class MauiProgram
         services.AddSingleton<IProfileService, ProfileService>();
         services.AddSingleton<UniFit.Services.Backup.IBackupFiles, UniFit.Maui.Services.Backup.BackupFiles>();
         services.AddSingleton<UniFit.Services.Backup.BackupCheck>();
+        services.AddSingleton<SettingsTransfer>();
+        services.AddSingleton<UniFit.Services.Sharing.IShareSheet, UniFit.Maui.Services.Sharing.ShareSheet>();
+        services.AddSingleton<UniFit.Services.Sharing.ISharingService, UniFit.Services.Sharing.SharingService>();
+        services.AddSingleton<UniFit.ViewModels.Sharing.ShareFlow>();
         services.AddSingleton<ISyncService, SyncService>();
         services.AddSingleton<UniFit.Services.Backup.IBackupService, UniFit.Services.Backup.BackupService>();
         services.AddSingleton<IStatisticsService, StatisticsService>();
