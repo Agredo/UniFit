@@ -2,7 +2,6 @@ using System.Globalization;
 using System.Text.Json;
 using UniFit.Data.Backup;
 using UniFit.Data.Repository;
-using UniFit.Services.Localization;
 using UniFit.Services.Reminders;
 using UniFit.Services.Settings;
 using UniFit.Services.Training;
@@ -13,8 +12,7 @@ public sealed class BackupService(
     IRepository repository,
     IBackupFiles files,
     BackupCheck check,
-    IAppSettings settings,
-    ILocalizationService localization,
+    SettingsTransfer settings,
     IWorkoutRunner runner,
     INotificationScheduler notifications,
     IReminderService reminders,
@@ -25,14 +23,7 @@ public sealed class BackupService(
         var now = time.GetLocalNow();
         var backup = BackupContent.From((await repository.ReadAllAsync()).Entities);
         backup.CreatedAt = now;
-        backup.Settings = new BackupSettings
-        {
-            Language = settings.Language,
-            Haptics = settings.Haptics,
-            VoiceCues = settings.VoiceCues,
-            ReadExercises = settings.ReadExercises,
-            Figure = settings.Figure.ToString(),
-        };
+        backup.Settings = settings.Read();
         var name = string.Create(CultureInfo.InvariantCulture, $"UniFit-{now:yyyy-MM-dd-HHmm}.json");
         return await files.SaveAsync(name, backup.ToJson());
     }
@@ -66,7 +57,7 @@ public sealed class BackupService(
 
         // A running workout belongs to goals and plans that may be gone now.
         runner.Cancel();
-        Apply(backup.Settings);
+        settings.Apply(backup.Settings);
 
         if (backup.Reminders.Any(reminder => reminder.IsEnabled))
         {
@@ -74,21 +65,5 @@ public sealed class BackupService(
         }
 
         await reminders.RefreshAsync();
-    }
-
-    private void Apply(BackupSettings saved)
-    {
-        settings.Haptics = saved.Haptics ?? settings.Haptics;
-        settings.VoiceCues = saved.VoiceCues ?? settings.VoiceCues;
-        settings.ReadExercises = saved.ReadExercises ?? settings.ReadExercises;
-        if (Enum.TryParse<FigureStyle>(saved.Figure, out var figure) && Enum.IsDefined(figure))
-        {
-            settings.Figure = figure;
-        }
-
-        if (saved.Language is { } language && (language.Length == 0 || localization.SupportedLanguages.Contains(language)))
-        {
-            localization.SetLanguage(language);
-        }
     }
 }

@@ -129,7 +129,7 @@ public sealed class BackupTests : IDisposable
     private BackupService Service(IRepository repository, FakeSettings settings)
     {
         var time = new FakeTime();
-        return new BackupService(repository, files, new BackupCheck(new ContentCatalog()), settings, new LocalizationService(settings), new WorkoutRunner(new FakeTicker(), time, new SilentCues()), new FakeScheduler(), reminders, time);
+        return new BackupService(repository, files, new BackupCheck(new ContentCatalog()), new SettingsTransfer(settings, new LocalizationService(settings)), new WorkoutRunner(new FakeTicker(), time, new SilentCues()), new FakeScheduler(), reminders, time);
     }
 
     private sealed class FakeFiles : IBackupFiles

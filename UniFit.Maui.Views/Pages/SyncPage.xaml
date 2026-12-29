@@ -13,6 +13,13 @@
         <VerticalStackLayout Padding="16" MaximumWidthRequest="720" Spacing="16">
             <Label Style="{StaticResource Lead}" Text="{loc:Translate Sync_Intro}" />
 
+            <Border IsVisible="{Binding IsSharing}" Style="{StaticResource AccentCard}">
+                <VerticalStackLayout Spacing="4">
+                    <Label Style="{StaticResource CardTitle}" Text="{Binding Outgoing}" />
+                    <Label Style="{StaticResource Secondary}" Text="{loc:Translate Share_Choose}" />
+                </VerticalStackLayout>
+            </Border>
+
             <Border IsVisible="{Binding HasProblem}" Style="{StaticResource WarningCard}">
                 <Label Text="{Binding Problem}" />
             </Border>
@@ -27,7 +34,55 @@
                 <Label Style="{StaticResource Secondary}" Text="{loc:Translate Sync_Busy}" VerticalOptions="Center" />
             </HorizontalStackLayout>
 
-            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Devices}" IsEnabled="{Binding IsIdle}" Spacing="16">
+            <Border IsVisible="{Binding IsChoosing}" Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Style="{StaticResource CardTitle}" Text="{Binding ChoiceTitle}" />
+                    <Label Style="{StaticResource Overline}" Text="{loc:Translate Sync_What}" />
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                        <Label FontAttributes="Bold" Text="{loc:Translate Sync_Everything}" VerticalOptions="Center" />
+                        <Switch
+                            Grid.Column="1"
+                            IsToggled="{Binding IsEverything}"
+                            SemanticProperties.Description="{loc:Translate Sync_Everything}"
+                            VerticalOptions="Center" />
+                    </Grid>
+                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding Parts}" Spacing="4">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="vm:SyncPartRow">
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                    <Label Text="{Binding Name}" VerticalOptions="Center" />
+                                    <Switch
+                                        Grid.Column="1"
+                                        IsToggled="{Binding IsSelected}"
+                                        SemanticProperties.Description="{Binding Name}"
+                                        VerticalOptions="Center" />
+                                </Grid>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                    <Label Style="{StaticResource Secondary}" Text="{loc:Translate Sync_RemindersHint}" />
+                    <Label Style="{StaticResource Overline}" Text="{loc:Translate Sync_How}" />
+                    <Button Command="{Binding MergeCommand}" Text="{loc:Translate Sync_Merge}" />
+                    <Button
+                        Command="{Binding ReplaceThereCommand}"
+                        Style="{StaticResource SecondaryButton}"
+                        Text="{loc:Translate Sync_ReplaceThere}" />
+                    <Button
+                        Command="{Binding ReplaceHereCommand}"
+                        Style="{StaticResource SecondaryButton}"
+                        Text="{loc:Translate Sync_ReplaceHere}" />
+                    <Button
+                        Command="{Binding CancelChoiceCommand}"
+                        Style="{StaticResource QuietButton}"
+                        Text="{loc:Translate Common_Cancel}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <VerticalStackLayout
+                BindableLayout.ItemsSource="{Binding Devices}"
+                IsEnabled="{Binding IsIdle}"
+                IsVisible="{Binding ShowsDevices}"
+                Spacing="16">
                 <BindableLayout.ItemTemplate>
                     <DataTemplate x:DataType="vm:SyncDeviceRow">
                         <Border Style="{StaticResource Card}">
@@ -42,9 +97,14 @@
                                     IsVisible="{Binding IsNew}"
                                     Text="{loc:Translate Sync_Pair}" />
                                 <Button
-                                    Command="{Binding SyncCommand, Source={RelativeSource AncestorType={x:Type vm:SyncPageViewModel}}, x:DataType=vm:SyncPageViewModel}"
+                                    Command="{Binding SendCommand, Source={RelativeSource AncestorType={x:Type vm:SyncPageViewModel}}, x:DataType=vm:SyncPageViewModel}"
                                     CommandParameter="{Binding .}"
-                                    IsVisible="{Binding IsPaired}"
+                                    IsVisible="{Binding CanSend}"
+                                    Text="{loc:Translate Share_Send}" />
+                                <Button
+                                    Command="{Binding ChooseCommand, Source={RelativeSource AncestorType={x:Type vm:SyncPageViewModel}}, x:DataType=vm:SyncPageViewModel}"
+                                    CommandParameter="{Binding .}"
+                                    IsVisible="{Binding CanSync}"
                                     Text="{loc:Translate Sync_Sync}" />
                                 <Button
                                     Command="{Binding ForgetCommand, Source={RelativeSource AncestorType={x:Type vm:SyncPageViewModel}}, x:DataType=vm:SyncPageViewModel}"

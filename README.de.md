@@ -225,11 +225,14 @@ UniFit ruft keine Daten aus dem Internet ab; Links zu Studien öffnen den Browse
 **Geräte abgleichen:** Zwei Geräte im selben Netzwerk tauschen ihre Daten direkt aus, verschlüsselt und ohne Server ([AgredoApplication.Maui.Nearby](https://github.com/Agredo/AgredoApplication.Maui.Nearby)). Sie sind nur sichtbar, solange die Seite „Geräte abgleichen“ offen ist, und werden einmal über eine Nummer gekoppelt.
 
 - **Zusammenführen:** Beide haben danach alles von beiden. Wurde dasselbe auf beiden geändert, gilt die neuere Änderung. Gelöschtes bleibt gelöscht, außer das andere Gerät hat es danach noch geändert. Es kann nur ein Plan laufen, der mit mehr erledigten Trainings bleibt.
-- **Ersetzen:** Ein Gerät bekommt genau den Stand des anderen. Wer seine Daten verliert, muss auf diesem Gerät zustimmen.
-- Erinnerungen und Einstellungen gehören zum Gerät und werden nicht übertragen.
+- **Ersetzen:** Ein Gerät bekommt genau den Stand des anderen. Der Rest bleibt, wie er ist.
+- Vor dem Abgleich wählst du, was dazugehört: alles oder nur Trainings, Ziele, Pläne, Profil und Gewicht, Ausrüstung, Erinnerungen oder Einstellungen.
+- Das andere Gerät muss jedem Abgleich zustimmen, denn gekoppelt sein kann auch das Handy eines Freundes.
 - Eine eingespielte Sicherung gilt als alt: Beim Zusammenführen gewinnt, was auf dem anderen Gerät danach geändert oder gelöscht wurde.
 
-Die Regeln stehen in `SyncMerger`. Den Zeitpunkt jeder Änderung merkt sich `LiteDbRepository` selbst.
+**Teilen:** Eigene Pläne und die Ausrüstung lassen sich einzeln weitergeben, als Datei oder direkt an ein Gerät in der Nähe. Beim Empfänger kommt nur dazu, was er noch nicht hat, ersetzt wird nichts. Aufgenommen wird eine Datei über „Aus Datei“ unter Pläne oder Ausrüstung.
+
+Die Regeln stehen in `SyncMerger` und `SharingService`. Neue Datenarten brauchen dort einen Eintrag in `PartOf`, ein Test achtet darauf. Den Zeitpunkt jeder Änderung merkt sich `LiteDbRepository` selbst.
 
 ## Hinweis
 

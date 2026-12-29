@@ -3,10 +3,11 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using UniFit.Services.Presentation;
 using UniFit.ViewModels.Navigation;
+using UniFit.ViewModels.Sharing;
 
 namespace UniFit.ViewModels.Pages;
 
-public partial class PlansPageViewModel(ICatalogPresenter catalog, INavigationService navigation) : PageViewModel
+public partial class PlansPageViewModel(ICatalogPresenter catalog, INavigationService navigation, ShareFlow share) : PageViewModel
 {
     [ObservableProperty]
     private IReadOnlyList<FilterOption> filters = [];
@@ -38,6 +39,13 @@ public partial class PlansPageViewModel(ICatalogPresenter catalog, INavigationSe
 
     [RelayCommand]
     private Task CreateAsync() => navigation.GoToAsync(Routes.NewPlan);
+
+    [RelayCommand]
+    private async Task ImportAsync()
+    {
+        await share.ImportAsync();
+        await LoadAsync();
+    }
 
     private async Task LoadAsync() => Plans = await catalog.PlansAsync(SelectedFilter?.Key);
 }

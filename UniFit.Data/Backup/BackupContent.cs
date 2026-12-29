@@ -79,7 +79,7 @@ public sealed class BackupContent
 }
 
 /// <summary>The settings, except the switch for the internet: a file must not turn that on.</summary>
-public sealed class BackupSettings
+public sealed record BackupSettings
 {
     public string? Language { get; set; }
     public bool? Haptics { get; set; }

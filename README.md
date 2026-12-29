@@ -212,11 +212,14 @@ UniFit does not fetch anything from the internet; links to studies open the brow
 **Syncing devices:** Two devices in the same network exchange their data directly, encrypted and without a server ([AgredoApplication.Maui.Nearby](https://github.com/Agredo/AgredoApplication.Maui.Nearby)). They are only visible while the page “Sync devices” is open, and are paired once by comparing a number.
 
 - **Merge:** Afterwards both have everything of both. If the same thing was changed on both, the newer change counts. Deleted things stay deleted, unless the other device changed them later. Only one plan can run; the one with more completed workouts stays.
-- **Replace:** One device gets exactly what the other has. Whoever loses data has to agree on that device.
-- Reminders and settings belong to the device and are not transferred.
+- **Replace:** One device gets exactly what the other has. The rest stays as it is.
+- Before syncing you choose what belongs to it: everything, or only workouts, goals, plans, profile and weight, equipment, reminders or settings.
+- The other device has to agree to every sync, because a friend's phone can be paired as well.
 - A restored backup counts as old: when merging, whatever was changed or deleted on the other device wins.
 
-The rules are in `SyncMerger`. `LiteDbRepository` remembers the time of every change by itself.
+**Sharing:** Own plans and the equipment can be passed on one by one, as a file or directly to a device nearby. The receiver only gets what is not there yet, nothing is replaced. A file is added with “From file” under Plans or Equipment.
+
+The rules are in `SyncMerger` and `SharingService`. New kinds of data need an entry in `PartOf` there, a test watches over that. `LiteDbRepository` remembers the time of every change by itself.
 
 ## Note
 

@@ -2,6 +2,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using UniFit.Data.Backup;
 using UniFit.Data.Repository;
+using UniFit.Data.Sharing;
 
 namespace UniFit.Data.Sync;
 
@@ -35,11 +36,11 @@ public enum SyncAnswer
     Unreadable,
 }
 
-/// <summary>The request and the answer. Reminders and settings belong to one device and are not part of it.</summary>
+/// <summary>The request and the answer. A request either syncs the chosen parts or shares single things.</summary>
 public sealed class SyncMessage
 {
     /// <summary>Raise it when an older app could no longer read the message correctly.</summary>
-    public const int CurrentFormat = 1;
+    public const int CurrentFormat = 2;
 
     public int Format { get; set; } = CurrentFormat;
 
@@ -47,9 +48,15 @@ public sealed class SyncMessage
     public long Now { get; set; }
 
     public SyncMode? Mode { get; set; }
+    public SyncParts Parts { get; set; }
     public SyncAnswer? Answer { get; set; }
     public BackupContent? Data { get; set; }
     public List<EntityChange>? Changes { get; set; }
+
+    /// <summary>When the settings in <see cref="Data"/> were changed, Unix time in milliseconds.</summary>
+    public long SettingsChangedAt { get; set; }
+
+    public SharedContent? Shared { get; set; }
 
     public byte[] ToJson() => JsonSerializer.SerializeToUtf8Bytes(this, SyncJsonContext.Default.SyncMessage);
 

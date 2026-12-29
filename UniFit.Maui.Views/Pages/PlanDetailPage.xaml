@@ -59,6 +59,12 @@
                     Text="{loc:Translate Common_Delete}" />
             </Grid>
 
+            <Button
+                Command="{Binding ShareCommand}"
+                IsVisible="{Binding IsOwn}"
+                Style="{StaticResource SecondaryButton}"
+                Text="{loc:Translate Share_Title}" />
+
             <VerticalStackLayout BindableLayout.ItemsSource="{Binding Detail.Workouts}" Spacing="16">
                 <BindableLayout.ItemTemplate>
                     <DataTemplate x:DataType="cards:PlanWorkoutCard">

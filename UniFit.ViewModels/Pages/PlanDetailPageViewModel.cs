@@ -7,8 +7,10 @@ using UniFit.Services.Guidance;
 using UniFit.Services.Localization;
 using UniFit.Services.Plans;
 using UniFit.Services.Presentation;
+using UniFit.Services.Sharing;
 using UniFit.Services.Training;
 using UniFit.ViewModels.Navigation;
+using UniFit.ViewModels.Sharing;
 
 namespace UniFit.ViewModels.Pages;
 
@@ -22,6 +24,8 @@ public partial class PlanDetailPageViewModel : PageViewModel
     private readonly IWorkoutStarter starter;
     private readonly INavigationService navigation;
     private readonly ITutorialEngine tutorial;
+    private readonly ISharingService sharing;
+    private readonly ShareFlow share;
     private readonly string planId;
 
     public PlanDetailPageViewModel(
@@ -32,7 +36,9 @@ public partial class PlanDetailPageViewModel : PageViewModel
         INavigationService navigation,
         IDialogService dialogs,
         ILocalizationService localization,
-        ITutorialEngine tutorial)
+        ITutorialEngine tutorial,
+        ISharingService sharing,
+        ShareFlow share)
     {
         this.catalog = catalog;
         this.plans = plans;
@@ -41,6 +47,8 @@ public partial class PlanDetailPageViewModel : PageViewModel
         this.localization = localization;
         this.starter = starter;
         this.tutorial = tutorial;
+        this.sharing = sharing;
+        this.share = share;
         this.navigation = navigation;
         planId = navigation.GetId();
     }
@@ -91,6 +99,9 @@ public partial class PlanDetailPageViewModel : PageViewModel
         await editor.StartFromPlanAsync(planId);
         await navigation.GoToAsync(Routes.PlanEditor);
     }
+
+    [RelayCommand]
+    private async Task ShareAsync() => await share.ShareAsync(await sharing.FromPlanAsync(planId));
 
     [RelayCommand]
     private async Task DeleteAsync()

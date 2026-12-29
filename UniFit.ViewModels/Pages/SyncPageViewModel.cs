@@ -3,22 +3,75 @@ using AgredoApplication.MVVM.Services.Abstractions.UI;
 using AgredoApplication.Nearby;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using UniFit.Data.Sharing;
 using UniFit.Data.Sync;
 using UniFit.Services.Localization;
+using UniFit.Services.Sharing;
 using UniFit.Services.Sync;
+using UniFit.ViewModels.Sharing;
 
 namespace UniFit.ViewModels.Pages;
 
-public sealed record SyncDeviceRow(NearbyDevice Device, string State)
+public sealed record SyncDeviceRow(NearbyDevice Device, string State, bool IsSharing)
 {
     public string Name => Device.Name;
     public bool IsPaired => Device.IsPaired;
     public bool IsNew => !Device.IsPaired;
+    public bool CanSync => IsPaired && !IsSharing;
+    public bool CanSend => IsPaired && IsSharing;
+}
+
+public sealed partial class SyncPartRow(SyncParts part, string name, bool isSelected, Action changed) : ObservableObject
+{
+    public SyncParts Part { get; } = part;
+    public string Name { get; } = name;
+
+    [ObservableProperty]
+    private bool isSelected = isSelected;
+
+    partial void OnIsSelectedChanged(bool value) => changed();
 }
 
 /// <summary>This device is visible to others only while the page is open.</summary>
-public partial class SyncPageViewModel(ISyncService sync, IDialogService dialogs, ILocalizationService localization) : PageViewModel
+public partial class SyncPageViewModel(
+    ISyncService sync,
+    ISharingService sharing,
+    ShareFlow share,
+    IDialogService dialogs,
+    ILocalizationService localization) : PageViewModel, ISyncQuestions
 {
+    // Reminders would ring on both devices, and people often want different settings on a phone and a computer.
+    private const SyncParts Usual = SyncParts.All & ~(SyncParts.Reminders | SyncParts.Settings);
+
+    private static readonly SyncParts[] Choices =
+        [SyncParts.Workouts, SyncParts.Goals, SyncParts.Plans, SyncParts.Profile, SyncParts.Equipment, SyncParts.Reminders, SyncParts.Settings];
+
+    private SyncDeviceRow? target;
+    private bool isSelecting;
+
+    /// <summary>What is waiting to be sent, or null when the page is for syncing.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsSharing))]
+    private string? outgoing;
+
+    public bool IsSharing => Outgoing is not null;
+
+    /// <summary>The user is choosing what to sync and how.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowsDevices))]
+    private bool isChoosing;
+
+    public bool ShowsDevices => !IsChoosing;
+
+    [ObservableProperty]
+    private string choiceTitle = string.Empty;
+
+    [ObservableProperty]
+    private IReadOnlyList<SyncPartRow> parts = [];
+
+    [ObservableProperty]
+    private bool isEverything;
+
     [ObservableProperty]
     private IReadOnlyList<SyncDeviceRow> devices = [];
 
@@ -43,8 +96,10 @@ public partial class SyncPageViewModel(ISyncService sync, IDialogService dialogs
         sync.DevicesChanged += OnDevicesChanged;
         sync.Received -= OnReceived;
         sync.Received += OnReceived;
-        sync.PairingRequested = ConfirmNumberAsync;
-        sync.ReplaceRequested = ConfirmReplaceAsync;
+        sync.ShareReceived -= OnShareReceived;
+        sync.ShareReceived += OnShareReceived;
+        sync.Questions = this;
+        Outgoing = sharing.Outgoing is { } content ? sharing.Describe(content) : null;
         Refresh();
         try
         {
@@ -63,8 +118,16 @@ public partial class SyncPageViewModel(ISyncService sync, IDialogService dialogs
     {
         sync.DevicesChanged -= OnDevicesChanged;
         sync.Received -= OnReceived;
-        sync.PairingRequested = null;
-        sync.ReplaceRequested = null;
+        sync.ShareReceived -= OnShareReceived;
+        IsChoosing = false;
+        if (sync.Questions != this)
+        {
+            // Opened a second time, from the menu. That page has taken over already.
+            return;
+        }
+
+        sync.Questions = null;
+        sharing.Outgoing = null;
         try
         {
             await sync.StopAsync();
@@ -82,31 +145,89 @@ public partial class SyncPageViewModel(ISyncService sync, IDialogService dialogs
     private Task ForgetAsync(SyncDeviceRow row) => RunAsync(() => sync.ForgetAsync(row.Device));
 
     [RelayCommand]
-    private async Task SyncAsync(SyncDeviceRow row)
+    private Task SendAsync(SyncDeviceRow row) => RunAsync(async () =>
     {
-        var (merge, there, here) = (localization["Sync_Merge"], localization["Sync_ReplaceThere"], localization["Sync_ReplaceHere"]);
-        var choice = await dialogs.ShowActionSheetAsync(localization.Format("Sync_ModeTitle", row.Name), localization["Common_Cancel"], [merge, there, here]);
-        SyncMode mode;
-        if (choice == merge)
+        if (sharing.Outgoing is { } content)
         {
-            mode = SyncMode.Merge;
+            await sync.ShareAsync(row.Device, content);
+            await TellAsync("Share_SentTitle", localization.Format("Share_SentText", row.Name, sharing.Describe(content)));
         }
-        else if (choice == there || choice == here)
-        {
-            mode = choice == there ? SyncMode.ReplaceThere : SyncMode.ReplaceHere;
-            if (!await AskReplaceAsync(mode == SyncMode.ReplaceThere ? "Sync_ReplaceThereText" : "Sync_ReplaceHereText", row.Name))
-            {
-                return;
-            }
-        }
-        else
+    });
+
+    [RelayCommand]
+    private void Choose(SyncDeviceRow row)
+    {
+        var selected = Parts.Count == 0 ? Usual : Selected();
+        target = row;
+        ChoiceTitle = localization.Format("Sync_ChoiceTitle", row.Name);
+        Parts = [.. Choices.Select(part => new SyncPartRow(part, NameOf(part), selected.HasFlag(part), OnPartChanged))];
+        OnPartChanged();
+        IsChoosing = true;
+    }
+
+    [RelayCommand]
+    private void CancelChoice() => IsChoosing = false;
+
+    [RelayCommand]
+    private Task MergeAsync() => SyncAsync(SyncMode.Merge);
+
+    [RelayCommand]
+    private Task ReplaceThereAsync() => SyncAsync(SyncMode.ReplaceThere);
+
+    [RelayCommand]
+    private Task ReplaceHereAsync() => SyncAsync(SyncMode.ReplaceHere);
+
+    partial void OnIsEverythingChanged(bool value)
+    {
+        if (isSelecting)
         {
             return;
         }
 
+        isSelecting = true;
+        foreach (var part in Parts)
+        {
+            part.IsSelected = value;
+        }
+
+        isSelecting = false;
+    }
+
+    private void OnPartChanged()
+    {
+        if (!isSelecting)
+        {
+            isSelecting = true;
+            IsEverything = Parts.All(part => part.IsSelected);
+            isSelecting = false;
+        }
+    }
+
+    private SyncParts Selected() => Parts.Where(part => part.IsSelected).Aggregate(SyncParts.None, (all, row) => all | row.Part);
+
+    private async Task SyncAsync(SyncMode mode)
+    {
+        if (target is not { } row)
+        {
+            return;
+        }
+
+        var selected = Selected();
+        if (selected == SyncParts.None)
+        {
+            await TellAsync("Sync_ChoiceEmptyTitle", localization["Sync_ChoiceEmpty"]);
+            return;
+        }
+
+        if (mode != SyncMode.Merge && !await AskReplaceAsync(mode == SyncMode.ReplaceThere ? "Sync_ReplaceThereText" : "Sync_ReplaceHereText", row.Name, selected))
+        {
+            return;
+        }
+
+        IsChoosing = false;
         await RunAsync(async () =>
         {
-            var result = await sync.SyncAsync(row.Device, mode);
+            var result = await sync.SyncAsync(row.Device, mode, selected);
             await TellAsync("Sync_DoneTitle", mode == SyncMode.ReplaceThere ? localization.Format("Sync_DoneThere", row.Name) : TextOf(result));
         });
     }
@@ -150,7 +271,7 @@ public partial class SyncPageViewModel(ISyncService sync, IDialogService dialogs
 
     private void Refresh()
     {
-        Devices = [.. sync.Devices.Select(device => new SyncDeviceRow(device, localization[device.IsPaired ? "Sync_Paired" : "Sync_NotPaired"]))];
+        Devices = [.. sync.Devices.Select(device => new SyncDeviceRow(device, localization[device.IsPaired ? "Sync_Paired" : "Sync_NotPaired"], IsSharing))];
         Problem = sync.Problem is { } error ? TextOf(error) : null;
         IsSearching = Problem is null && Devices.Count == 0;
     }
@@ -160,16 +281,30 @@ public partial class SyncPageViewModel(ISyncService sync, IDialogService dialogs
     private async void OnReceived(object? sender, SyncReceived received) =>
         await dialogs.AlertAsync(localization.Format("Sync_ReceivedTitle", received.DeviceName), TextOf(received.Result), localization["Common_Close"]);
 
-    private Task<bool> ConfirmNumberAsync(PairingRequest request, CancellationToken cancellation) =>
+    private async void OnShareReceived(object? sender, ImportResult result) => await share.TellAsync(result);
+
+    public Task<bool> ConfirmNumberAsync(PairingRequest request, CancellationToken cancellation) =>
         dialogs.ConfirmAsync(
             localization.Format("Sync_PairTitle", request.DeviceName),
             localization.Format("Sync_PairText", request.Code),
             localization["Sync_PairYes"],
             localization["Sync_PairNo"]).WaitAsync(cancellation);
 
-    private async Task<bool> ConfirmReplaceAsync(string deviceName, CancellationToken cancellation)
+    public Task<bool> ConfirmSyncAsync(string deviceName, SyncMode mode, SyncParts parts, CancellationToken cancellation) => InTimeAsync(
+        mode switch
+        {
+            SyncMode.ReplaceThere => AskReplaceAsync("Sync_ReplaceAskedText", deviceName, parts),
+            SyncMode.ReplaceHere => AskAsync("Sync_GiveAskedText", deviceName, parts),
+            _ => AskAsync("Sync_MergeAskedText", deviceName, parts),
+        },
+        cancellation);
+
+    public Task<bool> ConfirmShareAsync(string deviceName, SharedContent content, CancellationToken cancellation) =>
+        InTimeAsync(share.ConfirmAsync(deviceName, content), cancellation);
+
+    private async Task<bool> InTimeAsync(Task<bool> question, CancellationToken cancellation)
     {
-        var confirmed = await AskReplaceAsync("Sync_ReplaceAskedText", deviceName);
+        var confirmed = await question;
         if (confirmed && cancellation.IsCancellationRequested)
         {
             await TellAsync("Sync_FailedTitle", localization["Sync_OutOfTime"]);
@@ -178,13 +313,28 @@ public partial class SyncPageViewModel(ISyncService sync, IDialogService dialogs
         return confirmed;
     }
 
-    private Task<bool> AskReplaceAsync(string text, string deviceName) =>
-        dialogs.ConfirmAsync(localization["Sync_ReplaceTitle"], localization.Format(text, deviceName), localization["Backup_Replace"], localization["Common_Cancel"]);
+    private Task<bool> AskAsync(string text, string deviceName, SyncParts selected) =>
+        dialogs.ConfirmAsync(localization["Sync_AskedTitle"], localization.Format(text, deviceName, NamesOf(selected)), localization["Sync_Allow"], localization["Sync_PairNo"]);
+
+    private Task<bool> AskReplaceAsync(string text, string deviceName, SyncParts selected) =>
+        dialogs.ConfirmAsync(localization["Sync_ReplaceTitle"], localization.Format(text, deviceName, NamesOf(selected)), localization["Backup_Replace"], localization["Common_Cancel"]);
+
+    private string NameOf(SyncParts part) => localization[$"SyncPart_{part}"];
+
+    private string NamesOf(SyncParts selected) => string.Join(", ", Choices.Where(part => selected.HasFlag(part)).Select(NameOf));
 
     private Task TellAsync(string title, string text) => dialogs.AlertAsync(localization[title], text, localization["Common_Close"]);
 
-    private string TextOf(SyncResult result) =>
-        result.IsEmpty ? localization["Sync_DoneNothing"] : localization.Format("Sync_DoneText", result.Added, result.Changed, result.Removed);
+    private string TextOf(SyncResult result)
+    {
+        if (result.IsEmpty)
+        {
+            return localization["Sync_DoneNothing"];
+        }
+
+        var text = localization.Format("Sync_DoneText", result.Added, result.Changed, result.Removed);
+        return result.HasNewSettings ? $"{text} {localization["Sync_DoneSettings"]}" : text;
+    }
 
     private string TextOf(NearbyError error) => localization[error switch
     {
