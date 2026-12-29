@@ -100,6 +100,9 @@ public partial class SettingsPageViewModel : PageViewModel
     }
 
     [RelayCommand]
+    private Task OpenSyncAsync() => navigation.GoToAsync(Routes.Sync);
+
+    [RelayCommand]
     private async Task ExportAsync()
     {
         try

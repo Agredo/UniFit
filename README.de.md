@@ -222,6 +222,15 @@ UniFit ruft keine Daten aus dem Internet ab; Links zu Studien öffnen den Browse
 
 **Datensicherung:** In den Einstellungen speicherst du alles in einer JSON-Datei und spielst sie auf demselben oder einem anderen Gerät wieder ein, auch unter einem anderen System. Das Einspielen ersetzt die vorhandenen Daten, ganz oder gar nicht. Die Datei ist nicht verschlüsselt. Neue Datenarten gehören in `BackupContent`, ein Test achtet darauf.
 
+**Geräte abgleichen:** Zwei Geräte im selben Netzwerk tauschen ihre Daten direkt aus, verschlüsselt und ohne Server ([AgredoApplication.Maui.Nearby](https://github.com/Agredo/AgredoApplication.Maui.Nearby)). Sie sind nur sichtbar, solange die Seite „Geräte abgleichen“ offen ist, und werden einmal über eine Nummer gekoppelt.
+
+- **Zusammenführen:** Beide haben danach alles von beiden. Wurde dasselbe auf beiden geändert, gilt die neuere Änderung. Gelöschtes bleibt gelöscht, außer das andere Gerät hat es danach noch geändert. Es kann nur ein Plan laufen, der mit mehr erledigten Trainings bleibt.
+- **Ersetzen:** Ein Gerät bekommt genau den Stand des anderen. Wer seine Daten verliert, muss auf diesem Gerät zustimmen.
+- Erinnerungen und Einstellungen gehören zum Gerät und werden nicht übertragen.
+- Eine eingespielte Sicherung gilt als alt: Beim Zusammenführen gewinnt, was auf dem anderen Gerät danach geändert oder gelöscht wurde.
+
+Die Regeln stehen in `SyncMerger`. Den Zeitpunkt jeder Änderung merkt sich `LiteDbRepository` selbst.
+
 ## Hinweis
 
 UniFit ersetzt keine ärztliche oder therapeutische Beratung.

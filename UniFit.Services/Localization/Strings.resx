@@ -505,7 +505,7 @@
     <value>Announces exercise and amount.</value>
   </data>
   <data name="Settings_Privacy" xml:space="preserve">
-    <value>Your training data and your profile stay on this device only.</value>
+    <value>Your training data and your profile stay on this device and on those you sync it with.</value>
   </data>
   <data name="Science_Intro" xml:space="preserve">
     <value>This is what UniFit is based on. Percentages and increases in the plans are careful rules of thumb, not study results.</value>
@@ -1400,5 +1400,125 @@
   </data>
   <data name="Reminders_DayTimes" xml:space="preserve">
     <value>A time of its own for each day</value>
+  </data>
+  <data name="Sync_Title" xml:space="preserve">
+    <value>Sync devices</value>
+  </data>
+  <data name="Sync_SettingsText" xml:space="preserve">
+    <value>Exchanges your training data with your other devices in the same network, encrypted and without the internet.</value>
+  </data>
+  <data name="Sync_Open" xml:space="preserve">
+    <value>Sync devices</value>
+  </data>
+  <data name="Sync_Intro" xml:space="preserve">
+    <value>Open this page on both devices and keep it open. Both have to be in the same Wi-Fi or network.</value>
+  </data>
+  <data name="Sync_Scope" xml:space="preserve">
+    <value>Reminders and settings stay as they are on each device.</value>
+  </data>
+  <data name="Sync_Searching" xml:space="preserve">
+    <value>Looking for devices …</value>
+  </data>
+  <data name="Sync_Busy" xml:space="preserve">
+    <value>One moment …</value>
+  </data>
+  <data name="Sync_Paired" xml:space="preserve">
+    <value>Paired</value>
+  </data>
+  <data name="Sync_NotPaired" xml:space="preserve">
+    <value>Not paired yet</value>
+  </data>
+  <data name="Sync_Pair" xml:space="preserve">
+    <value>Pair</value>
+  </data>
+  <data name="Sync_Sync" xml:space="preserve">
+    <value>Sync</value>
+  </data>
+  <data name="Sync_Forget" xml:space="preserve">
+    <value>Unpair</value>
+  </data>
+  <data name="Sync_PairTitle" xml:space="preserve">
+    <value>Pair with “{0}”?</value>
+  </data>
+  <data name="Sync_PairText" xml:space="preserve">
+    <value>Does the other device also show the number {0}? Only pair if both are the same.</value>
+  </data>
+  <data name="Sync_PairYes" xml:space="preserve">
+    <value>Yes, pair</value>
+  </data>
+  <data name="Sync_PairNo" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="Sync_ModeTitle" xml:space="preserve">
+    <value>How to sync with “{0}”?</value>
+  </data>
+  <data name="Sync_Merge" xml:space="preserve">
+    <value>Merge: both keep everything</value>
+  </data>
+  <data name="Sync_ReplaceThere" xml:space="preserve">
+    <value>Replace: data from here to there</value>
+  </data>
+  <data name="Sync_ReplaceHere" xml:space="preserve">
+    <value>Replace: data from there to here</value>
+  </data>
+  <data name="Sync_ReplaceTitle" xml:space="preserve">
+    <value>Replace all data?</value>
+  </data>
+  <data name="Sync_ReplaceHereText" xml:space="preserve">
+    <value>Your workouts, goals and plans on this device will be deleted and replaced by those from “{0}”.</value>
+  </data>
+  <data name="Sync_ReplaceThereText" xml:space="preserve">
+    <value>Workouts, goals and plans on “{0}” will be deleted and replaced by those from this device. You have to confirm that there as well.</value>
+  </data>
+  <data name="Sync_ReplaceAskedText" xml:space="preserve">
+    <value>“{0}” wants to delete all workouts, goals and plans on this device and replace them with its own.</value>
+  </data>
+  <data name="Sync_DoneTitle" xml:space="preserve">
+    <value>Synced</value>
+  </data>
+  <data name="Sync_DoneText" xml:space="preserve">
+    <value>New on this device: {0}, changed: {1}, removed: {2}.</value>
+  </data>
+  <data name="Sync_DoneNothing" xml:space="preserve">
+    <value>Everything on this device was up to date already.</value>
+  </data>
+  <data name="Sync_DoneThere" xml:space="preserve">
+    <value>“{0}” now has the data from this device.</value>
+  </data>
+  <data name="Sync_ReceivedTitle" xml:space="preserve">
+    <value>Synced with “{0}”</value>
+  </data>
+  <data name="Sync_FailedTitle" xml:space="preserve">
+    <value>That did not work</value>
+  </data>
+  <data name="Sync_OutOfTime" xml:space="preserve">
+    <value>The other device is gone. Nothing was changed.</value>
+  </data>
+  <data name="Sync_Refused" xml:space="preserve">
+    <value>It was declined on the other device. Nothing was changed.</value>
+  </data>
+  <data name="Sync_TooNew" xml:space="preserve">
+    <value>The two devices have different versions of UniFit. Update the app on both.</value>
+  </data>
+  <data name="Sync_ClocksDiffer" xml:space="preserve">
+    <value>The clocks of the devices differ, so it is unclear which change is newer. Set the time automatically on both.</value>
+  </data>
+  <data name="Sync_Unreadable" xml:space="preserve">
+    <value>The data arrived incomplete. Try again.</value>
+  </data>
+  <data name="Sync_NotReachable" xml:space="preserve">
+    <value>The device does not answer. Open this page there and check that both are in the same network.</value>
+  </data>
+  <data name="Sync_MustPair" xml:space="preserve">
+    <value>One of the devices no longer knows the other. Unpair them and pair them again.</value>
+  </data>
+  <data name="Sync_ConnectionLost" xml:space="preserve">
+    <value>The connection broke off. Sync the devices again.</value>
+  </data>
+  <data name="Sync_PermissionDenied" xml:space="preserve">
+    <value>UniFit is not allowed to use the local network. Allow it in the settings of the system.</value>
+  </data>
+  <data name="Sync_Unavailable" xml:space="preserve">
+    <value>This device cannot search right now. Check that Wi-Fi or the network is on.</value>
   </data>
 </root>

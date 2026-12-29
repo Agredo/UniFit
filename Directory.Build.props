@@ -28,6 +28,7 @@
 		<AgredoMvvmServicesMauiVersion>1.3.0</AgredoMvvmServicesMauiVersion>
 		<!-- 0.1.1 shipped architecture-bound Windows assemblies (Tutorial AMD64, Onboarding ARM64),
 		     which fail to load on the other architecture; 0.1.2 is AnyCPU. -->
+		<AgredoNearbyVersion>0.1.0</AgredoNearbyVersion>
 		<AgredoOnboardingVersion>0.1.2</AgredoOnboardingVersion>
 		<AgredoTutorialVersion>0.1.2</AgredoTutorialVersion>
 

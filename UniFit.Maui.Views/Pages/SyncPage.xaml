@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<views:AppPage
+    x:Class="UniFit.Maui.Views.Pages.SyncPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:loc="clr-namespace:UniFit.Maui.Views.Localization"
+    xmlns:views="clr-namespace:UniFit.Maui.Views"
+    xmlns:vm="clr-namespace:UniFit.ViewModels.Pages;assembly=UniFit.ViewModels"
+    Title="{loc:Translate Sync_Title}"
+    x:DataType="vm:SyncPageViewModel">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" MaximumWidthRequest="720" Spacing="16">
+            <Label Style="{StaticResource Lead}" Text="{loc:Translate Sync_Intro}" />
+
+            <Border IsVisible="{Binding HasProblem}" Style="{StaticResource WarningCard}">
+                <Label Text="{Binding Problem}" />
+            </Border>
+
+            <HorizontalStackLayout IsVisible="{Binding IsSearching}" Spacing="12">
+                <ActivityIndicator IsRunning="{Binding IsSearching}" VerticalOptions="Center" />
+                <Label Style="{StaticResource Secondary}" Text="{loc:Translate Sync_Searching}" VerticalOptions="Center" />
+            </HorizontalStackLayout>
+
+            <HorizontalStackLayout IsVisible="{Binding IsBusy}" Spacing="12">
+                <ActivityIndicator IsRunning="{Binding IsBusy}" VerticalOptions="Center" />
+                <Label Style="{StaticResource Secondary}" Text="{loc:Translate Sync_Busy}" VerticalOptions="Center" />
+            </HorizontalStackLayout>
+
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Devices}" IsEnabled="{Binding IsIdle}" Spacing="16">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="vm:SyncDeviceRow">
+                        <Border Style="{StaticResource Card}">
+                            <VerticalStackLayout Spacing="12">
+                                <VerticalStackLayout Spacing="4">
+                                    <Label Style="{StaticResource CardTitle}" Text="{Binding Name}" />
+                                    <Label Style="{StaticResource Secondary}" Text="{Binding State}" />
+                                </VerticalStackLayout>
+                                <Button
+                                    Command="{Binding PairCommand, Source={RelativeSource AncestorType={x:Type vm:SyncPageViewModel}}, x:DataType=vm:SyncPageViewModel}"
+                                    CommandParameter="{Binding .}"
+                                    IsVisible="{Binding IsNew}"
+                                    Text="{loc:Translate Sync_Pair}" />
+                                <Button
+                                    Command="{Binding SyncCommand, Source={RelativeSource AncestorType={x:Type vm:SyncPageViewModel}}, x:DataType=vm:SyncPageViewModel}"
+                                    CommandParameter="{Binding .}"
+                                    IsVisible="{Binding IsPaired}"
+                                    Text="{loc:Translate Sync_Sync}" />
+                                <Button
+                                    Command="{Binding ForgetCommand, Source={RelativeSource AncestorType={x:Type vm:SyncPageViewModel}}, x:DataType=vm:SyncPageViewModel}"
+                                    CommandParameter="{Binding .}"
+                                    HorizontalOptions="Start"
+                                    IsVisible="{Binding IsPaired}"
+                                    Style="{StaticResource QuietButton}"
+                                    Text="{loc:Translate Sync_Forget}" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+            <Label Style="{StaticResource Secondary}" Text="{loc:Translate Sync_Scope}" />
+        </VerticalStackLayout>
+    </ScrollView>
+
+</views:AppPage>

@@ -38,6 +38,21 @@ public sealed class BackupContent
     public IReadOnlyList<IEntity> Entities =>
         [.. Workouts, .. Goals, .. Plans, .. ActivePlans, .. Profiles, .. Weights, .. Equipment, .. Reminders];
 
+    /// <summary>Sorts the entities into the lists. The rest stays empty.</summary>
+    public static BackupContent From(IReadOnlyList<IEntity> entities) => new()
+    {
+        App = AppName,
+        Format = CurrentFormat,
+        Workouts = [.. entities.OfType<WorkoutRecord>()],
+        Goals = [.. entities.OfType<Goal>()],
+        Plans = [.. entities.OfType<UserPlan>()],
+        ActivePlans = [.. entities.OfType<ActivePlan>()],
+        Profiles = [.. entities.OfType<UserProfile>()],
+        Weights = [.. entities.OfType<WeightEntry>()],
+        Equipment = [.. entities.OfType<EquipmentItem>()],
+        Reminders = [.. entities.OfType<Reminder>()],
+    };
+
     public byte[] ToJson() => JsonSerializer.SerializeToUtf8Bytes(this, BackupJsonContext.Default.BackupContent);
 
     /// <exception cref="JsonException">The file is not a backup, or it is damaged.</exception>
@@ -54,7 +69,7 @@ public sealed class BackupContent
         return document.Deserialize(BackupJsonContext.Default.BackupContent) ?? throw new JsonException("The file is empty.");
     }
 
-    private static bool HasNull(JsonElement element) => element.ValueKind switch
+    internal static bool HasNull(JsonElement element) => element.ValueKind switch
     {
         JsonValueKind.Null => true,
         JsonValueKind.Object => element.EnumerateObject().Any(property => HasNull(property.Value)),

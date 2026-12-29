@@ -44,6 +44,10 @@ internal sealed class MemoryRepository : IRepository
 {
     private readonly Dictionary<Guid, IEntity> items = [];
 
+    public Task<RepositorySnapshot> ReadAllAsync() => Task.FromResult(new RepositorySnapshot([.. items.Values], []));
+
+    public async Task ChangeAllAsync(Func<RepositorySnapshot, RepositorySnapshot> change) => await ReplaceAllAsync(change(await ReadAllAsync()).Entities);
+
     public Task<IReadOnlyList<TEntity>> GetAllAsync<TEntity>() where TEntity : class, IEntity =>
         Task.FromResult<IReadOnlyList<TEntity>>(items.Values.OfType<TEntity>().ToList());
 

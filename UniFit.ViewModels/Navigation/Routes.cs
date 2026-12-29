@@ -14,6 +14,7 @@ public static class Routes
     public const string Badges = "BadgesPage";
     public const string Source = "SourcePage";
     public const string ExercisePicker = "ExercisePickerPage";
+    public const string Sync = "SyncPage";
 
     /// <summary>The plans tab; closes everything that was opened above it.</summary>
     public const string PlansRoot = "//plans";

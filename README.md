@@ -209,6 +209,15 @@ UniFit does not fetch anything from the internet; links to studies open the brow
 
 **Backup:** The settings save everything to one JSON file and restore it on the same or another device, on any system. Restoring replaces the existing data, all of it or nothing. The file is not encrypted. New kinds of data belong in `BackupContent`, a test watches over that.
 
+**Syncing devices:** Two devices in the same network exchange their data directly, encrypted and without a server ([AgredoApplication.Maui.Nearby](https://github.com/Agredo/AgredoApplication.Maui.Nearby)). They are only visible while the page “Sync devices” is open, and are paired once by comparing a number.
+
+- **Merge:** Afterwards both have everything of both. If the same thing was changed on both, the newer change counts. Deleted things stay deleted, unless the other device changed them later. Only one plan can run; the one with more completed workouts stays.
+- **Replace:** One device gets exactly what the other has. Whoever loses data has to agree on that device.
+- Reminders and settings belong to the device and are not transferred.
+- A restored backup counts as old: when merging, whatever was changed or deleted on the other device wins.
+
+The rules are in `SyncMerger`. `LiteDbRepository` remembers the time of every change by itself.
+
 ## Note
 
 UniFit does not replace medical or therapeutic advice.
