@@ -1,6 +1,7 @@
 using UniFit.Data.Content;
 using UniFit.Models.Exercises;
 using UniFit.Models.Plans;
+using UniFit.Models.Training;
 using UniFit.Services.Equipment;
 using UniFit.Services.Localization;
 using UniFit.Services.Statistics;
@@ -15,7 +16,7 @@ namespace UniFit.Services.Plans;
 public sealed class PlanSuggestionService(
     IContentCatalog content,
     IWorkoutFactory workouts,
-    IPlanService plans,
+    IWorkoutTimeEstimator estimator,
     IDisplayTextService texts,
     ILocalizationService localization) : IPlanSuggestionService
 {
@@ -54,7 +55,7 @@ public sealed class PlanSuggestionService(
     /// <summary>Beginners have fewer exercises per muscle group. Empty slots are filled from here.</summary>
     private static readonly Slot[] Fallback = [Abs, Back, Glutes, Quads, Push];
 
-    public TrainingPlan Suggest(PlanWish wish, Inventory inventory)
+    public TrainingPlan Suggest(PlanWish wish, Inventory inventory, IReadOnlyList<WorkoutRecord>? records = null)
     {
         ArgumentOutOfRangeException.ThrowIfLessThan(wish.DaysPerWeek, 1);
         ArgumentOutOfRangeException.ThrowIfLessThan(wish.MinutesPerWorkout, 1);
@@ -101,7 +102,7 @@ public sealed class PlanSuggestionService(
                 }
             }
 
-            FitIntoTime(plan, workout, wish.MinutesPerWorkout);
+            FitIntoTime(plan, workout, wish.MinutesPerWorkout, records ?? []);
             plan.Workouts.Add(workout);
         }
 
@@ -117,10 +118,13 @@ public sealed class PlanSuggestionService(
             _ => PlanCategory.Strength,
         }).Distinct().Take(MaximumFocuses).ToList();
 
-    public string? ExerciseFor(Muscle muscle, int level, Inventory inventory, IReadOnlySet<string> used) =>
+    public string? ExerciseFor(IReadOnlyCollection<Muscle> muscles, int level, Inventory inventory, IReadOnlySet<string> used) =>
         content.Exercises
-            .Where(e => e.PrimaryMuscles.Contains(muscle) && ExerciseEffort.IsStrength(e.Category) && !used.Contains(e.Id) && e.Level <= level && inventory.CanDo(e))
-            .OrderByDescending(e => e.Load != LoadKind.None)
+            .Where(e => ExerciseEffort.IsStrength(e.Category) && !used.Contains(e.Id) && e.Level <= level && inventory.CanDo(e))
+            .Where(e => e.PrimaryMuscles.Concat(e.SecondaryMuscles).Any(muscles.Contains))
+            .OrderByDescending(e => e.PrimaryMuscles.Count(muscles.Contains))
+            .ThenByDescending(e => e.Load != LoadKind.None)
+            .ThenByDescending(e => e.SecondaryMuscles.Count(muscles.Contains))
             .ThenByDescending(e => e.Level)
             .FirstOrDefault()?.Id;
 
@@ -217,7 +221,7 @@ public sealed class PlanSuggestionService(
         _ => wish.Level == 1 ? 60 : 45,
     };
 
-    private void FitIntoTime(TrainingPlan plan, PlanWorkout workout, int minutes)
+    private void FitIntoTime(TrainingPlan plan, PlanWorkout workout, int minutes, IReadOnlyList<WorkoutRecord> records)
     {
         workout.Rounds = 1;
         while (workout.Items.Count > MinimumItems && Minutes() > minutes)
@@ -235,6 +239,6 @@ public sealed class PlanSuggestionService(
             }
         }
 
-        int Minutes() => plans.EstimateMinutes(workouts.FromPlan(plan, workout));
+        int Minutes() => estimator.MinutesOf(workouts.FromPlan(plan, workout), records);
     }
 }

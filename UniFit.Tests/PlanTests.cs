@@ -16,6 +16,7 @@ public class PlanTests
     private readonly ExerciseService exercises;
     private readonly PlanService plans;
     private readonly WorkoutFactory workouts;
+    private readonly WorkoutTimeEstimator estimator;
     private readonly PlanSuggestionService suggestions;
     private readonly PlanEditorService editor;
 
@@ -25,8 +26,9 @@ public class PlanTests
         exercises = new ExerciseService(content, localization);
         workouts = new WorkoutFactory(exercises, localization);
         plans = new PlanService(content, new MemoryRepository(), new FakeTime());
-        suggestions = new PlanSuggestionService(content, workouts, plans, new DisplayTextService(localization), localization);
-        editor = new PlanEditorService(plans, suggestions, exercises, new EquipmentService(new MemoryRepository()), localization);
+        estimator = new WorkoutTimeEstimator(content);
+        suggestions = new PlanSuggestionService(content, workouts, estimator, new DisplayTextService(localization), localization);
+        editor = new PlanEditorService(plans, suggestions, exercises, new EquipmentService(new MemoryRepository()), new WorkoutLogService(new MemoryRepository(), new FakeTime()), localization);
     }
 
     [Fact]
@@ -76,17 +78,6 @@ public class PlanTests
             Assert.All(plan.Workouts, workout => Assert.Equal(goals, workout.Items.Take(2).Select(item => item.ExerciseId)));
             Assert.All(plan.Workouts, workout => Assert.Equal(workout.Items.Count, workout.Items.Select(item => item.ExerciseId).Distinct().Count()));
         }
-    }
-
-    [Fact]
-    public async Task A_missing_muscle_is_named_with_an_exercise_for_it()
-    {
-        PlanWorkout Workout(params string[] ids) => new() { Items = ids.Select(editor.CreateItem).ToList() };
-
-        Assert.Null(await editor.FindGapAsync([Workout("pushup")]));
-        var gap = (await editor.FindGapAsync([Workout("pushup", "squat", "situp", "plank")]))!;
-        Assert.Contains(gap.Muscle, exercises.Get(gap.ExerciseId).PrimaryMuscles);
-        Assert.DoesNotContain(gap.ExerciseId, new[] { "pushup", "squat", "situp", "plank" });
     }
 
     [Fact]
@@ -150,7 +141,7 @@ public class PlanTests
             Assert.All(workout.Items, item => Assert.True(exercises.Get(item.ExerciseId).Level <= wish.Level));
 
             // Three exercises are the minimum, so very short wishes may run over.
-            var minutes = plans.EstimateMinutes(workouts.FromPlan(plan, workout));
+            var minutes = estimator.MinutesOf(workouts.FromPlan(plan, workout), []);
             Assert.True(minutes <= wish.MinutesPerWorkout || (workout.Items.Count == 3 && workout.Rounds == 1), $"{wish}: {minutes} min");
         }
 

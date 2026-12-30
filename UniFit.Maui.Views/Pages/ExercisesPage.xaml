@@ -11,19 +11,71 @@
     Title="{loc:Translate Nav_Exercises}"
     x:DataType="vm:ExercisesPageViewModel">
 
-    <Grid Padding="16,12,16,0" MaximumWidthRequest="720" RowDefinitions="Auto,Auto,*" RowSpacing="12">
-        <SearchBar Placeholder="{loc:Translate Exercises_Search}" Text="{Binding SearchText}" />
+    <Grid Padding="16,12,16,0" MaximumWidthRequest="720" RowDefinitions="Auto,*" RowSpacing="12">
+        <VerticalStackLayout Spacing="12">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                <SearchBar Placeholder="{loc:Translate Exercises_Search}" Text="{Binding SearchText}" />
+                <Button
+                    Grid.Column="1"
+                    Command="{Binding ToggleBodyCommand}"
+                    IsVisible="{Binding IsBodyClosed}"
+                    Style="{StaticResource SecondaryButton}"
+                    Text="{loc:Translate Exercises_ByBody}" />
+                <Button
+                    Grid.Column="1"
+                    Command="{Binding ToggleBodyCommand}"
+                    IsVisible="{Binding IsBodyOpen}"
+                    Text="{loc:Translate Common_Done}" />
+            </Grid>
 
-        <CollectionView
-            Grid.Row="1"
-            HeightRequest="48"
-            ItemTemplate="{StaticResource FilterChip}"
-            ItemsLayout="{StaticResource ChipLayout}"
-            ItemsSource="{Binding Filters}"
-            SelectedItem="{Binding SelectedFilter}"
-            SelectionMode="Single" />
+            <CollectionView
+                HeightRequest="48"
+                ItemTemplate="{StaticResource FilterChip}"
+                ItemsLayout="{StaticResource ChipLayout}"
+                ItemsSource="{Binding Filters}"
+                SelectedItem="{Binding SelectedFilter}"
+                SelectionMode="Single" />
 
-        <CollectionView Grid.Row="2" ItemsSource="{Binding Exercises}">
+            <!--  Stays in place above the list, so that turning the figure and scrolling do not get in each other's way  -->
+            <VerticalStackLayout IsVisible="{Binding IsBodyOpen}" Spacing="8">
+                <figure:MuscleMapView
+                    x:Name="Body"
+                    IsVisible="{Binding IsBodyOpen}"
+                    MuscleTappedCommand="{Binding SelectMuscleCommand}"
+                    Prefers3D="True"
+                    PrimaryMuscles="{Binding Muscles}" />
+                <Label
+                    HorizontalTextAlignment="Center"
+                    Style="{StaticResource Secondary}"
+                    Text="{Binding BodyHint}" />
+                <CollectionView
+                    HeightRequest="48"
+                    ItemTemplate="{StaticResource FilterChip}"
+                    ItemsLayout="{StaticResource ChipLayout}"
+                    ItemsSource="{Binding Regions}"
+                    SelectedItem="{Binding SelectedRegion}"
+                    SelectionMode="Single" />
+            </VerticalStackLayout>
+
+            <!--  Also visible while the figure is closed, otherwise nobody would know why exercises are missing  -->
+            <Grid
+                ColumnDefinitions="*,Auto"
+                ColumnSpacing="8"
+                IsVisible="{Binding HasMuscles}">
+                <Label
+                    Style="{StaticResource CardTitle}"
+                    Text="{Binding MuscleText}"
+                    VerticalOptions="Center" />
+                <Button
+                    Grid.Column="1"
+                    Command="{Binding ClearMusclesCommand}"
+                    SemanticProperties.Description="{loc:Translate Exercises_ClearMuscles}"
+                    Style="{StaticResource QuietButton}"
+                    Text="✕" />
+            </Grid>
+        </VerticalStackLayout>
+
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Exercises}">
             <CollectionView.ItemsLayout>
                 <LinearItemsLayout ItemSpacing="12" Orientation="Vertical" />
             </CollectionView.ItemsLayout>

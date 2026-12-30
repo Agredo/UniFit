@@ -54,7 +54,8 @@ public sealed class WorkoutFactory(IExerciseService exercises, ILocalizationServ
                     target.Kilograms,
                     isFirst && target.IsMeasured,
                     target.Goal?.Id,
-                    target.Kind);
+                    target.Kind,
+                    target.PlannedAmount);
             }
         }
 
@@ -72,9 +73,10 @@ public sealed class WorkoutFactory(IExerciseService exercises, ILocalizationServ
         double? kilograms = null,
         bool isMeasuring = false,
         Guid? goalId = null,
-        DayKind? kind = null)
+        DayKind? kind = null,
+        int? planned = null)
     {
-        var step = new WorkoutStep(exercise.Id, exercise.Measure, amount, rest, number, count, 0, isOpen, kilograms, isMeasuring, goalId, kind);
+        var step = new WorkoutStep(exercise.Id, exercise.Measure, amount, rest, number, count, 0, isOpen, kilograms, isMeasuring, goalId, kind, planned);
         if (!exercise.PerSide)
         {
             steps.Add(step);

@@ -39,6 +39,8 @@ public sealed class DisplayTextService(ILocalizationService localization) : IDis
     public string Muscles(IEnumerable<Muscle> muscles) =>
         string.Join(", ", muscles.Select(muscle => localization[$"Muscle_{muscle}"]));
 
+    public string Region(BodyRegion region) => localization[$"Region_{region}"];
+
     public string Category(ExerciseCategory category) => localization[$"Category_{category}"];
 
     public string Category(PlanCategory category) => localization[$"Category_{category}"];

@@ -2,6 +2,7 @@ using AgredoApplication.MVVM.Services.Abstractions.Navigation;
 using AgredoApplication.MVVM.Services.Abstractions.UI;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using UniFit.Models.Exercises;
 using UniFit.Services.Localization;
 using UniFit.Services.Plans;
 using UniFit.Services.Presentation;
@@ -54,7 +55,7 @@ public partial class PlanDetailPageViewModel : PageViewModel
         this.navigation = navigation;
         planId = navigation.GetId();
         IsDraft = planId == Routes.DraftId;
-        Has3DBody = figures.Has3D && settings.Figure != FigureStyle.Flat;
+        Has3DBody = figures.Shows3D(settings);
     }
 
     /// <summary>A suggestion that nobody has saved yet.</summary>
@@ -66,6 +67,10 @@ public partial class PlanDetailPageViewModel : PageViewModel
     public bool Has3DBody { get; }
 
     public bool HasFlatBody => !Has3DBody;
+
+    /// <summary>Some muscles are not trained, neither mainly nor along the way.</summary>
+    [ObservableProperty]
+    private bool hasMissing;
 
     [ObservableProperty]
     private PlanDetail? detail;
@@ -107,6 +112,7 @@ public partial class PlanDetailPageViewModel : PageViewModel
         HasPrimary = Detail is { PrimaryMuscles.Count: > 0 };
         HasSecondary = Detail is { SecondaryMuscles.Count: > 0 };
         HasMuscles = Detail is { Muscles.Count: > 0 };
+        HasMissing = Detail is { } plan && plan.PrimaryMuscles.Concat(plan.SecondaryMuscles).Distinct().Count() < Enum.GetValues<Muscle>().Length;
     }
 
     [RelayCommand]
@@ -140,14 +146,20 @@ public partial class PlanDetailPageViewModel : PageViewModel
 
     /// <summary>Changes an own plan or the suggestion, copies a built-in plan.</summary>
     [RelayCommand]
-    private async Task EditAsync()
+    private Task EditAsync() => OpenEditorAsync(isSuggesting: false);
+
+    /// <summary>The same, but starts with exercises for what is missing.</summary>
+    [RelayCommand]
+    private Task SuggestAsync() => OpenEditorAsync(isSuggesting: true);
+
+    private async Task OpenEditorAsync(bool isSuggesting)
     {
         if (IsSaved)
         {
             await editor.StartFromPlanAsync(planId);
         }
 
-        await navigation.GoToAsync(Routes.PlanEditor);
+        await navigation.EditPlanAsync(isSuggesting);
     }
 
     [RelayCommand]

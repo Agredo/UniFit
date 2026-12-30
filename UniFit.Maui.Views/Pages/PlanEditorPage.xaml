@@ -14,11 +14,12 @@
     x:DataType="vm:PlanEditorPageViewModel">
 
     <ContentPage.Resources>
+        <converter:HasTextConverter x:Key="HasText" />
         <converter:InvertConverter x:Key="Invert" />
     </ContentPage.Resources>
 
     <Grid RowDefinitions="*,Auto">
-        <ScrollView>
+        <ScrollView x:Name="Scroller">
             <VerticalStackLayout Padding="16" MaximumWidthRequest="720" Spacing="16">
 
                 <Border Style="{StaticResource Card}">
@@ -65,6 +66,10 @@
                     </VerticalStackLayout>
                 </Border>
 
+                <Label
+                    IsVisible="{Binding TurnsText, Converter={StaticResource HasText}}"
+                    Style="{StaticResource Secondary}"
+                    Text="{Binding TurnsText}" />
                 <VerticalStackLayout BindableLayout.ItemsSource="{Binding Workouts}" Spacing="16">
                     <BindableLayout.ItemTemplate>
                         <DataTemplate x:DataType="vm:PlanWorkoutRow">
@@ -74,6 +79,10 @@
                                         MaxLength="60"
                                         SemanticProperties.Description="{loc:Translate Editor_WorkoutTitle}"
                                         Text="{Binding Name}" />
+                                    <Label
+                                        IsVisible="{Binding TimeText, Converter={StaticResource HasText}}"
+                                        Style="{StaticResource Secondary}"
+                                        Text="{Binding TimeText}" />
                                     <Button
                                         Command="{Binding ToggleWorkoutCommand, Source={RelativeSource AncestorType={x:Type vm:PlanEditorPageViewModel}}, x:DataType=vm:PlanEditorPageViewModel}"
                                         CommandParameter="{Binding .}"
@@ -224,14 +233,63 @@
                     </BindableLayout.ItemTemplate>
                 </VerticalStackLayout>
 
-                <!--  What a balanced plan should not leave out  -->
-                <Border IsVisible="{Binding HasGap}" Style="{StaticResource WarningCard}">
-                    <VerticalStackLayout Spacing="8">
-                        <Label Text="{Binding GapText}" />
+                <!--  What the plan leaves out, and exercises for it  -->
+                <Border
+                    x:Name="Gaps"
+                    IsVisible="{Binding HasExercises}"
+                    Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="12">
+                        <Label IsVisible="{Binding GapText, Converter={StaticResource HasText}}" Text="{Binding GapText}" />
                         <Button
-                            Command="{Binding CloseGapCommand}"
+                            Command="{Binding ToggleSuggestionsCommand}"
+                            IsVisible="{Binding IsSuggesting, Converter={StaticResource Invert}}"
                             Style="{StaticResource SecondaryButton}"
-                            Text="{Binding GapButtonText}" />
+                            Text="{loc:Translate Gap_Suggest}" />
+                        <VerticalStackLayout IsVisible="{Binding IsSuggesting}" Spacing="16">
+                            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Suggestions}" Spacing="16">
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:GapRow">
+                                        <VerticalStackLayout Spacing="8">
+                                            <Grid ColumnDefinitions="72,*" ColumnSpacing="12">
+                                                <figure:ExerciseFigureView
+                                                    ClipId="{Binding ExerciseId}"
+                                                    HeightRequest="52"
+                                                    IsStill="True"
+                                                    PrimaryMuscles="{Binding Muscles}" />
+                                                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                                    <Label Text="{Binding Name}" />
+                                                    <Label Style="{StaticResource Secondary}" Text="{Binding MuscleText}" />
+                                                </VerticalStackLayout>
+                                            </Grid>
+                                            <Button
+                                                Command="{Binding AddSuggestionCommand, Source={RelativeSource AncestorType={x:Type vm:PlanEditorPageViewModel}}, x:DataType=vm:PlanEditorPageViewModel}"
+                                                CommandParameter="{Binding .}"
+                                                SemanticProperties.Hint="{Binding Name}"
+                                                Style="{StaticResource SecondaryButton}"
+                                                Text="{Binding AddText}" />
+                                            <Button
+                                                Command="{Binding ChooseForGapCommand, Source={RelativeSource AncestorType={x:Type vm:PlanEditorPageViewModel}}, x:DataType=vm:PlanEditorPageViewModel}"
+                                                CommandParameter="{Binding .}"
+                                                SemanticProperties.Hint="{Binding MuscleText}"
+                                                Style="{StaticResource QuietButton}"
+                                                Text="{loc:Translate Gap_Choose}" />
+                                        </VerticalStackLayout>
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </VerticalStackLayout>
+                            <Label
+                                IsVisible="{Binding UnreachableText, Converter={StaticResource HasText}}"
+                                Style="{StaticResource Secondary}"
+                                Text="{Binding UnreachableText}" />
+                            <Button
+                                Command="{Binding AddAllSuggestionsCommand}"
+                                IsVisible="{Binding CanAddAll}"
+                                Text="{loc:Translate Gap_AddAll}" />
+                            <Button
+                                Command="{Binding ToggleSuggestionsCommand}"
+                                Style="{StaticResource QuietButton}"
+                                Text="{loc:Translate Common_Close}" />
+                        </VerticalStackLayout>
                     </VerticalStackLayout>
                 </Border>
 

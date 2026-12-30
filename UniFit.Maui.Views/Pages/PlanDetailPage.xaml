@@ -84,6 +84,7 @@
             </Grid>
 
             <Label Style="{StaticResource Headline}" Text="{loc:Translate PlanDetail_Workouts}" />
+            <Label IsVisible="{Binding Detail.TurnsText, Converter={StaticResource HasText}}" Text="{Binding Detail.TurnsText}" />
             <Label
                 IsVisible="{Binding Detail.StartText, Converter={StaticResource HasText}}"
                 Style="{StaticResource Secondary}"
@@ -175,6 +176,11 @@
                         <Label Style="{StaticResource WarningTitle}" Text="{loc:Translate Exercise_Secondary}" />
                         <Label Text="{Binding Detail.SecondaryText}" />
                     </VerticalStackLayout>
+                    <Button
+                        Command="{Binding SuggestCommand}"
+                        IsVisible="{Binding HasMissing}"
+                        Style="{StaticResource SecondaryButton}"
+                        Text="{loc:Translate Gap_Suggest}" />
                 </VerticalStackLayout>
             </Border>
 

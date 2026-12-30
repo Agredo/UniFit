@@ -1,10 +1,7 @@
 using UniFit.Data.Content;
 using UniFit.Data.Repository;
-using UniFit.Models.Exercises;
 using UniFit.Models.Plans;
-using UniFit.Models.Training;
 using UniFit.Services.Time;
-using UniFit.Services.Training;
 
 namespace UniFit.Services.Plans;
 
@@ -13,7 +10,6 @@ public sealed class PlanService(
     IRepository repository,
     TimeProvider time) : IPlanService
 {
-    private const int SecondsPerRep = 3;
     private const string UserPlanPrefix = "user-";
 
     public async Task<IReadOnlyList<TrainingPlan>> GetPlansAsync() =>
@@ -100,12 +96,6 @@ public sealed class PlanService(
             await repository.SaveAsync(state);
         }
     }
-
-    public int EstimateMinutes(Workout workout) =>
-        Math.Max(1, (int)Math.Round(EstimateSeconds(workout) / 60));
-
-    public double EstimateSeconds(Workout workout) =>
-        workout.Steps.Sum(step => step.RestAfterSeconds + (step.Amount * (step.Unit == MeasureUnit.Seconds ? 1d : SecondsPerRep)));
 
     private static Guid? UserPlanId(string id) =>
         id.StartsWith(UserPlanPrefix, StringComparison.Ordinal) && Guid.TryParse(id.AsSpan(UserPlanPrefix.Length), out var key) ? key : null;

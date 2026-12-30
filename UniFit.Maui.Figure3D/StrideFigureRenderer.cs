@@ -2,14 +2,17 @@ using Microsoft.Extensions.Logging;
 using Stride.Maui;
 using UniFit.Maui.Controls.Figure;
 using UniFit.Maui.Controls.Figure.Skia;
+using UniFit.Models.Exercises;
 using UniFit.Services.Settings;
 
 namespace UniFit.Maui.Figure3D;
 
 public sealed class StrideFigureRendererFactory(IAppSettings settings, ILogger<StrideFigureRenderer> logger) : IFigureRendererFactory
 {
+    public bool Has3D => settings.Figure != FigureStyle.Flat;
+
     public IFigureRenderer Create(bool in3D) =>
-        in3D && settings.Figure != FigureStyle.Flat
+        in3D && Has3D
             ? new StrideFigureRenderer(settings.Figure, logger)
             : new SkiaFigureRenderer();
 }
@@ -39,6 +42,7 @@ public sealed class StrideFigureRenderer : IFigureRenderer
     private FigureGame? game;
     private FigureFrame? frame;
     private int waits;
+    private Action<Muscle>? muscleTapped;
 
     public StrideFigureRenderer(FigureStyle style, ILogger logger)
     {
@@ -57,6 +61,19 @@ public sealed class StrideFigureRenderer : IFigureRenderer
     public View View => root;
 
     public bool IsInteractive => true;
+
+    public Action<Muscle>? MuscleTapped
+    {
+        get => muscleTapped;
+        set
+        {
+            muscleTapped = value;
+            if (fallback is not null)
+            {
+                fallback.MuscleTapped = value;
+            }
+        }
+    }
 
     public void Render(FigureFrame next)
     {
@@ -121,6 +138,13 @@ public sealed class StrideFigureRenderer : IFigureRenderer
                 progress.IsRunning = false;
             }
         });
+        next.MuscleTapped += muscle => MainThread.BeginInvokeOnMainThread(() =>
+        {
+            if (ReferenceEquals(game, next))
+            {
+                muscleTapped?.Invoke(muscle);
+            }
+        });
         if (frame is not null)
         {
             next.Show(frame);
@@ -167,7 +191,7 @@ public sealed class StrideFigureRenderer : IFigureRenderer
 
         Close();
         progress.IsRunning = false;
-        fallback = new SkiaFigureRenderer();
+        fallback = new SkiaFigureRenderer { MuscleTapped = muscleTapped };
         root.Clear();
         root.Add(fallback.View);
         root.Add(new Label

@@ -9,6 +9,8 @@ namespace UniFit.Maui.Controls.Figure.Skia;
 
 public sealed class SkiaFigureRendererFactory : IFigureRendererFactory
 {
+    public bool Has3D => false;
+
     public IFigureRenderer Create(bool in3D) => new SkiaFigureRenderer();
 }
 
@@ -20,7 +22,6 @@ public sealed class SkiaFigureRenderer : IFigureRenderer
 {
     private const int CirclePoints = 32;
     private const float OutlineWidth = .011f;
-    private const float HiddenDepth = -.02f;
     private const float FarDepth = -.03f;
     private const float BenchHalfWidth = .14f;
     private const float BenchThickness = .05f;
@@ -42,15 +43,36 @@ public sealed class SkiaFigureRenderer : IFigureRenderer
     private static readonly SKColor Iron = SKColor.Parse("#5C6B62");
     private static readonly SKColor PrimaryMuscle = SKColor.Parse("#EBFF5A5F");
     private static readonly SKColor SecondaryMuscle = SKColor.Parse("#EBFFB04D");
+    private static readonly SKColor OtherMuscle = SKColor.Parse("#30121A14");
 
     private readonly SKCanvasView canvasView = new();
     private readonly SKPaint fill = new() { IsAntialias = true, Style = SKPaintStyle.Fill };
     private readonly SKPaint stroke = new() { IsAntialias = true, Style = SKPaintStyle.Stroke, StrokeJoin = SKStrokeJoin.Round };
+    private readonly TapGestureRecognizer tap = new();
+    private Action<Muscle>? muscleTapped;
     private FigureFrame? frame;
 
-    public SkiaFigureRenderer() => canvasView.PaintSurface += OnPaintSurface;
+    public SkiaFigureRenderer()
+    {
+        canvasView.PaintSurface += OnPaintSurface;
+        tap.Tapped += OnTapped;
+    }
 
     public View View => canvasView;
+
+    public Action<Muscle>? MuscleTapped
+    {
+        get => muscleTapped;
+        set
+        {
+            muscleTapped = value;
+            canvasView.GestureRecognizers.Remove(tap);
+            if (value is not null)
+            {
+                canvasView.GestureRecognizers.Add(tap);
+            }
+        }
+    }
 
     public void Render(FigureFrame next)
     {
@@ -60,9 +82,25 @@ public sealed class SkiaFigureRenderer : IFigureRenderer
 
     public void Dispose()
     {
+        MuscleTapped = null;
         canvasView.PaintSurface -= OnPaintSurface;
         fill.Dispose();
         stroke.Dispose();
+    }
+
+    private void OnTapped(object? sender, TappedEventArgs e)
+    {
+        if (frame is not { } current || e.GetPosition(canvasView) is not { } position || canvasView is not { Width: > 0, Height: > 0 })
+        {
+            return;
+        }
+
+        var view = new FlatView(current.Bounds, (float)canvasView.Width, (float)canvasView.Height);
+        var point = view.FromPicture(new Vector2((float)position.X, (float)position.Y));
+        if (MuscleRig.At(MuscleRig.Place(current.Pose, current.MuscleShapes), current.Camera, point) is { } muscle)
+        {
+            muscleTapped?.Invoke(muscle);
+        }
     }
 
     private void OnPaintSurface(object? sender, SKPaintSurfaceEventArgs e)
@@ -86,10 +124,10 @@ public sealed class SkiaFigureRenderer : IFigureRenderer
         private readonly SKCanvas canvas;
         private readonly FigureFrame frame;
         private readonly SkeletonPose pose;
+        private readonly IReadOnlyList<PlacedMuscle> muscles;
         private readonly SKImageInfo info;
+        private readonly FlatView view;
         private readonly float scale;
-        private readonly float originX;
-        private readonly float originY;
         private readonly float middleDepth;
 
         public Painter(SkiaFigureRenderer owner, SKCanvas canvas, FigureFrame frame, SKImageInfo info)
@@ -99,13 +137,9 @@ public sealed class SkiaFigureRenderer : IFigureRenderer
             this.frame = frame;
             this.info = info;
             pose = frame.Pose;
-
-            var bounds = frame.Bounds;
-            var width = bounds.MaxX - bounds.MinX;
-            var height = bounds.MaxY - bounds.MinY;
-            scale = MathF.Min(info.Width / width, info.Height / height);
-            originX = (info.Width / 2f) - ((bounds.MinX + bounds.MaxX) / 2 * scale);
-            originY = info.Height - ((info.Height - (height * scale)) / 2) + (bounds.MinY * scale);
+            muscles = [.. MuscleRig.Place(pose, frame.MuscleShapes).Where(muscle => muscle.IsVisibleTo(frame.Camera))];
+            view = new FlatView(frame.Bounds, info.Width, info.Height);
+            scale = view.Scale;
             middleDepth = (Depth(Joint.Chest) + Depth(Joint.Pelvis)) / 2;
         }
 
@@ -141,7 +175,7 @@ public sealed class SkiaFigureRenderer : IFigureRenderer
         {
             owner.stroke.Color = Floor;
             owner.stroke.StrokeWidth = MathF.Max(2, scale * .012f);
-            var floorY = originY + (.02f * scale);
+            var floorY = view.ToPicture(new Vector3(0, -.02f, 0)).Y;
             canvas.DrawLine(0, floorY, info.Width, floorY, owner.stroke);
 
             foreach (var wall in frame.Props.Where(prop => prop.Type == "wall"))
@@ -275,81 +309,29 @@ public sealed class SkiaFigureRenderer : IFigureRenderer
             {
                 canvas.Save();
                 canvas.ClipPath(outline, antialias: true);
-                PaintMuscles(value, frame.Highlight.Secondary, SecondaryMuscle);
-                PaintMuscles(value, frame.Highlight.Primary, PrimaryMuscle);
+                if (frame.Highlight.ShowsOthers)
+                {
+                    PaintMuscles(value, _ => true, OtherMuscle);
+                }
+
+                PaintMuscles(value, frame.Highlight.Secondary.Contains, SecondaryMuscle);
+                PaintMuscles(value, frame.Highlight.Primary.Contains, PrimaryMuscle);
                 canvas.Restore();
             }
 
             Stroke(outline);
         }
 
-        private void PaintMuscles(Segment segment, IReadOnlyList<Muscle> muscles, SKColor color)
+        private void PaintMuscles(Segment segment, Func<Muscle, bool> isWanted, SKColor color)
         {
-            if (muscles.Count == 0)
+            foreach (var muscle in muscles.Where(muscle => muscle.Segment == segment && isWanted(muscle.Muscle)))
             {
-                return;
-            }
-
-            var (anchor, side) = AnchorOf(segment);
-            var (direction, front) = pose[segment];
-            var origin = pose[SkeletonPose.OriginOf(segment)];
-            var length = Proportions.LengthOf(segment);
-
-            // Limbs take left and right from the hips, their own bend direction may point anywhere.
-            var body = side == 0 ? pose[segment] : pose[Segment.Lumbar];
-            var right = Vector3.Cross(body.Front, body.Direction);
-
-            foreach (var shape in frame.MuscleShapes)
-            {
-                if (shape.Segment != anchor || !muscles.Contains(shape.Muscle))
-                {
-                    continue;
-                }
-
-                if (side != 0)
-                {
-                    PaintShape(shape, side);
-                }
-                else
-                {
-                    PaintShape(shape, 1);
-                    if (shape.LateralEnd != 0)
-                    {
-                        PaintShape(shape, -1);
-                    }
-                }
-            }
-
-            void PaintShape(MuscleShape shape, int sign)
-            {
-                var depthOffset = (front * shape.Front) + (right * (sign * (shape.LateralStart + shape.LateralEnd) / 2));
-                if (frame.Camera.Project(depthOffset).Z < HiddenDepth)
-                {
-                    return; // On the far side of the body.
-                }
-
-                var start = origin + (direction * (shape.Start * length)) + (front * shape.Front) + (right * (sign * shape.LateralStart));
-                var end = origin + (direction * (shape.End * length)) + (front * shape.Front) + (right * (sign * shape.LateralEnd));
                 using var path = HullOf([
-                    new Circle(frame.Camera.Project(start), shape.Radius),
-                    new Circle(frame.Camera.Project(end), shape.Radius)]);
+                    new Circle(frame.Camera.Project(muscle.Start), muscle.Radius),
+                    new Circle(frame.Camera.Project(muscle.End), muscle.Radius)]);
                 Fill(path, color);
             }
         }
-
-        private static (MuscleAnchor Anchor, int Side) AnchorOf(Segment segment) => segment switch
-        {
-            Segment.Lumbar => (MuscleAnchor.Lumbar, 0),
-            Segment.UpperArmR => (MuscleAnchor.Upper, 1),
-            Segment.UpperArmL => (MuscleAnchor.Upper, -1),
-            Segment.ForearmR => (MuscleAnchor.Fore, 1),
-            Segment.ForearmL => (MuscleAnchor.Fore, -1),
-            Segment.ThighR => (MuscleAnchor.Thigh, 1),
-            Segment.ThighL => (MuscleAnchor.Thigh, -1),
-            Segment.ShinR => (MuscleAnchor.Shin, 1),
-            Segment.ShinL => (MuscleAnchor.Shin, -1),
-            _ => (MuscleAnchor.Thorax, 0),
-        };
 
         private float Depth(Joint joint) => Depth(pose[joint]);
 
@@ -357,7 +339,11 @@ public sealed class SkiaFigureRenderer : IFigureRenderer
 
         private Circle At(Joint joint, float radius) => new(frame.Camera.Project(pose[joint]), radius);
 
-        private SKPoint ToScreen(Vector3 projected) => new(originX + (projected.X * scale), originY - (projected.Y * scale));
+        private SKPoint ToScreen(Vector3 projected)
+        {
+            var point = view.ToPicture(projected);
+            return new SKPoint(point.X, point.Y);
+        }
 
         private void Fill(SKPath path, SKColor color)
         {

@@ -118,6 +118,11 @@ public partial class PlanItemRow : ObservableObject
     }
 }
 
+/// <summary>An exercise that would close a gap in the plan.</summary>
+/// <param name="MuscleText">What it adds.</param>
+/// <param name="AddText">Says which workout gets it, if there are several.</param>
+public sealed record GapRow(string ExerciseId, string Name, string MuscleText, string AddText, IReadOnlyList<Muscle> Muscles);
+
 /// <summary>One workout in the plan editor.</summary>
 public partial class PlanWorkoutRow(string name, int rounds, int restSeconds, IEnumerable<PlanItemRow> items, Action changed) : ObservableObject
 {
@@ -133,10 +138,16 @@ public partial class PlanWorkoutRow(string name, int rounds, int restSeconds, IE
     [ObservableProperty]
     private string summary = string.Empty;
 
+    /// <summary>How long it takes, or empty without exercises.</summary>
+    [ObservableProperty]
+    private string timeText = string.Empty;
+
     [ObservableProperty]
     private bool isExpanded;
 
     public ObservableCollection<PlanItemRow> Items { get; } = new(items);
+
+    partial void OnNameChanged(string value) => changed();
 
     partial void OnRoundsChanged(int value) => changed();
 

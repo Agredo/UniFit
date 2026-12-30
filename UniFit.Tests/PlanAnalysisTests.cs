@@ -11,16 +11,16 @@ public class PlanAnalysisTests
     [Fact]
     public async Task Times_and_sets_are_counted()
     {
-        // 2 rounds of 10 push-ups: 2 x 30 seconds and one rest. The second workout is a plank of 60 seconds.
+        // 2 rounds of 10 push-ups: 2 x (10 + 26) seconds and one rest. The second workout is a plank of 60 seconds.
         var plan = Plan(new PlanWorkout { Rounds = 2, RestSeconds = 60, Items = [new PlanItem { ExerciseId = "pushup", Amount = 10 }] }, new PlanWorkout { Rounds = 1, Items = [new PlanItem { ExerciseId = "plank", Amount = 60 }] });
 
         var state = await app.Planner.LoadAsync();
         var analysis = await app.Analyzer.AnalyzeAsync(plan, state);
 
-        Assert.Equal((60d, 120d, 90d), (analysis.ShortestSeconds, analysis.LongestSeconds, analysis.AverageSeconds));
+        Assert.Equal([132, 60], analysis.WorkoutSeconds.Select(seconds => (int)Math.Round(seconds)));
 
         // Three times in two weeks each: A B A, B A B.
-        Assert.Equal((6, 3 * 120 + 3 * 60d, 14), (analysis.Workouts, analysis.TotalSeconds, analysis.DaysLeft));
+        Assert.Equal((6, 3 * 132 + 3 * 60d, 14), (analysis.Workouts, Math.Round(analysis.TotalSeconds), analysis.DaysLeft));
         Assert.Equal((2, 4.5), (analysis.Exercises, analysis.SetsPerWeek));
         Assert.Equal(3, analysis.Muscles.Single(volume => volume.Muscle == Muscle.Chest).Sets);
         Assert.Contains(Muscle.Chest, analysis.Primary);

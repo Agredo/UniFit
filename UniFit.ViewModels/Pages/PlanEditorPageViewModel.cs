@@ -19,8 +19,10 @@ namespace UniFit.ViewModels.Pages;
 public partial class PlanEditorPageViewModel : PageViewModel
 {
     private readonly IPlanEditorService editor;
-    private readonly IPlanService plans;
+    private readonly IPlanGapService gaps;
     private readonly IWorkoutPlanner planner;
+    private readonly IWorkoutTimeEstimator estimator;
+    private readonly ICatalogPresenter catalog;
     private readonly IExercisePicker picker;
     private readonly IExerciseService exercises;
     private readonly IDisplayTextService texts;
@@ -29,13 +31,15 @@ public partial class PlanEditorPageViewModel : PageViewModel
     private readonly IDialogService dialogs;
     private readonly TimeProvider time;
     private TrainingState? state;
-    private PlanGap? gap;
+    private IReadOnlyList<Muscle> missing = [];
     private string saved = string.Empty;
 
     public PlanEditorPageViewModel(
         IPlanEditorService editor,
-        IPlanService plans,
+        IPlanGapService gaps,
         IWorkoutPlanner planner,
+        IWorkoutTimeEstimator estimator,
+        ICatalogPresenter catalog,
         IExercisePicker picker,
         IExerciseService exercises,
         IDisplayTextService texts,
@@ -45,8 +49,10 @@ public partial class PlanEditorPageViewModel : PageViewModel
         TimeProvider time)
     {
         this.editor = editor;
-        this.plans = plans;
+        this.gaps = gaps;
         this.planner = planner;
+        this.estimator = estimator;
+        this.catalog = catalog;
         this.picker = picker;
         this.exercises = exercises;
         this.texts = texts;
@@ -60,7 +66,11 @@ public partial class PlanEditorPageViewModel : PageViewModel
         weeks = draft.Weeks;
         daysPerWeek = draft.DaysPerWeek;
         isAdaptive = draft.IsAdaptive();
+        isSuggesting = StartsWithSuggestions = navigation.IsSuggesting();
     }
+
+    /// <summary>The page was opened to close gaps, so it should show them right away.</summary>
+    public bool StartsWithSuggestions { get; }
 
     [ObservableProperty]
     private string name;
@@ -78,15 +88,31 @@ public partial class PlanEditorPageViewModel : PageViewModel
     [ObservableProperty]
     private string durationText = string.Empty;
 
+    /// <summary>That there is one workout per day, or empty with only one workout.</summary>
+    [ObservableProperty]
+    private string turnsText = string.Empty;
+
     /// <summary>What the plan leaves out, or empty.</summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(HasGap))]
     private string gapText = string.Empty;
 
+    /// <summary>There is something to compare with, an empty plan leaves out everything.</summary>
     [ObservableProperty]
-    private string gapButtonText = string.Empty;
+    private bool hasExercises;
 
-    public bool HasGap => GapText.Length > 0;
+    /// <summary>The suggestions are open.</summary>
+    [ObservableProperty]
+    private bool isSuggesting;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(CanAddAll))]
+    private IReadOnlyList<GapRow> suggestions = [];
+
+    /// <summary>What would need other equipment, or empty.</summary>
+    [ObservableProperty]
+    private string unreachableText = string.Empty;
+
+    public bool CanAddAll => Suggestions.Count > 1;
 
     public ObservableCollection<PlanWorkoutRow> Workouts { get; } = [];
 
@@ -129,7 +155,7 @@ public partial class PlanEditorPageViewModel : PageViewModel
     [RelayCommand]
     private async Task AddExerciseAsync(PlanWorkoutRow workout)
     {
-        if (await picker.PickAsync() is { } exerciseId)
+        if (await picker.PickAsync(missing: missing) is { } exerciseId)
         {
             workout.Items.Add(ToRow(editor.CreateItem(exerciseId)));
             await RefreshAsync();
@@ -137,11 +163,37 @@ public partial class PlanEditorPageViewModel : PageViewModel
     }
 
     [RelayCommand]
-    private async Task CloseGapAsync()
+    private Task ToggleSuggestionsAsync()
     {
-        if (gap is { } found && Workouts.LastOrDefault() is { } workout)
+        IsSuggesting = !IsSuggesting;
+        return RefreshAsync();
+    }
+
+    [RelayCommand]
+    private Task AddSuggestionAsync(GapRow row)
+    {
+        AddWhereItFits(row.ExerciseId);
+        return RefreshAsync();
+    }
+
+    [RelayCommand]
+    private Task AddAllSuggestionsAsync()
+    {
+        foreach (var row in Suggestions)
         {
-            workout.Items.Add(ToRow(editor.CreateItem(found.ExerciseId)));
+            AddWhereItFits(row.ExerciseId);
+        }
+
+        return RefreshAsync();
+    }
+
+    /// <summary>The exercise list, limited to the same muscles.</summary>
+    [RelayCommand]
+    private async Task ChooseForGapAsync(GapRow row)
+    {
+        if (await picker.PickAsync(muscles: row.Muscles, missing: missing) is { } exerciseId)
+        {
+            AddWhereItFits(exerciseId);
             await RefreshAsync();
         }
     }
@@ -193,6 +245,8 @@ public partial class PlanEditorPageViewModel : PageViewModel
 
     partial void OnIsAdaptiveChanged(bool value) => OnChanged();
 
+    partial void OnDaysPerWeekChanged(int value) => OnChanged();
+
     private bool CanSave() => editor.CanSave(ToWorkouts());
 
     private void Move(PlanItemRow item, int offset)
@@ -234,20 +288,58 @@ public partial class PlanEditorPageViewModel : PageViewModel
                 item.IsAdaptive = IsAdaptive;
             }
 
+            row.TimeText = string.Empty;
             if (workout.Items.Count > 0)
             {
-                minutes.Add(plans.EstimateMinutes(planner.Build(plan, workout, rested)));
+                minutes.Add(estimator.MinutesOf(planner.Build(plan, workout, rested), known.Records));
+                row.TimeText = localization.Format("Plan_Minutes", minutes[^1]);
             }
         }
 
+        HasExercises = minutes.Count > 0;
         DurationText = minutes.Count == 0
             ? localization["Editor_Empty"]
-            : minutes.Min() == minutes.Max() ? localization.Format("Editor_Duration", minutes[0]) : localization.Format("Editor_DurationRange", minutes.Min(), minutes.Max());
+            : minutes.Min() == minutes.Max()
+                ? localization.Format("Editor_Duration", minutes[0], WeekOf(minutes))
+                : localization.Format("Editor_DurationRange", minutes.Min(), minutes.Max(), WeekOf(minutes));
+        TurnsText = catalog.TurnsText(Workouts.Where(workout => workout.Items.Count > 0).Select(workout => workout.Name).ToList());
         SaveCommand.NotifyCanExecuteChanged();
+        ShowGaps(await gaps.FindAsync(plan.Workouts), plan.Workouts);
+    }
 
-        gap = await editor.FindGapAsync(plan.Workouts);
-        GapText = gap is { } found ? localization.Format("Editor_Gap", texts.Muscles([found.Muscle])) : string.Empty;
-        GapButtonText = gap is { } missing ? localization.Format("Editor_CloseGap", exercises.NameOf(missing.ExerciseId)) : string.Empty;
+    private int WeekOf(IReadOnlyList<int> minutes) => (int)Math.Round(minutes.Average() * DaysPerWeek);
+
+    private void ShowGaps(PlanGaps found, IReadOnlyList<PlanWorkout> workouts)
+    {
+        missing = found.Muscles;
+
+        // Without being asked, only what a strength plan really lacks.
+        var worthMentioning = found.Gaps.Where(gap => IsSuggesting || (found.ShouldBeBalanced && gap.IsWholeRegion)).ToList();
+        GapText = worthMentioning.Count > 0
+            ? localization.Format("Editor_Gap", string.Join(", ", worthMentioning.Select(gap => gap.IsWholeRegion ? texts.Region(gap.Region) : texts.Muscles(gap.Muscles))))
+            : IsSuggesting ? localization["Gap_None"] : string.Empty;
+        UnreachableText = IsSuggesting && found.Unreachable.Count > 0 ? localization.Format("Gap_NoEquipment", texts.Muscles(found.Unreachable)) : string.Empty;
+
+        var rows = IsSuggesting && workouts.Count > 0 ? found.Exercises.Select(exercise => ToGapRow(exercise, workouts)).ToList() : [];
+        if (!rows.Select(row => (row.ExerciseId, row.AddText)).SequenceEqual(Suggestions.Select(row => (row.ExerciseId, row.AddText))))
+        {
+            Suggestions = rows;
+        }
+    }
+
+    private GapRow ToGapRow(GapExercise exercise, IReadOnlyList<PlanWorkout> workouts) => new(
+        exercise.ExerciseId,
+        exercises.NameOf(exercise.ExerciseId),
+        texts.Muscles(exercise.Muscles),
+        workouts.Count == 1 ? localization["Gap_Add"] : localization.Format("Gap_AddTo", localization.Pick(workouts[gaps.WorkoutFor(exercise.ExerciseId, workouts)].Name) ?? string.Empty),
+        exercise.Muscles);
+
+    private void AddWhereItFits(string exerciseId)
+    {
+        if (Workouts.Count > 0)
+        {
+            Workouts[gaps.WorkoutFor(exerciseId, ToWorkouts())].Items.Add(ToRow(editor.CreateItem(exerciseId)));
+        }
     }
 
     private PlanWorkoutRow? FindWorkout(PlanItemRow item) => Workouts.FirstOrDefault(workout => workout.Items.Contains(item));

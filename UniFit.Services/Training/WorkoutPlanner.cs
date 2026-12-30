@@ -76,7 +76,7 @@ public sealed class WorkoutPlanner(
     {
         if (goal.IsUnmeasured())
         {
-            return basis with { ExerciseId = goal.ExerciseId, Amount = GuessOf(basis), Source = TargetSource.Measured, Goal = goal, Kind = DayKind.Test };
+            return basis with { ExerciseId = goal.ExerciseId, Amount = GuessOf(basis), PlannedAmount = basis.Amount, Source = TargetSource.Measured, Goal = goal, Kind = DayKind.Test };
         }
 
         // Null means that nothing is left for today. Whoever trains again anyway gets something easy.
@@ -174,7 +174,7 @@ public sealed class WorkoutPlanner(
         }
 
         // Nobody should do jumping jacks until almost nothing is left. How it felt is enough to go on from here.
-        return exercise.Category == ExerciseCategory.Cardio ? basis : basis with { Amount = GuessOf(basis), Source = TargetSource.Measured };
+        return exercise.Category == ExerciseCategory.Cardio ? basis : basis with { Amount = GuessOf(basis), PlannedAmount = basis.Amount, Source = TargetSource.Measured };
     }
 
     private static bool IsNewer(PlanItem item, int? lastDay) => lastDay is null || item.KnownDay > lastDay;

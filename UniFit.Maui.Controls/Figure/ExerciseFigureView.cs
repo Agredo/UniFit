@@ -1,3 +1,4 @@
+using System.Windows.Input;
 using CommunityToolkit.Maui;
 using UniFit.Models.Exercises;
 using UniFit.Motion;
@@ -50,6 +51,17 @@ public partial class ExerciseFigureView : ContentView
     [BindableProperty]
     public partial bool Prefers3D { get; set; }
 
+    /// <summary>Gets the <see cref="Muscle"/> that was tapped. Without it, a flat figure lets touches through.</summary>
+    [BindableProperty(PropertyChangedMethodName = nameof(OnMuscleTappedCommandChanged))]
+    public partial ICommand? MuscleTappedCommand { get; set; }
+
+    private static void OnMuscleTappedCommandChanged(BindableObject bindable, object oldValue, object newValue)
+    {
+        var view = (ExerciseFigureView)bindable;
+        view.UpdateTouch();
+        view.Draw();
+    }
+
     private static void OnClipChanged(BindableObject bindable, object oldValue, object newValue) =>
         ((ExerciseFigureView)bindable).LoadClip();
 
@@ -69,9 +81,18 @@ public partial class ExerciseFigureView : ContentView
 
         catalog = services.GetRequiredService<IMotionCatalog>();
         renderer = services.GetRequiredService<IFigureRendererFactory>().Create(Prefers3D);
-        InputTransparent = !renderer.IsInteractive;
+        UpdateTouch();
         Content = renderer.View;
         LoadClip();
+    }
+
+    private void UpdateTouch()
+    {
+        if (renderer is not null)
+        {
+            renderer.MuscleTapped = MuscleTappedCommand is { } command ? muscle => command.Execute(muscle) : null;
+            InputTransparent = !renderer.IsInteractive && MuscleTappedCommand is null;
+        }
     }
 
     private void LoadClip()
@@ -135,7 +156,7 @@ public partial class ExerciseFigureView : ContentView
             pose,
             camera,
             bounds,
-            new MuscleHighlight(PrimaryMuscles ?? [], SecondaryMuscles ?? []),
+            new MuscleHighlight(PrimaryMuscles ?? [], SecondaryMuscles ?? [], MuscleTappedCommand is not null),
             catalog.MuscleShapes,
             clip.Props,
             WeightRig.Place(clip, pose)));

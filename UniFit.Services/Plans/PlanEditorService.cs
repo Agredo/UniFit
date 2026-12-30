@@ -3,7 +3,7 @@ using UniFit.Models.Plans;
 using UniFit.Services.Equipment;
 using UniFit.Services.Exercises;
 using UniFit.Services.Localization;
-using UniFit.Services.Statistics;
+using UniFit.Services.Training;
 
 namespace UniFit.Services.Plans;
 
@@ -12,15 +12,10 @@ public sealed class PlanEditorService(
     IPlanSuggestionService suggestions,
     IExerciseService exercises,
     IEquipmentService equipment,
+    IWorkoutLogService log,
     ILocalizationService localization) : IPlanEditorService
 {
     private const int DefaultIncreasePercent = 5;
-    private const int StrengthExercisesForAdvice = 3;
-    private const int MinimumLevelForAdvice = 2;
-
-    /// <summary>What a plan for strength should not leave out. One muscle of each group is enough.</summary>
-    private static readonly Muscle[][] LargeMuscles =
-        [[Muscle.UpperBack, Muscle.Lats], [Muscle.Chest, Muscle.Shoulders], [Muscle.Quads, Muscle.Glutes, Muscle.Hamstrings], [Muscle.Abs, Muscle.Obliques], [Muscle.LowerBack]];
 
     // A suggested or copied plan already has a category. Only an empty one gets it from its exercises.
     private bool derivesCategory;
@@ -45,7 +40,7 @@ public sealed class PlanEditorService(
     public async Task StartFromSuggestionAsync(PlanWish wish)
     {
         derivesCategory = false;
-        Draft = suggestions.Suggest(wish, await equipment.GetInventoryAsync());
+        Draft = suggestions.Suggest(wish, await equipment.GetInventoryAsync(), await log.GetAllAsync());
     }
 
     public async Task StartFromPlanAsync(string planId)
@@ -105,32 +100,6 @@ public sealed class PlanEditorService(
 
         Draft.WeeklyIncreasePercent = Math.Max(Draft.WeeklyIncreasePercent, DefaultIncreasePercent);
         return await SaveDraftAsync();
-    }
-
-    public async Task<PlanGap?> FindGapAsync(IReadOnlyList<PlanWorkout> workouts)
-    {
-        var used = workouts.SelectMany(workout => workout.Items).Select(item => exercises.Get(item.ExerciseId)).Where(exercise => ExerciseEffort.IsStrength(exercise.Category)).Distinct().ToList();
-        if (used.Count < StrengthExercisesForAdvice)
-        {
-            return null; // A plan for yoga or cardio does not have to train everything.
-        }
-
-        var trained = used.SelectMany(exercise => exercise.PrimaryMuscles).ToHashSet();
-        var ids = used.Select(exercise => exercise.Id).ToHashSet();
-        var level = Math.Max(MinimumLevelForAdvice, used.Max(exercise => exercise.Level));
-        var inventory = await equipment.GetInventoryAsync();
-        foreach (var group in LargeMuscles.Where(group => !group.Any(trained.Contains)))
-        {
-            foreach (var muscle in group)
-            {
-                if (suggestions.ExerciseFor(muscle, level, inventory, ids) is { } exerciseId)
-                {
-                    return new PlanGap(muscle, exerciseId);
-                }
-            }
-        }
-
-        return null;
     }
 
     public async Task<string> SaveAsync(string name, int weeks, int daysPerWeek, bool isAdaptive, IEnumerable<PlanWorkout> workouts)

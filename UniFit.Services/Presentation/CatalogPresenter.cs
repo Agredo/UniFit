@@ -16,6 +16,8 @@ public sealed class CatalogPresenter(
     IWorkoutPlanner planner,
     IEquipmentService equipment,
     IPlanAnalyzer analyzer,
+    IPlanGapService gaps,
+    IWorkoutTimeEstimator estimator,
     IDisplayTextService texts,
     ILocalizationService localization,
     TimeProvider time) : ICatalogPresenter
@@ -25,19 +27,62 @@ public sealed class CatalogPresenter(
     private const string OwnPlansKey = "own";
     private const string NoEquipmentKey = "none";
     private const string WeightsKey = "weights";
+    private const string MissingKey = "missing";
+    private const string NextArrow = " → ";
 
     public IReadOnlyList<FilterOption> ExerciseFilters() =>
         [new FilterOption(null, localization["Filter_All"]), new FilterOption(WeightsKey, localization["Filter_Weights"]), new FilterOption(NoEquipmentKey, localization["Filter_NoEquipment"]), .. Enum.GetValues<ExerciseCategory>().Select(c => new FilterOption(c.ToString(), texts.Category(c)))];
 
-    public IReadOnlyList<ExerciseCard> Exercises(string? text, string? filterKey) =>
+    public IReadOnlyList<ExerciseCard> Exercises(string? text, string? filterKey, IReadOnlyList<Muscle> muscles)
+    {
+        var found = Search(text, filterKey);
+        if (muscles.Count == 0)
+        {
+            return found.Select(ToCard).ToList();
+        }
+
+        // First what is made for the muscles, then what trains them along the way.
+        return found
+            .Select(exercise => (Exercise: exercise, Main: exercise.PrimaryMuscles.Count(muscles.Contains), Help: exercise.SecondaryMuscles.Where(muscles.Contains).ToList()))
+            .Where(match => match.Main + match.Help.Count > 0)
+            .OrderByDescending(match => match.Main)
+            .ThenByDescending(match => match.Help.Count)
+            .Select(match => match.Main > 0 ? ToCard(match.Exercise) : WithHelp(ToCard(match.Exercise), match.Help))
+            .ToList();
+    }
+
+    public IReadOnlyList<FilterOption> RegionFilters(bool hasMissing)
+    {
+        var options = new List<FilterOption> { new(null, localization["Filter_All"]) };
+        if (hasMissing)
+        {
+            options.Add(new FilterOption(MissingKey, localization["Filter_Missing"]));
+        }
+
+        options.AddRange(Enum.GetValues<BodyRegion>().Select(region => new FilterOption(region.ToString(), texts.Region(region))));
+        return options;
+    }
+
+    public IReadOnlyList<Muscle> MusclesOf(string? regionKey, IReadOnlyList<Muscle> missing) =>
+        regionKey == MissingKey ? missing : Enum.TryParse<BodyRegion>(regionKey, out var region) ? region.Muscles() : [];
+
+    public string MuscleFilterText(string? regionName, IReadOnlyList<Muscle> muscles, int count) =>
+        muscles.Count == 0 ? string.Empty : localization.Format("Exercises_ForMuscles", regionName ?? texts.Muscles(muscles), count);
+
+    public async Task<IReadOnlyList<Muscle>> MissingInPlanAsync() =>
+        await plans.GetActiveAsync() is { IsCompleted: false } day ? (await gaps.FindAsync(day.Plan.Workouts)).Muscles : [];
+
+    private IEnumerable<Exercise> Search(string? text, string? filterKey) =>
         exercises.Search(text, Enum.TryParse<ExerciseCategory>(filterKey, out var category) ? category : null)
             .Where(exercise => filterKey switch
             {
                 WeightsKey => exercise.Load != LoadKind.None,
                 NoEquipmentKey => exercise.Load == LoadKind.None && exercise.Needs.Count == 0,
                 _ => true,
-            })
-            .Select(ToCard).ToList();
+            });
+
+    private ExerciseCard WithHelp(ExerciseCard card, IEnumerable<Muscle> muscles) =>
+        card with { MuscleText = localization.Format("Exercises_Helps", card.MuscleText, texts.Muscles(muscles)) };
 
     public IReadOnlyList<ExerciseCard> GoalCandidates() => exercises.GoalCandidates.Select(ToCard).ToList();
 
@@ -87,7 +132,7 @@ public sealed class CatalogPresenter(
             ToCard(plan, isActive),
             plan.Workouts.Select((workout, index) => new PlanWorkoutCard(
                 localization.Pick(workout.Name) ?? plan.Id,
-                localization.Format("Plan_Rounds", workout.Rounds, plans.EstimateMinutes(planner.Build(plan, workout, next))),
+                localization.Format("Plan_Rounds", workout.Rounds, estimator.MinutesOf(planner.Build(plan, workout, next), next.Records)),
                 rows.Of(plan, workout, next, running?.State).Select(WithLabels).ToList(),
                 planner.Build(plan, workout, state),
                 running is { IsCompleted: false } && index == running.State.CompletedWorkouts % plan.Workouts.Count)).ToList(),
@@ -97,6 +142,7 @@ public sealed class CatalogPresenter(
                 Math.Clamp(running.State.CompletedWorkouts / (double)running.Total, 0, 1),
                 running.IsCompleted ? string.Empty : localization.Format("Plan_NextWorkout", localization.Pick(running.Next.Name) ?? plan.Id)),
             measured > 0 ? localization.Format("Plan_Measured", measured) : string.Empty,
+            TurnsText(plan.Workouts.Select(workout => localization.Pick(workout.Name) ?? plan.Id).ToList()),
             !ExercisesOf(plan).All((await equipment.GetInventoryAsync()).CanDo),
             FactsOf(plan, analysis, isActive),
             analysis.Primary,
@@ -119,12 +165,14 @@ public sealed class CatalogPresenter(
 
     private List<FactRow> FactsOf(TrainingPlan plan, PlanAnalysis analysis, bool isActive)
     {
-        var (shortest, longest) = (MinutesOf(analysis.ShortestSeconds), MinutesOf(analysis.LongestSeconds));
+        // One line per workout. A range like "37 to 42 minutes" looks as if it was the time for all of them.
         var facts = new List<FactRow>
         {
-            Row("Workout", shortest == longest ? localization.Format("Plan_Minutes", longest) : localization.Format("PlanFact_MinutesRange", shortest, longest)),
+            Row("Workout", plan.Workouts.Count == 1
+                ? localization.Format("Plan_Minutes", MinutesOf(analysis.WorkoutSeconds[0]))
+                : string.Join('\n', plan.Workouts.Zip(analysis.WorkoutSeconds, (workout, seconds) => localization.Format("PlanFact_NamedMinutes", localization.Pick(workout.Name) ?? plan.Id, MinutesOf(seconds))))),
+            Row("Week", localization.Format("PlanFact_WeekText", plan.DaysPerWeek, MinutesOf(analysis.WorkoutSeconds.Average() * plan.DaysPerWeek))),
         };
-        facts.Add(Row("Week", localization.Format("PlanFact_WeekText", plan.DaysPerWeek, MinutesOf(analysis.AverageSeconds * plan.DaysPerWeek))));
         facts.Add(Row("Total", localization.Format("PlanFact_TotalText", analysis.Workouts, plan.Weeks, Math.Max(1, Math.Round(analysis.TotalSeconds / 3600)))));
         if (analysis.DaysLeft > 0)
         {
@@ -145,6 +193,9 @@ public sealed class CatalogPresenter(
             : localization["Progress_EnergyMissing"]));
         return facts;
     }
+
+    public string TurnsText(IReadOnlyList<string> workouts) =>
+        workouts.Count < 2 ? string.Empty : localization.Format("Plan_Turns", string.Join(NextArrow, workouts.Append(workouts[0])));
 
     private FactRow Row(string key, string text) => new(localization[$"PlanFact_{key}"], text);
 

@@ -18,6 +18,7 @@ public sealed record Workout(string Title, IReadOnlyList<WorkoutStep> Steps, str
 /// <param name="IsMeasuring">True when this set shows what the user can do. The later sets follow from it.</param>
 /// <param name="GoalId">The goal this set works towards, if any.</param>
 /// <param name="Kind">The kind of day for that goal.</param>
+/// <param name="PlannedAmount">What the plan asks for, while <paramref name="Amount"/> is only a careful first guess.</param>
 public sealed record WorkoutStep(
     string ExerciseId,
     MeasureUnit Unit,
@@ -30,4 +31,5 @@ public sealed record WorkoutStep(
     double? Kilograms = null,
     bool IsMeasuring = false,
     Guid? GoalId = null,
-    DayKind? Kind = null);
+    DayKind? Kind = null,
+    int? PlannedAmount = null);

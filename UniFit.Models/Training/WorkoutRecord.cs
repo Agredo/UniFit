@@ -10,6 +10,10 @@ public sealed class WorkoutRecord : IEntity
     public int Day { get; set; }
     public long FinishedAtUnixSeconds { get; set; }
     public int DurationSeconds { get; set; }
+
+    /// <summary>What the app expected for exactly these sets, before it knew the user's pace. 0 in older records.</summary>
+    public int EstimatedSeconds { get; set; }
+
     public Guid? GoalId { get; set; }
     public string? PlanId { get; set; }
 
