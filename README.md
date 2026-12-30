@@ -24,6 +24,7 @@ The pictures come from the Android app and show example data.
 |:---:|:---:|:---:|
 | <img src="docs/screenshots/en/exercise.webp" width="260" alt="See and hear an exercise"> | <img src="docs/screenshots/en/mistakes.webp" width="260" alt="Mistakes and hints"> | <img src="docs/screenshots/en/source.webp" width="260" alt="Look up a source"> |
 
+- **Search by body part:** tap a muscle of the figure and the list shows the exercises for it. Regions such as back or legs, and everything your plan leaves out, are filters below it.
 - **Read aloud:** listen to a whole exercise or start at any section, automatically on opening if you like. The section being read is highlighted.
 - **Explanation:** how to do it, breathing, common mistakes, and one hint each for beginners and for advanced users.
 - **Research:** every statement names its study. Tap it to see the result, a link to the study and all exercises it applies to.
@@ -32,7 +33,7 @@ The pictures come from the Android app and show example data.
 |:---:|:---:|:---:|
 | <img src="docs/screenshots/en/plans.webp" width="260" alt="Plans"> | <img src="docs/screenshots/en/equipment.webp" width="260" alt="Equipment"> | <img src="docs/screenshots/en/badges.webp" width="260" alt="Badges"> |
 
-- **Plans:** 20 ready-made plans from 10-minute abs to barbell training. For a plan of your own UniFit makes a suggestion based on areas, goals, time and equipment, or you put it together yourself. The overview shows start, current state and goal of every exercise.
+- **Plans:** 20 ready-made plans from 10-minute abs to barbell training. For a plan of your own UniFit makes a suggestion based on areas, goals, time and equipment, or you put it together yourself. The overview shows start, current state and goal of every exercise. If a body part is missing, UniFit suggests exercises for it.
 - **Starting point:** UniFit uses what you did lately or what you enter. Otherwise the first set measures it: with body weight until shortly before the end, with weights through “Easy”, “Good” or “Hard”. Whoever wants fixed numbers switches the adjusting off.
 - **Equipment:** enter what you have at home. UniFit only suggests weights you can really put together.
 - **Badges** reward consistency. Points are limited per day, so training too much gives no advantage.
@@ -82,7 +83,7 @@ Exercises, pages and view models stay as they are.
 
 ### The 3D figure
 
-On Windows, Android and iOS, the exercise and workout pages show a 3D figure, drawn by Stride 4.6 inside MAUI. It is a preview with nightly packages, details are in `UniFit.Maui.Figure3D/README.md`. Lists and the Mac keep the 2D figure. The settings offer male, female and 2D. Drag to turn the figure. It needs Android 13 with Vulkan 1.3, or iOS 18. Other devices show 2D, and the settings say why.
+On Windows, Android and iOS, the exercise and workout pages show a 3D figure, drawn by Stride 4.6 inside MAUI. It is a preview with nightly packages, details are in `UniFit.Maui.Figure3D/README.md`. Lists and the Mac keep the 2D figure. The settings offer male, female and 2D. Drag sideways to turn the figure, up or down scrolls the page. It needs Android 13 with Vulkan 1.3, or iOS 18. Other devices show 2D, and the settings say why.
 
 ```
 MotionClip → PoseSolver → SkeletonPose → FigureRig    → bones of the figure
@@ -172,7 +173,9 @@ What UniFit does with them is in `UniFit.Services/Guidance`:
 ## Your own plans
 
 - `PlanSuggestionService` builds a plan from up to three areas, goals, level, days, minutes and equipment. Goals come first in every workout. With enough days each area gets workouts of its own, otherwise they share each one. From four strength days on, upper and lower body alternate.
-- `PlanEditorService` holds the draft and names a large muscle group that is still missing. Built-in plans are copied when edited.
+- `PlanGapService` finds muscles that a plan leaves out, and as few exercises for them as possible with the equipment at hand. Back, chest, legs and core need an exercise of their own, for the other regions helping along counts as well.
+- `WorkoutTimeEstimator` estimates the duration from the pace of the animation, 10 seconds to get ready per set and the breaks. After three complete workouts the estimate follows the measured times. The numbers are our own assumptions.
+- `PlanEditorService` holds the draft. Built-in plans are copied when edited.
 - `PlanFlow` asks the questions around creating, starting and ending, so that no progress gets lost by accident.
 - Your own plans are stored as `UserPlan` in LiteDB and run on the same code as the built-in ones.
 
