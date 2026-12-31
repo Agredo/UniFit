@@ -21,6 +21,7 @@ using UniFit.Services.Plans;
 using UniFit.Services.Reminders;
 using UniFit.Services.Settings;
 using UniFit.Services.Sharing;
+using UniFit.Services.Support;
 using UniFit.Services.Sync;
 using UniFit.Services.Training;
 using Xunit;
@@ -189,6 +190,7 @@ public sealed class SyncTests : IAsyncDisposable
         var (phone, tablet) = await PairAsync();
         (phone.Settings.VoiceCues, phone.Settings.OnlineAccess, phone.Settings.ChangedAt) = (true, true, 10);
         (tablet.Settings.Language, tablet.Settings.ChangedAt) = ("de", 20);
+        phone.Support.Add(new SupportPurchase(SupportProduct.All[0], null, "1"));
 
         Assert.True((await SyncAsync(phone, SyncMode.Merge)).IsEmpty);
         Assert.Equal("en", phone.Settings.Language);
@@ -197,10 +199,15 @@ public sealed class SyncTests : IAsyncDisposable
         Assert.Equal(("de", false, 20L), (phone.Settings.Language, phone.Settings.VoiceCues, phone.Settings.ChangedAt));
         Assert.True(phone.Settings.OnlineAccess);
         Assert.False(tablet.Settings.OnlineAccess);
+        Assert.True(tablet.Support.IsSupporter);
 
         phone.Settings.ReadExercises = true;
         await SyncAsync(phone, SyncMode.ReplaceThere, SyncParts.Settings);
         Assert.True(tablet.Settings.ReadExercises);
+
+        // Taking over everything from the other device does not cost the thank-you.
+        await SyncAsync(phone, SyncMode.ReplaceHere, SyncParts.All);
+        Assert.True(phone.Support.IsSupporter);
     }
 
     [Fact]
@@ -412,18 +419,19 @@ public sealed class SyncTests : IAsyncDisposable
         var data = new LiteDbRepository(Path.Combine(folder, $"{name}.db"), time);
         var nearby = new NearbyService(new NearbyOptions { ServiceType = "_unifit._tcp", DeviceName = name }, new FileNearbyStore(Path.Combine(folder, $"{name}.key")), new FakeDiscovery(network));
         var settings = new FakeSettings();
+        var support = new SupportMemory(new FakePreferences(), time);
         var localization = new LocalizationService(settings);
         var check = new BackupCheck(new ContentCatalog());
         var equipment = new EquipmentService(data);
         var plans = new PlanService(new ContentCatalog(), data, time);
         var sharing = new SharingService(plans, equipment, files, files, check, localization);
-        var sync = new SyncService(nearby, data, check, new WorkoutRunner(new FakeTicker(), time, new SilentCues()), new NoReminders(), new FakeScheduler(), sharing, settings, new SettingsTransfer(settings, localization), time);
-        var device = new Device(data, nearby, sync, time, settings, sharing, plans, new Person());
+        var sync = new SyncService(nearby, data, check, new WorkoutRunner(new FakeTicker(), time, new SilentCues()), new NoReminders(), new FakeScheduler(), sharing, settings, new SettingsTransfer(settings, localization), support, time);
+        var device = new Device(data, nearby, sync, time, settings, support, sharing, plans, new Person());
         all.Add(device);
         return device;
     }
 
-    private sealed record Device(LiteDbRepository Data, NearbyService Nearby, SyncService Sync, FakeTime Time, FakeSettings Settings, SharingService Sharing, PlanService Plans, Person Person);
+    private sealed record Device(LiteDbRepository Data, NearbyService Nearby, SyncService Sync, FakeTime Time, FakeSettings Settings, SupportMemory Support, SharingService Sharing, PlanService Plans, Person Person);
 
     private sealed class Person : ISyncQuestions
     {

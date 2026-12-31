@@ -14,6 +14,7 @@ public sealed class AppSettings(IPreferences preferences, TimeProvider time) : I
     private const string VoiceCuesKey = "UniFit.Settings.VoiceCues";
     private const string ReadExercisesKey = "UniFit.Settings.ReadExercises";
     private const string FigureKey = "UniFit.Settings.Figure";
+    private const string GoldenFigureKey = "UniFit.Settings.GoldenFigure";
     private const string ChangedAtKey = "UniFit.Settings.ChangedAt";
 
     public string Language
@@ -50,6 +51,12 @@ public sealed class AppSettings(IPreferences preferences, TimeProvider time) : I
     {
         get => (FigureStyle)preferences.Get(FigureKey, (int)FigureStyle.Male, Container);
         set => Change(Figure, value, () => preferences.Set(FigureKey, (int)value, Container));
+    }
+
+    public bool GoldenFigure
+    {
+        get => preferences.Get(GoldenFigureKey, true, Container);
+        set => Change(GoldenFigure, value, () => preferences.Set(GoldenFigureKey, value, Container));
     }
 
     public long ChangedAt

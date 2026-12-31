@@ -16,7 +16,7 @@ UniFit is designed so that your data stays with you.
 - There is no user account and no registration.
 - Your training data, goals, plans, profile details, weight history, equipment and settings are stored only locally on your device.
 - The app contains no advertising and no analytics or tracking services.
-- UniFit does not fetch any data from the internet. Links to scientific studies only open your browser when you tap them.
+- UniFit does not fetch any data from the internet. Links only open your browser when you tap them. The only exception is the store of your device, and only if you want to support UniFit.
 - We do not share any data with third parties.
 
 ### Data processed on your device
@@ -32,6 +32,12 @@ UniFit stores the information you enter or generate in the app – for example w
 ### Backup and sharing
 
 In the settings you can export all data to a JSON backup file and restore it on the same or another device. The backup file is not encrypted and is stored wherever you choose to save or share it. You can also share individual plans or your equipment list as a file or directly with a nearby device. The receiver only receives what it does not already have.
+
+### Supporting UniFit
+
+Version 0.1.2 and earlier versions contain no purchases. In later versions, you can support UniFit voluntarily with a one-time purchase or a subscription. The purchase is handled entirely by the store the app came from: by Apple in the App Store, by Microsoft in the Microsoft Store. Your payment and account data goes only to that store and is subject to its privacy policy. We do not receive your name, your address or your payment data. The stores only give us sales reports without names.
+
+UniFit contacts the store when you open the page “Support UniFit”. If you have a subscription, the app also asks at the end of each paid period whether it has been renewed. The app only stores on your device that you have supported UniFit and until when a subscription is paid. This is also part of your backup file and is transferred when you sync the settings of two devices.
 
 ### Online features
 
@@ -61,7 +67,7 @@ UniFit ist so gebaut, dass deine Daten bei dir bleiben.
 - Es gibt kein Benutzerkonto und keine Registrierung.
 - Deine Trainingsdaten, Ziele, Pläne, Profilangaben, Gewichtsverlauf, Ausrüstung und Einstellungen werden nur lokal auf deinem Gerät gespeichert.
 - Die App enthält keine Werbung und keine Analyse- oder Tracking-Dienste.
-- UniFit ruft keine Daten aus dem Internet ab. Links zu wissenschaftlichen Studien öffnen nur dann deinen Browser, wenn du sie antippst.
+- UniFit ruft keine Daten aus dem Internet ab. Links öffnen nur dann deinen Browser, wenn du sie antippst. Die einzige Ausnahme ist der Store deines Geräts, und nur, wenn du UniFit unterstützen möchtest.
 - Wir geben keine Daten an Dritte weiter.
 
 ### Auf deinem Gerät verarbeitete Daten
@@ -77,6 +83,12 @@ UniFit speichert die Angaben, die du in der App eingibst oder erzeugst – zum B
 ### Datensicherung und Teilen
 
 In den Einstellungen kannst du alle Daten in eine JSON-Sicherungsdatei exportieren und auf demselben oder einem anderen Gerät wieder einspielen. Die Sicherungsdatei ist nicht verschlüsselt und wird dort gespeichert, wo du sie ablegst oder teilst. Eigene Pläne und die Ausrüstungsliste kannst du außerdem als Datei oder direkt mit einem Gerät in der Nähe teilen. Beim Empfänger kommt nur dazu, was er noch nicht hat.
+
+### UniFit unterstützen
+
+Version 0.1.2 und ältere enthalten keine Käufe. In späteren Versionen kannst du UniFit freiwillig unterstützen, mit einem einmaligen Kauf oder einem Abo. Den Kauf wickelt allein der Store ab, aus dem die App stammt: Apple im App Store, Microsoft im Microsoft Store. Deine Zahlungs- und Kontodaten gehen nur an diesen Store, dafür gilt seine Datenschutzerklärung. Wir erhalten weder deinen Namen noch deine Adresse oder Zahlungsdaten. Die Stores geben uns nur Verkaufsberichte ohne Namen.
+
+UniFit fragt den Store, wenn du die Seite „UniFit unterstützen“ öffnest. Hast du ein Abo, fragt die App außerdem am Ende jedes bezahlten Zeitraums, ob es verlängert wurde. Auf deinem Gerät merkt sich die App nur, dass du UniFit unterstützt hast und bis wann ein Abo bezahlt ist. Das steht auch in deiner Sicherungsdatei und wird übertragen, wenn du die Einstellungen zweier Geräte abgleichst.
 
 ### Online-Funktionen
 

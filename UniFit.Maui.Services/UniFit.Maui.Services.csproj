@@ -11,6 +11,11 @@
 		<PackageReference Include="CommunityToolkit.Maui" Version="$(MauiCommunityToolkitVersion)" />
 	</ItemGroup>
 
+	<!-- Not on Android: the app is not on Google Play yet, and the package would bring its billing permission along. -->
+	<ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) != 'android'">
+		<PackageReference Include="Plugin.InAppBilling" Version="$(InAppBillingVersion)" />
+	</ItemGroup>
+
 	<ItemGroup>
 		<ProjectReference Include="..\UniFit.Services\UniFit.Services.csproj" />
 	</ItemGroup>

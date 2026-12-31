@@ -13,6 +13,7 @@ public sealed class SettingsTransfer(IAppSettings settings, ILocalizationService
         VoiceCues = settings.VoiceCues,
         ReadExercises = settings.ReadExercises,
         Figure = settings.Figure.ToString(),
+        GoldenFigure = settings.GoldenFigure,
     };
 
     /// <summary>Call it on the UI thread: another language changes all texts. What is missing or unknown stays as it is.</summary>
@@ -21,6 +22,7 @@ public sealed class SettingsTransfer(IAppSettings settings, ILocalizationService
         settings.Haptics = saved.Haptics ?? settings.Haptics;
         settings.VoiceCues = saved.VoiceCues ?? settings.VoiceCues;
         settings.ReadExercises = saved.ReadExercises ?? settings.ReadExercises;
+        settings.GoldenFigure = saved.GoldenFigure ?? settings.GoldenFigure;
         if (Enum.TryParse<FigureStyle>(saved.Figure, out var figure) && Enum.IsDefined(figure))
         {
             settings.Figure = figure;

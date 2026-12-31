@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<views:AppPage
+    x:Class="UniFit.Maui.Views.Pages.LicensesPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:licenses="clr-namespace:UniFit.Models.Licenses;assembly=UniFit.Models"
+    xmlns:loc="clr-namespace:UniFit.Maui.Views.Localization"
+    xmlns:views="clr-namespace:UniFit.Maui.Views"
+    xmlns:vm="clr-namespace:UniFit.ViewModels.Pages;assembly=UniFit.ViewModels"
+    Title="{loc:Translate Licenses_Title}"
+    x:DataType="vm:LicensesPageViewModel">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" MaximumWidthRequest="720" Spacing="16">
+            <Label Style="{StaticResource Lead}" Text="{loc:Translate Licenses_Intro}" />
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Licenses}" Spacing="8">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="licenses:SoftwareLicense">
+                        <Border Style="{StaticResource Card}">
+                            <Grid>
+                                <VerticalStackLayout Spacing="2">
+                                    <Label Style="{StaticResource CardTitle}" Text="{Binding Name}" />
+                                    <Label Style="{StaticResource Secondary}" Text="{Binding License}" />
+                                </VerticalStackLayout>
+                                <Button
+                                    Command="{Binding ShowCommand, Source={RelativeSource AncestorType={x:Type vm:LicensesPageViewModel}}, x:DataType=vm:LicensesPageViewModel}"
+                                    CommandParameter="{Binding .}"
+                                    SemanticProperties.Description="{Binding Name}"
+                                    Style="{StaticResource CardButton}" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</views:AppPage>

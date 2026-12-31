@@ -27,6 +27,7 @@ using UniFit.Services.Profile;
 using UniFit.Services.Reminders;
 using UniFit.Services.Settings;
 using UniFit.Services.Statistics;
+using UniFit.Services.Support;
 using UniFit.Services.Sync;
 using UniFit.Services.Time;
 using UniFit.Services.Training;
@@ -115,6 +116,14 @@ public static class MauiProgram
         services.AddSingleton<UniFit.Services.Backup.IBackupFiles, UniFit.Maui.Services.Backup.BackupFiles>();
         services.AddSingleton<UniFit.Services.Backup.BackupCheck>();
         services.AddSingleton<SettingsTransfer>();
+        services.AddSingleton<SupportMemory>();
+#if ANDROID
+        services.AddSingleton<ISupportStore, NoSupportStore>();
+#else
+        services.AddSingleton<ISupportStore, UniFit.Maui.Services.Support.SupportStore>();
+#endif
+        services.AddSingleton<ISupporterService, SupporterService>();
+        services.AddSingleton<UniFit.Services.Licenses.ILicenseService, UniFit.Services.Licenses.LicenseService>();
         services.AddSingleton<UniFit.Services.Sharing.IShareSheet, UniFit.Maui.Services.Sharing.ShareSheet>();
         services.AddSingleton<UniFit.Services.Sharing.ISharingService, UniFit.Services.Sharing.SharingService>();
         services.AddSingleton<UniFit.ViewModels.Sharing.ShareFlow>();
@@ -148,7 +157,7 @@ public static class MauiProgram
     {
         // Replaced by UseFigure3D where the app is built with a 3D engine.
         services.AddSingleton<IFigureSupport, FlatFigures>();
-        services.AddSingleton<IFigureRendererFactory, SkiaFigureRendererFactory>();
+        services.AddSingleton<IFigureRendererFactory>(provider => new SkiaFigureRendererFactory(() => provider.GetRequiredService<ISupporterService>().HasGoldenFigure));
     }
 
     private sealed class FlatFigures : IFigureSupport
@@ -178,5 +187,8 @@ public static class MauiProgram
         services.AddTransient<RemindersPage>().AddTransient<RemindersPageViewModel>();
         services.AddTransient<SyncPage>().AddTransient<SyncPageViewModel>();
         services.AddTransient<SciencePage>().AddTransient<SciencePageViewModel>();
+        services.AddTransient<SupportPage>().AddTransient<SupportPageViewModel>();
+        services.AddTransient<LicensesPage>().AddTransient<LicensesPageViewModel>();
+        services.AddTransient<LicensePage>().AddTransient<LicensePageViewModel>();
     }
 }

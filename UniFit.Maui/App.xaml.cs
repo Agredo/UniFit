@@ -2,6 +2,7 @@ using AgredoApplication.Maui.Tutorial;
 using UniFit.Maui.Views.Localization;
 using UniFit.Maui.Views.Pages;
 using UniFit.Services.Localization;
+using UniFit.Services.Support;
 using UniFit.Services.Sync;
 using UniFit.ViewModels.Navigation;
 
@@ -10,10 +11,12 @@ namespace UniFit.Maui;
 public partial class App : Application
 {
     private readonly ISyncService sync;
+    private readonly ISupporterService supporter;
 
-    public App(ILocalizationService localization, TutorialHost tutorials, ISyncService sync)
+    public App(ILocalizationService localization, TutorialHost tutorials, ISyncService sync, ISupporterService supporter)
     {
         this.sync = sync;
+        this.supporter = supporter;
         // Has to happen before any XAML with {loc:Translate} is loaded.
         Translations.Initialize(localization);
         InitializeComponent();
@@ -30,6 +33,9 @@ public partial class App : Application
         Routing.RegisterRoute(Routes.Badges, typeof(BadgesPage));
         Routing.RegisterRoute(Routes.ExercisePicker, typeof(ExercisePickerPage));
         Routing.RegisterRoute(Routes.Sync, typeof(SyncPage));
+        Routing.RegisterRoute(Routes.Support, typeof(SupportPage));
+        Routing.RegisterRoute(Routes.Licenses, typeof(LicensesPage));
+        Routing.RegisterRoute(Routes.License, typeof(LicensePage));
     }
 
     protected override Window CreateWindow(IActivationState? activationState)
@@ -39,6 +45,7 @@ public partial class App : Application
         // Phones cut the connections of an app in the background, so it must not pretend to be there.
         window.Stopped += async (_, _) => await sync.PauseAsync();
         window.Resumed += async (_, _) => await sync.ResumeAsync();
+        window.Created += async (_, _) => await supporter.CatchUpAsync();
         return window;
     }
 }

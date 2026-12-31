@@ -7,11 +7,12 @@ using UniFit.Motion;
 
 namespace UniFit.Maui.Controls.Figure.Skia;
 
-public sealed class SkiaFigureRendererFactory : IFigureRendererFactory
+/// <param name="isGolden">Asked for every picture, so a change shows at once.</param>
+public sealed class SkiaFigureRendererFactory(Func<bool> isGolden) : IFigureRendererFactory
 {
     public bool Has3D => false;
 
-    public IFigureRenderer Create(bool in3D) => new SkiaFigureRenderer();
+    public IFigureRenderer Create(bool in3D) => new SkiaFigureRenderer(isGolden);
 }
 
 /// <summary>
@@ -29,13 +30,8 @@ public sealed class SkiaFigureRenderer : IFigureRenderer
     private const float PullUpBarHalf = .6f;
     private const float RodWidth = .03f;
 
-    private static readonly SKColor Skin = SKColor.Parse("#DCE7E0");
-    private static readonly SKColor SkinFar = SKColor.Parse("#8FA398");
-    private static readonly SKColor Pants = SKColor.Parse("#2F6B52");
-    private static readonly SKColor PantsFar = SKColor.Parse("#23483A");
-    private static readonly SKColor Shoe = SKColor.Parse("#4DE790");
-    private static readonly SKColor ShoeFar = SKColor.Parse("#2E9E62");
-    private static readonly SKColor Hair = SKColor.Parse("#4A3B33");
+    private static readonly Palette Usual = Palette.Parse("#DCE7E0", "#8FA398", "#2F6B52", "#23483A", "#4DE790", "#2E9E62", "#4A3B33");
+    private static readonly Palette Golden = Palette.Parse("#F2DC9A", "#B0934F", "#8A6A1F", "#5F4814", "#FFD75E", "#A8842B", "#6B4E16");
     private static readonly SKColor Outline = SKColor.Parse("#121A14");
     private static readonly SKColor Floor = SKColor.Parse("#2A382E");
     private static readonly SKColor Furniture = SKColor.Parse("#3A4A40");
@@ -49,11 +45,13 @@ public sealed class SkiaFigureRenderer : IFigureRenderer
     private readonly SKPaint fill = new() { IsAntialias = true, Style = SKPaintStyle.Fill };
     private readonly SKPaint stroke = new() { IsAntialias = true, Style = SKPaintStyle.Stroke, StrokeJoin = SKStrokeJoin.Round };
     private readonly TapGestureRecognizer tap = new();
+    private readonly Func<bool> isGolden;
     private Action<Muscle>? muscleTapped;
     private FigureFrame? frame;
 
-    public SkiaFigureRenderer()
+    public SkiaFigureRenderer(Func<bool> isGolden)
     {
+        this.isGolden = isGolden;
         canvasView.PaintSurface += OnPaintSurface;
         tap.Tapped += OnTapped;
     }
@@ -113,6 +111,13 @@ public sealed class SkiaFigureRenderer : IFigureRenderer
         }
     }
 
+    /// <summary>Arms and legs on the far side of the body are darker.</summary>
+    private sealed record Palette(SKColor Skin, SKColor SkinFar, SKColor Pants, SKColor PantsFar, SKColor Shoe, SKColor ShoeFar, SKColor Hair)
+    {
+        public static Palette Parse(string skin, string skinFar, string pants, string pantsFar, string shoe, string shoeFar, string hair) =>
+            new(SKColor.Parse(skin), SKColor.Parse(skinFar), SKColor.Parse(pants), SKColor.Parse(pantsFar), SKColor.Parse(shoe), SKColor.Parse(shoeFar), SKColor.Parse(hair));
+    }
+
     private readonly record struct Circle(Vector3 Center, float Radius);
 
     private sealed record Layer(float Depth, Action Paint);
@@ -127,6 +132,7 @@ public sealed class SkiaFigureRenderer : IFigureRenderer
         private readonly IReadOnlyList<PlacedMuscle> muscles;
         private readonly SKImageInfo info;
         private readonly FlatView view;
+        private readonly Palette colors;
         private readonly float scale;
         private readonly float middleDepth;
 
@@ -136,6 +142,7 @@ public sealed class SkiaFigureRenderer : IFigureRenderer
             this.canvas = canvas;
             this.frame = frame;
             this.info = info;
+            colors = owner.isGolden() ? Golden : Usual;
             pose = frame.Pose;
             muscles = [.. MuscleRig.Place(pose, frame.MuscleShapes).Where(muscle => muscle.IsVisibleTo(frame.Camera))];
             view = new FlatView(frame.Bounds, info.Width, info.Height);
@@ -255,7 +262,7 @@ public sealed class SkiaFigureRenderer : IFigureRenderer
         {
             var depth = (Depth(shoulder) + Depth(elbow) + Depth(wrist)) / 3;
             var isFar = depth - middleDepth < FarDepth;
-            var skin = isFar ? SkinFar : Skin;
+            var skin = isFar ? colors.SkinFar : colors.Skin;
             layers.Add(new Layer(depth + (isFar ? 0 : .1f), () =>
             {
                 PaintPart(skin, upper, At(shoulder, .058f), At(elbow, .043f));
@@ -270,17 +277,17 @@ public sealed class SkiaFigureRenderer : IFigureRenderer
             var isFar = Depth(hip) - Depth(Joint.Pelvis) < FarDepth;
             layers.Add(new Layer(depth + (isFar ? -.1f : .05f), () =>
             {
-                PaintPart(isFar ? ShoeFar : Shoe, null, At(ankle, .042f), At(toe, .026f));
-                PaintPart(isFar ? SkinFar : Skin, shin, At(knee, .056f), At(ankle, .036f));
-                PaintPart(isFar ? PantsFar : Pants, thigh, At(hip, .088f), At(knee, .056f));
+                PaintPart(isFar ? colors.ShoeFar : colors.Shoe, null, At(ankle, .042f), At(toe, .026f));
+                PaintPart(isFar ? colors.SkinFar : colors.Skin, shin, At(knee, .056f), At(ankle, .036f));
+                PaintPart(isFar ? colors.PantsFar : colors.Pants, thigh, At(hip, .088f), At(knee, .056f));
             }));
         }
 
         private void PaintTrunk()
         {
-            PaintPart(Skin, null, At(Joint.Chest, .045f), At(Joint.Head, .05f));
-            PaintPart(Pants, Segment.Lumbar, At(Joint.Waist, .092f), At(Joint.HipR, .09f), At(Joint.HipL, .09f));
-            PaintPart(Skin, Segment.Thorax, At(Joint.Chest, .105f), At(Joint.ShoulderR, .062f), At(Joint.ShoulderL, .062f), At(Joint.Waist, .092f));
+            PaintPart(colors.Skin, null, At(Joint.Chest, .045f), At(Joint.Head, .05f));
+            PaintPart(colors.Pants, Segment.Lumbar, At(Joint.Waist, .092f), At(Joint.HipR, .09f), At(Joint.HipL, .09f));
+            PaintPart(colors.Skin, Segment.Thorax, At(Joint.Chest, .105f), At(Joint.ShoulderR, .062f), At(Joint.ShoulderL, .062f), At(Joint.Waist, .092f));
             PaintHead();
         }
 
@@ -292,10 +299,10 @@ public sealed class SkiaFigureRenderer : IFigureRenderer
 
             using var head = new SKPath();
             head.AddCircle(center.X, center.Y, .105f * scale);
-            Fill(head, Skin);
+            Fill(head, colors.Skin);
             canvas.Save();
             canvas.ClipPath(head, antialias: true);
-            owner.fill.Color = Hair;
+            owner.fill.Color = colors.Hair;
             canvas.DrawCircle(hair, .095f * scale, owner.fill);
             canvas.Restore();
             Stroke(head);

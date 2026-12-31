@@ -93,6 +93,15 @@
         <Setter Property="Stroke" Value="{StaticResource AccentDim}" />
     </Style>
 
+    <!--  Thanks to supporters  -->
+    <Style
+        x:Key="GoldCard"
+        BasedOn="{StaticResource Card}"
+        TargetType="Border">
+        <Setter Property="BackgroundColor" Value="{StaticResource GoldSoft}" />
+        <Setter Property="Stroke" Value="{StaticResource GoldDim}" />
+    </Style>
+
     <Style
         x:Key="ChoiceCard"
         BasedOn="{StaticResource Card}"

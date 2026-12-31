@@ -15,6 +15,9 @@ public static class Routes
     public const string Source = "SourcePage";
     public const string ExercisePicker = "ExercisePickerPage";
     public const string Sync = "SyncPage";
+    public const string Support = "SupportPage";
+    public const string Licenses = "LicensesPage";
+    public const string License = "LicensePage";
 
     /// <summary>The plans tab; closes everything that was opened above it.</summary>
     public const string PlansRoot = "//plans";

@@ -11,6 +11,7 @@ using UniFit.Services.Backup;
 using UniFit.Services.Reminders;
 using UniFit.Services.Settings;
 using UniFit.Services.Sharing;
+using UniFit.Services.Support;
 using UniFit.Services.Training;
 
 namespace UniFit.Services.Sync;
@@ -36,6 +37,7 @@ public sealed class SyncService : ISyncService
     private readonly ISharingService sharing;
     private readonly IAppSettings settings;
     private readonly SettingsTransfer transfer;
+    private readonly SupportMemory support;
     private readonly TimeProvider time;
     private readonly SemaphoreSlim gate = new(1, 1);
     private SynchronizationContext? ui;
@@ -51,6 +53,7 @@ public sealed class SyncService : ISyncService
         ISharingService sharing,
         IAppSettings settings,
         SettingsTransfer transfer,
+        SupportMemory support,
         TimeProvider time)
     {
         this.nearby = nearby;
@@ -62,6 +65,7 @@ public sealed class SyncService : ISyncService
         this.sharing = sharing;
         this.settings = settings;
         this.transfer = transfer;
+        this.support = support;
         this.time = time;
         nearby.DevicesChanged += (_, _) => DevicesChanged?.Invoke(this, EventArgs.Empty);
         nearby.Connected = AnswerAsync;
@@ -222,6 +226,7 @@ public sealed class SyncService : ISyncService
         if (parts.HasFlag(SyncParts.Settings))
         {
             message.Data.Settings = transfer.Read();
+            message.Data.Support = support.Read();
             message.SettingsChangedAt = settings.ChangedAt;
         }
 
@@ -324,9 +329,14 @@ public sealed class SyncService : ISyncService
             await RunAsync(notifications.RequestPermissionAsync);
         }
 
-        if (parts.HasFlag(SyncParts.Settings) && await RunAsync(() => Task.FromResult(TakeSettings(message, isMerge))))
+        if (parts.HasFlag(SyncParts.Settings))
         {
-            result = result! with { HasNewSettings = true };
+            // Independent of what is newer: support does not get lost, not even when this device takes over the other's data.
+            support.Take(message.Data!.Support);
+            if (await RunAsync(() => Task.FromResult(TakeSettings(message, isMerge))))
+            {
+                result = result! with { HasNewSettings = true };
+            }
         }
 
         await reminders.RefreshAsync();

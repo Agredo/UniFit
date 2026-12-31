@@ -220,7 +220,7 @@ An exercise with weights also needs `load` and, if required, `needs` in `exercis
 
 ## Privacy
 
-UniFit does not fetch anything from the internet; links to studies open the browser. The switch “Online features” is prepared for a later food search and is off by default. Every online feature must check `IAppSettings.OnlineAccess`.
+UniFit does not fetch anything from the internet; links to studies open the browser. The only exception is the store, if somebody wants to support UniFit (see Support). The switch “Online features” is prepared for a later food search and is off by default. Every online feature must check `IAppSettings.OnlineAccess`.
 
 **Backup:** The settings save everything to one JSON file and restore it on the same or another device, on any system. Restoring replaces the existing data, all of it or nothing. The file is not encrypted. New kinds of data belong in `BackupContent`, a test watches over that.
 
@@ -236,6 +236,16 @@ UniFit does not fetch anything from the internet; links to studies open the brow
 
 The rules are in `SyncMerger` and `SharingService`. New kinds of data need an entry in `PartOf` there, a test watches over that. `LiteDbRepository` remembers the time of every change by itself.
 
+## Support
+
+All features are free for everybody. Whoever likes can support UniFit in the settings, once (small, medium, large) or as a subscription (monthly, yearly). The thank-you is a badge in the profile and a golden figure, which can be switched off.
+
+- **Stores:** `SupportStore` sells through the App Store (iPhone, iPad, Mac) and the Microsoft Store, with [Plugin.InAppBilling](https://github.com/jamesmontemagno/InAppBillingPlugin). There is no store on Android yet, so the page is hidden there.
+- **Products:** `SupportProduct.All`. The ids are the ones in Partner Center; in App Store Connect, `com.agredoapplication.unifit.` comes in front.
+- **Memory:** The stores do not remember one-time support. `SupportMemory` keeps it on the device, and it is part of backups and of syncing the settings. A subscription counts until the end of the paid period, plus seven days for devices that were offline.
+- **Contact with the store:** when the support page is opened, and at the start of the app only if a paid period has ended or a purchase waits for approval.
+- **Trying it out:** A debug build for Windows that did not come from a package uses a simulated store. Nothing is paid there. On Apple devices, use a sandbox account.
+
 ## Note
 
 UniFit does not replace medical or therapeutic advice.
@@ -243,3 +253,10 @@ UniFit does not replace medical or therapeutic advice.
 ## License
 
 [MIT](LICENSE)
+
+The app lists the licences of everything it contains under Settings → Licences. The list is `licenses.json`, made by `tools/licenses`:
+
+1. On Windows, Linux and a Mac: restore the app, then run `python tools/licenses/collect.py raw-<system>.json`.
+2. Run `python tools/licenses/build.py raw-*.json`. It stops at packages that are not in `entries.json` yet.
+
+A test fails if a project uses a package that is not in the list.
