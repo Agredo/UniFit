@@ -11,7 +11,7 @@
        not follow ApplicationId (com.agredoapplication.unifit), which stays unchanged for
        Android/iOS. Publisher must match the certificate subject or MSIX signing fails with
        0x8007000B. The fourth version section is reserved by the Store and has to stay 0. -->
-  <Identity Name="21006AgredoApplication.UniFit" Publisher="CN=B267D9E1-E6F1-4B60-B1C1-BFA75BF2BF2B" Version="0.1.1.0" />
+  <Identity Name="21006AgredoApplication.UniFit" Publisher="CN=B267D9E1-E6F1-4B60-B1C1-BFA75BF2BF2B" Version="0.1.2.0" />
 
   <mp:PhoneIdentity PhoneProductId="3B1E0E5C-6B0B-4A53-9B53-6E1C7B3F2A10" PhonePublisherId="00000000-0000-0000-0000-000000000000"/>
 
