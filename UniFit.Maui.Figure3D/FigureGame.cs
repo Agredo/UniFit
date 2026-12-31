@@ -24,8 +24,8 @@ internal sealed class FigureGame : Game
 {
     private const float FieldOfView = 26;
     private const float DegreesPerWidth = 240;
-    private const float GoldMetallic = .45f;
-    private const float GoldRoughness = .35f;
+    private const float GoldMetallic = .3f;
+    private const float GoldRoughness = .38f;
 
     // Up to here it is a tap, in shares of the view. A finger never stays quite still.
     private const float TapDistance = .02f;
@@ -36,8 +36,11 @@ internal sealed class FigureGame : Game
     private static readonly Color4 Background = new(12 / 255f, 18 / 255f, 14 / 255f, 1f);
     private static readonly Color4 PrimaryColor = new(1f, 90 / 255f, 95 / 255f, 1f);
     private static readonly Color4 SecondaryColor = new(1f, 176 / 255f, 77 / 255f, 1f);
-    private static readonly Color4 BrightGold = new(242 / 255f, 212 / 255f, 128 / 255f, 1f);
-    private static readonly Color4 DarkGold = new(110 / 255f, 82 / 255f, 24 / 255f, 1f);
+    private static readonly Color4 BrightGold = new(1f, 206 / 255f, 92 / 255f, 1f);
+    private static readonly Color4 DarkGold = new(120 / 255f, 84 / 255f, 20 / 255f, 1f);
+
+    // The usual orange would get lost on gold.
+    private static readonly Color4 SecondaryOnGold = new(1f, 122 / 255f, 24 / 255f, 1f);
 
     private readonly FigureStyle style;
     private readonly bool isGolden;
@@ -168,7 +171,7 @@ internal sealed class FigureGame : Game
         picker = new FigurePicker(file);
         figureMaterials = [.. file.Materials.Select(material => isGolden ? CreateGold(loader, material) : loader.CreateMaterial(material))];
         primary = loader.CreateMaterial(PrimaryColor, 0, .6f);
-        secondary = loader.CreateMaterial(SecondaryColor, 0, .6f);
+        secondary = loader.CreateMaterial(isGolden ? SecondaryOnGold : SecondaryColor, 0, .6f);
 
         var names = file.Materials.Select(material => material.Name).ToList();
         muscleSlots = [.. Enum.GetNames<Muscle>().Select(name => names.IndexOf(name))];

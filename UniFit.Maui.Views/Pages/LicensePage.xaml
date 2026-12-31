@@ -16,7 +16,6 @@
         SelectionMode="None">
         <CollectionView.Header>
             <VerticalStackLayout Padding="16,16,16,0" Spacing="12">
-                <Label Style="{StaticResource Headline}" Text="{Binding License.Name}" />
                 <Label Style="{StaticResource Secondary}" Text="{Binding License.License}" />
                 <Button
                     Command="{Binding OpenWebsiteCommand}"

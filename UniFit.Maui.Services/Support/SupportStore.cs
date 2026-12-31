@@ -19,6 +19,9 @@ public sealed class SupportStore : ISupportStore
 
     public SupportStore() => billing = new Lazy<IInAppBilling>(Connect);
 
+#if WINDOWS
+#pragma warning disable CS0067 // The Microsoft Store has no approvals that come later.
+#endif
     public event EventHandler<SupportPurchase>? Arrived;
 
     public StoreKind Kind { get; } = FindStore();
