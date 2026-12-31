@@ -35,7 +35,7 @@ In the settings you can export all data to a JSON backup file and restore it on 
 
 ### Supporting UniFit
 
-You can support UniFit voluntarily with a one-time purchase or a subscription. The purchase is handled entirely by the store the app came from: by Apple in the App Store, by Microsoft in the Microsoft Store. Your payment and account data goes only to that store and is subject to its privacy policy. We do not receive your name, your address or your payment data. The stores only give us sales reports without names.
+Version 0.1.2 and earlier versions contain no purchases. In later versions, you can support UniFit voluntarily with a one-time purchase or a subscription. The purchase is handled entirely by the store the app came from: by Apple in the App Store, by Microsoft in the Microsoft Store. Your payment and account data goes only to that store and is subject to its privacy policy. We do not receive your name, your address or your payment data. The stores only give us sales reports without names.
 
 UniFit contacts the store when you open the page “Support UniFit”. If you have a subscription, the app also asks at the end of each paid period whether it has been renewed. The app only stores on your device that you have supported UniFit and until when a subscription is paid. This is also part of your backup file and is transferred when you sync the settings of two devices.
 
@@ -86,7 +86,7 @@ In den Einstellungen kannst du alle Daten in eine JSON-Sicherungsdatei exportier
 
 ### UniFit unterstützen
 
-Du kannst UniFit freiwillig unterstützen, mit einem einmaligen Kauf oder einem Abo. Den Kauf wickelt allein der Store ab, aus dem die App stammt: Apple im App Store, Microsoft im Microsoft Store. Deine Zahlungs- und Kontodaten gehen nur an diesen Store, dafür gilt seine Datenschutzerklärung. Wir erhalten weder deinen Namen noch deine Adresse oder Zahlungsdaten. Die Stores geben uns nur Verkaufsberichte ohne Namen.
+Version 0.1.2 und ältere enthalten keine Käufe. In späteren Versionen kannst du UniFit freiwillig unterstützen, mit einem einmaligen Kauf oder einem Abo. Den Kauf wickelt allein der Store ab, aus dem die App stammt: Apple im App Store, Microsoft im Microsoft Store. Deine Zahlungs- und Kontodaten gehen nur an diesen Store, dafür gilt seine Datenschutzerklärung. Wir erhalten weder deinen Namen noch deine Adresse oder Zahlungsdaten. Die Stores geben uns nur Verkaufsberichte ohne Namen.
 
 UniFit fragt den Store, wenn du die Seite „UniFit unterstützen“ öffnest. Hast du ein Abo, fragt die App außerdem am Ende jedes bezahlten Zeitraums, ob es verlängert wurde. Auf deinem Gerät merkt sich die App nur, dass du UniFit unterstützt hast und bis wann ein Abo bezahlt ist. Das steht auch in deiner Sicherungsdatei und wird übertragen, wenn du die Einstellungen zweier Geräte abgleichst.
 
