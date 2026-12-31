@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    x:Class="UniFit.Maui.Controls.MenuCard"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:controls="clr-namespace:UniFit.Maui.Controls"
+    x:Name="Card">
+
+    <Border Style="{StaticResource Card}">
+        <Grid ColumnDefinitions="24,*,20" ColumnSpacing="16">
+            <Image
+                HeightRequest="24"
+                Source="{Binding Icon, Source={x:Reference Card}, x:DataType=controls:MenuCard}"
+                VerticalOptions="Center"
+                WidthRequest="24" />
+            <VerticalStackLayout
+                Grid.Column="1"
+                Spacing="4"
+                VerticalOptions="Center">
+                <Label Style="{StaticResource CardTitle}" Text="{Binding Title, Source={x:Reference Card}, x:DataType=controls:MenuCard}" />
+                <Label Style="{StaticResource Secondary}" Text="{Binding Text, Source={x:Reference Card}, x:DataType=controls:MenuCard}" />
+            </VerticalStackLayout>
+            <Image
+                Grid.Column="2"
+                HeightRequest="20"
+                Source="chevron.png"
+                VerticalOptions="Center"
+                WidthRequest="20" />
+            <Button
+                Grid.ColumnSpan="3"
+                Command="{Binding Command, Source={x:Reference Card}, x:DataType=controls:MenuCard}"
+                SemanticProperties.Description="{Binding Title, Source={x:Reference Card}, x:DataType=controls:MenuCard}"
+                SemanticProperties.Hint="{Binding Text, Source={x:Reference Card}, x:DataType=controls:MenuCard}"
+                Style="{StaticResource CardButton}" />
+        </Grid>
+    </Border>
+
+</ContentView>

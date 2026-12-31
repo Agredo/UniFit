@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using AgredoApplication.MVVM.Services.Abstractions.Navigation;
 using AgredoApplication.MVVM.Services.Abstractions.UI;
 using AgredoApplication.Tutorial;
+using AgredoApplication.WhatsNew;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using UniFit.Services.Goals;
@@ -17,6 +18,7 @@ namespace UniFit.ViewModels.Pages;
 
 public partial class TodayPageViewModel(
     IWelcomeService welcome,
+    IWhatsNewPresenter whatsNew,
     ITodayPresenter presenter,
     IGoalService goals,
     IReminderService reminders,
@@ -68,6 +70,7 @@ public partial class TodayPageViewModel(
 
         // Runs at every start and after every change to the plan.
         await reminders.RefreshAsync();
+        await whatsNew.ShowIfNewAsync();
     }
 
     [RelayCommand]

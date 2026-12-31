@@ -1,5 +1,6 @@
 using AgredoApplication.Onboarding;
 using AgredoApplication.Tutorial;
+using AgredoApplication.WhatsNew;
 using UniFit.Models.Equipment;
 using UniFit.Services.Equipment;
 using UniFit.Services.Goals;
@@ -14,6 +15,7 @@ public sealed class WelcomeService(
     IOnboardingPresenter presenter,
     IOnboardingService onboarding,
     ITutorialEngine tutorial,
+    IWhatsNewService whatsNew,
     IPlanService plans,
     IGoalService goals,
     IWorkoutLogService log,
@@ -36,6 +38,9 @@ public sealed class WelcomeService(
         }
 
         await ShowAsync(isRepeated: false);
+
+        // For new users everything is new.
+        await whatsNew.MarkAsSeenAsync();
     }
 
     public Task ShowAgainAsync()

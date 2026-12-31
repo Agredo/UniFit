@@ -1276,10 +1276,10 @@
     <value>Speichert Trainings, Ziele, eigene Pläne, Profil, Gewichte, Ausrüstung, Erinnerungen und Einstellungen in einer Datei. Sie ist nicht verschlüsselt, bewahre sie also sicher auf.</value>
   </data>
   <data name="Backup_Export" xml:space="preserve">
-    <value>Daten sichern</value>
+    <value>Sichern</value>
   </data>
   <data name="Backup_Import" xml:space="preserve">
-    <value>Sicherung einspielen</value>
+    <value>Einspielen</value>
   </data>
   <data name="Backup_SavedTitle" xml:space="preserve">
     <value>Gesichert</value>
@@ -1322,9 +1322,6 @@
   </data>
   <data name="Sync_SettingsText" xml:space="preserve">
     <value>Tauscht deine Trainingsdaten mit deinen anderen Geräten im selben Netzwerk aus, verschlüsselt und ohne Internet.</value>
-  </data>
-  <data name="Sync_Open" xml:space="preserve">
-    <value>Geräte abgleichen</value>
   </data>
   <data name="Sync_Intro" xml:space="preserve">
     <value>Öffne diese Seite auf beiden Geräten und lass sie geöffnet. Beide müssen im selben WLAN oder Netzwerk sein.</value>
@@ -1495,7 +1492,7 @@
     <value>Teilen</value>
   </data>
   <data name="Share_Import" xml:space="preserve">
-    <value>Aus Datei</value>
+    <value>Aus Datei hinzufügen</value>
   </data>
   <data name="Share_Plan" xml:space="preserve">
     <value>Plan „{0}“</value>
@@ -1971,9 +1968,6 @@
   <data name="Support_SettingsText" xml:space="preserve">
     <value>UniFit ist kostenlos und ohne Werbung. Wenn du magst, hilf mit, dass das so bleibt.</value>
   </data>
-  <data name="Support_Open" xml:space="preserve">
-    <value>Ansehen</value>
-  </data>
   <data name="Support_Intro" xml:space="preserve">
     <value>UniFit ist kostenlos, ohne Werbung und ohne Konto. Alle Funktionen sind für alle da, auch ohne Unterstützung. Wenn du etwas beitragen möchtest, geht das hier.</value>
   </data>
@@ -2081,9 +2075,6 @@
   <data name="Licenses_SettingsText" xml:space="preserve">
     <value>UniFit und die freie Software, die darin steckt.</value>
   </data>
-  <data name="Licenses_Open" xml:space="preserve">
-    <value>Lizenzen ansehen</value>
-  </data>
   <data name="Licenses_Intro" xml:space="preserve">
     <value>UniFit ist freie Software unter der MIT-Lizenz. Es baut auf der Arbeit vieler anderer auf. Danke dafür! Tippe auf einen Eintrag, um die Lizenz zu lesen.</value>
   </data>
@@ -2092,5 +2083,14 @@
   </data>
   <data name="Support_Badge" xml:space="preserve">
     <value>Unterstützer-Abzeichen</value>
+  </data>
+  <data name="WhatsNew_Title" xml:space="preserve">
+    <value>Was ist neu?</value>
+  </data>
+  <data name="WhatsNew_Text" xml:space="preserve">
+    <value>Die Neuerungen dieser Version und der davor.</value>
+  </data>
+  <data name="Settings_WelcomeText" xml:space="preserve">
+    <value>Die Fragen vom ersten Start und die Tipps auf den Seiten.</value>
   </data>
 </root>

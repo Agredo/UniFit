@@ -13,6 +13,13 @@
     Title="{loc:Translate Nav_Plans}"
     x:DataType="vm:PlansPageViewModel">
 
+    <ContentPage.ToolbarItems>
+        <ToolbarItem
+            Command="{Binding ImportCommand}"
+            IconImageSource="from_file.png"
+            Text="{loc:Translate Share_Import}" />
+    </ContentPage.ToolbarItems>
+
     <ContentPage.Resources>
         <converter:HasTextConverter x:Key="HasText" />
     </ContentPage.Resources>
@@ -26,18 +33,13 @@
             SelectedItem="{Binding SelectedFilter}"
             SelectionMode="Single" />
 
-        <Grid Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="12">
-            <Button
-                tutorial:TutorialTarget.Name="plans.create"
-                Command="{Binding CreateCommand}"
-                Style="{StaticResource SecondaryButton}"
-                Text="{loc:Translate NewPlan_Title}" />
-            <Button
-                Grid.Column="1"
-                Command="{Binding ImportCommand}"
-                Style="{StaticResource SecondaryButton}"
-                Text="{loc:Translate Share_Import}" />
-        </Grid>
+        <Button
+            Grid.Row="1"
+            tutorial:TutorialTarget.Name="plans.create"
+            Command="{Binding CreateCommand}"
+            ImageSource="add.png"
+            Style="{StaticResource SecondaryButton}"
+            Text="{loc:Translate NewPlan_Title}" />
 
         <CollectionView Grid.Row="2" ItemsSource="{Binding Plans}">
             <CollectionView.ItemsLayout>

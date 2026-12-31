@@ -169,10 +169,11 @@ Zwei Zuordnungen in `ExerciseEffort` sind eigene Festlegungen und stammen nicht 
 
 ## Erster Start und Tutorials
 
-Beide Frameworks lassen sich auch in anderen Apps verwenden:
+Alle drei Frameworks lassen sich auch in anderen Apps verwenden:
 
 - [AgredoApplication.Maui.Onboarding](https://github.com/Agredo/AgredoApplication.Maui.Onboarding): die Fragen beim ersten Start
 - [AgredoApplication.Maui.Tutorial](https://github.com/Agredo/AgredoApplication.Maui.Tutorial): die Tour, Tipps im passenden Moment und die ersten Schritte
+- [AgredoApplication.Maui.WhatsNew](https://github.com/Agredo/AgredoApplication.Maui.WhatsNew): der Dialog, der nach einem Update zeigt, was neu ist
 
 Was UniFit daraus macht, steht in `UniFit.Services/Guidance`:
 
@@ -183,8 +184,9 @@ Was UniFit daraus macht, steht in `UniFit.Services/Guidance`:
 | `WelcomeService` | richtet die App mit den Antworten ein und lässt alle in Ruhe, die schon trainieren |
 | `UniFitTutorials` | Tour, Tipps und erste Schritte |
 | `GuidanceEvents` | was die App an die Tutorials meldet |
+| `whats-new.json` | die Neuigkeiten; ein Test schlägt fehl, wenn die Version der App keine hat |
 
-`GuidanceSetup` im App-Projekt gibt beiden das Aussehen von UniFit.
+`GuidanceSetup` im App-Projekt gibt ihnen das Aussehen von UniFit.
 
 ## Übungen verstehen und vorlesen
 
@@ -245,7 +247,7 @@ UniFit ruft keine Daten aus dem Internet ab; Links zu Studien öffnen den Browse
 - Das andere Gerät muss jedem Abgleich zustimmen, denn gekoppelt sein kann auch das Handy eines Freundes.
 - Eine eingespielte Sicherung gilt als alt: Beim Zusammenführen gewinnt, was auf dem anderen Gerät danach geändert oder gelöscht wurde.
 
-**Teilen:** Eigene Pläne und die Ausrüstung lassen sich einzeln weitergeben, als Datei oder direkt an ein Gerät in der Nähe. Beim Empfänger kommt nur dazu, was er noch nicht hat, ersetzt wird nichts. Aufgenommen wird eine Datei über „Aus Datei“ unter Pläne oder Ausrüstung.
+**Teilen:** Eigene Pläne und die Ausrüstung lassen sich einzeln weitergeben, als Datei oder direkt an ein Gerät in der Nähe. Beim Empfänger kommt nur dazu, was er noch nicht hat, ersetzt wird nichts. Aufgenommen wird eine Datei über das Datei-Symbol oben unter Pläne oder Ausrüstung.
 
 Die Regeln stehen in `SyncMerger` und `SharingService`. Neue Datenarten brauchen dort einen Eintrag in `PartOf`, ein Test achtet darauf. Den Zeitpunkt jeder Änderung merkt sich `LiteDbRepository` selbst.
 

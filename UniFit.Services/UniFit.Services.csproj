@@ -8,6 +8,10 @@
     <PackageReference Include="AgredoApplication.Nearby" Version="$(AgredoNearbyVersion)" />
     <PackageReference Include="AgredoApplication.Onboarding" Version="$(AgredoOnboardingVersion)" />
     <PackageReference Include="AgredoApplication.Tutorial" Version="$(AgredoTutorialVersion)" />
+    <PackageReference Include="AgredoApplication.WhatsNew" Version="$(AgredoWhatsNewVersion)" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Guidance\whats-new.json" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\UniFit.Models\UniFit.Models.csproj" />

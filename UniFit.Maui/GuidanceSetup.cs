@@ -1,12 +1,14 @@
 using AgredoApplication.Maui.Onboarding;
 using AgredoApplication.Maui.Tutorial;
+using AgredoApplication.Maui.WhatsNew;
+using AgredoApplication.WhatsNew;
 using UniFit.Maui.Controls.Figure;
 using UniFit.Services.Guidance;
 using UniFit.Services.Localization;
 
 namespace UniFit.Maui;
 
-/// <summary>Gives the onboarding and the tutorials the look of UniFit. Their content is in <c>UniFit.Services.Guidance</c>.</summary>
+/// <summary>Gives the onboarding, the tutorials and the release notes the look of UniFit. Their content is in <c>UniFit.Services.Guidance</c>.</summary>
 internal static class GuidanceSetup
 {
     private const string Regular = "OpenSansRegular";
@@ -62,5 +64,21 @@ internal static class GuidanceSetup
                     CornerRadius = 18,
                 };
                 options.DarkTheme = null;
-            });
+            })
+        .UseAgredoWhatsNew(() => ReleaseNotes.FromResource(typeof(WelcomeService).Assembly, "whats-new.json"), options =>
+        {
+            options.Theme = new WhatsNewTheme
+            {
+                Scrim = Color.FromArgb("#CC060A07"),
+                Surface = Card,
+                Stroke = Stroke,
+                Text = Text,
+                SecondaryText = SecondaryText,
+                Accent = Accent,
+                OnAccent = OnAccent,
+                FontFamily = Regular,
+                TitleFontFamily = Semibold,
+            };
+            options.DarkTheme = null;
+        });
 }

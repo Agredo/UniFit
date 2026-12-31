@@ -12,6 +12,17 @@
     Title="{loc:Translate Nav_Equipment}"
     x:DataType="vm:EquipmentPageViewModel">
 
+    <ContentPage.ToolbarItems>
+        <ToolbarItem
+            Command="{Binding ShareCommand}"
+            IconImageSource="share.png"
+            Text="{loc:Translate Share_Title}" />
+        <ToolbarItem
+            Command="{Binding ImportCommand}"
+            IconImageSource="from_file.png"
+            Text="{loc:Translate Share_Import}" />
+    </ContentPage.ToolbarItems>
+
     <ContentPage.Resources>
         <converter:HasTextConverter x:Key="HasText" />
     </ContentPage.Resources>
@@ -19,18 +30,6 @@
     <ScrollView>
         <VerticalStackLayout Padding="16" MaximumWidthRequest="720" Spacing="16">
             <Label Style="{StaticResource Lead}" Text="{loc:Translate Equipment_Intro}" />
-
-            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
-                <Button
-                    Command="{Binding ShareCommand}"
-                    Style="{StaticResource SecondaryButton}"
-                    Text="{loc:Translate Share_Title}" />
-                <Button
-                    Grid.Column="1"
-                    Command="{Binding ImportCommand}"
-                    Style="{StaticResource SecondaryButton}"
-                    Text="{loc:Translate Share_Import}" />
-            </Grid>
 
             <Border Style="{StaticResource Card}">
                 <VerticalStackLayout Spacing="8">

@@ -4,7 +4,7 @@ Wie aus dem aktuellen Stand von `main` ein Store-fähiges MSIX-Bundle (x64 + arm
 Vorbilder sind **Penban** (`docs/store-release.md`, `scripts/build-release.ps1`,
 `Penban.Maui.csproj`), **Nexile** (`BUILD.md`) und **UniTracks** (`PACKAGING.md`).
 
-Aktueller Stand: **UniFit 0.1.2** (Build 8), Windows-Paketversion **0.1.2.0**.
+Aktueller Stand im Code: **UniFit 0.1.3** (Build 9), Windows-Paketversion **0.1.3.0**.
 
 Seit 0.1.1 ist das Bundle deutlich kleiner: **117,9 MB statt 208,3 MB (−43 %)** – Details unter
 [Paketgröße reduzieren](#paketgröße-reduzieren-011).
@@ -54,15 +54,16 @@ Drei Stellen müssen zusammenpassen, sonst bricht `scripts\build-release.ps1` ab
 
 | Stelle | Datei | Wert |
 | --- | --- | --- |
-| `ApplicationDisplayVersion` | `UniFit.Maui\UniFit.Maui.csproj` | `0.1.2` |
-| `ApplicationVersion` | `UniFit.Maui\UniFit.Maui.csproj` | `8` (Android-`versionCode` und Buildnummer bei TestFlight, nicht die Store-Paketversion) |
-| `Identity Version` | `UniFit.Maui\Platforms\Windows\Package.appxmanifest` | `0.1.2.0` |
+| `ApplicationDisplayVersion` | `UniFit.Maui\UniFit.Maui.csproj` | `0.1.3` |
+| `ApplicationVersion` | `UniFit.Maui\UniFit.Maui.csproj` | `9` (Android-`versionCode` und Buildnummer bei TestFlight, nicht die Store-Paketversion) |
+| `Identity Version` | `UniFit.Maui\Platforms\Windows\Package.appxmanifest` | `0.1.3.0` |
 
 - Die vierte Stelle gehört dem Store und bleibt `0`. Die MSIX-Werkzeuge übernehmen die Version
   **nicht** aus `ApplicationDisplayVersion`, sondern lesen `Identity Version` wörtlich aus dem
   Manifest.
 - Der Store nimmt eine Paketversion nur einmal an. Vor einer neuen Einreichung alle Stellen
-  gemeinsam anheben (z. B. `0.1.2` → `0.1.2.0`).
+  gemeinsam anheben (z. B. `0.1.3` → `0.1.3.0`). Zu jeder Version gehören Neuigkeiten in
+  `UniFit.Services\Guidance\whats-new.json`, sonst schlägt ein Test fehl.
 - Eine abgelehnte Einreichung verbraucht die Version ebenfalls.
 
 ## Store-Identität

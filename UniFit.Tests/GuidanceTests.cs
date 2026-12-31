@@ -1,5 +1,6 @@
 using AgredoApplication.Onboarding;
 using AgredoApplication.Tutorial;
+using AgredoApplication.WhatsNew;
 using UniFit.Data.Content;
 using UniFit.Models.Equipment;
 using UniFit.Models.Exercises;
@@ -37,6 +38,7 @@ public class GuidanceTests
     private readonly WelcomeFlow flow;
     private readonly Player player;
     private readonly WelcomeService welcome;
+    private readonly WhatsNewService whatsNew = new("1.0", () => new ReleaseNotes(new Release("1.0", new Change(ChangeKind.Feature, "Something"))), new MemoryWhatsNewStore());
 
     public GuidanceTests()
     {
@@ -48,7 +50,7 @@ public class GuidanceTests
         tutorial = new TutorialEngine(UniFitTutorials.Create(localization), new MemoryTutorialStore(), time);
         flow = new WelcomeFlow(new StarterPlans(content), reminders, localization);
         player = new Player(onboarding);
-        welcome = new WelcomeService(flow, player, onboarding, tutorial, plans, new GoalService(repository, new ProgressionService(exercises), new WeightProgressionService(exercises), log, equipment, exercises, time), log, profiles, equipment);
+        welcome = new WelcomeService(flow, player, onboarding, tutorial, whatsNew, plans, new GoalService(repository, new ProgressionService(exercises), new WeightProgressionService(exercises), log, equipment, exercises, time), log, profiles, equipment);
     }
 
     [Fact]
@@ -95,6 +97,19 @@ public class GuidanceTests
 
         await welcome.ShowIfDueAsync();
         Assert.Equal(1, player.Shown);
+    }
+
+    [Fact]
+    public async Task New_users_see_no_release_notes_but_everybody_else_does()
+    {
+        await log.AddAsync(new WorkoutRecord());
+        await welcome.ShowIfDueAsync();
+        Assert.NotEmpty(await whatsNew.GetUnseenAsync());
+
+        var fresh = new GuidanceTests();
+        fresh.player.IsSkipping = true;
+        await fresh.welcome.ShowIfDueAsync();
+        Assert.Empty(await fresh.whatsNew.GetUnseenAsync());
     }
 
     [Fact]

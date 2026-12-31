@@ -13,6 +13,14 @@
     Title="{Binding Detail.Card.Name}"
     x:DataType="vm:PlanDetailPageViewModel">
 
+    <ContentPage.ToolbarItems>
+        <ToolbarItem
+            x:Name="ShareItem"
+            Command="{Binding ShareCommand}"
+            IconImageSource="share.png"
+            Text="{loc:Translate Share_Title}" />
+    </ContentPage.ToolbarItems>
+
     <ContentPage.Resources>
         <converter:HasTextConverter x:Key="HasText" />
     </ContentPage.Resources>
@@ -68,20 +76,12 @@
                 IsVisible="{Binding IsBuiltIn}"
                 Style="{StaticResource SecondaryButton}"
                 Text="{loc:Translate Plan_Copy}" />
-            <Grid
-                ColumnDefinitions="*,*"
-                ColumnSpacing="12"
-                IsVisible="{Binding IsOwn}">
-                <Button
-                    Command="{Binding EditCommand}"
-                    Style="{StaticResource SecondaryButton}"
-                    Text="{loc:Translate Plan_Edit}" />
-                <Button
-                    Grid.Column="1"
-                    Command="{Binding ShareCommand}"
-                    Style="{StaticResource SecondaryButton}"
-                    Text="{loc:Translate Share_Title}" />
-            </Grid>
+            <Button
+                Command="{Binding EditCommand}"
+                ImageSource="edit.png"
+                IsVisible="{Binding IsOwn}"
+                Style="{StaticResource SecondaryButton}"
+                Text="{loc:Translate Plan_Edit}" />
 
             <Label Style="{StaticResource Headline}" Text="{loc:Translate PlanDetail_Workouts}" />
             <Label IsVisible="{Binding Detail.TurnsText, Converter={StaticResource HasText}}" Text="{Binding Detail.TurnsText}" />
