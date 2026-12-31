@@ -13,5 +13,7 @@
 		<intent>
 			<action android:name="android.intent.action.TTS_SERVICE" />
 		</intent>
+		<!-- Without this Android hides UniTracks from UniFit. -->
+		<package android:name="com.agredoapplication.unitracks" />
 	</queries>
 </manifest>

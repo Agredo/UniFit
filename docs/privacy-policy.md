@@ -39,6 +39,10 @@ Version 0.1.2 and earlier versions contain no purchases. In later versions, you 
 
 UniFit contacts the store when you open the page “Support UniFit”. If you have a subscription, the app also asks at the end of each paid period whether it has been renewed. If a purchase still has to be approved, for example by a parent, the app asks for it each time it starts until the purchase has arrived. The app only stores on your device that you have supported UniFit and until when a subscription is paid. This is also part of your backup file and is transferred when you sync the settings of two devices.
 
+### Points in UniTracks
+
+If you also use our app UniTracks on the same device, you can let your workouts count there. This is off by default, and you switch it on in the settings. UniFit then leaves a list for UniTracks on your device with three details for every finished workout: a random number that identifies it, when it ended and how long it took. Exercises, weights and body data are not part of it. Only our own apps can read this list, and nothing goes to the internet. When you switch it off, UniFit deletes the list. UniTracks keeps what it has already counted until you delete it there.
+
 ### Online features
 
 The “Online features” switch is prepared for a later food search and is off by default. Every future online feature will check this setting first. Currently no online feature is active.
@@ -89,6 +93,10 @@ In den Einstellungen kannst du alle Daten in eine JSON-Sicherungsdatei exportier
 Version 0.1.2 und ältere enthalten keine Käufe. In späteren Versionen kannst du UniFit freiwillig unterstützen, mit einem einmaligen Kauf oder einem Abo. Den Kauf wickelt allein der Store ab, aus dem die App stammt: Apple im App Store, Microsoft im Microsoft Store. Deine Zahlungs- und Kontodaten gehen nur an diesen Store, dafür gilt seine Datenschutzerklärung. Wir erhalten weder deinen Namen noch deine Adresse oder Zahlungsdaten. Die Stores geben uns nur Verkaufsberichte ohne Namen.
 
 UniFit fragt den Store, wenn du die Seite „UniFit unterstützen“ öffnest. Hast du ein Abo, fragt die App außerdem am Ende jedes bezahlten Zeitraums, ob es verlängert wurde. Muss ein Kauf noch freigegeben werden, zum Beispiel von einem Elternteil, fragt die App bei jedem Start danach, bis der Kauf angekommen ist. Auf deinem Gerät merkt sich die App nur, dass du UniFit unterstützt hast und bis wann ein Abo bezahlt ist. Das steht auch in deiner Sicherungsdatei und wird übertragen, wenn du die Einstellungen zweier Geräte abgleichst.
+
+### Punkte in UniTracks
+
+Nutzt du auf demselben Gerät auch unsere App UniTracks, kannst du deine Trainings dort mitzählen lassen. Das ist anfangs aus, du schaltest es in den Einstellungen ein. UniFit legt dann auf deinem Gerät eine Liste für UniTracks ab, mit drei Angaben zu jedem fertigen Training: eine zufällige Nummer zur Unterscheidung, wann es zu Ende war und wie lange es gedauert hat. Übungen, Gewichte und Körperdaten gehören nicht dazu. Nur unsere eigenen Apps können diese Liste lesen, und nichts davon geht ins Internet. Schaltest du es aus, löscht UniFit die Liste. Was UniTracks schon gezählt hat, bleibt dort, bis du es dort löschst.
 
 ### Online-Funktionen
 

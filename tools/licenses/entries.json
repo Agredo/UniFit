@@ -1,5 +1,6 @@
 [
   { "name": "UniFit", "license": "MIT", "url": "https://github.com/Agredo/UniFit", "texts": ["/LICENSE"] },
+  { "name": "AgredoApplication.Maui.AppBridge", "license": "MIT", "url": "https://github.com/Agredo/AgredoApplication.Maui.AppBridge", "packages": ["AgredoApplication.Maui.AppBridge", "AgredoApplication.AppBridge"], "texts": ["agredo.txt"] },
   { "name": "AgredoApplication.Maui.Nearby", "license": "MIT", "url": "https://github.com/Agredo/AgredoApplication.Maui.Nearby", "packages": ["AgredoApplication.Maui.Nearby", "AgredoApplication.Nearby"], "texts": ["agredo.txt"] },
   { "name": "AgredoApplication.Maui.Onboarding", "license": "MIT", "url": "https://github.com/Agredo/AgredoApplication.Maui.Onboarding", "packages": ["AgredoApplication.Maui.Onboarding", "AgredoApplication.Onboarding"], "texts": ["agredo.txt"] },
   { "name": "AgredoApplication.Maui.Tutorial", "license": "MIT", "url": "https://github.com/Agredo/AgredoApplication.Maui.Tutorial", "packages": ["AgredoApplication.Maui.Tutorial", "AgredoApplication.Tutorial"], "texts": ["agredo.txt"] },

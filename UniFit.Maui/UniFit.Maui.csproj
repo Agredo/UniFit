@@ -110,6 +110,7 @@
 		<PackageReference Include="AgredoApplication.Maui.Onboarding" Version="$(AgredoOnboardingVersion)" />
 		<PackageReference Include="AgredoApplication.Maui.Tutorial" Version="$(AgredoTutorialVersion)" />
 		<PackageReference Include="AgredoApplication.Maui.WhatsNew" Version="$(AgredoWhatsNewVersion)" />
+		<PackageReference Include="AgredoApplication.Maui.AppBridge" Version="$(AgredoAppBridgeVersion)" />
 	</ItemGroup>
 
 	<ItemGroup>

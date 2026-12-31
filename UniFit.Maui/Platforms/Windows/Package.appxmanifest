@@ -48,4 +48,13 @@
     <rescap:Capability Name="runFullTrust" />
   </Capabilities>
 
+  <!-- What UniFit leaves for UniTracks. Only apps of the same publisher can open the folder. -->
+  <Extensions>
+    <Extension Category="windows.publisherCacheFolders">
+      <PublisherCacheFolders>
+        <Folder Name="AppBridge" />
+      </PublisherCacheFolders>
+    </Extension>
+  </Extensions>
+
 </Package>

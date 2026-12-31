@@ -33,6 +33,7 @@
 		<AgredoOnboardingVersion>0.1.2</AgredoOnboardingVersion>
 		<AgredoTutorialVersion>0.1.2</AgredoTutorialVersion>
 		<AgredoWhatsNewVersion>0.1.1</AgredoWhatsNewVersion>
+		<AgredoAppBridgeVersion>0.1.0-preview.1</AgredoAppBridgeVersion>
 
 		<PublishReadyToRun>false</PublishReadyToRun>
 	</PropertyGroup>

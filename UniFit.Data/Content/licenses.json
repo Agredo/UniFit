@@ -9,6 +9,24 @@
    ]
   },
   {
+   "name": "AgredoApplication.Maui.AppBridge",
+   "license": "MIT",
+   "url": "https://github.com/Agredo/AgredoApplication.Maui.AppBridge",
+   "packages": [
+    "AgredoApplication.AppBridge",
+    "AgredoApplication.Maui.AppBridge"
+   ],
+   "platforms": [
+    "android",
+    "ios",
+    "maccatalyst",
+    "windows"
+   ],
+   "texts": [
+    "agredo.txt"
+   ]
+  },
+  {
    "name": "AgredoApplication.Maui.Nearby",
    "license": "MIT",
    "url": "https://github.com/Agredo/AgredoApplication.Maui.Nearby",
