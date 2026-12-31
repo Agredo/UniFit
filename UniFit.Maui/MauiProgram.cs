@@ -104,7 +104,9 @@ public static class MauiProgram
         services.AddSingleton<IWorkoutFactory, WorkoutFactory>();
         services.AddSingleton<IPlanService, PlanService>();
         services.AddSingleton<IWorkoutPlanner, WorkoutPlanner>();
+        services.AddSingleton<IWorkoutTimeEstimator, WorkoutTimeEstimator>();
         services.AddSingleton<IPlanAnalyzer, PlanAnalyzer>();
+        services.AddSingleton<IPlanGapService, PlanGapService>();
         services.AddSingleton<IPlanSuggestionService, PlanSuggestionService>();
         services.AddSingleton<IPlanEditorService, PlanEditorService>();
         services.AddSingleton<INotificationScheduler, NotificationScheduler>();

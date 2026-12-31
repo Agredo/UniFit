@@ -34,17 +34,19 @@ internal sealed class TestApp
         var (progression, weightProgression) = (new ProgressionService(Exercises), new WeightProgressionService(Exercises));
         Goals = new GoalService(Repository, progression, weightProgression, Log, Equipment, Exercises, Time);
         Planner = new WorkoutPlanner(Repository, Log, Equipment, Exercises, progression, weightProgression, Workouts, Time);
-        Suggestions = new PlanSuggestionService(Content, Workouts, Plans, Texts, Localization);
-        Editor = new PlanEditorService(Plans, Suggestions, Exercises, Equipment, Localization);
+        Estimator = new WorkoutTimeEstimator(Content);
+        Suggestions = new PlanSuggestionService(Content, Workouts, Estimator, Texts, Localization);
+        Editor = new PlanEditorService(Plans, Suggestions, Exercises, Equipment, Log, Localization);
+        Gaps = new PlanGapService(Exercises, Equipment, Suggestions);
         Runner = new WorkoutRunner(new FakeTicker(), Time, new SilentCues());
         Starter = new WorkoutStarter(Runner, Workouts, Log, Equipment, Exercises);
-        Analyzer = new PlanAnalyzer(Exercises, Planner, Plans, Profiles);
-        Catalog = new CatalogPresenter(Exercises, Plans, Planner, Equipment, Analyzer, Texts, Localization, Time);
+        Analyzer = new PlanAnalyzer(Exercises, Planner, Estimator, Profiles);
+        Catalog = new CatalogPresenter(Exercises, Plans, Planner, Equipment, Analyzer, Gaps, Estimator, Texts, Localization, Time);
         Statistics = new StatisticsService(Log, Exercises, Profiles, Time);
         var gamification = new GamificationService(Log, Profiles, Exercises, Time);
-        Today = new TodayPresenter(Goals, Plans, Planner, gamification, Exercises, Texts, Localization);
+        Today = new TodayPresenter(Goals, Plans, Planner, Estimator, gamification, Exercises, Texts, Localization);
         GoalForm = new GoalFormPresenter(Goals, Exercises, Equipment, Log, Texts, Localization, Time);
-        Completion = new WorkoutCompletionService(Log, Goals, Plans, new NoReminders(), Profiles, Statistics, Exercises, gamification, Time);
+        Completion = new WorkoutCompletionService(Log, Goals, Plans, new NoReminders(), Profiles, Statistics, Exercises, gamification, Estimator, Time);
     }
 
     public ContentCatalog Content { get; } = new();
@@ -62,6 +64,8 @@ internal sealed class TestApp
     public WorkoutPlanner Planner { get; }
     public PlanSuggestionService Suggestions { get; }
     public PlanEditorService Editor { get; }
+    public PlanGapService Gaps { get; }
+    public WorkoutTimeEstimator Estimator { get; }
     public WorkoutRunner Runner { get; }
     public WorkoutStarter Starter { get; }
     public PlanAnalyzer Analyzer { get; }

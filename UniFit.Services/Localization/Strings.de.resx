@@ -1573,7 +1573,7 @@
     <value>Der Plan in Zahlen</value>
   </data>
   <data name="PlanDetail_FactsNote" xml:space="preserve">
-    <value>Die Zeiten sind geschätzt: 3 Sekunden pro Wiederholung und die eingestellten Pausen.</value>
+    <value>Die Zeiten sind geschätzt: das Tempo der Animation, 10 Sekunden Vorbereitung pro Satz und die eingestellten Pausen. Nach drei Trainings richten sie sich danach, wie lange du wirklich brauchst.</value>
   </data>
   <data name="PlanDetail_Sets" xml:space="preserve">
     <value>Sätze pro Muskel und Woche</value>
@@ -1586,9 +1586,6 @@
   </data>
   <data name="PlanFact_Workout" xml:space="preserve">
     <value>Dauer pro Training</value>
-  </data>
-  <data name="PlanFact_MinutesRange" xml:space="preserve">
-    <value>Etwa {0} bis {1} Minuten</value>
   </data>
   <data name="PlanFact_Week" xml:space="preserve">
     <value>Pro Woche</value>
@@ -1849,19 +1846,16 @@
     <value>So viel schaffe ich höchstens am Stück</value>
   </data>
   <data name="Editor_Duration" xml:space="preserve">
-    <value>Etwa {0} Min. pro Training</value>
+    <value>Pro Training etwa {0} Min., pro Woche etwa {1} Min.</value>
   </data>
   <data name="Editor_DurationRange" xml:space="preserve">
-    <value>Etwa {0} bis {1} Min. pro Training</value>
+    <value>Pro Training etwa {0} bis {1} Min., pro Woche etwa {2} Min.</value>
   </data>
   <data name="Editor_Empty" xml:space="preserve">
     <value>Füge die erste Übung hinzu</value>
   </data>
   <data name="Editor_Gap" xml:space="preserve">
     <value>Noch nicht dabei: {0}</value>
-  </data>
-  <data name="Editor_CloseGap" xml:space="preserve">
-    <value>{0} hinzufügen</value>
   </data>
   <data name="Editor_LeaveTitle" xml:space="preserve">
     <value>Änderungen verwerfen?</value>
@@ -1898,5 +1892,77 @@
   </data>
   <data name="Welcome_FocusText" xml:space="preserve">
     <value>Du kannst mehrere wählen.</value>
+  </data>
+  <data name="Region_Chest" xml:space="preserve">
+    <value>Brust</value>
+  </data>
+  <data name="Region_Back" xml:space="preserve">
+    <value>Rücken</value>
+  </data>
+  <data name="Region_Shoulders" xml:space="preserve">
+    <value>Schultern</value>
+  </data>
+  <data name="Region_Arms" xml:space="preserve">
+    <value>Arme</value>
+  </data>
+  <data name="Region_Core" xml:space="preserve">
+    <value>Bauch</value>
+  </data>
+  <data name="Region_Hips" xml:space="preserve">
+    <value>Po und Hüfte</value>
+  </data>
+  <data name="Region_Legs" xml:space="preserve">
+    <value>Beine</value>
+  </data>
+  <data name="Filter_Missing" xml:space="preserve">
+    <value>Fehlt im Plan</value>
+  </data>
+  <data name="Exercises_ByBody" xml:space="preserve">
+    <value>Nach Körperteil</value>
+  </data>
+  <data name="Exercises_Tap" xml:space="preserve">
+    <value>Tippe auf einen Muskel oder wähle unten eine Region.</value>
+  </data>
+  <data name="Exercises_TapOrTurn" xml:space="preserve">
+    <value>Tippe auf einen Muskel. Zieh an der Figur, um sie zu drehen.</value>
+  </data>
+  <data name="Exercises_ForMuscles" xml:space="preserve">
+    <value>{0} · Übungen: {1}</value>
+  </data>
+  <data name="Exercises_Helps" xml:space="preserve">
+    <value>{0} · hilft auch bei: {1}</value>
+  </data>
+  <data name="Exercises_ClearMuscles" xml:space="preserve">
+    <value>Alle Übungen zeigen</value>
+  </data>
+  <data name="Common_Done" xml:space="preserve">
+    <value>Fertig</value>
+  </data>
+  <data name="Gap_Suggest" xml:space="preserve">
+    <value>Vorschläge für fehlende Körperteile</value>
+  </data>
+  <data name="Gap_None" xml:space="preserve">
+    <value>Alle Körperteile sind dabei.</value>
+  </data>
+  <data name="Gap_Add" xml:space="preserve">
+    <value>Hinzufügen</value>
+  </data>
+  <data name="Gap_AddTo" xml:space="preserve">
+    <value>Zu „{0}“ hinzufügen</value>
+  </data>
+  <data name="Gap_AddAll" xml:space="preserve">
+    <value>Alle hinzufügen</value>
+  </data>
+  <data name="Gap_Choose" xml:space="preserve">
+    <value>Andere Übung wählen</value>
+  </data>
+  <data name="Gap_NoEquipment" xml:space="preserve">
+    <value>Dafür fehlt dir noch ein passendes Gerät: {0}</value>
+  </data>
+  <data name="Plan_Turns" xml:space="preserve">
+    <value>Pro Trainingstag ist ein Training dran, immer im Wechsel: {0}</value>
+  </data>
+  <data name="PlanFact_NamedMinutes" xml:space="preserve">
+    <value>{0}: etwa {1} Min.</value>
   </data>
 </root>

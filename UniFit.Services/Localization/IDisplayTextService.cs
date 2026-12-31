@@ -31,6 +31,7 @@ public interface IDisplayTextService
     string Needs(IEnumerable<Exercise> exercises);
 
     string Muscles(IEnumerable<Muscle> muscles);
+    string Region(BodyRegion region);
     string Category(ExerciseCategory category);
     string Category(PlanCategory category);
     string Level(int level);

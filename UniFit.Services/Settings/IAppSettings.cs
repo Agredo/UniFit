@@ -16,6 +16,12 @@ public interface IFigureSupport
     (string Needs, string Has)? Missing => null;
 }
 
+public static class FigureSupportExtensions
+{
+    /// <summary>Whether large views show the 3D figure: this device can, and the user has not chosen the flat one.</summary>
+    public static bool Shows3D(this IFigureSupport figures, IAppSettings settings) => figures.Has3D && settings.Figure != FigureStyle.Flat;
+}
+
 public interface IAppSettings
 {
     /// <summary>Two-letter code, or empty to follow the device.</summary>

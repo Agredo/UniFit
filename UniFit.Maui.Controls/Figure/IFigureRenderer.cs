@@ -4,7 +4,8 @@ using UniFit.Motion;
 namespace UniFit.Maui.Controls.Figure;
 
 /// <summary>Muscles to light up on the figure.</summary>
-public sealed record MuscleHighlight(IReadOnlyList<Muscle> Primary, IReadOnlyList<Muscle> Secondary)
+/// <param name="ShowsOthers">Hints at the other muscles, so that there is something to tap. The 3D figure always shows them.</param>
+public sealed record MuscleHighlight(IReadOnlyList<Muscle> Primary, IReadOnlyList<Muscle> Secondary, bool ShowsOthers = false)
 {
     public static MuscleHighlight None { get; } = new([], []);
 }
@@ -34,11 +35,17 @@ public interface IFigureRenderer : IDisposable
     /// <summary>True when the view reacts to touch or the mouse, for example to turn the figure.</summary>
     bool IsInteractive => false;
 
+    /// <summary>Called on the UI thread with a muscle the user has tapped. Null switches tapping off.</summary>
+    Action<Muscle>? MuscleTapped { get; set; }
+
     void Render(FigureFrame frame);
 }
 
 public interface IFigureRendererFactory
 {
+    /// <summary>Whether <see cref="Create"/> gives a 3D figure when it is asked for one.</summary>
+    bool Has3D { get; }
+
     /// <param name="in3D">
     /// The view is large and stands alone on its page, so a 3D engine may run in it. Small figures in lists stay flat.
     /// </param>

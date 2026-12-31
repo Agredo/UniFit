@@ -1,5 +1,4 @@
 using UniFit.Models.Plans;
-using UniFit.Models.Training;
 
 namespace UniFit.Services.Plans;
 
@@ -30,9 +29,4 @@ public interface IPlanService
     /// <summary>The running plan goes on as another plan, for example a copy with more exercises. The progress stays.</summary>
     Task ContinueWithAsync(string planId);
     Task WorkoutCompletedAsync(string planId);
-
-    /// <summary>Rough length of a workout in minutes.</summary>
-    int EstimateMinutes(Workout workout);
-
-    double EstimateSeconds(Workout workout);
 }

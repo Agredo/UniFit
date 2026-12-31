@@ -85,11 +85,13 @@ public sealed record PlanStateCard(string WeekText, string WorkoutsText, double 
 /// <summary>One line of an overview, for example "Per workout" and "about 25 min.".</summary>
 public sealed record FactRow(string Name, string Text);
 
+/// <param name="TurnsText">That there is one workout per day, if the plan has more than one. Otherwise empty.</param>
 public sealed record PlanDetail(
     PlanCard Card,
     IReadOnlyList<PlanWorkoutCard> Workouts,
     PlanStateCard? State,
     string StartText,
+    string TurnsText,
     bool IsMissingEquipment,
     IReadOnlyList<FactRow> Facts,
     IReadOnlyList<Muscle> PrimaryMuscles,

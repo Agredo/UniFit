@@ -18,12 +18,15 @@ namespace UniFit.Maui.Figure3D;
 
 /// <summary>
 /// The scene with the figure, its equipment and a floor. Runs on its own thread; <see cref="Show"/> only
-/// leaves the newest frame for it. Dragging turns the camera.
+/// leaves the newest frame for it. Dragging turns the camera, a tap finds the muscle below it.
 /// </summary>
 internal sealed class FigureGame : Game
 {
     private const float FieldOfView = 26;
     private const float DegreesPerWidth = 240;
+
+    // Up to here it is a tap, in shares of the view. A finger never stays quite still.
+    private const float TapDistance = .02f;
     private const float MaximumPitch = 60;
     private const float MinimumPitch = -4;
 
@@ -54,6 +57,10 @@ internal sealed class FigureGame : Game
     private float focusDepth;
     private float yaw;
     private float pitch;
+    private FigurePicker picker = null!;
+    private Vector2? grip;
+    private Vector2 lastPointer;
+    private bool isTurning;
 
     public FigureGame(FigureStyle style)
     {
@@ -67,6 +74,9 @@ internal sealed class FigureGame : Game
 
     /// <summary>The first picture is on screen. Until then the engine translates its shaders. Raised on the game thread.</summary>
     public event Action? FirstPictureShown;
+
+    /// <summary>Raised on the game thread.</summary>
+    public event Action<Muscle>? MuscleTapped;
 
     /// <summary>Called from the UI thread.</summary>
     public void Show(FigureFrame frame) => newest = frame;
@@ -149,6 +159,7 @@ internal sealed class FigureGame : Game
     private void LoadFigure(ModelLoader loader)
     {
         var file = ModelLoader.Read(style == FigureStyle.Female ? "unifit-figure-female.glb" : "unifit-figure-male.glb");
+        picker = new FigurePicker(file);
         figureMaterials = [.. file.Materials.Select(material => loader.CreateMaterial(material))];
         primary = loader.CreateMaterial(PrimaryColor, 0, .6f);
         secondary = loader.CreateMaterial(SecondaryColor, 0, .6f);
@@ -249,13 +260,7 @@ internal sealed class FigureGame : Game
             pitch = 0;
         }
 
-        // The mouse and the first finger both move the pointer.
-        if (Input.IsMouseButtonDown(MouseButton.Left))
-        {
-            yaw -= Input.MouseDelta.X * DegreesPerWidth;
-            pitch += Input.MouseDelta.Y * DegreesPerWidth / 2;
-        }
-
+        var isTap = ReadPointer();
         pitch = Math.Clamp(frame.Camera.Pitch + pitch, MinimumPitch, MaximumPitch) - frame.Camera.Pitch;
 
         var bounds = frame.Bounds;
@@ -272,6 +277,51 @@ internal sealed class FigureGame : Game
         (right, up, back) = AxesOf(frame.Camera.Yaw + yaw, frame.Camera.Pitch + pitch);
         camera.Entity.Transform.Position = focus + (back * distance);
         camera.Entity.Transform.Rotation = RotationOf(right, up, back);
+
+        if (isTap)
+        {
+            // From the middle of the picture, whose height is known, to the pointer.
+            var direction = Vector3.Normalize((right * (((2 * lastPointer.X) - 1) * aspect * tangent)) + (up * ((1 - (2 * lastPointer.Y)) * tangent)) - back);
+            if (picker.At(camera.Entity.Transform.Position, direction, FigureRig.Place(frame.Clip, frame.Pose)) is { } muscle)
+            {
+                MuscleTapped?.Invoke(muscle);
+            }
+        }
+    }
+
+    /// <summary>The mouse and the first finger both move the pointer.</summary>
+    /// <returns>True when a tap has just ended.</returns>
+    private bool ReadPointer()
+    {
+        // Not Input.MouseDelta: when a finger comes down, that contains the way from where the last one left.
+        var pointer = Input.MousePosition;
+        var isDown = Input.IsMouseButtonDown(MouseButton.Left);
+        if (grip is null && (isDown || Input.IsMouseButtonPressed(MouseButton.Left)))
+        {
+            grip = lastPointer = pointer;
+            isTurning = false;
+        }
+
+        if (grip is not { } start)
+        {
+            return false;
+        }
+
+        isTurning |= Vector2.Distance(start, pointer) > TapDistance;
+        if (isTurning)
+        {
+            yaw -= (pointer.X - lastPointer.X) * DegreesPerWidth;
+            pitch += (pointer.Y - lastPointer.Y) * DegreesPerWidth / 2;
+            lastPointer = pointer;
+        }
+
+        if (isDown)
+        {
+            return false;
+        }
+
+        grip = null;
+        return !isTurning;
     }
 
     /// <summary>The axes of <see cref="UniFit.Motion.Camera"/> in the scene.</summary>

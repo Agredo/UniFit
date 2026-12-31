@@ -24,6 +24,7 @@ Die Bilder stammen aus der Android-App und zeigen Beispieldaten.
 |:---:|:---:|:---:|
 | <img src="docs/screenshots/de/exercise.webp" width="260" alt="Übung ansehen und anhören"> | <img src="docs/screenshots/de/mistakes.webp" width="260" alt="Fehler und Hinweise"> | <img src="docs/screenshots/de/source.webp" width="260" alt="Quelle nachschlagen"> |
 
+- **Nach Körperteil suchen:** Tipp auf einen Muskel der Figur, und die Liste zeigt die passenden Übungen. Regionen wie Rücken oder Beine und alles, was dein Plan auslässt, stehen als Filter darunter.
 - **Vorlesen:** Jede Übung lässt sich komplett oder ab einem Abschnitt vorlesen, auf Wunsch automatisch beim Öffnen. Der Abschnitt, der gerade gelesen wird, ist hervorgehoben.
 - **Erklärung:** Ausführung, Atmung, häufige Fehler und je ein Hinweis für den Einstieg und für Fortgeschrittene.
 - **Forschung:** Jede Aussage nennt ihre Studie. Ein Tipp darauf zeigt das Ergebnis, den Link zur Studie und alle Übungen, die dazu passen.
@@ -32,7 +33,7 @@ Die Bilder stammen aus der Android-App und zeigen Beispieldaten.
 |:---:|:---:|:---:|
 | <img src="docs/screenshots/de/plans.webp" width="260" alt="Pläne"> | <img src="docs/screenshots/de/equipment.webp" width="260" alt="Ausrüstung"> | <img src="docs/screenshots/de/badges.webp" width="260" alt="Auszeichnungen"> |
 
-- **Pläne:** 20 fertige Pläne von Bauch in 10 Minuten bis Langhantel. Für einen eigenen Plan macht UniFit einen Vorschlag nach Schwerpunkten, Zielen, Zeit und Ausrüstung, oder du stellst ihn selbst zusammen. Die Übersicht zeigt zu jeder Übung Start, heutigen Stand und Ziel.
+- **Pläne:** 20 fertige Pläne von Bauch in 10 Minuten bis Langhantel. Für einen eigenen Plan macht UniFit einen Vorschlag nach Schwerpunkten, Zielen, Zeit und Ausrüstung, oder du stellst ihn selbst zusammen. Die Übersicht zeigt zu jeder Übung Start, heutigen Stand und Ziel. Fehlt ein Körperteil, schlägt UniFit Übungen dafür vor.
 - **Startwerte:** UniFit nimmt, was du zuletzt geschafft hast oder selbst einträgst. Sonst misst es der erste Satz: bei Übungen mit dem eigenen Körper bis kurz vor Schluss, bei Gewichten über „Leicht“, „Passt“ oder „Schwer“. Wer feste Zahlen will, schaltet das Anpassen aus.
 - **Ausrüstung:** Du trägst ein, was zu Hause liegt. UniFit schlägt nur Gewichte vor, die du wirklich zusammenstellen kannst.
 - **Auszeichnungen** belohnen Regelmäßigkeit. Punkte sind pro Tag begrenzt, damit sich zu viel Training nicht lohnt.
@@ -82,7 +83,7 @@ Nur `IFigureRenderer` kennt eine Grafik-Engine. Für eine weitere sind zwei Ding
 
 ### Die 3D-Figur
 
-Unter Windows, Android und iOS zeigen die Übungs- und die Trainingsseite eine 3D-Figur, gezeichnet von Stride 4.6 innerhalb von MAUI. Sie ist eine Vorschau mit Nightly-Paketen, Einzelheiten stehen in `UniFit.Maui.Figure3D/README.md`. Listen und der Mac behalten die 2D-Figur. In den Einstellungen wählst du zwischen männlich, weiblich und 2D. Ziehen dreht die Figur. Nötig sind Android 13 mit Vulkan 1.3 oder iOS 18. Andere Geräte zeigen 2D, und die Einstellungen nennen den Grund.
+Unter Windows, Android und iOS zeigen die Übungs- und die Trainingsseite eine 3D-Figur, gezeichnet von Stride 4.6 innerhalb von MAUI. Sie ist eine Vorschau mit Nightly-Paketen, Einzelheiten stehen in `UniFit.Maui.Figure3D/README.md`. Listen und der Mac behalten die 2D-Figur. In den Einstellungen wählst du zwischen männlich, weiblich und 2D. Seitlich ziehen dreht die Figur, nach oben oder unten scrollt die Seite. Nötig sind Android 13 mit Vulkan 1.3 oder iOS 18. Andere Geräte zeigen 2D, und die Einstellungen nennen den Grund.
 
 ```
 MotionClip → PoseSolver → SkeletonPose → FigureRig    → Knochen der Figur
@@ -132,7 +133,9 @@ Die Regeln für Ziele stehen in `ProgressionService`.
 ## Eigene Pläne
 
 - `PlanSuggestionService` stellt aus bis zu drei Schwerpunkten, Zielen, Niveau, Tagen und Minuten einen Plan zusammen. Ziele stehen in jedem Training vorn. Mit genug Tagen bekommt jeder Schwerpunkt eigene Trainings, sonst teilen sie sich jedes. Ab vier Krafttagen wechseln sich Ober- und Unterkörper ab.
-- `PlanEditorService` hält den Entwurf und nennt eine große Muskelgruppe, die noch fehlt. Eingebaute Pläne werden beim Bearbeiten kopiert.
+- `PlanGapService` findet Muskeln, die ein Plan auslässt, und möglichst wenige Übungen dafür, die mit der Ausrüstung gehen. Rücken, Brust, Beine und Bauch brauchen eine eigene Übung, bei den übrigen Regionen zählt auch Mithelfen.
+- `WorkoutTimeEstimator` schätzt die Dauer aus dem Tempo der Animation, 10 Sekunden Vorbereitung pro Satz und den Pausen. Nach drei vollständigen Trainings folgt die Schätzung den gemessenen Zeiten. Die Zahlen sind eigene Annahmen.
+- `PlanEditorService` hält den Entwurf. Eingebaute Pläne werden beim Bearbeiten kopiert.
 - `PlanFlow` stellt die Fragen beim Erstellen, Starten und Beenden, damit kein Fortschritt versehentlich verloren geht.
 - Eigene Pläne liegen als `UserPlan` in LiteDB und laufen über denselben Code wie die eingebauten.
 

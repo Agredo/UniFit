@@ -20,6 +20,7 @@ public sealed class WorkoutCompletionService(
     IStatisticsService statistics,
     IExerciseService exercises,
     IGamificationService gamification,
+    IWorkoutTimeEstimator estimator,
     TimeProvider time) : IWorkoutCompletionService
 {
     public async Task<WorkoutReward?> CompleteAsync(IWorkoutRunner runner, Effort effort)
@@ -36,6 +37,7 @@ public sealed class WorkoutCompletionService(
             Day = time.Today().DayNumber,
             FinishedAtUnixSeconds = time.GetUtcNow().ToUnixTimeSeconds(),
             DurationSeconds = runner.ElapsedSeconds,
+            EstimatedSeconds = (int)estimator.SecondsOf(workout.Steps.Zip(runner.Results, (step, done) => step with { Amount = done, PlannedAmount = null })),
             PlanId = workout.PlanId,
             Effort = effort,
             IsPartial = runner.Results.Count < workout.Steps.Count,

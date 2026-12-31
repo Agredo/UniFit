@@ -10,7 +10,7 @@ using UniFit.Services.Training;
 
 namespace UniFit.Services.Plans;
 
-public sealed class PlanAnalyzer(IExerciseService exercises, IWorkoutPlanner planner, IPlanService plans, IProfileService profiles) : IPlanAnalyzer
+public sealed class PlanAnalyzer(IExerciseService exercises, IWorkoutPlanner planner, IWorkoutTimeEstimator estimator, IProfileService profiles) : IPlanAnalyzer
 {
     private const int DaysPerWeek = 7;
 
@@ -22,7 +22,7 @@ public sealed class PlanAnalyzer(IExerciseService exercises, IWorkoutPlanner pla
         var weeks = Math.Clamp(plan.Weeks, 1, MaximumWeeks);
         var perWeek = Math.Clamp(plan.DaysPerWeek, 1, DaysPerWeek);
         var total = weeks * perWeek;
-        var seconds = plan.Workouts.Select(workout => plans.EstimateSeconds(planner.Build(plan, workout, state))).ToList();
+        var seconds = plan.Workouts.Select(workout => estimator.SecondsOf(planner.Build(plan, workout, state), state.Records)).ToList();
 
         // The workouts take turns, no matter where a week ends.
         var totalSeconds = Enumerable.Range(0, total).Sum(number => seconds[number % seconds.Count]);
@@ -38,9 +38,7 @@ public sealed class PlanAnalyzer(IExerciseService exercises, IWorkoutPlanner pla
 
         return new PlanAnalysis(
             total,
-            seconds.Min(),
-            seconds.Max(),
-            seconds.Average(),
+            seconds,
             totalSeconds,
             (int)Math.Ceiling(left * DaysPerWeek / (double)perWeek),
             used.Count,

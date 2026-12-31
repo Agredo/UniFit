@@ -6,9 +6,7 @@ using UniFit.Services.Training;
 namespace UniFit.Services.Plans;
 
 /// <summary>What a plan means before it has been done. Times are estimates, a week is an average one.</summary>
-/// <param name="ShortestSeconds">The shortest workout.</param>
-/// <param name="LongestSeconds">The longest workout.</param>
-/// <param name="AverageSeconds">Average of one workout, with what the user can do now.</param>
+/// <param name="WorkoutSeconds">Each workout of the plan, with what the user can do now.</param>
 /// <param name="TotalSeconds">All workouts of the plan together.</param>
 /// <param name="DaysLeft">Until the last workout, if the days per week are kept. 0 when the plan is done.</param>
 /// <param name="Primary">Muscles that at least one exercise mainly trains, the most trained first.</param>
@@ -18,9 +16,7 @@ namespace UniFit.Services.Plans;
 /// <param name="EnergyKcal">Of one workout, or null without a body weight.</param>
 public sealed record PlanAnalysis(
     int Workouts,
-    double ShortestSeconds,
-    double LongestSeconds,
-    double AverageSeconds,
+    IReadOnlyList<double> WorkoutSeconds,
     double TotalSeconds,
     int DaysLeft,
     int Exercises,

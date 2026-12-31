@@ -11,19 +11,102 @@
     Title="{loc:Translate Nav_Exercises}"
     x:DataType="vm:ExercisesPageViewModel">
 
-    <Grid Padding="16,12,16,0" MaximumWidthRequest="720" RowDefinitions="Auto,Auto,*" RowSpacing="12">
-        <SearchBar Placeholder="{loc:Translate Exercises_Search}" Text="{Binding SearchText}" />
+    <ContentPage.Resources>
+        <!--  Looks like the filters above it  -->
+        <Style
+            x:Key="RegionButton"
+            BasedOn="{StaticResource ChipButton}"
+            TargetType="Button">
+            <Setter Property="BackgroundColor" Value="{StaticResource CardColor}" />
+            <Setter Property="BorderColor" Value="{StaticResource CardStroke}" />
+            <Setter Property="BorderWidth" Value="1" />
+            <Setter Property="FontFamily" Value="OpenSansRegular" />
+            <Setter Property="FontSize" Value="16" />
+        </Style>
+    </ContentPage.Resources>
 
-        <CollectionView
-            Grid.Row="1"
-            HeightRequest="48"
-            ItemTemplate="{StaticResource FilterChip}"
-            ItemsLayout="{StaticResource ChipLayout}"
-            ItemsSource="{Binding Filters}"
-            SelectedItem="{Binding SelectedFilter}"
-            SelectionMode="Single" />
+    <Grid Padding="16,12,16,0" MaximumWidthRequest="720" RowDefinitions="Auto,*" RowSpacing="12">
+        <VerticalStackLayout Spacing="12">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                <SearchBar Placeholder="{loc:Translate Exercises_Search}" Text="{Binding SearchText}" />
+                <Button
+                    Grid.Column="1"
+                    Command="{Binding ToggleBodyCommand}"
+                    IsVisible="{Binding IsBodyClosed}"
+                    Style="{StaticResource SecondaryButton}"
+                    Text="{loc:Translate Exercises_ByBody}" />
+                <Button
+                    Grid.Column="1"
+                    Command="{Binding ToggleBodyCommand}"
+                    IsVisible="{Binding IsBodyOpen}"
+                    Text="{loc:Translate Common_Done}" />
+            </Grid>
 
-        <CollectionView Grid.Row="2" ItemsSource="{Binding Exercises}">
+            <CollectionView
+                HeightRequest="48"
+                ItemTemplate="{StaticResource FilterChip}"
+                ItemsLayout="{StaticResource ChipLayout}"
+                ItemsSource="{Binding Filters}"
+                SelectedItem="{Binding SelectedFilter}"
+                SelectionMode="Single" />
+
+            <!--  Stays in place above the list, so that turning the figure and scrolling do not get in each other's way  -->
+            <VerticalStackLayout IsVisible="{Binding IsBodyOpen}" Spacing="8">
+                <figure:MuscleMapView
+                    x:Name="Body"
+                    IsVisible="{Binding IsBodyOpen}"
+                    MuscleTappedCommand="{Binding SelectMuscleCommand}"
+                    Prefers3D="True"
+                    PrimaryMuscles="{Binding Muscles}" />
+                <Label
+                    HorizontalTextAlignment="Center"
+                    Style="{StaticResource Secondary}"
+                    Text="{Binding BodyHint}" />
+                <ScrollView HorizontalScrollBarVisibility="Never" Orientation="Horizontal">
+                    <HorizontalStackLayout BindableLayout.ItemsSource="{Binding Regions}" Spacing="8">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="vm:RegionChip">
+                                <Button
+                                    Command="{Binding SelectRegionCommand, Source={RelativeSource AncestorType={x:Type vm:ExercisesPageViewModel}}, x:DataType=vm:ExercisesPageViewModel}"
+                                    CommandParameter="{Binding .}"
+                                    Style="{StaticResource RegionButton}"
+                                    Text="{Binding Option.Name}">
+                                    <Button.Triggers>
+                                        <DataTrigger
+                                            Binding="{Binding IsSelected}"
+                                            TargetType="Button"
+                                            Value="True">
+                                            <Setter Property="BackgroundColor" Value="{StaticResource AccentSoft}" />
+                                            <Setter Property="BorderColor" Value="{StaticResource Accent}" />
+                                            <Setter Property="SemanticProperties.Hint" Value="{loc:Translate Common_Selected}" />
+                                        </DataTrigger>
+                                    </Button.Triggers>
+                                </Button>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </HorizontalStackLayout>
+                </ScrollView>
+            </VerticalStackLayout>
+
+            <!--  Also visible while the figure is closed, otherwise nobody would know why exercises are missing  -->
+            <Grid
+                ColumnDefinitions="*,Auto"
+                ColumnSpacing="8"
+                IsVisible="{Binding HasMuscles}">
+                <Label
+                    Style="{StaticResource CardTitle}"
+                    Text="{Binding MuscleText}"
+                    VerticalOptions="Center" />
+                <Button
+                    Grid.Column="1"
+                    Command="{Binding ClearMusclesCommand}"
+                    SemanticProperties.Description="{loc:Translate Exercises_ClearMuscles}"
+                    Style="{StaticResource QuietButton}"
+                    Text="✕" />
+            </Grid>
+        </VerticalStackLayout>
+
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Exercises}">
             <CollectionView.ItemsLayout>
                 <LinearItemsLayout ItemSpacing="12" Orientation="Vertical" />
             </CollectionView.ItemsLayout>
