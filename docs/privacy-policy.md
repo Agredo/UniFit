@@ -7,7 +7,7 @@ Last updated / Stand: December 2026
 ### Controller
 
 Christian Müller · Agredo Application · Kornstraße 82 · 28201 Bremen · Germany
-Email: develop@agredoapplication.com
+Email: info@agredoapplication.com
 
 ### Summary
 
@@ -45,7 +45,7 @@ The “Online features” switch is prepared for a later food search and is off 
 
 ### Your rights
 
-You can delete all app data at any time by deleting the app or using the reset options in the app. Since we do not collect or process personal data on our servers, there is no server-side data to export, correct or delete. For questions about privacy, contact us at develop@agredoapplication.com.
+You can delete all app data at any time by deleting the app or using the reset options in the app. Since we do not collect or process personal data on our servers, there is no server-side data to export, correct or delete. For questions about privacy, contact us at info@agredoapplication.com.
 
 ### Medical note
 
@@ -58,7 +58,7 @@ UniFit does not replace medical or therapeutic advice.
 ### Verantwortliche Stelle
 
 Christian Müller · Agredo Application · Kornstraße 82 · 28201 Bremen · Deutschland
-E-Mail: develop@agredoapplication.com
+E-Mail: info@agredoapplication.com
 
 ### Kurzfassung
 
@@ -96,7 +96,7 @@ Der Schalter „Online-Funktionen“ ist für eine spätere Lebensmittelsuche vo
 
 ### Deine Rechte
 
-Du kannst alle App-Daten jederzeit löschen, indem du die App löschst oder die Zurücksetzen-Optionen in der App nutzt. Da wir auf unseren Servern keine personenbezogenen Daten erheben oder verarbeiten, gibt es keine serverseitigen Daten zum Exportieren, Berichtigen oder Löschen. Bei Fragen zum Datenschutz erreichst du uns unter develop@agredoapplication.com.
+Du kannst alle App-Daten jederzeit löschen, indem du die App löschst oder die Zurücksetzen-Optionen in der App nutzt. Da wir auf unseren Servern keine personenbezogenen Daten erheben oder verarbeiten, gibt es keine serverseitigen Daten zum Exportieren, Berichtigen oder Löschen. Bei Fragen zum Datenschutz erreichst du uns unter info@agredoapplication.com.
 
 ### Hinweis
 
