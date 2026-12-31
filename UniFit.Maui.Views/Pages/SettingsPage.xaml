@@ -3,6 +3,7 @@
     x:Class="UniFit.Maui.Views.Pages.SettingsPage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:controls="clr-namespace:UniFit.Maui.Controls;assembly=UniFit.Maui.Controls"
     xmlns:loc="clr-namespace:UniFit.Maui.Views.Localization"
     xmlns:views="clr-namespace:UniFit.Maui.Views"
     xmlns:vm="clr-namespace:UniFit.ViewModels.Pages;assembly=UniFit.ViewModels"
@@ -99,18 +100,11 @@
                 </Grid>
             </Border>
 
-            <Border Style="{StaticResource Card}">
-                <VerticalStackLayout Spacing="12">
-                    <VerticalStackLayout Spacing="4">
-                        <Label Style="{StaticResource CardTitle}" Text="{loc:Translate Sync_Title}" />
-                        <Label Style="{StaticResource Secondary}" Text="{loc:Translate Sync_SettingsText}" />
-                    </VerticalStackLayout>
-                    <Button
-                        Command="{Binding OpenSyncCommand}"
-                        Style="{StaticResource SecondaryButton}"
-                        Text="{loc:Translate Sync_Open}" />
-                </VerticalStackLayout>
-            </Border>
+            <controls:MenuCard
+                Title="{loc:Translate Sync_Title}"
+                Command="{Binding OpenSyncCommand}"
+                Icon="sync.png"
+                Text="{loc:Translate Sync_SettingsText}" />
 
             <Border Style="{StaticResource Card}">
                 <VerticalStackLayout Spacing="12">
@@ -118,47 +112,46 @@
                         <Label Style="{StaticResource CardTitle}" Text="{loc:Translate Backup_Title}" />
                         <Label Style="{StaticResource Secondary}" Text="{loc:Translate Backup_Text}" />
                     </VerticalStackLayout>
-                    <Button
-                        Command="{Binding ExportCommand}"
-                        Style="{StaticResource SecondaryButton}"
-                        Text="{loc:Translate Backup_Export}" />
-                    <Button
-                        Command="{Binding ImportCommand}"
-                        Style="{StaticResource SecondaryButton}"
-                        Text="{loc:Translate Backup_Import}" />
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                        <Button
+                            Command="{Binding ExportCommand}"
+                            ImageSource="save.png"
+                            Style="{StaticResource SecondaryButton}"
+                            Text="{loc:Translate Backup_Export}" />
+                        <Button
+                            Grid.Column="1"
+                            Command="{Binding ImportCommand}"
+                            ImageSource="restore.png"
+                            Style="{StaticResource SecondaryButton}"
+                            Text="{loc:Translate Backup_Import}" />
+                    </Grid>
                 </VerticalStackLayout>
             </Border>
 
-            <Border IsVisible="{Binding CanSupport}" Style="{StaticResource Card}">
-                <VerticalStackLayout Spacing="12">
-                    <VerticalStackLayout Spacing="4">
-                        <Label Style="{StaticResource CardTitle}" Text="{loc:Translate Support_Title}" />
-                        <Label Style="{StaticResource Secondary}" Text="{loc:Translate Support_SettingsText}" />
-                    </VerticalStackLayout>
-                    <Button
-                        Command="{Binding OpenSupportCommand}"
-                        Style="{StaticResource SecondaryButton}"
-                        Text="{loc:Translate Support_Open}" />
-                </VerticalStackLayout>
-            </Border>
+            <controls:MenuCard
+                Title="{loc:Translate Support_Title}"
+                Command="{Binding OpenSupportCommand}"
+                Icon="support.png"
+                IsVisible="{Binding CanSupport}"
+                Text="{loc:Translate Support_SettingsText}" />
 
-            <Border Style="{StaticResource Card}">
-                <VerticalStackLayout Spacing="12">
-                    <VerticalStackLayout Spacing="4">
-                        <Label Style="{StaticResource CardTitle}" Text="{loc:Translate Licenses_Title}" />
-                        <Label Style="{StaticResource Secondary}" Text="{loc:Translate Licenses_SettingsText}" />
-                    </VerticalStackLayout>
-                    <Button
-                        Command="{Binding OpenLicensesCommand}"
-                        Style="{StaticResource SecondaryButton}"
-                        Text="{loc:Translate Licenses_Open}" />
-                </VerticalStackLayout>
-            </Border>
+            <controls:MenuCard
+                Title="{loc:Translate WhatsNew_Title}"
+                Command="{Binding ShowWhatsNewCommand}"
+                Icon="whats_new.png"
+                Text="{loc:Translate WhatsNew_Text}" />
 
-            <Button
+            <controls:MenuCard
+                Title="{loc:Translate Settings_Welcome}"
                 Command="{Binding ShowWelcomeCommand}"
-                Style="{StaticResource SecondaryButton}"
-                Text="{loc:Translate Settings_Welcome}" />
+                Icon="tour.png"
+                Text="{loc:Translate Settings_WelcomeText}" />
+
+            <controls:MenuCard
+                Title="{loc:Translate Licenses_Title}"
+                Command="{Binding OpenLicensesCommand}"
+                Icon="licenses.png"
+                Text="{loc:Translate Licenses_SettingsText}" />
 
             <Label Style="{StaticResource Secondary}" Text="{loc:Translate Settings_Privacy}" />
         </VerticalStackLayout>

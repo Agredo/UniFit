@@ -145,10 +145,11 @@ The rules for goals live in `ProgressionService`.
 
 ## First start and tutorials
 
-Both frameworks can be used in other apps as well:
+All three frameworks can be used in other apps as well:
 
 - [AgredoApplication.Maui.Onboarding](https://github.com/Agredo/AgredoApplication.Maui.Onboarding): the questions of the first start
 - [AgredoApplication.Maui.Tutorial](https://github.com/Agredo/AgredoApplication.Maui.Tutorial): the tour, tips at the right moment and the first steps
+- [AgredoApplication.Maui.WhatsNew](https://github.com/Agredo/AgredoApplication.Maui.WhatsNew): the dialog that shows what is new after an update
 
 What UniFit does with them is in `UniFit.Services/Guidance`:
 
@@ -159,8 +160,9 @@ What UniFit does with them is in `UniFit.Services/Guidance`:
 | `WelcomeService` | sets the app up with the answers; leaves people alone who already train |
 | `UniFitTutorials` | tour, tips and first steps |
 | `GuidanceEvents` | what the app reports to the tutorials |
+| `whats-new.json` | the release notes; a test fails if the version of the app has none |
 
-`GuidanceSetup` in the app project gives both the look of UniFit.
+`GuidanceSetup` in the app project gives them the look of UniFit.
 
 ## Explanations and reading aloud
 
@@ -232,7 +234,7 @@ UniFit does not fetch anything from the internet; links to studies open the brow
 - The other device has to agree to every sync, because a friend's phone can be paired as well.
 - A restored backup counts as old: when merging, whatever was changed or deleted on the other device wins.
 
-**Sharing:** Own plans and the equipment can be passed on one by one, as a file or directly to a device nearby. The receiver only gets what is not there yet, nothing is replaced. A file is added with “From file” under Plans or Equipment.
+**Sharing:** Own plans and the equipment can be passed on one by one, as a file or directly to a device nearby. The receiver only gets what is not there yet, nothing is replaced. A file is added with the file icon at the top of Plans or Equipment.
 
 The rules are in `SyncMerger` and `SharingService`. New kinds of data need an entry in `PartOf` there, a test watches over that. `LiteDbRepository` remembers the time of every change by itself.
 

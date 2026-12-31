@@ -1,0 +1,81 @@
+{
+  "releases": [
+    {
+      "version": "0.1.3",
+      "title": { "en": "Tidied up", "de": "Aufgeräumt" },
+      "changes": [
+        {
+          "kind": "feature",
+          "platforms": ["ios", "maccatalyst", "windows"],
+          "title": { "en": "Support UniFit", "de": "UniFit unterstützen" },
+          "text": {
+            "en": "If you like, you can support UniFit in the settings, once or with a subscription. The thank-you is a badge in your profile and a golden figure. All features stay free for everybody.",
+            "de": "Wenn du magst, kannst du UniFit in den Einstellungen unterstützen, einmal oder als Abo. Zum Dank gibt es ein Abzeichen im Profil und eine goldene Figur. Alle Funktionen bleiben für alle kostenlos."
+          }
+        },
+        {
+          "kind": "feature",
+          "title": { "en": "What’s new?", "de": "Was ist neu?" },
+          "text": {
+            "en": "After an update you see here what has changed. You find it again in the settings at any time.",
+            "de": "Nach einem Update siehst du hier, was sich geändert hat. In den Einstellungen findest du es jederzeit wieder."
+          }
+        },
+        {
+          "kind": "improvement",
+          "title": { "en": "Sharing", "de": "Teilen" },
+          "text": {
+            "en": "Sharing plans and equipment, and adding them from a file, are now icons at the top of the page.",
+            "de": "Pläne und Ausrüstung teilst du jetzt über die Symbole oben auf der Seite. Dort fügst du sie auch aus einer Datei hinzu."
+          }
+        },
+        {
+          "kind": "improvement",
+          "title": { "en": "Settings", "de": "Einstellungen" },
+          "text": {
+            "en": "Shorter and with icons. A new page lists the licences of all the free software inside UniFit.",
+            "de": "Kürzer und mit Symbolen. Eine neue Seite zeigt die Lizenzen der freien Software, die in UniFit steckt."
+          }
+        }
+      ]
+    },
+    {
+      "version": "0.1.2",
+      "title": { "en": "Exercises by body part", "de": "Übungen nach Körperteil" },
+      "changes": [
+        {
+          "kind": "feature",
+          "title": { "en": "Search by body part", "de": "Suche nach Körperteil" },
+          "text": {
+            "en": "Tap a muscle on the figure, in 2D or 3D, and see every exercise for it.",
+            "de": "Tippe auf einen Muskel der Figur, in 2D oder 3D, und du siehst alle Übungen dafür."
+          }
+        },
+        {
+          "kind": "feature",
+          "title": { "en": "Close the gaps in your plan", "de": "Lücken im Plan schließen" },
+          "text": {
+            "en": "UniFit shows which body parts are missing and suggests exercises that fit your equipment.",
+            "de": "UniFit zeigt, welche Körperteile fehlen, und schlägt Übungen vor, die mit deinen Geräten gehen."
+          }
+        },
+        {
+          "kind": "improvement",
+          "title": { "en": "Better time estimates", "de": "Bessere Zeitschätzung" },
+          "text": {
+            "en": "Each workout shows its own time. After three workouts, the estimate follows how long you really need.",
+            "de": "Jedes Training zeigt seine eigene Dauer. Nach drei Trainings richtet sie sich danach, wie lange du wirklich brauchst."
+          }
+        },
+        {
+          "kind": "fix",
+          "title": { "en": "3D figure", "de": "3D-Figur" },
+          "text": {
+            "en": "Swipe sideways to turn it, up or down to scroll the page. It no longer jumps when you touch it.",
+            "de": "Wische seitlich, um sie zu drehen, und nach oben oder unten, um zu scrollen. Sie springt beim Antippen nicht mehr."
+          }
+        }
+      ]
+    }
+  ]
+}

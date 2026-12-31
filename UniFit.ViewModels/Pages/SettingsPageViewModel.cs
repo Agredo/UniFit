@@ -1,5 +1,6 @@
 using AgredoApplication.MVVM.Services.Abstractions.Navigation;
 using AgredoApplication.MVVM.Services.Abstractions.UI;
+using AgredoApplication.WhatsNew;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using UniFit.Services.Backup;
@@ -25,9 +26,10 @@ public partial class SettingsPageViewModel : PageViewModel
     private readonly IBackupService backups;
     private readonly IDialogService dialogs;
     private readonly ISupporterService supporter;
+    private readonly IWhatsNewPresenter whatsNew;
     private bool isLoading;
 
-    public SettingsPageViewModel(IAppSettings settings, ILocalizationService localization, IWelcomeService welcome, INavigationService navigation, IFigureSupport figureSupport, IBackupService backups, IDialogService dialogs, ISupporterService supporter)
+    public SettingsPageViewModel(IAppSettings settings, ILocalizationService localization, IWelcomeService welcome, INavigationService navigation, IFigureSupport figureSupport, IBackupService backups, IDialogService dialogs, ISupporterService supporter, IWhatsNewPresenter whatsNew)
     {
         this.settings = settings;
         this.localization = localization;
@@ -37,6 +39,7 @@ public partial class SettingsPageViewModel : PageViewModel
         this.backups = backups;
         this.dialogs = dialogs;
         this.supporter = supporter;
+        this.whatsNew = whatsNew;
     }
 
     [ObservableProperty]
@@ -111,6 +114,9 @@ public partial class SettingsPageViewModel : PageViewModel
 
     [RelayCommand]
     private Task OpenSupportAsync() => navigation.GoToAsync(Routes.Support);
+
+    [RelayCommand]
+    private Task ShowWhatsNewAsync() => whatsNew.ShowAsync();
 
     [RelayCommand]
     private Task OpenLicensesAsync() => navigation.GoToAsync(Routes.Licenses);

@@ -32,6 +32,7 @@
 		<AgredoNearbyVersion>0.1.0</AgredoNearbyVersion>
 		<AgredoOnboardingVersion>0.1.2</AgredoOnboardingVersion>
 		<AgredoTutorialVersion>0.1.2</AgredoTutorialVersion>
+		<AgredoWhatsNewVersion>0.1.1</AgredoWhatsNewVersion>
 
 		<PublishReadyToRun>false</PublishReadyToRun>
 	</PropertyGroup>

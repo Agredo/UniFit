@@ -63,6 +63,24 @@
    ]
   },
   {
+   "name": "AgredoApplication.Maui.WhatsNew",
+   "license": "MIT",
+   "url": "https://github.com/Agredo/AgredoApplication.Maui.WhatsNew",
+   "packages": [
+    "AgredoApplication.Maui.WhatsNew",
+    "AgredoApplication.WhatsNew"
+   ],
+   "platforms": [
+    "android",
+    "ios",
+    "maccatalyst",
+    "windows"
+   ],
+   "texts": [
+    "agredo.txt"
+   ]
+  },
+  {
    "name": "AndroidX, Kotlin, Material",
    "license": "Apache-2.0, MIT",
    "url": "https://github.com/dotnet/android-libraries",
