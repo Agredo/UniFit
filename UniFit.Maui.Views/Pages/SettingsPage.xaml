@@ -129,6 +129,32 @@
                 </VerticalStackLayout>
             </Border>
 
+            <Border IsVisible="{Binding CanSupport}" Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="12">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Style="{StaticResource CardTitle}" Text="{loc:Translate Support_Title}" />
+                        <Label Style="{StaticResource Secondary}" Text="{loc:Translate Support_SettingsText}" />
+                    </VerticalStackLayout>
+                    <Button
+                        Command="{Binding OpenSupportCommand}"
+                        Style="{StaticResource SecondaryButton}"
+                        Text="{loc:Translate Support_Open}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="12">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Style="{StaticResource CardTitle}" Text="{loc:Translate Licenses_Title}" />
+                        <Label Style="{StaticResource Secondary}" Text="{loc:Translate Licenses_SettingsText}" />
+                    </VerticalStackLayout>
+                    <Button
+                        Command="{Binding OpenLicensesCommand}"
+                        Style="{StaticResource SecondaryButton}"
+                        Text="{loc:Translate Licenses_Open}" />
+                </VerticalStackLayout>
+            </Border>
+
             <Button
                 Command="{Binding ShowWelcomeCommand}"
                 Style="{StaticResource SecondaryButton}"

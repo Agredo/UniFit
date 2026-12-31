@@ -17,6 +17,9 @@
     <Color x:Key="OnAccent">#06130B</Color>
     <Color x:Key="Warning">#FFB04D</Color>
     <Color x:Key="WarningSoft">#3A2E1B</Color>
+    <Color x:Key="Gold">#FFD75E</Color>
+    <Color x:Key="GoldSoft">#2E2814</Color>
+    <Color x:Key="GoldDim">#8A7430</Color>
 
     <!--  Same red as the main muscles on the figure  -->
     <Color x:Key="MuscleColor">#FF7A7E</Color>

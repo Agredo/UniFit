@@ -4,6 +4,7 @@ using CommunityToolkit.Mvvm.Input;
 using UniFit.Services.Localization;
 using UniFit.Services.Presentation;
 using UniFit.Services.Profile;
+using UniFit.Services.Support;
 
 namespace UniFit.ViewModels.Pages;
 
@@ -11,8 +12,11 @@ public partial class ProfilePageViewModel(
     IProfilePresenter presenter,
     IProfileService profiles,
     IDialogService dialogs,
-    ILocalizationService localization) : PageViewModel
+    ILocalizationService localization,
+    ISupporterService supporter) : PageViewModel
 {
+    public bool IsSupporter => supporter.IsSupporter;
+
     [ObservableProperty]
     private IReadOnlyList<FilterOption> sexOptions = [];
 
@@ -54,6 +58,7 @@ public partial class ProfilePageViewModel(
 
     public override async Task AppearingAsync()
     {
+        OnPropertyChanged(nameof(IsSupporter));
         Overview = await presenter.GetAsync();
         var input = Overview.Input;
         SexOptions = presenter.SexOptions();

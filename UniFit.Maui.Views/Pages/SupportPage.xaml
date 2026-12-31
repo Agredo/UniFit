@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<views:AppPage
+    x:Class="UniFit.Maui.Views.Pages.SupportPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:controls="clr-namespace:UniFit.Maui.Controls;assembly=UniFit.Maui.Controls"
+    xmlns:loc="clr-namespace:UniFit.Maui.Views.Localization"
+    xmlns:views="clr-namespace:UniFit.Maui.Views"
+    xmlns:vm="clr-namespace:UniFit.ViewModels.Pages;assembly=UniFit.ViewModels"
+    Title="{loc:Translate Support_Title}"
+    x:DataType="vm:SupportPageViewModel">
+
+    <ContentPage.Resources>
+        <DataTemplate x:Key="Offer" x:DataType="vm:SupportOfferRow">
+            <Button
+                Command="{Binding BuyCommand, Source={RelativeSource AncestorType={x:Type vm:SupportPageViewModel}}, x:DataType=vm:SupportPageViewModel}"
+                CommandParameter="{Binding .}"
+                Style="{StaticResource SecondaryButton}"
+                Text="{Binding Text}" />
+        </DataTemplate>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" MaximumWidthRequest="720" Spacing="16">
+            <Border IsVisible="{Binding IsSupporter}" Style="{StaticResource GoldCard}">
+                <VerticalStackLayout Spacing="16">
+                    <Grid ColumnDefinitions="72,*" ColumnSpacing="16">
+                        <controls:BadgeView
+                            EarnedColor="{StaticResource Gold}"
+                            IsEarned="True"
+                            Progress="1"
+                            TrackColor="{StaticResource CardStroke}" />
+                        <VerticalStackLayout
+                            Grid.Column="1"
+                            Spacing="2"
+                            VerticalOptions="Center">
+                            <Label Style="{StaticResource CardTitle}" Text="{loc:Translate Support_ThanksTitle}" />
+                            <Label Style="{StaticResource Secondary}" Text="{loc:Translate Support_ThanksText}" />
+                            <Label
+                                IsVisible="{Binding HasSubscription}"
+                                Style="{StaticResource Secondary}"
+                                Text="{Binding SubscriptionText}" />
+                        </VerticalStackLayout>
+                    </Grid>
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                        <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                            <Label FontAttributes="Bold" Text="{loc:Translate Support_GoldenFigure}" />
+                            <Label Style="{StaticResource Secondary}" Text="{loc:Translate Support_GoldenFigureText}" />
+                        </VerticalStackLayout>
+                        <Switch
+                            Grid.Column="1"
+                            IsToggled="{Binding GoldenFigure}"
+                            SemanticProperties.Description="{loc:Translate Support_GoldenFigure}"
+                            VerticalOptions="Center" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <VerticalStackLayout IsVisible="{Binding HasStore}" Spacing="16">
+                <Label Style="{StaticResource Lead}" Text="{loc:Translate Support_Intro}" />
+                <Label Text="{loc:Translate Support_Reward}" />
+
+                <HorizontalStackLayout IsVisible="{Binding IsLoading}" Spacing="12">
+                    <ActivityIndicator IsRunning="{Binding IsLoading}" VerticalOptions="Center" />
+                    <Label Style="{StaticResource Secondary}" Text="{loc:Translate Support_Loading}" VerticalOptions="Center" />
+                </HorizontalStackLayout>
+
+                <Border IsVisible="{Binding IsUnavailable}" Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="{loc:Translate Support_Unavailable}" />
+                        <Button
+                            Command="{Binding LoadCommand}"
+                            Style="{StaticResource SecondaryButton}"
+                            Text="{loc:Translate Support_Again}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border IsVisible="{Binding HasOnceOffers}" Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="12">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Style="{StaticResource CardTitle}" Text="{loc:Translate Support_Once}" />
+                            <Label Style="{StaticResource Secondary}" Text="{loc:Translate Support_OnceText}" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout
+                            BindableLayout.ItemTemplate="{StaticResource Offer}"
+                            BindableLayout.ItemsSource="{Binding OnceOffers}"
+                            Spacing="8" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border IsVisible="{Binding HasSubscriptionOffers}" Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="12">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Style="{StaticResource CardTitle}" Text="{loc:Translate Support_Regular}" />
+                            <Label Style="{StaticResource Secondary}" Text="{loc:Translate Support_RegularText}" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout
+                            BindableLayout.ItemTemplate="{StaticResource Offer}"
+                            BindableLayout.ItemsSource="{Binding SubscriptionOffers}"
+                            Spacing="8" />
+                        <Button
+                            Command="{Binding ManageCommand}"
+                            Style="{StaticResource QuietButton}"
+                            Text="{loc:Translate Support_Manage}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Button
+                    Command="{Binding RestoreCommand}"
+                    Style="{StaticResource SecondaryButton}"
+                    Text="{loc:Translate Support_Restore}" />
+                <FlexLayout JustifyContent="Center" Wrap="Wrap">
+                    <Button
+                        Command="{Binding ShowTermsCommand}"
+                        IsVisible="{Binding HasTerms}"
+                        Style="{StaticResource QuietButton}"
+                        Text="{loc:Translate Support_Terms}" />
+                    <Button
+                        Command="{Binding ShowPrivacyCommand}"
+                        Style="{StaticResource QuietButton}"
+                        Text="{loc:Translate Support_Privacy}" />
+                </FlexLayout>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</views:AppPage>

@@ -4,17 +4,18 @@ using UniFit.Maui.Controls.Figure;
 using UniFit.Maui.Controls.Figure.Skia;
 using UniFit.Models.Exercises;
 using UniFit.Services.Settings;
+using UniFit.Services.Support;
 
 namespace UniFit.Maui.Figure3D;
 
-public sealed class StrideFigureRendererFactory(IAppSettings settings, ILogger<StrideFigureRenderer> logger) : IFigureRendererFactory
+public sealed class StrideFigureRendererFactory(IAppSettings settings, ISupporterService supporter, ILogger<StrideFigureRenderer> logger) : IFigureRendererFactory
 {
     public bool Has3D => settings.Figure != FigureStyle.Flat;
 
     public IFigureRenderer Create(bool in3D) =>
         in3D && Has3D
-            ? new StrideFigureRenderer(settings.Figure, logger)
-            : new SkiaFigureRenderer();
+            ? new StrideFigureRenderer(settings.Figure, () => supporter.HasGoldenFigure, logger)
+            : new SkiaFigureRenderer(() => supporter.HasGoldenFigure);
 }
 
 /// <summary>
@@ -32,6 +33,7 @@ public sealed class StrideFigureRenderer : IFigureRenderer
     private static StrideView? newest;
 
     private readonly FigureStyle style;
+    private readonly Func<bool> isGolden;
     private readonly ILogger logger;
     private readonly ActivityIndicator progress = new() { HorizontalOptions = LayoutOptions.Center, VerticalOptions = LayoutOptions.Center, InputTransparent = true };
     private readonly Grid root = [];
@@ -44,9 +46,10 @@ public sealed class StrideFigureRenderer : IFigureRenderer
     private int waits;
     private Action<Muscle>? muscleTapped;
 
-    public StrideFigureRenderer(FigureStyle style, ILogger logger)
+    public StrideFigureRenderer(FigureStyle style, Func<bool> isGolden, ILogger logger)
     {
         this.style = style;
+        this.isGolden = isGolden;
         this.logger = logger;
         EngineLog.Attach(logger);
         EngineLog.ShaderFailed += OnShaderFailed;
@@ -130,7 +133,7 @@ public sealed class StrideFigureRenderer : IFigureRenderer
 
     private void Open()
     {
-        var next = new FigureGame(style);
+        var next = new FigureGame(style, isGolden());
         next.FirstPictureShown += () => MainThread.BeginInvokeOnMainThread(() =>
         {
             if (ReferenceEquals(game, next))
@@ -191,7 +194,7 @@ public sealed class StrideFigureRenderer : IFigureRenderer
 
         Close();
         progress.IsRunning = false;
-        fallback = new SkiaFigureRenderer { MuscleTapped = muscleTapped };
+        fallback = new SkiaFigureRenderer(isGolden) { MuscleTapped = muscleTapped };
         root.Clear();
         root.Add(fallback.View);
         root.Add(new Label

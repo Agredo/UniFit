@@ -14,6 +14,7 @@ using UniFit.Services.Backup;
 using UniFit.Services.Localization;
 using UniFit.Services.Reminders;
 using UniFit.Services.Settings;
+using UniFit.Services.Support;
 using UniFit.Services.Training;
 using Xunit;
 
@@ -41,13 +42,16 @@ public sealed class BackupTests : IDisposable
         await old.SaveAsync(new WeightEntry { Day = 740000, Kilograms = 81.3 });
         await old.SaveAsync(new EquipmentItem { Type = EquipmentType.Kettlebell, Kilograms = 16, Count = 2 });
         await old.SaveAsync(new Reminder { Hour = 7, Minute = 30, Days = [DayOfWeek.Monday, DayOfWeek.Friday], UsesDayTimes = true, DayTimes = [new DayTime { Day = DayOfWeek.Friday, Hour = 9 }] });
-        Assert.True(await Service(old, new FakeSettings { Language = "de", VoiceCues = true, OnlineAccess = true, Figure = FigureStyle.Female }).ExportAsync());
+        var supported = new SupportMemory(new FakePreferences(), new FakeTime());
+        supported.Add(new SupportPurchase(SupportProduct.All[0], null, "1"));
+        Assert.True(await Service(old, new FakeSettings { Language = "de", VoiceCues = true, OnlineAccess = true, Figure = FigureStyle.Female }, supported).ExportAsync());
         Assert.Equal("UniFit-2026-01-05-1200.json", files.Name);
 
         using var fresh = Open("fresh");
         await fresh.SaveAsync(new Goal { ExerciseId = "squat", TrainingExerciseId = "squat", Target = 1 });
         var settings = new FakeSettings();
-        var service = Service(fresh, settings);
+        var support = new SupportMemory(new FakePreferences(), new FakeTime());
+        var service = Service(fresh, settings, support);
         var backup = await service.OpenAsync();
         await service.RestoreAsync(backup!);
 
@@ -67,6 +71,7 @@ public sealed class BackupTests : IDisposable
         Assert.Equal((new TimeSpan(7, 30, 0), new TimeSpan(9, 0, 0)), (reminder.TimeOn(DayOfWeek.Monday), reminder.TimeOn(DayOfWeek.Friday)));
         Assert.Equal(("de", true, FigureStyle.Female), (settings.Language, settings.VoiceCues, settings.Figure));
         Assert.False(settings.OnlineAccess);
+        Assert.True(support.IsSupporter);
         Assert.Equal(1, reminders.Refreshed);
     }
 
@@ -126,10 +131,11 @@ public sealed class BackupTests : IDisposable
 
     private LiteDbRepository Open(string name) => new(Path.Combine(folder, $"{name}.db"));
 
-    private BackupService Service(IRepository repository, FakeSettings settings)
+    private BackupService Service(IRepository repository, FakeSettings settings, SupportMemory? support = null)
     {
         var time = new FakeTime();
-        return new BackupService(repository, files, new BackupCheck(new ContentCatalog()), new SettingsTransfer(settings, new LocalizationService(settings)), new WorkoutRunner(new FakeTicker(), time, new SilentCues()), new FakeScheduler(), reminders, time);
+        support ??= new SupportMemory(new FakePreferences(), time);
+        return new BackupService(repository, files, new BackupCheck(new ContentCatalog()), new SettingsTransfer(settings, new LocalizationService(settings)), support, new WorkoutRunner(new FakeTicker(), time, new SilentCues()), new FakeScheduler(), reminders, time);
     }
 
     private sealed class FakeFiles : IBackupFiles

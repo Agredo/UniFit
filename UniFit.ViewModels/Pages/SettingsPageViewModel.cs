@@ -6,6 +6,7 @@ using UniFit.Services.Backup;
 using UniFit.Services.Guidance;
 using UniFit.Services.Localization;
 using UniFit.Services.Settings;
+using UniFit.Services.Support;
 using UniFit.ViewModels.Navigation;
 
 namespace UniFit.ViewModels.Pages;
@@ -23,9 +24,10 @@ public partial class SettingsPageViewModel : PageViewModel
     private readonly IFigureSupport figureSupport;
     private readonly IBackupService backups;
     private readonly IDialogService dialogs;
+    private readonly ISupporterService supporter;
     private bool isLoading;
 
-    public SettingsPageViewModel(IAppSettings settings, ILocalizationService localization, IWelcomeService welcome, INavigationService navigation, IFigureSupport figureSupport, IBackupService backups, IDialogService dialogs)
+    public SettingsPageViewModel(IAppSettings settings, ILocalizationService localization, IWelcomeService welcome, INavigationService navigation, IFigureSupport figureSupport, IBackupService backups, IDialogService dialogs, ISupporterService supporter)
     {
         this.settings = settings;
         this.localization = localization;
@@ -34,6 +36,7 @@ public partial class SettingsPageViewModel : PageViewModel
         this.figureSupport = figureSupport;
         this.backups = backups;
         this.dialogs = dialogs;
+        this.supporter = supporter;
     }
 
     [ObservableProperty]
@@ -51,6 +54,9 @@ public partial class SettingsPageViewModel : PageViewModel
         : null;
 
     public bool HasFigureHint => FigureHint is not null;
+
+    /// <summary>Without a store there is only something to see for supporters, who got it from another device.</summary>
+    public bool CanSupport => supporter.Store != StoreKind.None || supporter.IsSupporter;
 
     [ObservableProperty]
     private IReadOnlyList<FigureOption> figures = [];
@@ -83,6 +89,7 @@ public partial class SettingsPageViewModel : PageViewModel
         ];
         SelectedFigure = Figures.FirstOrDefault(figure => figure.Style == settings.Figure) ?? Figures[0];
         OnPropertyChanged(nameof(FigureHint));
+        OnPropertyChanged(nameof(CanSupport));
         OnlineAccess = settings.OnlineAccess;
         Haptics = settings.Haptics;
         VoiceCues = settings.VoiceCues;
@@ -101,6 +108,12 @@ public partial class SettingsPageViewModel : PageViewModel
 
     [RelayCommand]
     private Task OpenSyncAsync() => navigation.GoToAsync(Routes.Sync);
+
+    [RelayCommand]
+    private Task OpenSupportAsync() => navigation.GoToAsync(Routes.Support);
+
+    [RelayCommand]
+    private Task OpenLicensesAsync() => navigation.GoToAsync(Routes.Licenses);
 
     [RelayCommand]
     private async Task ExportAsync()

@@ -24,6 +24,7 @@
 		<LiteDBVersion>6.0.0-prerelease.81</LiteDBVersion>
 		<StrideVersion>4.6.2-nightly.20261227.724</StrideVersion>
 		<SkiaSharpVersion>3.119.4</SkiaSharpVersion>
+		<InAppBillingVersion>11.0.1</InAppBillingVersion>
 		<AgredoMvvmServicesVersion>1.2.0</AgredoMvvmServicesVersion>
 		<AgredoMvvmServicesMauiVersion>1.3.0</AgredoMvvmServicesMauiVersion>
 		<!-- 0.1.1 shipped architecture-bound Windows assemblies (Tutorial AMD64, Onboarding ARM64),

@@ -4,6 +4,7 @@ using UniFit.Data.Backup;
 using UniFit.Data.Repository;
 using UniFit.Services.Reminders;
 using UniFit.Services.Settings;
+using UniFit.Services.Support;
 using UniFit.Services.Training;
 
 namespace UniFit.Services.Backup;
@@ -13,6 +14,7 @@ public sealed class BackupService(
     IBackupFiles files,
     BackupCheck check,
     SettingsTransfer settings,
+    SupportMemory support,
     IWorkoutRunner runner,
     INotificationScheduler notifications,
     IReminderService reminders,
@@ -24,6 +26,7 @@ public sealed class BackupService(
         var backup = BackupContent.From((await repository.ReadAllAsync()).Entities);
         backup.CreatedAt = now;
         backup.Settings = settings.Read();
+        backup.Support = support.Read();
         var name = string.Create(CultureInfo.InvariantCulture, $"UniFit-{now:yyyy-MM-dd-HHmm}.json");
         return await files.SaveAsync(name, backup.ToJson());
     }
@@ -58,6 +61,7 @@ public sealed class BackupService(
         // A running workout belongs to goals and plans that may be gone now.
         runner.Cancel();
         settings.Apply(backup.Settings);
+        support.Take(backup.Support);
 
         if (backup.Reminders.Any(reminder => reminder.IsEnabled))
         {

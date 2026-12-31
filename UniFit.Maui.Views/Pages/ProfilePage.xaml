@@ -20,6 +20,23 @@
         <VerticalStackLayout Padding="16" MaximumWidthRequest="720" Spacing="16">
             <Label Style="{StaticResource Lead}" Text="{loc:Translate Profile_Intro}" />
 
+            <Border IsVisible="{Binding IsSupporter}" Style="{StaticResource GoldCard}">
+                <Grid ColumnDefinitions="72,*" ColumnSpacing="16">
+                    <controls:BadgeView
+                        EarnedColor="{StaticResource Gold}"
+                        IsEarned="True"
+                        Progress="1"
+                        TrackColor="{StaticResource CardStroke}" />
+                    <VerticalStackLayout
+                        Grid.Column="1"
+                        Spacing="2"
+                        VerticalOptions="Center">
+                        <Label Style="{StaticResource CardTitle}" Text="{loc:Translate Support_Badge}" />
+                        <Label Style="{StaticResource Secondary}" Text="{loc:Translate Support_ThanksTitle}" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
             <Border Style="{StaticResource Card}">
                 <VerticalStackLayout Spacing="8">
                     <Label Style="{StaticResource CardTitle}" Text="{loc:Translate Profile_WeeklyTarget}" />

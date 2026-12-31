@@ -1965,4 +1965,132 @@
   <data name="PlanFact_NamedMinutes" xml:space="preserve">
     <value>{0}: about {1} min</value>
   </data>
+  <data name="Support_Title" xml:space="preserve">
+    <value>Support UniFit</value>
+  </data>
+  <data name="Support_SettingsText" xml:space="preserve">
+    <value>UniFit is free and has no ads. If you like, help to keep it that way.</value>
+  </data>
+  <data name="Support_Open" xml:space="preserve">
+    <value>Have a look</value>
+  </data>
+  <data name="Support_Intro" xml:space="preserve">
+    <value>UniFit is free, with no ads and no account. Everybody gets all features, with or without support. If you would like to contribute, you can do it here.</value>
+  </data>
+  <data name="Support_Reward" xml:space="preserve">
+    <value>As a thank-you, you get a badge in your profile and a golden figure in the exercises.</value>
+  </data>
+  <data name="Support_Loading" xml:space="preserve">
+    <value>Asking the store …</value>
+  </data>
+  <data name="Support_Unavailable" xml:space="preserve">
+    <value>The store shows no offers right now. Check your connection or try again later.</value>
+  </data>
+  <data name="Support_Again" xml:space="preserve">
+    <value>Try again</value>
+  </data>
+  <data name="Support_Once" xml:space="preserve">
+    <value>One time</value>
+  </data>
+  <data name="Support_OnceText" xml:space="preserve">
+    <value>No subscription. You keep the badge and the golden figure. You can also do this more than once.</value>
+  </data>
+  <data name="Support_Offer_support_small" xml:space="preserve">
+    <value>Small – {0}</value>
+  </data>
+  <data name="Support_Offer_support_medium" xml:space="preserve">
+    <value>Medium – {0}</value>
+  </data>
+  <data name="Support_Offer_support_large" xml:space="preserve">
+    <value>Large – {0}</value>
+  </data>
+  <data name="Support_Regular" xml:space="preserve">
+    <value>Regularly, as a subscription</value>
+  </data>
+  <data name="Support_RegularText" xml:space="preserve">
+    <value>The subscription renews automatically at the same price until you cancel it. While it runs, you have the badge and the golden figure. You can cancel at any time in your store account, at least 24 hours before the next renewal.</value>
+  </data>
+  <data name="Support_Offer_support_monthly" xml:space="preserve">
+    <value>Monthly – {0} per month</value>
+  </data>
+  <data name="Support_Offer_support_yearly" xml:space="preserve">
+    <value>Yearly – {0} per year</value>
+  </data>
+  <data name="Support_Manage" xml:space="preserve">
+    <value>Manage or cancel the subscription</value>
+  </data>
+  <data name="Support_Restore" xml:space="preserve">
+    <value>Restore purchases</value>
+  </data>
+  <data name="Support_Terms" xml:space="preserve">
+    <value>Terms of use</value>
+  </data>
+  <data name="Support_Privacy" xml:space="preserve">
+    <value>Privacy policy</value>
+  </data>
+  <data name="Support_ThanksTitle" xml:space="preserve">
+    <value>Thank you for your support!</value>
+  </data>
+  <data name="Support_ThanksText" xml:space="preserve">
+    <value>You help to keep UniFit free and without ads for everybody.</value>
+  </data>
+  <data name="Support_ThanksDialog" xml:space="preserve">
+    <value>Your badge is in your profile now, and the figure in the exercises is golden.</value>
+  </data>
+  <data name="Support_PaidUntil" xml:space="preserve">
+    <value>Your subscription is paid until {0:d}.</value>
+  </data>
+  <data name="Support_GoldenFigure" xml:space="preserve">
+    <value>Golden figure</value>
+  </data>
+  <data name="Support_GoldenFigureText" xml:space="preserve">
+    <value>Shows the figure in the exercises in gold.</value>
+  </data>
+  <data name="Support_OwnedTitle" xml:space="preserve">
+    <value>You already have this</value>
+  </data>
+  <data name="Support_OwnedText" xml:space="preserve">
+    <value>The badge and the golden figure are on this device.</value>
+  </data>
+  <data name="Support_WaitingTitle" xml:space="preserve">
+    <value>Not approved yet</value>
+  </data>
+  <data name="Support_WaitingText" xml:space="preserve">
+    <value>Somebody still has to approve the purchase. After that, the badge and the golden figure arrive by themselves.</value>
+  </data>
+  <data name="Support_RestoredTitle" xml:space="preserve">
+    <value>Purchases restored</value>
+  </data>
+  <data name="Support_NothingTitle" xml:space="preserve">
+    <value>Nothing found</value>
+  </data>
+  <data name="Support_NothingText" xml:space="preserve">
+    <value>There is no running subscription for UniFit in your store account. The store does not remember one-time support. It is part of your backup and comes along when you sync devices.</value>
+  </data>
+  <data name="Support_FailedTitle" xml:space="preserve">
+    <value>That did not work</value>
+  </data>
+  <data name="Support_FailedText" xml:space="preserve">
+    <value>The store did not answer or declined. Check your connection and try again.
+
+{0}</value>
+  </data>
+  <data name="Licenses_Title" xml:space="preserve">
+    <value>Licences</value>
+  </data>
+  <data name="Licenses_SettingsText" xml:space="preserve">
+    <value>UniFit and the free software inside it.</value>
+  </data>
+  <data name="Licenses_Open" xml:space="preserve">
+    <value>Show licences</value>
+  </data>
+  <data name="Licenses_Intro" xml:space="preserve">
+    <value>UniFit is free software under the MIT licence. It builds on the work of many others. Thank you for that! Tap an entry to read its licence.</value>
+  </data>
+  <data name="Licenses_Website" xml:space="preserve">
+    <value>Open website</value>
+  </data>
+  <data name="Support_Badge" xml:space="preserve">
+    <value>Supporter badge</value>
+  </data>
 </root>

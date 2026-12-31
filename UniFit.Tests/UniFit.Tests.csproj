@@ -10,6 +10,8 @@
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="..\assets\figure\*.glb" LogicalName="%(Filename)%(Extension)" />
+    <!-- For the check that no licence is missing. -->
+    <EmbeddedResource Include="..\*\*.csproj" LogicalName="%(Filename)%(Extension)" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\UniFit.Data\UniFit.Data.csproj" />

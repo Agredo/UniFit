@@ -42,6 +42,9 @@ public interface IAppSettings
     /// <summary>The figure on the large views. Only has an effect where <see cref="IFigureSupport.Has3D"/> is true.</summary>
     FigureStyle Figure { get; set; }
 
+    /// <summary>Only has an effect for supporters, see <c>ISupporterService</c>.</summary>
+    bool GoldenFigure { get; set; }
+
     /// <summary>
     /// When the user last changed something, Unix time in milliseconds, or 0. <see cref="OnlineAccess"/> does not
     /// count, it never leaves the device.

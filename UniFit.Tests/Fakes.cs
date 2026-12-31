@@ -1,3 +1,4 @@
+using AgredoApplication.MVVM.Services.Abstractions.Storage;
 using UniFit.Data.Repository;
 using UniFit.Models;
 using UniFit.Models.Reminders;
@@ -17,7 +18,31 @@ internal sealed class FakeSettings : IAppSettings
     public bool VoiceCues { get; set; }
     public bool ReadExercises { get; set; }
     public FigureStyle Figure { get; set; }
+    public bool GoldenFigure { get; set; }
     public long ChangedAt { get; set; }
+}
+
+internal sealed class FakePreferences : IPreferences
+{
+    private readonly Dictionary<string, object?> values = [];
+
+    public string Get(string key, string defaultValue, string? sharedName = null) => Read(key, defaultValue);
+    public bool Get(string key, bool defaultValue, string? sharedName = null) => Read(key, defaultValue);
+    public int Get(string key, int defaultValue, string? sharedName = null) => Read(key, defaultValue);
+    public double Get(string key, double defaultValue, string? sharedName = null) => Read(key, defaultValue);
+    public float Get(string key, float defaultValue, string? sharedName = null) => Read(key, defaultValue);
+    public long Get(string key, long defaultValue, string? sharedName = null) => Read(key, defaultValue);
+    public void Set(string key, string? value, string? sharedName = null) => values[key] = value;
+    public void Set(string key, bool value, string? sharedName = null) => values[key] = value;
+    public void Set(string key, int value, string? sharedName = null) => values[key] = value;
+    public void Set(string key, double value, string? sharedName = null) => values[key] = value;
+    public void Set(string key, float value, string? sharedName = null) => values[key] = value;
+    public void Set(string key, long value, string? sharedName = null) => values[key] = value;
+    public bool ContainsKey(string key, string? sharedName = null) => values.ContainsKey(key);
+    public void Remove(string key, string? sharedName = null) => values.Remove(key);
+    public void Clear(string? sharedName = null) => values.Clear();
+
+    private T Read<T>(string key, T defaultValue) => values.TryGetValue(key, out var value) ? (T)value! : defaultValue;
 }
 
 internal sealed class FakeTime : TimeProvider

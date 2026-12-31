@@ -1965,4 +1965,132 @@
   <data name="PlanFact_NamedMinutes" xml:space="preserve">
     <value>{0}: etwa {1} Min.</value>
   </data>
+  <data name="Support_Title" xml:space="preserve">
+    <value>UniFit unterstützen</value>
+  </data>
+  <data name="Support_SettingsText" xml:space="preserve">
+    <value>UniFit ist kostenlos und ohne Werbung. Wenn du magst, hilf mit, dass das so bleibt.</value>
+  </data>
+  <data name="Support_Open" xml:space="preserve">
+    <value>Ansehen</value>
+  </data>
+  <data name="Support_Intro" xml:space="preserve">
+    <value>UniFit ist kostenlos, ohne Werbung und ohne Konto. Alle Funktionen sind für alle da, auch ohne Unterstützung. Wenn du etwas beitragen möchtest, geht das hier.</value>
+  </data>
+  <data name="Support_Reward" xml:space="preserve">
+    <value>Als Dankeschön bekommst du ein Abzeichen in deinem Profil und eine goldene Figur in den Übungen.</value>
+  </data>
+  <data name="Support_Loading" xml:space="preserve">
+    <value>Der Store wird gefragt …</value>
+  </data>
+  <data name="Support_Unavailable" xml:space="preserve">
+    <value>Der Store zeigt gerade keine Angebote. Prüfe deine Verbindung oder versuch es später noch einmal.</value>
+  </data>
+  <data name="Support_Again" xml:space="preserve">
+    <value>Noch einmal versuchen</value>
+  </data>
+  <data name="Support_Once" xml:space="preserve">
+    <value>Einmal</value>
+  </data>
+  <data name="Support_OnceText" xml:space="preserve">
+    <value>Kein Abo. Abzeichen und goldene Figur behältst du. Du kannst das auch öfter machen.</value>
+  </data>
+  <data name="Support_Offer_support_small" xml:space="preserve">
+    <value>Klein – {0}</value>
+  </data>
+  <data name="Support_Offer_support_medium" xml:space="preserve">
+    <value>Mittel – {0}</value>
+  </data>
+  <data name="Support_Offer_support_large" xml:space="preserve">
+    <value>Groß – {0}</value>
+  </data>
+  <data name="Support_Regular" xml:space="preserve">
+    <value>Regelmäßig, als Abo</value>
+  </data>
+  <data name="Support_RegularText" xml:space="preserve">
+    <value>Das Abo verlängert sich automatisch zum selben Preis, bis du es kündigst. Solange es läuft, hast du das Abzeichen und die goldene Figur. Kündigen kannst du jederzeit in deinem Store-Konto, spätestens 24 Stunden vor der nächsten Verlängerung.</value>
+  </data>
+  <data name="Support_Offer_support_monthly" xml:space="preserve">
+    <value>Monatlich – {0} pro Monat</value>
+  </data>
+  <data name="Support_Offer_support_yearly" xml:space="preserve">
+    <value>Jährlich – {0} pro Jahr</value>
+  </data>
+  <data name="Support_Manage" xml:space="preserve">
+    <value>Abo verwalten oder kündigen</value>
+  </data>
+  <data name="Support_Restore" xml:space="preserve">
+    <value>Käufe wiederherstellen</value>
+  </data>
+  <data name="Support_Terms" xml:space="preserve">
+    <value>Nutzungsbedingungen</value>
+  </data>
+  <data name="Support_Privacy" xml:space="preserve">
+    <value>Datenschutzerklärung</value>
+  </data>
+  <data name="Support_ThanksTitle" xml:space="preserve">
+    <value>Danke für deine Unterstützung!</value>
+  </data>
+  <data name="Support_ThanksText" xml:space="preserve">
+    <value>Du hilfst mit, dass UniFit für alle kostenlos und ohne Werbung bleibt.</value>
+  </data>
+  <data name="Support_ThanksDialog" xml:space="preserve">
+    <value>Dein Abzeichen steht jetzt im Profil, und die Figur in den Übungen ist golden.</value>
+  </data>
+  <data name="Support_PaidUntil" xml:space="preserve">
+    <value>Dein Abo ist bis zum {0:d} bezahlt.</value>
+  </data>
+  <data name="Support_GoldenFigure" xml:space="preserve">
+    <value>Goldene Figur</value>
+  </data>
+  <data name="Support_GoldenFigureText" xml:space="preserve">
+    <value>Zeigt die Figur in den Übungen in Gold.</value>
+  </data>
+  <data name="Support_OwnedTitle" xml:space="preserve">
+    <value>Das hast du schon</value>
+  </data>
+  <data name="Support_OwnedText" xml:space="preserve">
+    <value>Abzeichen und goldene Figur sind auf diesem Gerät da.</value>
+  </data>
+  <data name="Support_WaitingTitle" xml:space="preserve">
+    <value>Noch nicht freigegeben</value>
+  </data>
+  <data name="Support_WaitingText" xml:space="preserve">
+    <value>Jemand muss den Kauf noch freigeben. Danach kommen Abzeichen und goldene Figur von selbst.</value>
+  </data>
+  <data name="Support_RestoredTitle" xml:space="preserve">
+    <value>Käufe wiederhergestellt</value>
+  </data>
+  <data name="Support_NothingTitle" xml:space="preserve">
+    <value>Nichts gefunden</value>
+  </data>
+  <data name="Support_NothingText" xml:space="preserve">
+    <value>In deinem Store-Konto läuft gerade kein Abo für UniFit. Einmalige Unterstützungen merkt sich der Store nicht. Sie stehen in deiner Datensicherung und kommen beim Geräteabgleich mit.</value>
+  </data>
+  <data name="Support_FailedTitle" xml:space="preserve">
+    <value>Das hat nicht geklappt</value>
+  </data>
+  <data name="Support_FailedText" xml:space="preserve">
+    <value>Der Store hat nicht geantwortet oder abgelehnt. Prüfe deine Verbindung und versuch es noch einmal.
+
+{0}</value>
+  </data>
+  <data name="Licenses_Title" xml:space="preserve">
+    <value>Lizenzen</value>
+  </data>
+  <data name="Licenses_SettingsText" xml:space="preserve">
+    <value>UniFit und die freie Software, die darin steckt.</value>
+  </data>
+  <data name="Licenses_Open" xml:space="preserve">
+    <value>Lizenzen ansehen</value>
+  </data>
+  <data name="Licenses_Intro" xml:space="preserve">
+    <value>UniFit ist freie Software unter der MIT-Lizenz. Es baut auf der Arbeit vieler anderer auf. Danke dafür! Tippe auf einen Eintrag, um die Lizenz zu lesen.</value>
+  </data>
+  <data name="Licenses_Website" xml:space="preserve">
+    <value>Website öffnen</value>
+  </data>
+  <data name="Support_Badge" xml:space="preserve">
+    <value>Unterstützer-Abzeichen</value>
+  </data>
 </root>

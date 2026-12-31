@@ -25,6 +25,7 @@ public sealed class BackupContent
     public required int Format { get; set; }
     public DateTimeOffset CreatedAt { get; set; }
     public BackupSettings Settings { get; set; } = new();
+    public BackupSupport? Support { get; set; }
     public List<WorkoutRecord> Workouts { get; set; } = [];
     public List<Goal> Goals { get; set; } = [];
     public List<UserPlan> Plans { get; set; } = [];
@@ -86,6 +87,16 @@ public sealed record BackupSettings
     public bool? VoiceCues { get; set; }
     public bool? ReadExercises { get; set; }
     public string? Figure { get; set; }
+    public bool? GoldenFigure { get; set; }
+}
+
+/// <summary>That the user has supported the app. The stores do not remember one-time purchases.</summary>
+public sealed record BackupSupport
+{
+    public bool? Once { get; set; }
+
+    /// <summary>The end of the paid period of a subscription.</summary>
+    public DateTimeOffset? Until { get; set; }
 }
 
 [JsonSourceGenerationOptions(
