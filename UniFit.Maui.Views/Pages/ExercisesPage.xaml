@@ -11,6 +11,20 @@
     Title="{loc:Translate Nav_Exercises}"
     x:DataType="vm:ExercisesPageViewModel">
 
+    <ContentPage.Resources>
+        <!--  Looks like the filters above it  -->
+        <Style
+            x:Key="RegionButton"
+            BasedOn="{StaticResource ChipButton}"
+            TargetType="Button">
+            <Setter Property="BackgroundColor" Value="{StaticResource CardColor}" />
+            <Setter Property="BorderColor" Value="{StaticResource CardStroke}" />
+            <Setter Property="BorderWidth" Value="1" />
+            <Setter Property="FontFamily" Value="OpenSansRegular" />
+            <Setter Property="FontSize" Value="16" />
+        </Style>
+    </ContentPage.Resources>
+
     <Grid Padding="16,12,16,0" MaximumWidthRequest="720" RowDefinitions="Auto,*" RowSpacing="12">
         <VerticalStackLayout Spacing="12">
             <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
@@ -48,13 +62,30 @@
                     HorizontalTextAlignment="Center"
                     Style="{StaticResource Secondary}"
                     Text="{Binding BodyHint}" />
-                <CollectionView
-                    HeightRequest="48"
-                    ItemTemplate="{StaticResource FilterChip}"
-                    ItemsLayout="{StaticResource ChipLayout}"
-                    ItemsSource="{Binding Regions}"
-                    SelectedItem="{Binding SelectedRegion}"
-                    SelectionMode="Single" />
+                <ScrollView HorizontalScrollBarVisibility="Never" Orientation="Horizontal">
+                    <HorizontalStackLayout BindableLayout.ItemsSource="{Binding Regions}" Spacing="8">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="vm:RegionChip">
+                                <Button
+                                    Command="{Binding SelectRegionCommand, Source={RelativeSource AncestorType={x:Type vm:ExercisesPageViewModel}}, x:DataType=vm:ExercisesPageViewModel}"
+                                    CommandParameter="{Binding .}"
+                                    Style="{StaticResource RegionButton}"
+                                    Text="{Binding Option.Name}">
+                                    <Button.Triggers>
+                                        <DataTrigger
+                                            Binding="{Binding IsSelected}"
+                                            TargetType="Button"
+                                            Value="True">
+                                            <Setter Property="BackgroundColor" Value="{StaticResource AccentSoft}" />
+                                            <Setter Property="BorderColor" Value="{StaticResource Accent}" />
+                                            <Setter Property="SemanticProperties.Hint" Value="{loc:Translate Common_Selected}" />
+                                        </DataTrigger>
+                                    </Button.Triggers>
+                                </Button>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </HorizontalStackLayout>
+                </ScrollView>
             </VerticalStackLayout>
 
             <!--  Also visible while the figure is closed, otherwise nobody would know why exercises are missing  -->

@@ -39,11 +39,7 @@ public partial class ExercisesPageViewModel(
     private string bodyHint = string.Empty;
 
     [ObservableProperty]
-    private IReadOnlyList<FilterOption> regions = [];
-
-    /// <summary>Null while a single muscle is chosen on the figure.</summary>
-    [ObservableProperty]
-    private FilterOption? selectedRegion;
+    private IReadOnlyList<RegionChip> regions = [];
 
     /// <summary>The list only shows exercises for these. Empty means all.</summary>
     [ObservableProperty]
@@ -74,40 +70,18 @@ public partial class ExercisesPageViewModel(
 
     partial void OnSelectedFilterChanged(FilterOption? value) => Load();
 
-    partial void OnSelectedRegionChanged(FilterOption? value)
-    {
-        if (value is not null)
-        {
-            Muscles = catalog.MusclesOf(value.Key, missing);
-            Load();
-        }
-    }
-
     [RelayCommand]
     private void ToggleBody() => IsBodyOpen = !IsBodyOpen;
 
+    [RelayCommand]
+    private void SelectRegion(RegionChip region) => ShowMuscles(region.Muscles);
+
     /// <summary>A tap on the figure. The same muscle again shows everything.</summary>
     [RelayCommand]
-    private void SelectMuscle(Muscle muscle)
-    {
-        if (Muscles is [var only] && only == muscle)
-        {
-            ClearMuscles();
-            return;
-        }
-
-        SelectedRegion = null;
-        Muscles = [muscle];
-        Load();
-    }
+    private void SelectMuscle(Muscle muscle) => ShowMuscles(Muscles is [var only] && only == muscle ? [] : [muscle]);
 
     [RelayCommand]
-    private void ClearMuscles()
-    {
-        Muscles = [];
-        SelectedRegion = Regions.Count > 0 ? Regions[0] : null;
-        Load();
-    }
+    private void ClearMuscles() => ShowMuscles([]);
 
     [RelayCommand]
     private Task OpenAsync(ExerciseCard card) => OnOpenAsync(card);
@@ -148,23 +122,48 @@ public partial class ExercisesPageViewModel(
     /// <summary>The same for the regions, and the plan can leave out something else now.</summary>
     private bool UpdateRegions()
     {
-        var current = catalog.RegionFilters(missing.Count > 0);
-        var key = SelectedRegion?.Key;
-        if (Regions.SequenceEqual(current) && (key is null || Muscles.SequenceEqual(catalog.MusclesOf(key, missing))))
+        var current = catalog.RegionFilters(missing.Count > 0).Select(option => new RegionChip(option, catalog.MusclesOf(option.Key, missing))).ToList();
+        if (current.Count == Regions.Count && current.Zip(Regions).All(pair => pair.First.Option == pair.Second.Option && pair.First.Muscles.SequenceEqual(pair.Second.Muscles)))
         {
             return false;
         }
 
-        var isSingleMuscle = key is null && Muscles.Count > 0;
-        SelectedRegion = null;
+        // What the plan leaves out may be something else now, or nothing.
+        if (Regions.FirstOrDefault(region => region.IsSelected) is { } chosen)
+        {
+            Muscles = current.FirstOrDefault(region => region.Option.Key == chosen.Option.Key)?.Muscles ?? [];
+        }
+
         Regions = current;
-        SelectedRegion = isSingleMuscle ? null : current.FirstOrDefault(region => region.Key == key) ?? current[0];
         return true;
+    }
+
+    private void ShowMuscles(IReadOnlyList<Muscle> wanted)
+    {
+        Muscles = wanted;
+        Load();
     }
 
     private void Load()
     {
+        // A single muscle belongs to no region, unless the region has only this one.
+        foreach (var region in Regions)
+        {
+            region.IsSelected = region.Muscles.SequenceEqual(Muscles);
+        }
+
         Exercises = Select(catalog.Exercises(SearchText, SelectedFilter?.Key, Muscles));
-        MuscleText = catalog.MuscleFilterText(SelectedRegion?.Name, Muscles, Exercises.Count);
+        MuscleText = catalog.MuscleFilterText(Regions.FirstOrDefault(region => region.IsSelected)?.Option.Name, Muscles, Exercises.Count);
     }
+}
+
+/// <summary>One region above the exercise list. Not a list with a selection, because a tap on the figure can choose something in between.</summary>
+public partial class RegionChip(FilterOption option, IReadOnlyList<Muscle> muscles) : ObservableObject
+{
+    public FilterOption Option => option;
+
+    public IReadOnlyList<Muscle> Muscles => muscles;
+
+    [ObservableProperty]
+    private bool isSelected;
 }
