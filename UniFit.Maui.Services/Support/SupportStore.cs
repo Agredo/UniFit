@@ -26,14 +26,16 @@ public sealed class SupportStore : ISupportStore
     public async Task<IReadOnlyList<SupportOffer>> GetOffersAsync()
     {
         var offers = new List<SupportOffer>();
-        foreach (var group in SupportProduct.All.GroupBy(TypeOf))
+        foreach (var products in SupportProduct.All.GroupBy(TypeOf))
         {
-            var found = (await billing.Value.GetProductInfoAsync(group.Key, [.. group.Select(IdOf)])).ToList();
-            offers.AddRange(
-                from product in group
-                let offer = found.Find(offer => offer.ProductId == IdOf(product))
-                where offer is not null
-                select new SupportOffer(product, PriceOf(offer, product)));
+            var found = (await billing.Value.GetProductInfoAsync(products.Key, [.. products.Select(IdOf)])).ToDictionary(offer => offer.ProductId);
+            foreach (var product in products)
+            {
+                if (found.TryGetValue(IdOf(product), out var offer))
+                {
+                    offers.Add(new SupportOffer(product, PriceOf(offer, product)));
+                }
+            }
         }
 
         return offers;

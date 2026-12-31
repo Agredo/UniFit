@@ -233,7 +233,7 @@ Wird die App lange nicht geöffnet, enden die Erinnerungen, sobald die geplanten
 
 ## Datenschutz
 
-UniFit ruft keine Daten aus dem Internet ab; Links zu Studien öffnen den Browser. Der Schalter „Online-Funktionen“ ist für die spätere Lebensmittelsuche vorbereitet und standardmäßig aus. Jede Online-Funktion muss `IAppSettings.OnlineAccess` prüfen.
+UniFit ruft keine Daten aus dem Internet ab; Links zu Studien öffnen den Browser. Die einzige Ausnahme ist der Store, wenn jemand UniFit unterstützen möchte (siehe Unterstützung). Der Schalter „Online-Funktionen“ ist für die spätere Lebensmittelsuche vorbereitet und standardmäßig aus. Jede Online-Funktion muss `IAppSettings.OnlineAccess` prüfen.
 
 **Datensicherung:** In den Einstellungen speicherst du alles in einer JSON-Datei und spielst sie auf demselben oder einem anderen Gerät wieder ein, auch unter einem anderen System. Das Einspielen ersetzt die vorhandenen Daten, ganz oder gar nicht. Die Datei ist nicht verschlüsselt. Neue Datenarten gehören in `BackupContent`, ein Test achtet darauf.
 
@@ -249,6 +249,16 @@ UniFit ruft keine Daten aus dem Internet ab; Links zu Studien öffnen den Browse
 
 Die Regeln stehen in `SyncMerger` und `SharingService`. Neue Datenarten brauchen dort einen Eintrag in `PartOf`, ein Test achtet darauf. Den Zeitpunkt jeder Änderung merkt sich `LiteDbRepository` selbst.
 
+## Unterstützung
+
+Alle Funktionen sind für alle kostenlos. Wer mag, unterstützt UniFit in den Einstellungen, einmal (klein, mittel, groß) oder als Abo (monatlich, jährlich). Als Dankeschön gibt es ein Abzeichen im Profil und eine goldene Figur, die sich abschalten lässt.
+
+- **Stores:** `SupportStore` verkauft über den App Store (iPhone, iPad, Mac) und den Microsoft Store, mit [Plugin.InAppBilling](https://github.com/jamesmontemagno/InAppBillingPlugin). Unter Android gibt es noch keinen Store, dort ist die Seite ausgeblendet.
+- **Produkte:** `SupportProduct.All`. Die Kennungen sind die aus dem Partner Center; in App Store Connect steht `com.agredoapplication.unifit.` davor.
+- **Merken:** Einmalige Unterstützungen merken sich die Stores nicht. `SupportMemory` speichert sie auf dem Gerät, und sie gehören zur Datensicherung und zum Abgleich der Einstellungen. Ein Abo zählt bis zum Ende des bezahlten Zeitraums, dazu sieben Tage für Geräte, die offline waren.
+- **Kontakt zum Store:** wenn die Seite geöffnet wird, und beim Start der App nur dann, wenn ein bezahlter Zeitraum abgelaufen ist oder ein Kauf auf eine Freigabe wartet.
+- **Ausprobieren:** Ein Debug-Build für Windows, der nicht aus einem Paket kommt, benutzt einen nachgeahmten Store. Dort wird nichts bezahlt. Auf Apple-Geräten geht es mit einem Sandbox-Konto.
+
 ## Hinweis
 
 UniFit ersetzt keine ärztliche oder therapeutische Beratung.
@@ -256,3 +266,10 @@ UniFit ersetzt keine ärztliche oder therapeutische Beratung.
 ## Lizenz
 
 [MIT](LICENSE)
+
+Die App listet unter Einstellungen → Lizenzen auf, was in ihr steckt. Die Liste ist `licenses.json`, erzeugt mit `tools/licenses`:
+
+1. Unter Windows, Linux und auf einem Mac: die App wiederherstellen (`restore`), dann `python tools/licenses/collect.py raw-<system>.json`.
+2. `python tools/licenses/build.py raw-*.json`. Das Skript hält bei Paketen an, die noch nicht in `entries.json` stehen.
+
+Ein Test schlägt fehl, wenn ein Projekt ein Paket benutzt, das nicht in der Liste steht.
