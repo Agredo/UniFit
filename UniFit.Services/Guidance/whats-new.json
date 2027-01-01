@@ -1,6 +1,21 @@
 {
   "releases": [
     {
+      "version": "0.1.4",
+      "title": { "en": "Workouts count twice", "de": "Training zählt doppelt" },
+      "changes": [
+        {
+          "kind": "feature",
+          "platforms": ["windows"],
+          "title": { "en": "Points for UniTracks", "de": "Punkte für UniTracks" },
+          "text": {
+            "en": "If our app UniTracks is on the same device, your workouts earn coins and XP there too. Switch it on in the settings. You need UniTracks 0.6.1 or newer, opened at least once. Only date and duration are passed on, and everything stays on your device.",
+            "de": "Hast du unsere App UniTracks auf demselben Gerät, bringen dir deine Trainings dort auch Münzen und XP. Einschalten kannst du das in den Einstellungen. Du brauchst UniTracks ab Version 0.6.1, einmal geöffnet. Weitergegeben werden nur Datum und Dauer, und alles bleibt auf deinem Gerät."
+          }
+        }
+      ]
+    },
+    {
       "version": "0.1.3",
       "title": { "en": "Tidied up", "de": "Aufgeräumt" },
       "changes": [
