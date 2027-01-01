@@ -16,6 +16,7 @@ public partial class PlanItemRow : ObservableObject
     private readonly bool isMeasurable;
     private readonly int today;
     private readonly Action changed;
+    private readonly WeightChoice findsWeight;
     private bool hasNewKnowledge;
 
     /// <param name="item">What is stored in the plan.</param>
@@ -23,10 +24,11 @@ public partial class PlanItemRow : ObservableObject
     /// <param name="name">Name of the exercise.</param>
     /// <param name="unit">What an amount counts.</param>
     /// <param name="weights">The own weights that fit, or none.</param>
+    /// <param name="automatic">Stands for letting the app find the weight to begin with.</param>
     /// <param name="lastKilograms">What was used last time, to begin with.</param>
     /// <param name="today">The day that is noted when the user enters what works.</param>
     /// <param name="changed">Called after every change of a value.</param>
-    public PlanItemRow(PlanItem item, Exercise exercise, string name, string unit, IReadOnlyList<WeightChoice> weights, double? lastKilograms, int today, Action changed)
+    public PlanItemRow(PlanItem item, Exercise exercise, string name, string unit, IReadOnlyList<WeightChoice> weights, string automatic, double? lastKilograms, int today, Action changed)
     {
         this.item = item;
         this.today = today;
@@ -40,6 +42,9 @@ public partial class PlanItemRow : ObservableObject
         knowsMaximum = item.KnownMax is not null;
         knownMaximum = item.KnownMax ?? GuessedMaximum;
         knownWeight = weights.FirstOrDefault(weight => weight.Kilograms == (item.KnownKilograms ?? lastKilograms)) ?? weights.FirstOrDefault();
+        findsWeight = new WeightChoice(0, automatic);
+        StartWeights = [findsWeight, .. weights];
+        startWeight = weights.FirstOrDefault(weight => weight.Kilograms == item.KnownKilograms) ?? findsWeight;
     }
 
     public string ExerciseId => item.ExerciseId;
@@ -52,6 +57,9 @@ public partial class PlanItemRow : ObservableObject
 
     public IReadOnlyList<WeightChoice> Weights { get; }
 
+    /// <summary>The own weights, and before them the choice to have a fitting one found.</summary>
+    public IReadOnlyList<WeightChoice> StartWeights { get; }
+
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(Marker))]
     private bool isExpanded;
@@ -62,19 +70,19 @@ public partial class PlanItemRow : ObservableObject
 
     /// <summary>One of the user's goals decides about the amount.</summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(ShowsAmount), nameof(CanKnow), nameof(ShowsKnown), nameof(ShowsWeight))]
+    [NotifyPropertyChangedFor(nameof(ShowsAmount), nameof(CanKnow), nameof(ShowsKnown), nameof(ShowsWeight), nameof(ShowsStartWeight))]
     private bool isSteered;
 
     /// <summary>The plan follows what the user can do. Otherwise the numbers here are final.</summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(ShowsAmount), nameof(CanKnow), nameof(ShowsKnown), nameof(ShowsWeight))]
+    [NotifyPropertyChangedFor(nameof(ShowsAmount), nameof(CanKnow), nameof(ShowsKnown), nameof(ShowsWeight), nameof(ShowsStartWeight))]
     private bool isAdaptive = true;
 
     [ObservableProperty]
     private int amount;
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(ShowsKnown), nameof(ShowsWeight))]
+    [NotifyPropertyChangedFor(nameof(ShowsKnown), nameof(ShowsWeight), nameof(ShowsStartWeight))]
     private bool knowsMaximum;
 
     [ObservableProperty]
@@ -82,6 +90,10 @@ public partial class PlanItemRow : ObservableObject
 
     [ObservableProperty]
     private WeightChoice? knownWeight;
+
+    /// <summary>The weight to begin with, for somebody who does not know yet how many work with it.</summary>
+    [ObservableProperty]
+    private WeightChoice? startWeight;
 
     public string Marker => IsExpanded ? "▲" : "▼";
 
@@ -92,22 +104,40 @@ public partial class PlanItemRow : ObservableObject
 
     public bool ShowsKnown => CanKnow && KnowsMaximum;
 
-    public bool ShowsWeight => HasWeight && Weights.Count > 0 && !IsSteered && (!IsAdaptive || ShowsKnown);
+    public bool ShowsWeight => CanChooseWeight && (!IsAdaptive || KnowsMaximum);
+
+    public bool ShowsStartWeight => CanChooseWeight && !ShowsWeight;
+
+    private bool CanChooseWeight => HasWeight && Weights.Count > 0 && !IsSteered;
+
+    private bool HasStartWeight => StartWeight is not null && StartWeight != findsWeight;
 
     partial void OnAmountChanged(int value) => changed();
 
-    partial void OnKnowsMaximumChanged(bool value) => OnKnowledgeChanged();
+    partial void OnKnowsMaximumChanged(bool value)
+    {
+        if (value && HasStartWeight)
+        {
+            KnownWeight = StartWeight;
+        }
+
+        OnKnowledgeChanged();
+    }
 
     partial void OnKnownMaximumChanged(int value) => OnKnowledgeChanged();
 
     partial void OnKnownWeightChanged(WeightChoice? value) => OnKnowledgeChanged();
+
+    partial void OnStartWeightChanged(WeightChoice? value) => OnKnowledgeChanged();
 
     public PlanItem ToItem() => new()
     {
         ExerciseId = ExerciseId,
         Amount = Amount,
         KnownMax = KnowsMaximum ? KnownMaximum : null,
-        KnownKilograms = HasWeight && (KnowsMaximum || !IsAdaptive) ? KnownWeight?.Kilograms : null,
+        KnownKilograms = !HasWeight ? null
+            : KnowsMaximum || !IsAdaptive ? KnownWeight?.Kilograms
+            : HasStartWeight ? StartWeight!.Kilograms : null,
         KnownDay = hasNewKnowledge ? today : item.KnownDay,
     };
 

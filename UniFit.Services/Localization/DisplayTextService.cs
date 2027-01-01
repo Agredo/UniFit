@@ -69,7 +69,9 @@ public sealed class DisplayTextService(ILocalizationService localization) : IDis
         var load = target.Kilograms is { } kilograms ? Weight(kilograms, target.Load) : null;
         if (target.IsMeasured)
         {
-            return load is null ? localization["Target_Measured"] : localization.Format("Target_MeasuredWeight", load);
+            return load is null
+                ? localization["Target_Measured"]
+                : localization.Format(target.IsOwnWeight ? "Target_OwnWeight" : "Target_MeasuredWeight", load);
         }
 
         if (target.IsTest)

@@ -54,6 +54,9 @@ public static class FigureSetup
     [MethodImpl(MethodImplOptions.NoInlining)]
     private static MauiAppBuilder Register(MauiAppBuilder builder)
     {
+#if WINDOWS
+        EngineFolders.Use(Path.Combine(FileSystem.CacheDirectory, "Stride"));
+#endif
         builder.ConfigureMauiHandlers(handlers => handlers.AddHandler<StrideView, FigureViewHandler>());
         builder.Services.AddSingleton<IFigureSupport, FigureSupport>();
         builder.Services.AddSingleton<IFigureRendererFactory, StrideFigureRendererFactory>();
