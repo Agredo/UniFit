@@ -19,20 +19,20 @@ Erzeugt in `C:\Projects\UniFit\dist\`:
 
 | Datei | Zweck |
 | --- | --- |
-| `UniFit.Maui_0.1.2.0_x64_arm64.msixbundle` | Bundle mit x64- und arm64-Paket, zum Sideloaden/Testen |
-| `UniFit.Maui_0.1.2.0_x64_arm64_bundle.msixupload` | Upload-Datei für Partner Center / `msstore` (enthält das Bundle) |
-| `UniFit.Maui_0.1.2.0_x64_arm64.cer` | Zertifikat zur Prüfung/Installation der Signatur |
+| `UniFit.Maui_0.1.4.0_x64_arm64.msixbundle` | Bundle mit x64- und arm64-Paket, zum Sideloaden/Testen |
+| `UniFit.Maui_0.1.4.0_x64_arm64_bundle.msixupload` | Upload-Datei für Partner Center / `msstore` (enthält das Bundle) |
+| `UniFit.Maui_0.1.4.0_x64_arm64.cer` | Zertifikat zur Prüfung/Installation der Signatur |
 
 `dist\` ist per `.gitignore` ausgeschlossen. Ältere `UniFit*`-Dateien werden beim nächsten
 Lauf entfernt, sofern nicht `-KeepOldArtifacts` gesetzt ist.
 
-Stand des letzten Builds, unsigniert auf einem GitHub-Rechner gebaut. Größer als die 117,9 MB weiter unten,
+Stand des letzten Builds, lokal signiert gebaut. Größer als die 117,9 MB weiter unten,
 weil inzwischen die 3D-Figur mit Stride enthalten ist:
 
 | Datei | Größe | SHA-256 |
 | --- | --- | --- |
-| `UniFit.Maui_0.1.2.0_x64_arm64.msixbundle` | 182.792.513 Bytes | `730EE4F42E3043F1B7EBD5D16F9632DF98CDFBB91D396CCCB67B5F8397CB78CD` |
-| `UniFit.Maui_0.1.2.0_x64_arm64_bundle.msixupload` | 182.792.691 Bytes | `0D03E15EFECDCEAC813107E9E1614994B23A72231CDF428DAEA64FDA37281BC7` |
+| `UniFit.Maui_0.1.4.0_x64_arm64.msixbundle` | 183.708.793 Bytes | `4EF68ACE6B01D5BEDB19A90B51C8C398B699ACC255A476172D526A174CC8812C` |
+| `UniFit.Maui_0.1.4.0_x64_arm64_bundle.msixupload` | 183.681.059 Bytes | `99C33500DC814065A97E4E4E7F7DEA42DBCBBDA83EF3B7DA9B612D69D5C60D7D` |
 
 ## Voraussetzungen (einmalig)
 
@@ -225,14 +225,14 @@ Geprüft am gebauten 0.1.1.0-Bundle:
 Zertifikat einmalig in `Vertrauenswürdige Personen` des lokalen Rechners legen (Admin-Shell):
 
 ```powershell
-Import-Certificate -FilePath C:\Projects\UniFit\dist\UniFit.Maui_0.1.2.0_x64_arm64.cer `
+Import-Certificate -FilePath C:\Projects\UniFit\dist\UniFit.Maui_0.1.4.0_x64_arm64.cer `
   -CertStoreLocation Cert:\LocalMachine\TrustedPeople
 ```
 
 Dann das Bundle installieren:
 
 ```powershell
-Add-AppxPackage -Path C:\Projects\UniFit\dist\UniFit.Maui_0.1.2.0_x64_arm64.msixbundle
+Add-AppxPackage -Path C:\Projects\UniFit\dist\UniFit.Maui_0.1.4.0_x64_arm64.msixbundle
 ```
 
 Die .NET-Runtime ist self-contained im Paket, das Windows App SDK nicht: Das Gerät braucht
@@ -250,9 +250,9 @@ Architekturen aus und installiert die passende.
    PublisherDisplayName abgleichen (siehe „Store-Identität“). Solange kein UniFit-Produkt
    existiert, gibt es auch keine Store-Produkt-ID.
 2. **`.msixupload` hochladen** – das ist die dokumentierte Upload-Datei für Partner Center
-   (`UniFit.Maui_0.1.2.0_x64_arm64_bundle.msixupload`). Ein nacktes `.msixbundle` wird ebenfalls
+   (`UniFit.Maui_0.1.4.0_x64_arm64_bundle.msixupload`). Ein nacktes `.msixbundle` wird ebenfalls
    akzeptiert, die `.msixupload` ist aber der übliche Weg.
-3. **Version prüfen:** Die Paketversion muss größer sein als die zuletzt eingereichte. 0.1.2.0
+3. **Version prüfen:** Die Paketversion muss größer sein als die zuletzt eingereichte. 0.1.4.0
    kann nur einmal eingereicht werden.
 4. **Beschreibung / Store-Policy:** .NET bleibt self-contained, damit die Paketprüfung keine
    nicht mitgelieferte .NET-Laufzeit bemängelt (Policy 10.2.4, bei Penban 0.5.13 aufgefallen).
@@ -268,7 +268,7 @@ Architekturen aus und installiert die passende.
    winget install Microsoft.DotNet.DesktopRuntime.9
    winget install "Microsoft Store Developer CLI"
    msstore reconfigure --tenantId <tenant> --sellerId <seller> --clientId <client> --clientSecret <secret>
-   msstore publish UniFit.Maui -i dist\UniFit.Maui_0.1.2.0_x64_arm64_bundle.msixupload -id <Store-Produkt-ID> --noCommit
+   msstore publish UniFit.Maui -i dist\UniFit.Maui_0.1.4.0_x64_arm64_bundle.msixupload -id <Store-Produkt-ID> --noCommit
    ```
 
    `msstore` lokal braucht eine Entra-App mit Rolle **Manager** im Partner Center; Zugangsdaten
