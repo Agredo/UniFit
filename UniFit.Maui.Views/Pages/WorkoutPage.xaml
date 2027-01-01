@@ -249,7 +249,7 @@
 
                 <!--  Break  -->
                 <Grid
-                    ColumnDefinitions="*,*"
+                    ColumnDefinitions="4*,5*"
                     ColumnSpacing="12"
                     IsVisible="{Binding View.ShowRest}">
                     <Button
