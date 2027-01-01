@@ -66,7 +66,7 @@ public sealed class WorkoutPresenter(
             Weights: isFinished || isPreparing || runner.Phase == WorkoutPhase.Timing ? [] : WeightsOf(workout, exercise),
             Kilograms: step.Kilograms,
             PlateText: isPreparing ? string.Empty : PlateText(workout, step, isResting ? runner.StepIndex : null),
-            Bar: isResting || (runner.Phase == WorkoutPhase.Ready && runner.StepIndex == 0) ? BarPictureOf(workout, step) : null, // While there is time to change plates.
+            Bar: isResting || runner.Phase == WorkoutPhase.Ready ? BarPictureOf(workout, step) : null,
             Preparation: isPreparing ? Prepare(workout) : null);
     }
 

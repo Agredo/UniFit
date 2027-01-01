@@ -141,7 +141,31 @@
                         IsVisible="{Binding View.PlateText, Converter={StaticResource HasText}}"
                         Style="{StaticResource Secondary}"
                         Text="{Binding View.PlateText}" />
-                    <controls:BarView Bar="{Binding View.Bar}" IsVisible="{Binding View.HasBar}" />
+                    <controls:BarView Bar="{Binding View.Bar}" IsVisible="{Binding View.ShowRestBar}" />
+                    <Grid IsVisible="{Binding View.ShowSetBar}">
+                        <controls:BarView Bar="{Binding View.Bar}">
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup>
+                                    <VisualState x:Name="NoRoom">
+                                        <VisualState.StateTriggers>
+                                            <AdaptiveTrigger MinWindowHeight="0" />
+                                        </VisualState.StateTriggers>
+                                        <VisualState.Setters>
+                                            <Setter Property="IsVisible" Value="False" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                    <VisualState x:Name="Room">
+                                        <VisualState.StateTriggers>
+                                            <AdaptiveTrigger MinWindowHeight="900" />
+                                        </VisualState.StateTriggers>
+                                        <VisualState.Setters>
+                                            <Setter Property="IsVisible" Value="True" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+                        </controls:BarView>
+                    </Grid>
                 </VerticalStackLayout>
 
                 <!--  Repetitions  -->

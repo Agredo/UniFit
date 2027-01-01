@@ -153,7 +153,11 @@ public sealed record WorkoutView(
     BarPicture? Bar = null,
     WorkoutPreparation? Preparation = null)
 {
-    public bool HasBar => Bar is not null;
+    /// <summary>In a break there is time to change plates, so the drawing always has its place.</summary>
+    public bool ShowRestBar => Bar is not null && ShowRest;
+
+    /// <summary>During a set the figure is more important. The page shows the drawing only if there is room for both.</summary>
+    public bool ShowSetBar => Bar is not null && !ShowRest;
     public bool ShowWeight => Weights.Count > 0;
     public bool IsPreparing => Preparation is not null;
     public bool IsRunning => !IsFinished && !IsPreparing;
