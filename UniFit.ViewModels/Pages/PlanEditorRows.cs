@@ -1,5 +1,6 @@
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
+using UniFit.Models.Equipment;
 using UniFit.Models.Exercises;
 using UniFit.Models.Plans;
 using UniFit.Services.Localization;
@@ -90,6 +91,13 @@ public partial class PlanItemRow : ObservableObject
 
     [ObservableProperty]
     private WeightChoice? knownWeight;
+
+    /// <summary>How to put together the weight of this exercise.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasBar))]
+    private BarPicture? bar;
+
+    public bool HasBar => Bar is not null;
 
     /// <summary>The weight to begin with, for somebody who does not know yet how many work with it.</summary>
     [ObservableProperty]

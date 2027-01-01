@@ -111,6 +111,7 @@
             </Border>
 
             <!--  What can be put together  -->
+            <Label Style="{StaticResource Secondary}" Text="{loc:Translate Equipment_How}" />
             <VerticalStackLayout BindableLayout.ItemsSource="{Binding Overview.Loads}" Spacing="12">
                 <BindableLayout.ItemTemplate>
                     <DataTemplate x:DataType="cards:LoadSummary">

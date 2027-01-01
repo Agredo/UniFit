@@ -14,10 +14,32 @@ public sealed class CueService(
     IDisplayTextService texts,
     ILocalizationService localization) : ICueService
 {
-    public void StepStarted(WorkoutStep step) =>
-        Speak(step.IsOpenEnded
-            ? $"{exercises.NameOf(step.ExerciseId)}. {localization["Prescription_Test"]}"
-            : $"{exercises.NameOf(step.ExerciseId)}. {texts.AmountWithWeight(step.Amount, step.Unit, step.Kilograms, exercises.Get(step.ExerciseId).Load)}");
+    private const int SecondSide = 2;
+
+    private CancellationTokenSource? speaking;
+
+    public void StepStarted(WorkoutStep step, bool isAnnounced)
+    {
+        var amount = step.IsOpenEnded
+            ? localization["Prescription_Test"]
+            : texts.AmountWithWeight(step.Amount, step.Unit, step.Kilograms, exercises.Get(step.ExerciseId).Load);
+        Speak(
+            step.Side == SecondSide ? localization["Cue_OtherSide"] : exercises.NameOf(step.ExerciseId),
+            amount,
+            step.Side == 1 ? localization["Cue_FirstSide"] : null,
+            isAnnounced ? null : MistakeOf(step));
+    }
+
+    public void RestStarted(WorkoutStep next)
+    {
+        if (next.Side == SecondSide)
+        {
+            Speak(localization["Cue_ChangeSide"]);
+            return;
+        }
+
+        Speak(localization.Format("Cue_Next", exercises.NameOf(next.ExerciseId)), MistakeOf(next));
+    }
 
     public void CountdownTick() => Vibrate(strong: false);
 
@@ -28,6 +50,14 @@ public sealed class CueService(
         Vibrate(strong: true);
         Speak(localization["Workout_Finished"]);
     }
+
+    public void Stop() => speaking?.Cancel();
+
+    /// <summary>Once per exercise is enough to remember it.</summary>
+    private string? MistakeOf(WorkoutStep step) =>
+        settings.ReadMistakes && step is { SetNumber: 1, Side: not SecondSide } && localization.Pick(exercises.Get(step.ExerciseId).Mistake) is { } mistake
+            ? localization.Format("Workout_Mistake", mistake)
+            : null;
 
     private void Vibrate(bool strong)
     {
@@ -53,19 +83,24 @@ public sealed class CueService(
         }
     }
 
-    private void Speak(string text)
+    private void Speak(params string?[] sentences)
     {
+        // The newest announcement counts, also when the break was skipped in the middle of a sentence.
+        speaking?.Cancel();
         if (settings.VoiceCues)
         {
-            _ = SpeakAsync(text);
+            speaking = new CancellationTokenSource();
+            _ = SpeakAsync(string.Join(' ', sentences.OfType<string>().Select(Sentence)), speaking.Token);
         }
     }
 
-    private async Task SpeakAsync(string text)
+    private static string Sentence(string text) => text.Length > 0 && char.IsPunctuation(text[^1]) ? text : $"{text}.";
+
+    private async Task SpeakAsync(string text, CancellationToken cancellation)
     {
         try
         {
-            await speech.SpeakAsync(text);
+            await speech.SpeakAsync(text, cancellation);
         }
         catch (Exception)
         {

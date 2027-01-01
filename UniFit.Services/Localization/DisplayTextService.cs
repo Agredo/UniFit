@@ -1,4 +1,5 @@
 using AgredoApplication.SportScience.Equipment;
+using UniFit.Models.Equipment;
 using UniFit.Models.Exercises;
 using UniFit.Models.Goals;
 using UniFit.Models.Plans;
@@ -14,7 +15,7 @@ public sealed class DisplayTextService(ILocalizationService localization) : IDis
     public string Amount(int amount, Exercise exercise) =>
         exercise.PerSide ? localization.Format("Unit_PerSide", Amount(amount, exercise.Measure)) : Amount(amount, exercise.Measure);
 
-    public string Kilograms(double kilograms) => $"{kilograms.ToString("0.##", localization.Culture)} kg";
+    public string Kilograms(double kilograms) => $"{Number(kilograms)} kg";
 
     public string Weight(double kilograms, LoadKind load) =>
         load == LoadKind.Pair ? $"2 × {Kilograms(kilograms)}" : Kilograms(kilograms);
@@ -23,9 +24,39 @@ public sealed class DisplayTextService(ILocalizationService localization) : IDis
         kilograms is { } weight ? localization.Format("Amount_WithWeight", Amount(amount, unit), Weight(weight, load)) : Amount(amount, unit);
 
     public string Plates(LoadOption option) =>
-        option.Plates.Count == 0
-            ? string.Empty
-            : localization.Format("Workout_Plates", string.Join(" + ", option.Plates.Select(plate => $"{plate.PerSide} × {Kilograms(plate.Kilograms)}")));
+        option.IsEmptyBar ? localization["Workout_EmptyBar"]
+        : option.Plates.Count == 0 ? string.Empty
+        : localization.Format("Workout_Plates", OneSide(option));
+
+    public string WeightWithPlates(LoadOption option, LoadKind load)
+    {
+        var weight = Weight(option.Kilograms, load);
+        return option.IsEmptyBar ? localization.Format("Weight_EmptyBar", weight)
+            : option.Plates.Count == 0 ? weight
+            : localization.Format("Weight_WithPlates", weight, OneSide(option));
+    }
+
+    public BarPicture? Bar(LoadOption option)
+    {
+        if (option is { IsEmptyBar: false, Plates.Count: 0 })
+        {
+            return null;
+        }
+
+        const int sides = 2;
+        var bar = Kilograms(option.Kilograms - (sides * option.Plates.Sum(plate => plate.PerSide * plate.Kilograms)));
+        return new BarPicture(
+            bar,
+            option.Plates.Select(plate => new BarPlates(plate.Kilograms, plate.PerSide, plate.PerSide == 1 ? Number(plate.Kilograms) : $"{plate.PerSide} × {Number(plate.Kilograms)}")).ToList(),
+            option.IsEmptyBar
+                ? localization["Workout_EmptyBar"]
+                : localization.Format("Weight_Formula", bar, string.Join(" + ", option.Plates.Select(plate => $"{sides * plate.PerSide} × {Kilograms(plate.Kilograms)}")), Kilograms(option.Kilograms)));
+    }
+
+    private string Number(double kilograms) => kilograms.ToString("0.##", localization.Culture);
+
+    private string OneSide(LoadOption option) =>
+        string.Join(" + ", option.Plates.Select(plate => plate.PerSide == 1 ? Kilograms(plate.Kilograms) : $"{plate.PerSide} × {Kilograms(plate.Kilograms)}"));
 
     public string Load(LoadKind load) => localization[$"Load_{load}"];
 

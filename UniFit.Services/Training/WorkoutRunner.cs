@@ -49,7 +49,7 @@ public sealed class WorkoutRunner : IWorkoutRunner
 
     private DateTimeOffset Now => pausedAt ?? time.GetUtcNow();
 
-    public void Start(Workout workout)
+    public void Start(Workout workout, bool needsPreparation = false)
     {
         if (workout.Steps.Count == 0)
         {
@@ -62,9 +62,24 @@ public sealed class WorkoutRunner : IWorkoutRunner
         Workout = workout;
         StepIndex = 0;
         ElapsedSeconds = 0;
+        Enter(WorkoutPhase.Preparing);
+        if (!needsPreparation)
+        {
+            Begin();
+        }
+    }
+
+    public void Begin()
+    {
+        if (Phase != WorkoutPhase.Preparing)
+        {
+            return;
+        }
+
+        pausedAt = null;
         startedAt = Now;
         Enter(WorkoutPhase.Ready);
-        cues.StepStarted(workout.Steps[0]);
+        cues.StepStarted(Step!, isAnnounced: false);
     }
 
     public void StartTimer()
@@ -186,6 +201,7 @@ public sealed class WorkoutRunner : IWorkoutRunner
         Workout = null;
         results.Clear();
         StepIndex = 0;
+        cues.Stop();
         Enter(WorkoutPhase.Idle);
     }
 
@@ -245,13 +261,14 @@ public sealed class WorkoutRunner : IWorkoutRunner
         cues.SetFinished();
         if (step.RestAfterSeconds <= 0)
         {
-            Advance();
+            Advance(isAnnounced: false);
             return;
         }
 
         phaseEndsAt = Now.AddSeconds(step.RestAfterSeconds);
         Seconds = step.RestAfterSeconds;
         Enter(WorkoutPhase.Resting);
+        cues.RestStarted(NextStep);
         ticker.Start();
     }
 
@@ -289,13 +306,13 @@ public sealed class WorkoutRunner : IWorkoutRunner
         cues.WorkoutFinished();
     }
 
-    private void Advance()
+    private void Advance(bool isAnnounced = true)
     {
         ticker.Stop();
         StepIndex++;
         Seconds = 0;
         Enter(WorkoutPhase.Ready);
-        cues.StepStarted(Step!);
+        cues.StepStarted(Step!, isAnnounced);
 
         // The break already was the countdown, so a timed set starts by itself.
         StartTimer();

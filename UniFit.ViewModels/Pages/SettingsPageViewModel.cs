@@ -82,6 +82,9 @@ public partial class SettingsPageViewModel : PageViewModel
     [ObservableProperty]
     private bool readExercises;
 
+    [ObservableProperty]
+    private bool readMistakes;
+
     /// <summary>Only people who have UniTracks see the switch.</summary>
     [ObservableProperty]
     private bool hasUniTracks;
@@ -107,6 +110,7 @@ public partial class SettingsPageViewModel : PageViewModel
         Haptics = settings.Haptics;
         VoiceCues = settings.VoiceCues;
         ReadExercises = settings.ReadExercises;
+        ReadMistakes = settings.ReadMistakes;
         SharesWithUniTracks = uniTracks.IsOn;
         isLoading = false;
         HasUniTracks = await uniTracks.IsAvailableAsync();
@@ -208,6 +212,8 @@ public partial class SettingsPageViewModel : PageViewModel
     partial void OnVoiceCuesChanged(bool value) => settings.VoiceCues = value;
 
     partial void OnReadExercisesChanged(bool value) => settings.ReadExercises = value;
+
+    partial void OnReadMistakesChanged(bool value) => settings.ReadMistakes = value;
 
     async partial void OnSharesWithUniTracksChanged(bool value)
     {

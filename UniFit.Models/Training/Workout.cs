@@ -10,6 +10,9 @@ public sealed record Workout(string Title, IReadOnlyList<WorkoutStep> Steps, str
 {
     /// <summary>Weights to choose from, by exercise id.</summary>
     public IReadOnlyDictionary<string, IReadOnlyList<LoadOption>> Loads { get; init; } = new Dictionary<string, IReadOnlyList<LoadOption>>();
+
+    /// <summary>Several exercises in rounds, and not the sets of one exercise.</summary>
+    public bool IsCircuit => Steps.Any(step => step.ExerciseId != Steps[0].ExerciseId);
 }
 
 /// <param name="Side">0 = both sides at once, 1 = first side, 2 = second side.</param>

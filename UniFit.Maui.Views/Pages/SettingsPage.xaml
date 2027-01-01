@@ -100,6 +100,20 @@
                 </Grid>
             </Border>
 
+            <Border Style="{StaticResource Card}">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Style="{StaticResource CardTitle}" Text="{loc:Translate Settings_Mistakes}" />
+                        <Label Style="{StaticResource Secondary}" Text="{loc:Translate Settings_MistakesText}" />
+                    </VerticalStackLayout>
+                    <Switch
+                        Grid.Column="1"
+                        IsToggled="{Binding ReadMistakes}"
+                        SemanticProperties.Description="{loc:Translate Settings_Mistakes}"
+                        VerticalOptions="Center" />
+                </Grid>
+            </Border>
+
             <controls:MenuCard
                 Title="{loc:Translate Sync_Title}"
                 Command="{Binding OpenSyncCommand}"

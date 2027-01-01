@@ -291,6 +291,7 @@ public partial class PlanEditorPageViewModel : PageViewModel
             {
                 item.Summary = texts.Target(target);
                 item.IsSteered = target.Goal is not null;
+                item.Bar = known.Inventory.OptionsFor(target.Load).FirstOrDefault(option => option.Kilograms == target.Kilograms) is { } option ? texts.Bar(option) : null;
             }
 
             row.TimeText = string.Empty;
@@ -365,7 +366,7 @@ public partial class PlanEditorPageViewModel : PageViewModel
         var exercise = exercises.Get(item.ExerciseId);
         var weights = exercise.Load == LoadKind.None
             ? []
-            : state!.Inventory.OptionsFor(exercise.Load).Select(option => new WeightChoice(option.Kilograms, texts.Weight(option.Kilograms, exercise.Load))).ToList();
+            : state!.Inventory.OptionsFor(exercise.Load).Select(option => new WeightChoice(option.Kilograms, texts.WeightWithPlates(option, exercise.Load))).ToList();
         return new PlanItemRow(item, exercise, exercises.NameOf(exercise.Id), texts.UnitName(exercise), weights, localization["Editor_FindWeight"], LoadHistory.Last(state!.Records, exercise.Id)?.Kilograms, time.Today().DayNumber, OnChanged);
     }
 }

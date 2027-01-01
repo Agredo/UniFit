@@ -124,6 +124,23 @@ public class GuidanceTests
     }
 
     [Fact]
+    public void The_first_workout_in_rounds_is_explained_once()
+    {
+        var page = new HashSet<string> { GuidanceTargets.Round };
+        tutorial.Look(page);
+        Assert.Null(tutorial.Active);
+
+        tutorial.Report(GuidanceEvents.CircuitStarted);
+        tutorial.Look(page);
+        Assert.Equal(("rounds", 2), (tutorial.Active!.Hint.Id, tutorial.Active.Count));
+        tutorial.Close();
+        tutorial.Report(GuidanceEvents.SidesPlanned);
+        tutorial.Report(GuidanceEvents.CircuitStarted);
+        tutorial.Look(page);
+        Assert.Null(tutorial.Active);
+    }
+
+    [Fact]
     public async Task People_who_already_train_are_left_alone()
     {
         await log.AddAsync(new WorkoutRecord());

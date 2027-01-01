@@ -8,6 +8,7 @@
     xmlns:converter="clr-namespace:UniFit.Maui.Views.Converter"
     xmlns:figure="clr-namespace:UniFit.Maui.Controls.Figure;assembly=UniFit.Maui.Controls"
     xmlns:loc="clr-namespace:UniFit.Maui.Views.Localization"
+    xmlns:tutorial="clr-namespace:AgredoApplication.Maui.Tutorial;assembly=AgredoApplication.Maui.Tutorial"
     xmlns:views="clr-namespace:UniFit.Maui.Views"
     xmlns:vm="clr-namespace:UniFit.ViewModels.Pages;assembly=UniFit.ViewModels"
     x:DataType="vm:WorkoutPageViewModel"
@@ -19,171 +20,222 @@
         <converter:HasTextConverter x:Key="HasText" />
     </ContentPage.Resources>
 
-    <Grid
-        Padding="16"
-        MaximumWidthRequest="720"
-        RowDefinitions="Auto,Auto,*,Auto"
-        RowSpacing="12">
+    <!--  Hints go on top without taking the figure apart  -->
+    <tutorial:TutorialLayer>
+        <Grid
+            Padding="16"
+            MaximumWidthRequest="720"
+            RowDefinitions="Auto,Auto,*,Auto"
+            RowSpacing="12">
 
-        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
-            <VerticalStackLayout Spacing="2" VerticalOptions="Center">
-                <Label Style="{StaticResource Overline}" Text="{Binding View.StepText}" />
-                <Label Style="{StaticResource CardTitle}" Text="{Binding View.Title}" />
-            </VerticalStackLayout>
-            <Button
-                Grid.Column="1"
-                Command="{Binding CloseCommand}"
-                IsVisible="{Binding View.IsRunning}"
-                Style="{StaticResource QuietButton}"
-                Text="{loc:Translate Common_Close}" />
-        </Grid>
-
-        <ProgressBar Grid.Row="1" Progress="{Binding View.Progress}" />
-
-        <figure:ExerciseFigureView
-            Grid.Row="2"
-            ClipId="{Binding View.ExerciseId}"
-            Prefers3D="True"
-            PrimaryMuscles="{Binding View.PrimaryMuscles}"
-            SecondaryMuscles="{Binding View.SecondaryMuscles}" />
-
-        <VerticalStackLayout Grid.Row="3" Spacing="10">
-
-            <!--  Running  -->
-            <VerticalStackLayout IsVisible="{Binding View.IsRunning}" Spacing="2">
-                <Label
-                    HorizontalTextAlignment="Center"
-                    Style="{StaticResource Headline}"
-                    Text="{Binding View.ExerciseName}" />
-                <Label
-                    HorizontalTextAlignment="Center"
-                    Style="{StaticResource Secondary}"
-                    Text="{Binding View.SetText}" />
-            </VerticalStackLayout>
-            <Label
-                HorizontalTextAlignment="Center"
-                IsVisible="{Binding View.IsFinished}"
-                Style="{StaticResource Headline}"
-                Text="{loc:Translate Workout_Finished}" />
-
-            <Label
-                HorizontalTextAlignment="Center"
-                Style="{StaticResource BigNumber}"
-                Text="{Binding View.BigText}" />
-            <Label
-                HorizontalTextAlignment="Center"
-                IsVisible="{Binding View.Hint, Converter={StaticResource HasText}}"
-                Style="{StaticResource Secondary}"
-                Text="{Binding View.Hint}" />
-
-            <!--  Weight, also during the break so there is time to change plates  -->
-            <VerticalStackLayout IsVisible="{Binding View.ShowWeight}" Spacing="2">
-                <Picker
-                    HorizontalOptions="Center"
-                    HorizontalTextAlignment="Center"
-                    ItemDisplayBinding="{Binding Text, x:DataType=cards:WeightChoice}"
-                    ItemsSource="{Binding Weights}"
-                    MinimumWidthRequest="180"
-                    SelectedItem="{Binding SelectedWeight}"
-                    SemanticProperties.Description="{loc:Translate Equipment_Weight}" />
-                <Label
-                    HorizontalTextAlignment="Center"
-                    IsVisible="{Binding View.PlateText, Converter={StaticResource HasText}}"
-                    Style="{StaticResource Secondary}"
-                    Text="{Binding View.PlateText}" />
-            </VerticalStackLayout>
-
-            <!--  Repetitions  -->
-            <VerticalStackLayout IsVisible="{Binding View.ShowAmount}" Spacing="10">
-                <Label
-                    HorizontalTextAlignment="Center"
-                    Style="{StaticResource Secondary}"
-                    Text="{loc:Translate Workout_HowMany}" />
-                <controls:AmountPicker
-                    ButtonStyle="{StaticResource SecondaryButton}"
-                    MinusDescription="{loc:Translate Common_Less}"
-                    PlusDescription="{loc:Translate Common_More}"
-                    Value="{Binding Amount}" />
-                <Button
-                    Command="{Binding CompleteSetCommand}"
-                    IsVisible="{Binding View.ShowSetDone}"
-                    Text="{loc:Translate Workout_SetDone}" />
-
-                <!--  Looking for the right weight  -->
-                <Grid
-                    ColumnDefinitions="*,*,*"
-                    ColumnSpacing="8"
-                    IsVisible="{Binding View.ShowFeel}">
-                    <Button
-                        Command="{Binding CompleteEasySetCommand}"
-                        Padding="8,12"
-                        Style="{StaticResource SecondaryButton}"
-                        Text="{loc:Translate Workout_FeelEasy}" />
-                    <Button
-                        Grid.Column="1"
-                        Command="{Binding CompleteRightSetCommand}"
-                        Padding="8,12"
-                        Text="{loc:Translate Workout_FeelRight}" />
-                    <Button
-                        Grid.Column="2"
-                        Command="{Binding CompleteHardSetCommand}"
-                        Padding="8,12"
-                        Style="{StaticResource SecondaryButton}"
-                        Text="{loc:Translate Workout_FeelHard}" />
-                </Grid>
-            </VerticalStackLayout>
-
-            <!--  Timed sets  -->
-            <Button
-                Command="{Binding StartTimerCommand}"
-                IsVisible="{Binding View.ShowStartTimer}"
-                Text="{loc:Translate Workout_StartTimer}" />
-            <Button
-                Command="{Binding StopTimerCommand}"
-                IsVisible="{Binding View.ShowStopTimer}"
-                Style="{StaticResource SecondaryButton}"
-                Text="{loc:Translate Workout_StopTimer}" />
-
-            <Button
-                Command="{Binding TogglePauseCommand}"
-                IsVisible="{Binding View.ShowPause}"
-                Style="{StaticResource QuietButton}"
-                Text="{Binding View.PauseText}" />
-
-            <!--  Break  -->
-            <Grid
-                ColumnDefinitions="*,*"
-                ColumnSpacing="12"
-                IsVisible="{Binding View.ShowRest}">
-                <Button
-                    Command="{Binding ExtendRestCommand}"
-                    Style="{StaticResource SecondaryButton}"
-                    Text="{loc:Translate Workout_ExtendRest}" />
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                <VerticalStackLayout
+                    tutorial:TutorialTarget.Name="workout.round"
+                    Spacing="2"
+                    VerticalOptions="Center">
+                    <Label
+                        IsVisible="{Binding View.StepText, Converter={StaticResource HasText}}"
+                        Style="{StaticResource Overline}"
+                        Text="{Binding View.StepText}" />
+                    <Label Style="{StaticResource CardTitle}" Text="{Binding View.Title}" />
+                </VerticalStackLayout>
                 <Button
                     Grid.Column="1"
-                    Command="{Binding SkipRestCommand}"
-                    Text="{loc:Translate Workout_SkipRest}" />
+                    Command="{Binding CloseCommand}"
+                    IsVisible="{Binding View.IsOpen}"
+                    Style="{StaticResource QuietButton}"
+                    Text="{loc:Translate Common_Close}" />
             </Grid>
 
-            <!--  Feedback saves the workout  -->
-            <VerticalStackLayout IsVisible="{Binding View.IsFinished}" Spacing="10">
-                <Button
-                    Command="{Binding FinishEasyCommand}"
-                    Style="{StaticResource SecondaryButton}"
-                    Text="{loc:Translate Workout_Easy}" />
-                <Button Command="{Binding FinishRightCommand}" Text="{loc:Translate Workout_Right}" />
-                <Button
-                    Command="{Binding FinishHardCommand}"
-                    Style="{StaticResource SecondaryButton}"
-                    Text="{loc:Translate Workout_Hard}" />
-            </VerticalStackLayout>
+            <ProgressBar Grid.Row="1" Progress="{Binding View.Progress}" />
 
-            <Label
-                HorizontalTextAlignment="Center"
-                IsVisible="{Binding View.NextText, Converter={StaticResource HasText}}"
-                Style="{StaticResource Secondary}"
-                Text="{Binding View.NextText}" />
-        </VerticalStackLayout>
-    </Grid>
+            <figure:ExerciseFigureView
+                Grid.Row="2"
+                IsVisible="{Binding View.ShowNumber}"
+                ClipId="{Binding View.ExerciseId}"
+                Prefers3D="True"
+                PrimaryMuscles="{Binding View.PrimaryMuscles}"
+                SecondaryMuscles="{Binding View.SecondaryMuscles}" />
+
+            <!--  Before the first set: what to put together  -->
+            <ScrollView Grid.Row="2" IsVisible="{Binding View.IsPreparing}">
+                <VerticalStackLayout Spacing="16">
+                    <Label Style="{StaticResource Headline}" Text="{loc:Translate Prepare_Title}" />
+                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding View.Preparation.Weights}" Spacing="12">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="cards:PreparedWeight">
+                                <Border Style="{StaticResource Card}">
+                                    <VerticalStackLayout Spacing="6">
+                                        <Label Style="{StaticResource CardTitle}" Text="{Binding Weight}" />
+                                        <Label Style="{StaticResource Secondary}" Text="{Binding Exercises}" />
+                                        <VerticalStackLayout IsVisible="{Binding HasBar}" Spacing="2">
+                                            <controls:BarView Bar="{Binding Bar}" />
+                                            <Label
+                                                HorizontalTextAlignment="Center"
+                                                Style="{StaticResource Secondary}"
+                                                Text="{Binding Bar.Formula}" />
+                                        </VerticalStackLayout>
+                                    </VerticalStackLayout>
+                                </Border>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                    <Label IsVisible="{Binding View.Preparation.Needs, Converter={StaticResource HasText}}" Text="{Binding View.Preparation.Needs}" />
+                    <Label
+                        IsVisible="{Binding View.Preparation.Changes, Converter={StaticResource HasText}}"
+                        Style="{StaticResource Secondary}"
+                        Text="{Binding View.Preparation.Changes}" />
+                    <Label Style="{StaticResource Secondary}" Text="{Binding View.Preparation.Rounds}" />
+                </VerticalStackLayout>
+            </ScrollView>
+            <Button
+                Grid.Row="3"
+                Command="{Binding BeginCommand}"
+                IsVisible="{Binding View.IsPreparing}"
+                Text="{loc:Translate Prepare_Start}" />
+
+            <VerticalStackLayout
+                Grid.Row="3"
+                IsVisible="{Binding View.ShowNumber}"
+                Spacing="10">
+
+                <!--  Running  -->
+                <VerticalStackLayout IsVisible="{Binding View.IsRunning}" Spacing="2">
+                    <Label
+                        HorizontalTextAlignment="Center"
+                        Style="{StaticResource Headline}"
+                        Text="{Binding View.ExerciseName}" />
+                    <Label
+                        HorizontalTextAlignment="Center"
+                        Style="{StaticResource Secondary}"
+                        Text="{Binding View.SetText}" />
+                </VerticalStackLayout>
+                <Label
+                    HorizontalTextAlignment="Center"
+                    IsVisible="{Binding View.IsFinished}"
+                    Style="{StaticResource Headline}"
+                    Text="{loc:Translate Workout_Finished}" />
+
+                <Label
+                    HorizontalTextAlignment="Center"
+                    Style="{StaticResource BigNumber}"
+                    Text="{Binding View.BigText}" />
+                <Label
+                    HorizontalTextAlignment="Center"
+                    IsVisible="{Binding View.Hint, Converter={StaticResource HasText}}"
+                    Style="{StaticResource Secondary}"
+                    Text="{Binding View.Hint}" />
+
+                <!--  Weight, also during the break so there is time to change plates  -->
+                <VerticalStackLayout IsVisible="{Binding View.ShowWeight}" Spacing="2">
+                    <Picker
+                        HorizontalOptions="Center"
+                        HorizontalTextAlignment="Center"
+                        ItemDisplayBinding="{Binding Text, x:DataType=cards:WeightChoice}"
+                        ItemsSource="{Binding Weights}"
+                        MinimumWidthRequest="180"
+                        SelectedItem="{Binding SelectedWeight}"
+                        SemanticProperties.Description="{loc:Translate Equipment_Weight}" />
+                    <Label
+                        HorizontalTextAlignment="Center"
+                        IsVisible="{Binding View.PlateText, Converter={StaticResource HasText}}"
+                        Style="{StaticResource Secondary}"
+                        Text="{Binding View.PlateText}" />
+                    <controls:BarView Bar="{Binding View.Bar}" IsVisible="{Binding View.HasBar}" />
+                </VerticalStackLayout>
+
+                <!--  Repetitions  -->
+                <VerticalStackLayout IsVisible="{Binding View.ShowAmount}" Spacing="10">
+                    <Label
+                        HorizontalTextAlignment="Center"
+                        Style="{StaticResource Secondary}"
+                        Text="{loc:Translate Workout_HowMany}" />
+                    <controls:AmountPicker
+                        ButtonStyle="{StaticResource SecondaryButton}"
+                        MinusDescription="{loc:Translate Common_Less}"
+                        PlusDescription="{loc:Translate Common_More}"
+                        Value="{Binding Amount}" />
+                    <Button
+                        Command="{Binding CompleteSetCommand}"
+                        IsVisible="{Binding View.ShowSetDone}"
+                        Text="{loc:Translate Workout_SetDone}" />
+
+                    <!--  Looking for the right weight  -->
+                    <Grid
+                        ColumnDefinitions="*,*,*"
+                        ColumnSpacing="8"
+                        IsVisible="{Binding View.ShowFeel}">
+                        <Button
+                            Command="{Binding CompleteEasySetCommand}"
+                            Padding="8,12"
+                            Style="{StaticResource SecondaryButton}"
+                            Text="{loc:Translate Workout_FeelEasy}" />
+                        <Button
+                            Grid.Column="1"
+                            Command="{Binding CompleteRightSetCommand}"
+                            Padding="8,12"
+                            Text="{loc:Translate Workout_FeelRight}" />
+                        <Button
+                            Grid.Column="2"
+                            Command="{Binding CompleteHardSetCommand}"
+                            Padding="8,12"
+                            Style="{StaticResource SecondaryButton}"
+                            Text="{loc:Translate Workout_FeelHard}" />
+                    </Grid>
+                </VerticalStackLayout>
+
+                <!--  Timed sets  -->
+                <Button
+                    Command="{Binding StartTimerCommand}"
+                    IsVisible="{Binding View.ShowStartTimer}"
+                    Text="{loc:Translate Workout_StartTimer}" />
+                <Button
+                    Command="{Binding StopTimerCommand}"
+                    IsVisible="{Binding View.ShowStopTimer}"
+                    Style="{StaticResource SecondaryButton}"
+                    Text="{loc:Translate Workout_StopTimer}" />
+
+                <Button
+                    Command="{Binding TogglePauseCommand}"
+                    IsVisible="{Binding View.ShowPause}"
+                    Style="{StaticResource QuietButton}"
+                    Text="{Binding View.PauseText}" />
+
+                <!--  Break  -->
+                <Grid
+                    ColumnDefinitions="*,*"
+                    ColumnSpacing="12"
+                    IsVisible="{Binding View.ShowRest}">
+                    <Button
+                        Command="{Binding ExtendRestCommand}"
+                        Style="{StaticResource SecondaryButton}"
+                        Text="{loc:Translate Workout_ExtendRest}" />
+                    <Button
+                        Grid.Column="1"
+                        Command="{Binding SkipRestCommand}"
+                        Text="{loc:Translate Workout_SkipRest}" />
+                </Grid>
+
+                <!--  Feedback saves the workout  -->
+                <VerticalStackLayout IsVisible="{Binding View.IsFinished}" Spacing="10">
+                    <Button
+                        Command="{Binding FinishEasyCommand}"
+                        Style="{StaticResource SecondaryButton}"
+                        Text="{loc:Translate Workout_Easy}" />
+                    <Button Command="{Binding FinishRightCommand}" Text="{loc:Translate Workout_Right}" />
+                    <Button
+                        Command="{Binding FinishHardCommand}"
+                        Style="{StaticResource SecondaryButton}"
+                        Text="{loc:Translate Workout_Hard}" />
+                </VerticalStackLayout>
+
+                <Label
+                    HorizontalTextAlignment="Center"
+                    IsVisible="{Binding View.NextText, Converter={StaticResource HasText}}"
+                    Style="{StaticResource Secondary}"
+                    Text="{Binding View.NextText}" />
+            </VerticalStackLayout>
+        </Grid>
+    </tutorial:TutorialLayer>
 
 </views:AppPage>

@@ -13,7 +13,12 @@ public sealed class WorkoutStarter(
     IEquipmentService equipment,
     IExerciseService exercises) : IWorkoutStarter
 {
-    public async Task StartAsync(Workout workout) => runner.Start(await WithWeightsAsync(workout));
+    public async Task StartAsync(Workout workout)
+    {
+        // A single exercise shows its weight right away. With several, it helps to lay everything out first.
+        var ready = await WithWeightsAsync(workout);
+        runner.Start(ready, needsPreparation: ready.IsCircuit && ready.Steps.Any(step => step.Kilograms is not null));
+    }
 
     public Task StartExerciseAsync(string exerciseId) => StartAsync(workouts.FromExercise(exerciseId));
 

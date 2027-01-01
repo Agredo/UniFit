@@ -39,6 +39,9 @@ public interface IAppSettings
     /// <summary>Reads an exercise aloud as soon as it is opened.</summary>
     bool ReadExercises { get; set; }
 
+    /// <summary>Common mistakes are part of what is read aloud. On by default.</summary>
+    bool ReadMistakes { get; set; }
+
     /// <summary>The figure on the large views. Only has an effect where <see cref="IFigureSupport.Has3D"/> is true.</summary>
     FigureStyle Figure { get; set; }
 

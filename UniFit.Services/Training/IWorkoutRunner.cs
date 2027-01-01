@@ -7,6 +7,9 @@ public enum WorkoutPhase
 {
     Idle,
 
+    /// <summary>Before the first set: time to get the weights ready. The clock does not run yet.</summary>
+    Preparing,
+
     /// <summary>Waiting for the user: repetitions are done now, a timed set can be started.</summary>
     Ready,
 
@@ -38,7 +41,13 @@ public interface IWorkoutRunner
     /// <summary>True while the clock stands still.</summary>
     bool IsPaused { get; }
 
-    void Start(Workout workout);
+    /// <param name="workout">What to do.</param>
+    /// <param name="needsPreparation">Waits for <see cref="Begin"/> before the first set.</param>
+    void Start(Workout workout, bool needsPreparation = false);
+
+    /// <summary>Everything is ready, the first set begins.</summary>
+    void Begin();
+
     void StartTimer();
 
     /// <summary>Finishes a repetition set with the amount the user really did.</summary>

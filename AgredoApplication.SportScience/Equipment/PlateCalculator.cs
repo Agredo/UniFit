@@ -10,7 +10,8 @@ public readonly record struct PlateUse(double Kilograms, int PerSide);
 
 /// <param name="Kilograms">Weight of one implement with its plates.</param>
 /// <param name="Plates">What to put on each end, heaviest first. Empty for fixed weights and empty bars.</param>
-public sealed record LoadOption(double Kilograms, IReadOnlyList<PlateUse> Plates);
+/// <param name="IsEmptyBar">Tells a bar without plates from a fixed weight.</param>
+public sealed record LoadOption(double Kilograms, IReadOnlyList<PlateUse> Plates, bool IsEmptyBar = false);
 
 /// <summary>Finds every weight that can really be loaded. Both ends always carry the same plates.</summary>
 public static class PlateCalculator
@@ -52,7 +53,7 @@ public static class PlateCalculator
         var empty = ToGrams(emptyKilograms);
         return bySide
             .OrderBy(entry => entry.Key)
-            .Select(entry => new LoadOption((empty + (2 * entry.Key)) / (double)GramsPerKilogram, entry.Value))
+            .Select(entry => new LoadOption((empty + (2 * entry.Key)) / (double)GramsPerKilogram, entry.Value, IsEmptyBar: entry.Key == 0))
             .ToList();
     }
 

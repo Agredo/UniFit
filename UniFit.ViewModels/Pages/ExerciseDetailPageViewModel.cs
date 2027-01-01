@@ -5,6 +5,7 @@ using CommunityToolkit.Mvvm.Input;
 using UniFit.Services.Feedback;
 using UniFit.Services.Guidance;
 using UniFit.Services.Presentation;
+using UniFit.Services.Settings;
 using UniFit.Services.Training;
 using UniFit.ViewModels.Navigation;
 
@@ -18,9 +19,10 @@ public partial class ExerciseDetailPageViewModel : PageViewModel
     private readonly IWorkoutStarter starter;
     private readonly INavigationService navigation;
     private readonly ITutorialEngine tutorial;
+    private readonly IAppSettings settings;
     private readonly bool isOnlyLooking;
 
-    public ExerciseDetailPageViewModel(ICatalogPresenter catalog, IGuidePresenter guides, IGuideReader reader, IWorkoutStarter starter, INavigationService navigation, ITutorialEngine tutorial)
+    public ExerciseDetailPageViewModel(ICatalogPresenter catalog, IGuidePresenter guides, IGuideReader reader, IWorkoutStarter starter, INavigationService navigation, ITutorialEngine tutorial, IAppSettings settings)
     {
         this.catalog = catalog;
         this.guides = guides;
@@ -28,6 +30,7 @@ public partial class ExerciseDetailPageViewModel : PageViewModel
         this.starter = starter;
         this.navigation = navigation;
         this.tutorial = tutorial;
+        this.settings = settings;
         detail = catalog.Exercise(navigation.GetId());
         isOnlyLooking = navigation.IsOnlyLooking();
         sections = SectionsOf(detail);
@@ -69,7 +72,7 @@ public partial class ExerciseDetailPageViewModel : PageViewModel
 
     public override async Task AppearingAsync()
     {
-        reader.Open(Detail.Card.Id, Sections.Select(item => item.Section.Spoken).ToList());
+        reader.Open(Detail.Card.Id, Sections.Select(SpokenOf).ToList());
         IsMissingEquipment = !isOnlyLooking && await catalog.IsMissingEquipmentAsync(Detail.Card.Id);
         if (reader.IsReading)
         {
@@ -120,6 +123,10 @@ public partial class ExerciseDetailPageViewModel : PageViewModel
 
     [RelayCommand]
     private Task CreateGoalAsync() => navigation.GoToAsync(Routes.GoalEditor, Detail.Card.Id);
+
+    /// <summary>A section without lines is passed over.</summary>
+    private IReadOnlyList<string> SpokenOf(GuideSectionItem item) =>
+        item.Section.Part == GuidePart.Mistakes && !settings.ReadMistakes ? [] : item.Section.Spoken;
 
     partial void OnIsAutomaticChanged(bool value) => reader.IsAutomatic = value;
 

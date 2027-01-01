@@ -22,6 +22,30 @@
           }
         },
         {
+          "kind": "feature",
+          "title": { "en": "How to load your dumbbells", "de": "So baust du deine Hanteln auf" },
+          "text": {
+            "en": "A drawing shows which plates belong on each side and how the weight comes about: in the plan, before the workout and in the breaks.",
+            "de": "Eine Zeichnung zeigt, welche Scheiben auf jede Seite gehören und wie sich das Gewicht zusammensetzt: im Plan, vor dem Training und in den Pausen."
+          }
+        },
+        {
+          "kind": "improvement",
+          "title": { "en": "A clearer workout", "de": "Klarer durchs Training" },
+          "text": {
+            "en": "You now see the round and the exercise you are in. If an exercise trains one side after the other, UniFit tells you in time.",
+            "de": "Du siehst jetzt, in welcher Runde und bei welcher Übung du bist. Trainiert eine Übung eine Seite nach der anderen, sagt dir UniFit das rechtzeitig."
+          }
+        },
+        {
+          "kind": "improvement",
+          "title": { "en": "Common mistakes, read aloud", "de": "Häufige Fehler vorgelesen" },
+          "text": {
+            "en": "With voice cues you hear what to look out for before the first set of an exercise. You can switch it off in the settings.",
+            "de": "Mit Sprachansagen hörst du vor dem ersten Satz einer Übung, worauf du achten musst. Abschalten kannst du das in den Einstellungen."
+          }
+        },
+        {
           "kind": "fix",
           "platforms": ["windows"],
           "title": { "en": "3D figure", "de": "3D-Figur" },

@@ -1011,6 +1011,84 @@
   <data name="Amount_WithWeight" xml:space="preserve">
     <value>{0} mit {1}</value>
   </data>
+  <data name="Workout_EmptyBar" xml:space="preserve">
+    <value>Nur die Stange, ohne Scheiben</value>
+  </data>
+  <data name="Workout_ChangePlates" xml:space="preserve">
+    <value>Jetzt umbauen. {0}</value>
+  </data>
+  <data name="Weight_WithPlates" xml:space="preserve">
+    <value>{0} (je Seite {1})</value>
+  </data>
+  <data name="Weight_Formula" xml:space="preserve">
+    <value>{0} Stange + {1} = {2}</value>
+  </data>
+  <data name="Weight_EmptyBar" xml:space="preserve">
+    <value>{0} (nur die Stange)</value>
+  </data>
+  <data name="Workout_Round" xml:space="preserve">
+    <value>Runde {0} von {1} · Übung {2} von {3}</value>
+  </data>
+  <data name="Workout_NextSide" xml:space="preserve">
+    <value>Direkt danach: dieselbe Übung mit der anderen Seite</value>
+  </data>
+  <data name="Workout_ChangeSide" xml:space="preserve">
+    <value>Seite wechseln. Gleich geht es mit der anderen Seite weiter.</value>
+  </data>
+  <data name="Cue_FirstSide" xml:space="preserve">
+    <value>Erste Seite, die andere kommt direkt danach</value>
+  </data>
+  <data name="Cue_OtherSide" xml:space="preserve">
+    <value>Jetzt die andere Seite</value>
+  </data>
+  <data name="Cue_ChangeSide" xml:space="preserve">
+    <value>Seite wechseln</value>
+  </data>
+  <data name="Cue_Next" xml:space="preserve">
+    <value>Gleich kommt: {0}</value>
+  </data>
+  <data name="Prepare_Title" xml:space="preserve">
+    <value>Leg dir alles bereit</value>
+  </data>
+  <data name="Prepare_Rounds" xml:space="preserve">
+    <value>{0} Runden mit {1} Übungen. In jeder Runde machst du von jeder Übung einen Satz.</value>
+  </data>
+  <data name="Prepare_Needs" xml:space="preserve">
+    <value>Außerdem: {0}</value>
+  </data>
+  <data name="Prepare_Changes" xml:space="preserve">
+    <value>Musst du zwischendurch Scheiben wechseln, steht das in der Pause davor.</value>
+  </data>
+  <data name="Prepare_Start" xml:space="preserve">
+    <value>Los geht’s</value>
+  </data>
+  <data name="Settings_Mistakes" xml:space="preserve">
+    <value>Häufige Fehler vorlesen</value>
+  </data>
+  <data name="Settings_MistakesText" xml:space="preserve">
+    <value>Beim Vorlesen einer Übung. Mit Sprachansagen auch im Training, einmal vor dem ersten Satz.</value>
+  </data>
+  <data name="Tour_RoundsTitle" xml:space="preserve">
+    <value>So läuft dein Training</value>
+  </data>
+  <data name="Tour_RoundsText" xml:space="preserve">
+    <value>Du trainierst in Runden: von jeder Übung ein Satz, dann kommt die nächste Übung. Danach beginnt die nächste Runde. So erholt sich ein Muskel, während ein anderer arbeitet.</value>
+  </data>
+  <data name="Tour_SetTitle" xml:space="preserve">
+    <value>Nach jedem Satz</value>
+  </data>
+  <data name="Tour_SetText" xml:space="preserve">
+    <value>Sag UniFit, wie viele du geschafft hast. In der Pause siehst du schon die nächste Übung und das Gewicht dafür.</value>
+  </data>
+  <data name="Tour_SidesTitle" xml:space="preserve">
+    <value>Eine Seite nach der anderen</value>
+  </data>
+  <data name="Tour_SidesText" xml:space="preserve">
+    <value>Manche Übungen trainieren nur eine Seite, zum Beispiel einarmiges Rudern. Die andere Seite kommt dann direkt danach.</value>
+  </data>
+  <data name="Equipment_How" xml:space="preserve">
+    <value>Auf beiden Seiten einer Stange liegen immer die gleichen Scheiben. Für zwei Kurzhanteln brauchst du jede Scheibe viermal.</value>
+  </data>
   <data name="Workout_Plates" xml:space="preserve">
     <value>Auf jede Seite: {0}</value>
   </data>
