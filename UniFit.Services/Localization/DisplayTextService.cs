@@ -26,7 +26,7 @@ public sealed class DisplayTextService(ILocalizationService localization) : IDis
     public string Plates(LoadOption option) =>
         option.IsEmptyBar ? localization["Workout_EmptyBar"]
         : option.Plates.Count == 0 ? string.Empty
-        : localization.Format("Workout_Plates", OneSide(option));
+        : localization.Format("Workout_Plates", OneSide(option, KeepTogether));
 
     public string WeightWithPlates(LoadOption option, LoadKind load)
     {
@@ -50,13 +50,22 @@ public sealed class DisplayTextService(ILocalizationService localization) : IDis
             option.Plates.Select(plate => new BarPlates(plate.Kilograms, plate.PerSide, plate.PerSide == 1 ? Number(plate.Kilograms) : $"{plate.PerSide} × {Number(plate.Kilograms)}")).ToList(),
             option.IsEmptyBar
                 ? localization["Workout_EmptyBar"]
-                : localization.Format("Weight_Formula", bar, string.Join(" + ", option.Plates.Select(plate => $"{sides * plate.PerSide} × {Kilograms(plate.Kilograms)}")), Kilograms(option.Kilograms)));
+                : localization.Format(
+                    "Weight_Formula",
+                    KeepTogether(bar),
+                    string.Join(" + ", option.Plates.Select(plate => KeepTogether($"{sides * plate.PerSide} × {Kilograms(plate.Kilograms)}"))),
+                    KeepTogether(Kilograms(option.Kilograms))));
     }
 
     private string Number(double kilograms) => kilograms.ToString("0.##", localization.Culture);
 
-    private string OneSide(LoadOption option) =>
-        string.Join(" + ", option.Plates.Select(plate => plate.PerSide == 1 ? Kilograms(plate.Kilograms) : $"{plate.PerSide} × {Kilograms(plate.Kilograms)}"));
+    private string OneSide(LoadOption option, Func<string, string>? format = null) =>
+        string.Join(" + ", option.Plates
+            .Select(plate => plate.PerSide == 1 ? Kilograms(plate.Kilograms) : $"{plate.PerSide} × {Kilograms(plate.Kilograms)}")
+            .Select(format ?? (text => text)));
+
+    /// <summary>On a narrow screen the line breaks between the plates and not between a number and its unit.</summary>
+    private static string KeepTogether(string text) => text.Replace(' ', '\u00A0');
 
     public string Load(LoadKind load) => localization[$"Load_{load}"];
 

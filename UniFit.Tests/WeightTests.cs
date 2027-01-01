@@ -139,7 +139,7 @@ public class WeightTests
         var option = two.Single(option => option.Kilograms == 12.65);
         Assert.Equal("2 × 12,65 kg (je Seite 2 × 2,5 kg)", texts.WeightWithPlates(option, LoadKind.Pair));
         var bar = texts.Bar(option)!;
-        Assert.Equal(("2,65 kg", "2,65 kg Stange + 4 × 2,5 kg = 12,65 kg"), (bar.BarText, bar.Formula));
+        Assert.Equal(("2,65 kg", "2,65 kg Stange + 4 × 2,5 kg = 12,65 kg"), (bar.BarText, bar.Formula.Replace('\u00A0', ' ')));
         Assert.Equal(new BarPlates(2.5, 2, "2 × 2,5"), Assert.Single(bar.Side));
         Assert.Null(texts.Bar(one[0]));
         Assert.Empty(texts.Bar(one[1])!.Side);
@@ -182,7 +182,7 @@ public class WeightTests
         runner.CompleteSet(10);
         view = presenter.Describe(runner);
         Assert.Contains("Change", view.PlateText);
-        Assert.Equal(("Round 1 of 2 · Exercise 3 of 4", "2.5 kg bar + 2 × 2.5 kg = 7.5 kg"), (view.StepText, view.Bar!.Formula));
+        Assert.Equal(("Round 1 of 2 · Exercise 3 of 4", "2.5 kg bar + 2 × 2.5 kg = 7.5 kg"), (view.StepText, view.Bar!.Formula.Replace('\u00A0', ' ')));
 
         // The second side is announced before and during the change.
         runner.SkipRest();

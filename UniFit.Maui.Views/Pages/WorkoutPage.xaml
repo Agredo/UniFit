@@ -119,7 +119,29 @@
                 <Label
                     HorizontalTextAlignment="Center"
                     Style="{StaticResource BigNumber}"
-                    Text="{Binding View.BigText}" />
+                    Text="{Binding View.BigText}">
+                    <!--  On a phone "12 repetitions" has to fit in one line, otherwise it takes the room of the figure  -->
+                    <VisualStateManager.VisualStateGroups>
+                        <VisualStateGroup>
+                            <VisualState x:Name="Narrow">
+                                <VisualState.StateTriggers>
+                                    <AdaptiveTrigger MinWindowWidth="0" />
+                                </VisualState.StateTriggers>
+                                <VisualState.Setters>
+                                    <Setter Property="FontSize" Value="32" />
+                                </VisualState.Setters>
+                            </VisualState>
+                            <VisualState x:Name="Wide">
+                                <VisualState.StateTriggers>
+                                    <AdaptiveTrigger MinWindowWidth="440" />
+                                </VisualState.StateTriggers>
+                                <VisualState.Setters>
+                                    <Setter Property="FontSize" Value="40" />
+                                </VisualState.Setters>
+                            </VisualState>
+                        </VisualStateGroup>
+                    </VisualStateManager.VisualStateGroups>
+                </Label>
                 <Label
                     HorizontalTextAlignment="Center"
                     IsVisible="{Binding View.Hint, Converter={StaticResource HasText}}"
@@ -232,11 +254,13 @@
                     IsVisible="{Binding View.ShowRest}">
                     <Button
                         Command="{Binding ExtendRestCommand}"
+                        Padding="8,12"
                         Style="{StaticResource SecondaryButton}"
                         Text="{loc:Translate Workout_ExtendRest}" />
                     <Button
                         Grid.Column="1"
                         Command="{Binding SkipRestCommand}"
+                        Padding="8,12"
                         Text="{loc:Translate Workout_SkipRest}" />
                 </Grid>
 
