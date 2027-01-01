@@ -14,13 +14,21 @@
 
     Die Version kommt aus UniFit.Maui.csproj (ApplicationDisplayVersion) und
     Platforms\Windows\Package.appxmanifest (Identity Version). Beide muessen zusammenpassen
-    (0.1.0 -> 0.1.0.0), sonst bricht das Skript ab. Details in build.md.
+    (0.1.4 -> 0.1.4.0), sonst bricht das Skript ab. Details in build.md.
+
+    Fehlt das Signaturzertifikat in Cert:\CurrentUser\My, wird unsigniert gebaut. Auf GitHub
+    importiert der Release-Workflow das Zertifikat aus den Repository-Secrets, bevor dieses
+    Skript laeuft.
 
 .PARAMETER OutputDirectory
     Zielordner. Standard: <Repo>\dist.
 
 .PARAMETER KeepOldArtifacts
     Laesst aeltere Versionen in dist\ stehen.
+
+.PARAMETER ExtraArguments
+    Zusaetzliche Argumente fuer jeden dotnet-Aufruf. Auf GitHub haelt
+    -p:MauiTargetFrameworks=... die Workloads der anderen Plattformen draussen.
 
 .EXAMPLE
     pwsh -File scripts\build-release.ps1
@@ -29,7 +37,9 @@
 param(
     [string]$OutputDirectory,
 
-    [switch]$KeepOldArtifacts
+    [switch]$KeepOldArtifacts,
+
+    [string[]]$ExtraArguments = @()
 )
 
 $ErrorActionPreference = 'Stop'
@@ -129,7 +139,7 @@ function Build-Windows {
             '-c', 'Release',
             '-p:UniFitMsix=true',
             "-p:AppxPackageDir=$work\"
-        )
+        ) + $ExtraArguments
 
         if (-not (Test-SigningCertificate $certificateThumbprint)) {
             Write-Host "   Zertifikat $($certificateThumbprint.Substring(0, 8))... nicht in CurrentUser\My - baue unsigniert." -ForegroundColor Yellow
@@ -177,8 +187,9 @@ function Clear-OldArtifacts {
         "UniFit.Maui_${PackageVersion}_x64_arm64.cer"
     )
 
+    # Nur alte MSIX-Pakete entfernen; das Android-APK (build-android.ps1) bleibt liegen.
     Get-ChildItem $Directory -File -ErrorAction SilentlyContinue |
-        Where-Object { $_.Name -match '^UniFit' -and $current -notcontains $_.Name } |
+        Where-Object { $_.Name -match '^UniFit\.Maui_.*\.(msixbundle|msixupload|cer)$' -and $current -notcontains $_.Name } |
         ForEach-Object {
             Write-Host "   entferne $($_.Name)" -ForegroundColor DarkGray
             Remove-Item $_.FullName -Force

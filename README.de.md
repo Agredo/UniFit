@@ -12,7 +12,7 @@ Gebaut mit **.NET 11** und **.NET MAUI** für Android, iOS, Mac und Windows, auf
 
 - **Android:** das signierte APK steht in den [GitHub Releases](https://github.com/Agredo/UniFit/releases/latest), ab Android 7.0. Für die 3D-Figur braucht es Android 13 mit Vulkan 1.3.
 - **iPhone und iPad:** App Store, Beta-Versionen über TestFlight.
-- **Windows:** aus dem Quellcode bauen, siehe [Bauen und testen](#bauen-und-testen).
+- **Windows:** das signierte MSIX-Bundle steht in den [GitHub Releases](https://github.com/Agredo/UniFit/releases/latest). Es lässt sich auch aus dem Quellcode bauen, siehe [Bauen und testen](#bauen-und-testen).
 
 ## So sieht es aus
 
@@ -235,7 +235,7 @@ Wird die App lange nicht geöffnet, enden die Erinnerungen, sobald die geplanten
 - `build.yml`: Tests sowie Builds für Android und Windows. iOS und Mac werden nur kompiliert, weil die GitHub-Rechner nicht immer das passende Xcode haben.
 - `smoke.yml`: startet die App im Android-Emulator, klickt sich durch Ziel, Training, Plan und Erinnerung und speichert Screenshots. Unter Windows bedient `windows.ps1` Ziel und Erinnerung über die Bedienungshilfen und prüft den zweiten Start.
 - Die Bilder der READMEs macht `screenshots.py`. Dafür `smoke.yml` von Hand mit der Option „screenshots“ starten. Die App zeichnet die Beispieldaten dabei selbst auf.
-- `android-release.yml`: baut das signierte Android-APK und hängt es an ein GitHub-Release, wenn ein Tag wie `v0.1.4` gepusht oder der Workflow von Hand gestartet wird. Der Keystore kommt aus den Repository-Secrets `UNIFIT_KEYSTORE_BASE64` und `UNIFIT_KEYSTORE_PASSWORD`.
+- `android-release.yml` (Workflow **Release**): baut das signierte Android-APK und das signierte Windows-MSIX-Bundle (`x64` + `arm64`, mit `.msixupload` und `.cer`) und hängt beides an ein GitHub-Release, wenn ein Tag wie `v0.1.4` gepusht oder der Workflow von Hand gestartet wird. Die Secrets heißen `UNIFIT_KEYSTORE_BASE64`, `UNIFIT_KEYSTORE_PASSWORD`, `WINDOWS_CERTIFICATE_BASE64` und `WINDOWS_CERTIFICATE_PASSWORD`.
 
 ## Inhalte erweitern
 

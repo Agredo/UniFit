@@ -12,7 +12,7 @@ Built with **.NET 11** and **.NET MAUI** for Android, iOS, Mac and Windows, in E
 
 - **Android:** the signed APK is in [GitHub Releases](https://github.com/Agredo/UniFit/releases/latest), for Android 7.0 or newer. The 3D figure needs Android 13 with Vulkan 1.3.
 - **iPhone and iPad:** App Store, beta versions through TestFlight.
-- **Windows:** build from source, see [Build and test](#build-and-test).
+- **Windows:** the signed MSIX bundle is in [GitHub Releases](https://github.com/Agredo/UniFit/releases/latest). It can also be built from source, see [Build and test](#build-and-test).
 
 ## What it looks like
 
@@ -220,7 +220,7 @@ If the app is not opened for a long time, reminders end once the scheduled ones 
 - `build.yml`: tests plus builds for Android and Windows. iOS and Mac are only compiled, because the GitHub machines do not always have the right Xcode.
 - `smoke.yml`: starts the app in an Android emulator, walks through it and keeps screenshots. On Windows, `windows.ps1` operates the app through its accessibility interface.
 - `screenshots.py` takes the pictures of the READMEs. Start `smoke.yml` by hand with the option “screenshots”. The app records the example data itself.
-- `android-release.yml`: builds the signed Android APK and attaches it to a GitHub Release when a tag such as `v0.1.4` is pushed, or when started by hand. The keystore comes from the repository secrets `UNIFIT_KEYSTORE_BASE64` and `UNIFIT_KEYSTORE_PASSWORD`.
+- `android-release.yml` (workflow **Release**): builds the signed Android APK and the signed Windows MSIX bundle (`x64` + `arm64`, with `.msixupload` and `.cer`) and attaches them to a GitHub Release when a tag such as `v0.1.4` is pushed, or when started by hand. The secrets are `UNIFIT_KEYSTORE_BASE64`, `UNIFIT_KEYSTORE_PASSWORD`, `WINDOWS_CERTIFICATE_BASE64` and `WINDOWS_CERTIFICATE_PASSWORD`.
 
 ## Extending the content
 
