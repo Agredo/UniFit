@@ -41,7 +41,7 @@ UniFit contacts the store when you open the page “Support UniFit”. If you ha
 
 ### Points in UniTracks
 
-If you also use our app UniTracks on the same device, you can let your workouts count there. This is off by default, and you switch it on in the settings. UniFit then leaves a list for UniTracks on your device with three details for every finished workout: a random number that identifies it, when it ended and how long it took. Exercises, weights and body data are not part of it. Only our own apps can read this list, and nothing goes to the internet. When you switch it off, UniFit deletes the list. UniTracks keeps what it has already counted until you delete it there.
+If you also use our app UniTracks on the same device, you can let your workouts count there. This is off by default, and you switch it on in the settings. UniFit then leaves a list for UniTracks on your device with three details for every finished workout: a random number that identifies it, when it ended and how long it took. Exercises, weights and body data are not part of it. Only our own apps can read this list, and nothing goes to the internet. When you switch it off, UniFit deletes the list. If you uninstall UniFit without switching it off first, the list can stay on your device until you have uninstalled the last of our apps. UniTracks keeps what it has already counted until you delete it there.
 
 ### Online features
 
@@ -96,7 +96,7 @@ UniFit fragt den Store, wenn du die Seite „UniFit unterstützen“ öffnest. H
 
 ### Punkte in UniTracks
 
-Nutzt du auf demselben Gerät auch unsere App UniTracks, kannst du deine Trainings dort mitzählen lassen. Das ist anfangs aus, du schaltest es in den Einstellungen ein. UniFit legt dann auf deinem Gerät eine Liste für UniTracks ab, mit drei Angaben zu jedem fertigen Training: eine zufällige Nummer zur Unterscheidung, wann es zu Ende war und wie lange es gedauert hat. Übungen, Gewichte und Körperdaten gehören nicht dazu. Nur unsere eigenen Apps können diese Liste lesen, und nichts davon geht ins Internet. Schaltest du es aus, löscht UniFit die Liste. Was UniTracks schon gezählt hat, bleibt dort, bis du es dort löschst.
+Nutzt du auf demselben Gerät auch unsere App UniTracks, kannst du deine Trainings dort mitzählen lassen. Das ist anfangs aus, du schaltest es in den Einstellungen ein. UniFit legt dann auf deinem Gerät eine Liste für UniTracks ab, mit drei Angaben zu jedem fertigen Training: eine zufällige Nummer zur Unterscheidung, wann es zu Ende war und wie lange es gedauert hat. Übungen, Gewichte und Körperdaten gehören nicht dazu. Nur unsere eigenen Apps können diese Liste lesen, und nichts davon geht ins Internet. Schaltest du es aus, löscht UniFit die Liste. Deinstallierst du UniFit, ohne es vorher auszuschalten, kann die Liste auf deinem Gerät bleiben, bis du die letzte unserer Apps deinstalliert hast. Was UniTracks schon gezählt hat, bleibt dort, bis du es dort löschst.
 
 ### Online-Funktionen
 
