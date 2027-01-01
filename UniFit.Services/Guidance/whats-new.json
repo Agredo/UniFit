@@ -12,6 +12,15 @@
             "en": "If our app UniTracks is on the same device, your workouts earn coins and XP there too. Switch it on in the settings. You need UniTracks 0.6.1 or newer, opened at least once. Only date and duration are passed on, and everything stays on your device.",
             "de": "Hast du unsere App UniTracks auf demselben Gerät, bringen dir deine Trainings dort auch Münzen und XP. Einschalten kannst du das in den Einstellungen. Du brauchst UniTracks ab Version 0.6.1, einmal geöffnet. Weitergegeben werden nur Datum und Dauer, und alles bleibt auf deinem Gerät."
           }
+        },
+        {
+          "kind": "fix",
+          "platforms": ["windows"],
+          "title": { "en": "3D figure", "de": "3D-Figur" },
+          "text": {
+            "en": "It now also works when UniFit comes from the Microsoft Store.",
+            "de": "Sie funktioniert jetzt auch, wenn UniFit aus dem Microsoft Store kommt."
+          }
         }
       ]
     },
