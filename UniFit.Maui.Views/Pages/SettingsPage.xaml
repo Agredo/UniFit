@@ -106,6 +106,20 @@
                 Icon="sync.png"
                 Text="{loc:Translate Sync_SettingsText}" />
 
+            <Border IsVisible="{Binding HasUniTracks}" Style="{StaticResource Card}">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Style="{StaticResource CardTitle}" Text="{loc:Translate Settings_UniTracks}" />
+                        <Label Style="{StaticResource Secondary}" Text="{loc:Translate Settings_UniTracksText}" />
+                    </VerticalStackLayout>
+                    <Switch
+                        Grid.Column="1"
+                        IsToggled="{Binding SharesWithUniTracks}"
+                        SemanticProperties.Description="{loc:Translate Settings_UniTracks}"
+                        VerticalOptions="Center" />
+                </Grid>
+            </Border>
+
             <Border Style="{StaticResource Card}">
                 <VerticalStackLayout Spacing="12">
                     <VerticalStackLayout Spacing="4">

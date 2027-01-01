@@ -9,6 +9,7 @@
     <PackageReference Include="AgredoApplication.Onboarding" Version="$(AgredoOnboardingVersion)" />
     <PackageReference Include="AgredoApplication.Tutorial" Version="$(AgredoTutorialVersion)" />
     <PackageReference Include="AgredoApplication.WhatsNew" Version="$(AgredoWhatsNewVersion)" />
+    <PackageReference Include="AgredoApplication.AppBridge" Version="$(AgredoAppBridgeVersion)" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Guidance\whats-new.json" />

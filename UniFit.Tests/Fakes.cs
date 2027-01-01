@@ -7,6 +7,7 @@ using UniFit.Services.Feedback;
 using UniFit.Services.Reminders;
 using UniFit.Services.Settings;
 using UniFit.Services.Time;
+using UniFit.Services.UniTracks;
 
 namespace UniFit.Tests;
 
@@ -19,6 +20,7 @@ internal sealed class FakeSettings : IAppSettings
     public bool ReadExercises { get; set; }
     public FigureStyle Figure { get; set; }
     public bool GoldenFigure { get; set; }
+    public bool SharesWithUniTracks { get; set; }
     public long ChangedAt { get; set; }
 }
 
@@ -104,6 +106,14 @@ internal sealed class MemoryRepository : IRepository
         items.Remove(id);
         return Task.CompletedTask;
     }
+}
+
+internal sealed class NoUniTracks : IUniTracksLink
+{
+    public bool IsOn => false;
+    public Task<bool> IsAvailableAsync() => Task.FromResult(false);
+    public Task SwitchAsync(bool isOn) => throw new NotSupportedException();
+    public Task RefreshAsync() => Task.CompletedTask;
 }
 
 internal sealed class NoReminders : IReminderService

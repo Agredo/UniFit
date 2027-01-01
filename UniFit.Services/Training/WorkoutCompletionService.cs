@@ -8,6 +8,7 @@ using UniFit.Services.Profile;
 using UniFit.Services.Reminders;
 using UniFit.Services.Statistics;
 using UniFit.Services.Time;
+using UniFit.Services.UniTracks;
 
 namespace UniFit.Services.Training;
 
@@ -21,6 +22,7 @@ public sealed class WorkoutCompletionService(
     IExerciseService exercises,
     IGamificationService gamification,
     IWorkoutTimeEstimator estimator,
+    IUniTracksLink uniTracks,
     TimeProvider time) : IWorkoutCompletionService
 {
     public async Task<WorkoutReward?> CompleteAsync(IWorkoutRunner runner, Effort effort)
@@ -71,6 +73,7 @@ public sealed class WorkoutCompletionService(
         runner.Cancel();
 
         await reminders.RefreshAsync();
+        await uniTracks.RefreshAsync();
         return gamification.Compare(statusBefore, await gamification.GetStatusAsync(), statistics.FindNewBests(earlier, record));
     }
 

@@ -429,6 +429,12 @@
   <data name="Settings_VoiceText" xml:space="preserve">
     <value>Sagt Übung und Umfang an.</value>
   </data>
+  <data name="Settings_UniTracks" xml:space="preserve">
+    <value>Punkte für UniTracks</value>
+  </data>
+  <data name="Settings_UniTracksText" xml:space="preserve">
+    <value>Deine Trainings zählen auch in UniTracks, die bisherigen eingeschlossen. Weitergegeben werden nur Datum und Dauer, und nur auf diesem Gerät.</value>
+  </data>
   <data name="Settings_Privacy" xml:space="preserve">
     <value>Deine Trainingsdaten und dein Profil liegen nur auf diesem Gerät und auf denen, mit denen du es abgleichst.</value>
   </data>

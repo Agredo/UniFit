@@ -46,7 +46,7 @@ internal sealed class TestApp
         var gamification = new GamificationService(Log, Profiles, Exercises, Time);
         Today = new TodayPresenter(Goals, Plans, Planner, Estimator, gamification, Exercises, Texts, Localization);
         GoalForm = new GoalFormPresenter(Goals, Exercises, Equipment, Log, Texts, Localization, Time);
-        Completion = new WorkoutCompletionService(Log, Goals, Plans, new NoReminders(), Profiles, Statistics, Exercises, gamification, Estimator, Time);
+        Completion = new WorkoutCompletionService(Log, Goals, Plans, new NoReminders(), Profiles, Statistics, Exercises, gamification, Estimator, new NoUniTracks(), Time);
     }
 
     public ContentCatalog Content { get; } = new();

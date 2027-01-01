@@ -1,3 +1,4 @@
+using AgredoApplication.Maui.AppBridge;
 using AgredoApplication.Maui.Nearby;
 using AgredoApplication.MVVM.Services.Abstractions.Navigation;
 using AgredoApplication.MVVM.Services.Abstractions.UI;
@@ -31,6 +32,7 @@ using UniFit.Services.Support;
 using UniFit.Services.Sync;
 using UniFit.Services.Time;
 using UniFit.Services.Training;
+using UniFit.Services.UniTracks;
 using UniFit.ViewModels.Navigation;
 using UniFit.ViewModels.Pages;
 
@@ -49,6 +51,7 @@ public static class MauiProgram
             .UseSkiaSharp()
             .UseUniFitGuidance()
             .UseAgredoNearby("_unifit._tcp")
+            .UseAgredoAppBridge(AppLink.UniFit, options => options.AppleGroup = AppLink.AppleGroup)
             .ConfigureFonts(fonts =>
             {
                 fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
@@ -123,6 +126,7 @@ public static class MauiProgram
         services.AddSingleton<ISupportStore, UniFit.Maui.Services.Support.SupportStore>();
 #endif
         services.AddSingleton<ISupporterService, SupporterService>();
+        services.AddSingleton<IUniTracksLink, UniTracksLink>();
         services.AddSingleton<UniFit.Services.Licenses.ILicenseService, UniFit.Services.Licenses.LicenseService>();
         services.AddSingleton<UniFit.Services.Sharing.IShareSheet, UniFit.Maui.Services.Sharing.ShareSheet>();
         services.AddSingleton<UniFit.Services.Sharing.ISharingService, UniFit.Services.Sharing.SharingService>();

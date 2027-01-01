@@ -45,9 +45,12 @@ public interface IAppSettings
     /// <summary>Only has an effect for supporters, see <c>ISupporterService</c>.</summary>
     bool GoldenFigure { get; set; }
 
+    /// <summary>Workouts also count in UniTracks on this device. Off by default.</summary>
+    bool SharesWithUniTracks { get; set; }
+
     /// <summary>
-    /// When the user last changed something, Unix time in milliseconds, or 0. <see cref="OnlineAccess"/> does not
-    /// count, it never leaves the device.
+    /// When the user last changed something, Unix time in milliseconds, or 0. <see cref="OnlineAccess"/> and
+    /// <see cref="SharesWithUniTracks"/> do not count, they never leave the device.
     /// </summary>
     long ChangedAt { get; set; }
 }

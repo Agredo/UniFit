@@ -8,6 +8,7 @@ using UniFit.Services.Guidance;
 using UniFit.Services.Localization;
 using UniFit.Services.Settings;
 using UniFit.Services.Support;
+using UniFit.Services.UniTracks;
 using UniFit.ViewModels.Navigation;
 
 namespace UniFit.ViewModels.Pages;
@@ -27,9 +28,10 @@ public partial class SettingsPageViewModel : PageViewModel
     private readonly IDialogService dialogs;
     private readonly ISupporterService supporter;
     private readonly IWhatsNewPresenter whatsNew;
+    private readonly IUniTracksLink uniTracks;
     private bool isLoading;
 
-    public SettingsPageViewModel(IAppSettings settings, ILocalizationService localization, IWelcomeService welcome, INavigationService navigation, IFigureSupport figureSupport, IBackupService backups, IDialogService dialogs, ISupporterService supporter, IWhatsNewPresenter whatsNew)
+    public SettingsPageViewModel(IAppSettings settings, ILocalizationService localization, IWelcomeService welcome, INavigationService navigation, IFigureSupport figureSupport, IBackupService backups, IDialogService dialogs, ISupporterService supporter, IWhatsNewPresenter whatsNew, IUniTracksLink uniTracks)
     {
         this.settings = settings;
         this.localization = localization;
@@ -40,6 +42,7 @@ public partial class SettingsPageViewModel : PageViewModel
         this.dialogs = dialogs;
         this.supporter = supporter;
         this.whatsNew = whatsNew;
+        this.uniTracks = uniTracks;
     }
 
     [ObservableProperty]
@@ -79,7 +82,14 @@ public partial class SettingsPageViewModel : PageViewModel
     [ObservableProperty]
     private bool readExercises;
 
-    public override Task AppearingAsync()
+    /// <summary>Only people who have UniTracks see the switch.</summary>
+    [ObservableProperty]
+    private bool hasUniTracks;
+
+    [ObservableProperty]
+    private bool sharesWithUniTracks;
+
+    public override async Task AppearingAsync()
     {
         isLoading = true;
         Languages = [new(string.Empty, localization["Settings_LanguageDevice"]), new("de", "Deutsch"), new("en", "English")];
@@ -97,8 +107,9 @@ public partial class SettingsPageViewModel : PageViewModel
         Haptics = settings.Haptics;
         VoiceCues = settings.VoiceCues;
         ReadExercises = settings.ReadExercises;
+        SharesWithUniTracks = uniTracks.IsOn;
         isLoading = false;
-        return Task.CompletedTask;
+        HasUniTracks = await uniTracks.IsAvailableAsync();
     }
 
     /// <summary>The tour that follows is about the start page.</summary>
@@ -197,4 +208,12 @@ public partial class SettingsPageViewModel : PageViewModel
     partial void OnVoiceCuesChanged(bool value) => settings.VoiceCues = value;
 
     partial void OnReadExercisesChanged(bool value) => settings.ReadExercises = value;
+
+    async partial void OnSharesWithUniTracksChanged(bool value)
+    {
+        if (!isLoading)
+        {
+            await uniTracks.SwitchAsync(value);
+        }
+    }
 }
