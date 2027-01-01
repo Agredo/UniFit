@@ -6,7 +6,7 @@
       "changes": [
         {
           "kind": "feature",
-          "platforms": ["windows"],
+          "platforms": ["ios", "windows"],
           "title": { "en": "Points for UniTracks", "de": "Punkte für UniTracks" },
           "text": {
             "en": "If our app UniTracks is on the same device, your workouts earn coins and XP there too. Switch it on in the settings. You need UniTracks 0.6.1 or newer, opened at least once. Only date and duration are passed on, and everything stays on your device.",
