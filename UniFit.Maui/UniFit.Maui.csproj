@@ -19,6 +19,11 @@
 		<WindowsAppSDKSelfContained Condition="'$(BundleWindowsRuntime)' == 'true'">true</WindowsAppSDKSelfContained>
 	</PropertyGroup>
 
+	<!-- Workouts are shared with UniTracks on the same iPhone or iPad through this App Group. -->
+	<PropertyGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">
+		<CodesignEntitlements>Platforms/iOS/Entitlements.plist</CodesignEntitlements>
+	</PropertyGroup>
+
 	<!-- The 3D figure is a preview with a nightly build of Stride. Turn it off with -p:UseStride=false. -->
 	<PropertyGroup>
 		<HasFigure3D Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows' And '$(UseStride)' != 'false'">true</HasFigure3D>
