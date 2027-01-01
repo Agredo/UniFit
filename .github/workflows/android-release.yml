@@ -140,11 +140,11 @@ jobs:
           fi
           NOTES="Signed release of UniFit ${VERSION}.
 
-          **Android:** download `UniFit-${VERSION}-android.apk` to your Android phone (Android 7.0 or newer) and open it. You may have to allow installation from this source. The 3D figure needs Android 13 with Vulkan 1.3; other devices show the 2D figure.
+          **Android:** download \`UniFit-${VERSION}-android.apk\` to your Android phone (Android 7.0 or newer) and open it. You may have to allow installation from this source. The 3D figure needs Android 13 with Vulkan 1.3; other devices show the 2D figure.
 
-          **Windows:** download `UniFit.Maui_${VERSION}.0_x64_arm64.msixbundle` (x64 and arm64) or `UniFit.Maui_${VERSION}.0_x64_arm64_bundle.msixupload` for the Microsoft Store.
+          **Windows:** download \`UniFit.Maui_${VERSION}.0_x64_arm64.msixbundle\` (x64 and arm64) or \`UniFit.Maui_${VERSION}.0_x64_arm64_bundle.msixupload\` for the Microsoft Store.
 
-          **Deutsch:** Signierte Version von UniFit ${VERSION}. Lade `UniFit-${VERSION}-android.apk` auf dein Android-Gerät (Android 7.0 oder neuer) oder das MSIX-Bundle für Windows herunter. Eventuell musst du die Installation aus dieser Quelle erlauben.
+          **Deutsch:** Signierte Version von UniFit ${VERSION}. Lade \`UniFit-${VERSION}-android.apk\` auf dein Android-Gerät (Android 7.0 oder neuer) oder das MSIX-Bundle für Windows herunter. Eventuell musst du die Installation aus dieser Quelle erlauben.
 
           Later releases install over this one without losing data."
           if gh release view "$TAG" > /dev/null 2>&1; then
