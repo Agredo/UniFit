@@ -12,6 +12,12 @@ namespace UniFit.Data.Repository;
 /// <summary>LiteDB store used on every platform. The file is opened on first use.</summary>
 public sealed class LiteDbRepository(string databasePath, TimeProvider? time = null) : IRepository, IDisposable
 {
+    static LiteDbRepository()
+    {
+        // The 6.0 preview builds demand this acknowledgement before they open a database.
+        LiteDBPragmas.I_AM_AWARE_MY_DATABASE_BREAKS_WHEN_I_USE_THIS();
+    }
+
     private readonly Lazy<LiteDatabase> database = new(() => new LiteDatabase(databasePath));
     private readonly TimeProvider time = time ?? TimeProvider.System;
     private readonly Lock gate = new();
