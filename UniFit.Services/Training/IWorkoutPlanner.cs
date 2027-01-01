@@ -30,6 +30,7 @@ public enum TargetSource
 /// <param name="Amount">Per set, and per side for one-sided exercises. Only a guess while it is measured.</param>
 /// <param name="Kilograms">Weight of one implement, or null without one.</param>
 /// <param name="PlannedAmount">What the plan asks for, while <paramref name="Amount"/> is only a guess.</param>
+/// <param name="IsOwnWeight">The user said which weight to begin with. How many work with it is still measured.</param>
 public sealed record ExerciseTarget(
     string ExerciseId,
     MeasureUnit Unit,
@@ -41,7 +42,8 @@ public sealed record ExerciseTarget(
     Goal? Goal = null,
     DayKind? Kind = null,
     LoadKind Load = LoadKind.None,
-    int? PlannedAmount = null)
+    int? PlannedAmount = null,
+    bool IsOwnWeight = false)
 {
     public bool IsMeasured => Source == TargetSource.Measured;
 

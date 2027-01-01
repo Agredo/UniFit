@@ -157,6 +157,22 @@
                                                                 PlusDescription="{loc:Translate Common_More}"
                                                                 Value="{Binding Amount}" />
                                                         </VerticalStackLayout>
+                                                        <VerticalStackLayout IsVisible="{Binding ShowsStartWeight}" Spacing="6">
+                                                            <Label Style="{StaticResource Secondary}" Text="{loc:Translate Editor_StartWeight}" />
+                                                            <Picker
+                                                                ItemDisplayBinding="{Binding Text, x:DataType=cards:WeightChoice}"
+                                                                ItemsSource="{Binding StartWeights}"
+                                                                SelectedItem="{Binding StartWeight}"
+                                                                SemanticProperties.Description="{loc:Translate Editor_StartWeight}" />
+                                                        </VerticalStackLayout>
+                                                        <VerticalStackLayout IsVisible="{Binding ShowsWeight}" Spacing="6">
+                                                            <Label Style="{StaticResource Secondary}" Text="{loc:Translate Editor_Weight}" />
+                                                            <Picker
+                                                                ItemDisplayBinding="{Binding Text, x:DataType=cards:WeightChoice}"
+                                                                ItemsSource="{Binding Weights}"
+                                                                SelectedItem="{Binding KnownWeight}"
+                                                                SemanticProperties.Description="{loc:Translate Editor_Weight}" />
+                                                        </VerticalStackLayout>
                                                         <Grid
                                                             ColumnDefinitions="*,Auto"
                                                             ColumnSpacing="12"
@@ -171,12 +187,6 @@
                                                                 SemanticProperties.Description="{loc:Translate Editor_Known}"
                                                                 VerticalOptions="Center" />
                                                         </Grid>
-                                                        <Picker
-                                                            IsVisible="{Binding ShowsWeight}"
-                                                            ItemDisplayBinding="{Binding Text, x:DataType=cards:WeightChoice}"
-                                                            ItemsSource="{Binding Weights}"
-                                                            SelectedItem="{Binding KnownWeight}"
-                                                            SemanticProperties.Description="{loc:Translate Equipment_Weight}" />
                                                         <VerticalStackLayout IsVisible="{Binding ShowsKnown}" Spacing="6">
                                                             <Label Style="{StaticResource Secondary}" Text="{loc:Translate Editor_KnownAmount}" />
                                                             <controls:AmountPicker

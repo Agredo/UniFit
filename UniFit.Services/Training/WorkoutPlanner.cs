@@ -142,6 +142,12 @@ public sealed class WorkoutPlanner(
             return Continue(LoadProgression.Start(kilograms, maximum, basis.Amount, reserve, exercise.Measure, weights), TargetSource.Known);
         }
 
+        // How many work with it turns out in the workout.
+        if (item is { KnownMax: null, KnownKilograms: { } start } && IsNewer(item, last?.Day))
+        {
+            return basis with { Kilograms = weights.LastOrDefault(weight => weight <= start, weights[0]), Source = TargetSource.Measured, IsOwnWeight = true };
+        }
+
         if (last is null)
         {
             return basis with { Kilograms = weights[0], Source = TargetSource.Measured };

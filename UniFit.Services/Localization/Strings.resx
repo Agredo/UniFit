@@ -1821,6 +1821,9 @@
   <data name="Target_MeasuredWeight" xml:space="preserve">
     <value>looks for the right weight, from {0}</value>
   </data>
+  <data name="Target_OwnWeight" xml:space="preserve">
+    <value>starts with {0}</value>
+  </data>
   <data name="Editor_Adaptive" xml:space="preserve">
     <value>Follow what I can do</value>
   </data>
@@ -1838,6 +1841,15 @@
   </data>
   <data name="Editor_Steered" xml:space="preserve">
     <value>Your goal sets the numbers here.</value>
+  </data>
+  <data name="Editor_Weight" xml:space="preserve">
+    <value>Weight</value>
+  </data>
+  <data name="Editor_StartWeight" xml:space="preserve">
+    <value>Starting weight</value>
+  </data>
+  <data name="Editor_FindWeight" xml:space="preserve">
+    <value>Automatic</value>
   </data>
   <data name="Editor_Known" xml:space="preserve">
     <value>I know what I can do</value>

@@ -14,6 +14,14 @@
           }
         },
         {
+          "kind": "improvement",
+          "title": { "en": "Starting weight", "de": "Startgewicht" },
+          "text": {
+            "en": "In your plan you can now say which weight you want to begin with, even if you do not know yet how many repetitions you can do.",
+            "de": "Im Plan kannst du jetzt sagen, mit welchem Gewicht du beginnen willst, auch wenn du noch nicht weißt, wie viele Wiederholungen du schaffst."
+          }
+        },
+        {
           "kind": "fix",
           "platforms": ["windows"],
           "title": { "en": "3D figure", "de": "3D-Figur" },

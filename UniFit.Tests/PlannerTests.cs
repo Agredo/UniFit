@@ -92,6 +92,33 @@ public class PlannerTests
     }
 
     [Fact]
+    public async Task Whoever_only_knows_the_weight_begins_with_it()
+    {
+        await app.OwnAsync(EquipmentType.Dumbbell, 2, 4, 6, 8, 10);
+        var plan = TestApp.Plan(new PlanItem { ExerciseId = "biceps-curl", Amount = 8, KnownKilograms = 8, KnownDay = app.DayNumber });
+        var first = Assert.Single(await app.TargetsAsync(plan));
+        Assert.Equal((true, true, 8d), (first.IsMeasured, first.IsOwnWeight, first.Kilograms!.Value));
+
+        // How it felt decides about the next set, as always.
+        await app.StartAsync(plan);
+        Assert.Equal((true, 8d), (app.Runner.Step!.IsMeasuring, app.Runner.Step.Kilograms!.Value));
+        app.Runner.CompleteSet(8, Effort.Easy);
+        Assert.Equal(10, app.Runner.Workout!.Steps[1].Kilograms);
+        app.Runner.CompleteSet(8, Effort.Right);
+        await app.FinishAsync(Effort.Right);
+
+        // From then on the workouts count.
+        app.Pass(days: 2);
+        Assert.Equal(TargetSource.History, Assert.Single(await app.TargetsAsync(plan)).Source);
+
+        // Until the user chooses a weight again. One that is no longer there becomes the next lighter one.
+        plan.Workouts[0].Items[0].KnownKilograms = 5;
+        plan.Workouts[0].Items[0].KnownDay = app.DayNumber;
+        var again = Assert.Single(await app.TargetsAsync(plan));
+        Assert.Equal((true, 4d), (again.IsOwnWeight, again.Kilograms!.Value));
+    }
+
+    [Fact]
     public async Task A_weight_that_is_too_heavy_goes_down_again()
     {
         await app.OwnAsync(EquipmentType.Dumbbell, 2, 4, 6, 8);

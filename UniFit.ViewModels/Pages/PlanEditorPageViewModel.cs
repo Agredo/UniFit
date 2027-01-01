@@ -274,6 +274,12 @@ public partial class PlanEditorPageViewModel : PageViewModel
             return;
         }
 
+        // First, because what a row says about its weight depends on it.
+        foreach (var item in Workouts.SelectMany(workout => workout.Items))
+        {
+            item.IsAdaptive = IsAdaptive;
+        }
+
         var plan = new TrainingPlan { Id = editor.Draft.Id, Weeks = Weeks, DaysPerWeek = DaysPerWeek, WeeklyIncreasePercent = IsAdaptive ? 1 : 0, Workouts = ToWorkouts() };
         var rested = known.Rested();
         var minutes = new List<int>();
@@ -285,7 +291,6 @@ public partial class PlanEditorPageViewModel : PageViewModel
             {
                 item.Summary = texts.Target(target);
                 item.IsSteered = target.Goal is not null;
-                item.IsAdaptive = IsAdaptive;
             }
 
             row.TimeText = string.Empty;
@@ -361,6 +366,6 @@ public partial class PlanEditorPageViewModel : PageViewModel
         var weights = exercise.Load == LoadKind.None
             ? []
             : state!.Inventory.OptionsFor(exercise.Load).Select(option => new WeightChoice(option.Kilograms, texts.Weight(option.Kilograms, exercise.Load))).ToList();
-        return new PlanItemRow(item, exercise, exercises.NameOf(exercise.Id), texts.UnitName(exercise), weights, LoadHistory.Last(state!.Records, exercise.Id)?.Kilograms, time.Today().DayNumber, OnChanged);
+        return new PlanItemRow(item, exercise, exercises.NameOf(exercise.Id), texts.UnitName(exercise), weights, localization["Editor_FindWeight"], LoadHistory.Last(state!.Records, exercise.Id)?.Kilograms, time.Today().DayNumber, OnChanged);
     }
 }

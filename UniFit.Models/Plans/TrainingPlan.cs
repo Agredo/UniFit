@@ -51,7 +51,9 @@ public sealed class PlanItem
     /// <summary>What the user says works in one clean set, or null.</summary>
     public int? KnownMax { get; set; }
 
-    /// <summary>The weight of <see cref="KnownMax"/>, or null without one.</summary>
+    /// <summary>
+    /// The weight of <see cref="KnownMax"/>. Without a maximum it is the weight the user wants to begin with.
+    /// </summary>
     public double? KnownKilograms { get; set; }
 
     /// <summary>The day it was entered. A later workout counts more.</summary>
