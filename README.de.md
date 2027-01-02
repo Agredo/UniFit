@@ -8,9 +8,22 @@ Gebaut mit **.NET 11** und **.NET MAUI** für Android, iOS, Mac und Windows, auf
 
 > Stand 0.1: Pläne mit Zielen, 74 animierte Übungen zum Ansehen und Anhören, 20 fertige Pläne und eigene, Training mit Hanteln und Kettlebells, Erinnerungen, Profil, Statistik und Auszeichnungen. Die Ernährung folgt.
 
+## Herunterladen
+
+- **Android:** das signierte APK steht in den [GitHub Releases](https://github.com/Agredo/UniFit/releases/latest), ab Android 7.0. Für die 3D-Figur braucht es Android 13 mit Vulkan 1.3.
+- **iPhone und iPad:** App Store, Beta-Versionen über TestFlight.
+- **Windows:** das signierte MSIX-Bundle steht in den [GitHub Releases](https://github.com/Agredo/UniFit/releases/latest). Es lässt sich auch aus dem Quellcode bauen, siehe [Bauen und testen](#bauen-und-testen).
+
 ## So sieht es aus
 
-Die Bilder stammen aus der Android-App und zeigen Beispieldaten.
+Die Bilder zeigen Beispieldaten. iPhone und Android nebeneinander:
+
+| | Heute | Übung | Training | Fortschritt |
+|:---:|:---:|:---:|:---:|:---:|
+| **iPhone** | <img src="docs/screenshots/ios/de/today.webp" width="200" alt="iPhone: Heute"> | <img src="docs/screenshots/ios/de/exercise.webp" width="200" alt="iPhone: Übung mit 3D-Figur"> | <img src="docs/screenshots/ios/de/workout.webp" width="200" alt="iPhone: Training mit 3D-Figur"> | <img src="docs/screenshots/ios/de/progress.webp" width="200" alt="iPhone: Fortschritt"> |
+| **Android** | <img src="docs/screenshots/android/de/today.webp" width="200" alt="Android: Heute"> | <img src="docs/screenshots/android/de/exercise.webp" width="200" alt="Android: Übung mit 3D-Figur"> | <img src="docs/screenshots/android/de/workout.webp" width="200" alt="Android: Training mit 3D-Figur"> | <img src="docs/screenshots/android/de/progress.webp" width="200" alt="Android: Fortschritt"> |
+
+Für die 3D-Figur braucht Android 13 mit Vulkan 1.3; ältere Geräte zeigen die 2D-Figur. In den Einstellungen gibt es männlich, weiblich und 2D. Die folgenden Bilder stammen aus der Android-App.
 
 | Heute | Training | Fortschritt |
 |:---:|:---:|:---:|
@@ -65,6 +78,8 @@ dotnet test --project UniFit.Tests/UniFit.Tests.csproj
 dotnet run --project UniFit.Maui/UniFit.Maui.csproj -f net11.0-windows10.0.26100.0 -p:BundleWindowsRuntime=true
 dotnet build UniFit.Maui/UniFit.Maui.csproj -f net11.0-android -t:Run
 ```
+
+Für ein signiertes Android-APK den Keystore nach `UniFit.Maui/unifit.keystore` legen (Alias `unifit`) und `pwsh -File scripts/build-android.ps1` mit gesetztem `UNIFIT_KEYSTORE_PASSWORD` ausführen. Das Skript schreibt `dist/UniFit-<version>-android.apk`.
 
 ## Die Figur
 
@@ -220,6 +235,7 @@ Wird die App lange nicht geöffnet, enden die Erinnerungen, sobald die geplanten
 - `build.yml`: Tests sowie Builds für Android und Windows. iOS und Mac werden nur kompiliert, weil die GitHub-Rechner nicht immer das passende Xcode haben.
 - `smoke.yml`: startet die App im Android-Emulator, klickt sich durch Ziel, Training, Plan und Erinnerung und speichert Screenshots. Unter Windows bedient `windows.ps1` Ziel und Erinnerung über die Bedienungshilfen und prüft den zweiten Start.
 - Die Bilder der READMEs macht `screenshots.py`. Dafür `smoke.yml` von Hand mit der Option „screenshots“ starten. Die App zeichnet die Beispieldaten dabei selbst auf.
+- `android-release.yml` (Workflow **Release**): baut das signierte Android-APK und das signierte Windows-MSIX-Bundle (`x64` + `arm64`, mit `.msixupload` und `.cer`) und hängt beides an ein GitHub-Release, wenn ein Tag wie `v0.1.4` gepusht oder der Workflow von Hand gestartet wird. Die Secrets heißen `UNIFIT_KEYSTORE_BASE64`, `UNIFIT_KEYSTORE_PASSWORD`, `WINDOWS_CERTIFICATE_BASE64` und `WINDOWS_CERTIFICATE_PASSWORD`.
 
 ## Inhalte erweitern
 
@@ -250,6 +266,16 @@ UniFit ruft keine Daten aus dem Internet ab; Links zu Studien öffnen den Browse
 **Teilen:** Eigene Pläne und die Ausrüstung lassen sich einzeln weitergeben, als Datei oder direkt an ein Gerät in der Nähe. Beim Empfänger kommt nur dazu, was er noch nicht hat, ersetzt wird nichts. Aufgenommen wird eine Datei über das Datei-Symbol oben unter Pläne oder Ausrüstung.
 
 Die Regeln stehen in `SyncMerger` und `SharingService`. Neue Datenarten brauchen dort einen Eintrag in `PartOf`, ein Test achtet darauf. Den Zeitpunkt jeder Änderung merkt sich `LiteDbRepository` selbst.
+
+## UniTracks
+
+Wenn du auf demselben Gerät auch unsere App [UniTracks](https://github.com/Agredo/UniTracks) nutzt, können deine UniFit-Trainings dort als Punkte mitzählen. Hast du UniTracks installiert, erscheint in den Einstellungen der Schalter „Punkte für UniTracks“. Er ist standardmäßig aus. UniTracks muss mindestens Version 0.6.1 sein und einmal geöffnet worden sein.
+
+- Ist der Schalter an, gibt UniFit fertige Trainings weiter, damit sie in UniTracks Münzen und XP bringen – auch die schon erledigten. Weitergegeben werden nur Datum, Dauer und eine zufällige Nummer; keine Übungen, Gewichte oder Körperdaten.
+- Alles bleibt auf dem Gerät, über [AgredoApplication.Maui.AppBridge](https://github.com/Agredo/AgredoApplication.Maui.AppBridge). Auf iPhone und iPad nutzen beide Apps die App Group `group.com.agredoapplication.shared`, auf Android einen Content Provider, der nur Apps mit demselben Signaturschlüssel antwortet, und auf Windows einen gemeinsamen Ordner desselben Herausgebers. Nichts davon geht ins Internet.
+- Schaltest du es aus, löscht UniFit seine Liste. Was UniTracks schon gezählt hat, bleibt dort, bis du es in UniTracks löschst.
+
+Die Umsetzung steckt in `UniTracksLink`; die Datenschutzerklärung steht in [docs/privacy-policy.md](docs/privacy-policy.md).
 
 ## Unterstützung
 

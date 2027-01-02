@@ -194,6 +194,45 @@ Wichtig:
 - Der Bundle-Lauf baut die fehlende Architektur selbst verschachtelt mit; die Einzelläufe davor
   sichern Restore und Paketierung ab.
 - Logs landen unter `%TEMP%\unifit-msix-*.log`.
+- `-ExtraArguments` wird an jeden `dotnet build`-Aufruf angehängt. Auf GitHub bleibt damit
+  `-p:MauiTargetFrameworks=net11.0-windows10.0.26100.0` gesetzt, sodass der Runner nur die
+  Windows-Workload braucht.
+
+## GitHub Actions: Release-Workflow (APK + MSIX)
+
+Der Workflow **Release** (`.github\workflows\android-release.yml`) baut bei einem Tag `v*` oder
+per „Run workflow“ beide Pakete signiert und hängt sie an das GitHub-Release:
+
+| Job | Ergebnis |
+| --- | --- |
+| `android` | `UniFit-<Version>-android.apk` |
+| `windows` | `UniFit.Maui_<Version>.0_x64_arm64.msixbundle`, `…_bundle.msixupload`, `…_x64_arm64.cer` |
+| `publish` | lädt alle Dateien aus `dist\` an das Release `v<Version>` |
+
+Der Windows-Job braucht nur `maui-windows` und ruft das Skript so auf:
+
+```powershell
+./scripts/build-release.ps1 -ExtraArguments '-p:MauiTargetFrameworks=net11.0-windows10.0.26100.0'
+```
+
+Zuvor importiert er das Signaturzertifikat als PFX aus den Repository-Secrets nach
+`Cert:\CurrentUser\My`; das Skript signiert dann automatisch. Nach dem Build prüft der Workflow die
+MSIX-Signatur über den erwarteten Zertifikats-Thumbprint
+`727E15C7BE0E2740F464383F1D81FE6314C1F357` (auf dem Runner ist die selbstsignierte Kette nicht
+vertrauenswürdig, deshalb Thumbprint statt `Status -eq Valid`).
+
+Benötigte Repository-Secrets (Settings → Secrets and variables → Actions):
+
+| Secret | Inhalt |
+| --- | --- |
+| `UNIFIT_KEYSTORE_BASE64` | Android-Keystore (`unifit.keystore`) als Base64 |
+| `UNIFIT_KEYSTORE_PASSWORD` | Passwort des Android-Keystores |
+| `WINDOWS_CERTIFICATE_BASE64` | Windows-Signaturzertifikat (`.pfx` mit privatem Schlüssel) als Base64 |
+| `WINDOWS_CERTIFICATE_PASSWORD` | Passwort des PFX |
+
+Lokal lautet der Befehl für das Bundle weiterhin `pwsh -File scripts\build-release.ps1`; fehlt das
+Zertifikat im Zertifikatspeicher, wird unsigniert gebaut (für den Store ausreichend, Partner Center
+signiert neu).
 
 ## Verifikation des Ergebnisses
 
@@ -292,6 +331,9 @@ pwsh -File scripts\build-android.ps1
 - Das Passwort steht nicht in der `.csproj`, weil dieses Repo öffentlich ist. Das Skript fragt danach oder
   nimmt `UNIFIT_KEYSTORE_PASSWORD`.
 - Windows- und Android-Build nacheinander laufen lassen, nie gleichzeitig.
+- Auf GitHub baut derselbe Release-Workflow wie beim MSIX (`android-release.yml`, Workflow
+  **Release**) das APK mit; der Keystore kommt aus `UNIFIT_KEYSTORE_BASE64` und
+  `UNIFIT_KEYSTORE_PASSWORD`, siehe „GitHub Actions: Release-Workflow“.
 
 ## Gelernte Fallstricke (aus Penban/Nexile übernommen)
 
