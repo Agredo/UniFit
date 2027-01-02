@@ -18,6 +18,7 @@ LANGUAGES = {"en": "en-US", "de": "de-DE"}
 SKIP = {"en": "Skip intro", "de": "Einführung überspringen"}
 HIDE = {"en": "Hide", "de": "Ausblenden"}
 UNDERSTOOD = {"en": "Got it", "de": "Verstanden"}
+END_TOUR = ["End tour", "Tour beenden"]
 
 # Days before today, the exercise with weights and its repetitions per set
 DAYS = [(16, "goblet-squat", 8), (14, "floor-press", 8), (11, "goblet-squat", 10), (9, "floor-press", 9),
@@ -64,7 +65,7 @@ def choose(label, value):
 
 
 def finish_workout(texts):
-    finish(texts["Workout_Right"], [texts[f"Workout_{name}"] for name in ("SkipRest", "SetDone", "FeelRight", "StopTimer", "StartTimer")])
+    finish(texts["Workout_Right"], [texts["Prepare_Start"], *END_TOUR, *(texts[f"Workout_{name}"] for name in ("SkipRest", "SetDone", "FeelRight", "StopTimer", "StartTimer"))])
     tap(texts["Workout_Right"])
     if find(texts["Common_Great"]):  # Only shown when there is something new to celebrate.
         tap(texts["Common_Great"])

@@ -117,6 +117,91 @@ public class WeightTests
     }
 
     [Fact]
+    public async Task Every_weight_says_how_it_is_put_together()
+    {
+        // The equipment of the first user who asked where the weights come from.
+        localization.SetLanguage("de");
+        await equipment.AddAsync(EquipmentType.Dumbbell, 2.5, 2);
+        await equipment.AddAsync(EquipmentType.DumbbellHandle, 2.65, 2);
+        await equipment.AddAsync(EquipmentType.Plate, 1.25, 4);
+        await equipment.AddAsync(EquipmentType.Plate, 2.5, 8);
+        await equipment.AddAsync(EquipmentType.Plate, 5, 2);
+        var inventory = await equipment.GetInventoryAsync();
+        var texts = new DisplayTextService(localization);
+
+        var one = inventory.OptionsFor(LoadKind.Single);
+        Assert.Equal(new[] { "2,5 kg", "2,65 kg (nur die Stange)", "5,15 kg (je Seite 1,25 kg)", "7,65 kg (je Seite 2,5 kg)", "10,15 kg (je Seite 2,5 kg + 1,25 kg)", "12,65 kg (je Seite 5 kg)" }, one.Take(6).Select(option => texts.WeightWithPlates(option, LoadKind.Single)));
+        Assert.Equal(37.65, one[^1].Kilograms);
+
+        // The two plates of 5 kg are not enough for two dumbbells.
+        var two = inventory.OptionsFor(LoadKind.Pair);
+        Assert.Equal(15.15, two[^1].Kilograms);
+        var option = two.Single(option => option.Kilograms == 12.65);
+        Assert.Equal("2 × 12,65 kg (je Seite 2 × 2,5 kg)", texts.WeightWithPlates(option, LoadKind.Pair));
+        var bar = texts.Bar(option)!;
+        Assert.Equal(("2,65 kg", "2,65 kg Stange + 4 × 2,5 kg = 12,65 kg"), (bar.BarText, bar.Formula.Replace('\u00A0', ' ')));
+        Assert.Equal(new BarPlates(2.5, 2, "2 × 2,5"), Assert.Single(bar.Side));
+        Assert.Null(texts.Bar(one[0]));
+        Assert.Empty(texts.Bar(one[1])!.Side);
+    }
+
+    [Fact]
+    public async Task A_workout_with_weights_begins_with_laying_them_out()
+    {
+        await equipment.AddAsync(EquipmentType.DumbbellHandle, 2.5, 2);
+        await equipment.AddAsync(EquipmentType.Plate, 2.5, 8);
+        await equipment.AddAsync(EquipmentType.Plate, 5, 2);
+        await equipment.AddAsync(EquipmentType.Bench, 0, 1);
+        var presenter = new WorkoutPresenter(exercises, new DisplayTextService(localization), localization);
+        WorkoutStep Step(string id, double? kilograms, int round, int side = 0) => new(id, MeasureUnit.Reps, 10, side == 1 ? 8 : 60, round, 2, side, Kilograms: kilograms);
+        var steps = new[] { 1, 2 }.SelectMany(round => new[]
+        {
+            Step("biceps-curl", 12.5, round), Step("goblet-squat", 12.5, round), Step("one-arm-row", 7.5, round, 1), Step("one-arm-row", 7.5, round, 2), Step("pushup", null, round),
+        }).ToList();
+        await starter.StartAsync(new Workout("Test", steps));
+
+        // The clock waits, and one of the two dumbbells is enough for the goblet squat.
+        Assert.Equal(WorkoutPhase.Preparing, runner.Phase);
+        time.Now = time.Now.AddMinutes(5);
+        var preparation = presenter.Describe(runner).Preparation!;
+        Assert.Equal(new[] { "2 × 12.5 kg", "7.5 kg" }, preparation.Weights.Select(weight => weight.Weight));
+        Assert.Equal(new[] { new BarPlates(2.5, 2, "2 × 2.5") }, preparation.Weights[0].Bar!.Side);
+        Assert.Contains(", ", preparation.Weights[0].Exercises);
+        Assert.NotEmpty(preparation.Changes);
+        Assert.Contains("2", preparation.Rounds);
+
+        runner.Begin();
+        var view = presenter.Describe(runner);
+        Assert.Null(view.Preparation);
+        Assert.Equal("Round 1 of 2 · Exercise 1 of 4", view.StepText);
+
+        // In the break: nothing to change for the squat, but for the row.
+        runner.CompleteSet(10);
+        Assert.DoesNotContain("Change", presenter.Describe(runner).PlateText);
+        runner.SkipRest();
+        runner.CompleteSet(10);
+        view = presenter.Describe(runner);
+        Assert.Contains("Change", view.PlateText);
+        Assert.Equal(("Round 1 of 2 · Exercise 3 of 4", "2.5 kg bar + 2 × 2.5 kg = 7.5 kg"), (view.StepText, view.Bar!.Formula.Replace('\u00A0', ' ')));
+
+        // The second side is announced before and during the change.
+        runner.SkipRest();
+        Assert.Equal(localization["Workout_NextSide"], presenter.Describe(runner).NextText);
+        runner.CompleteSet(10);
+        view = presenter.Describe(runner);
+        Assert.Equal((localization["Workout_ChangeSide"], "Round 1 of 2 · Exercise 3 of 4"), (view.Hint, view.StepText));
+        runner.SkipRest();
+        runner.CompleteSet(10);
+        runner.SkipRest();
+        runner.CompleteSet(10);
+        Assert.Equal("Round 2 of 2 · Exercise 1 of 4", presenter.Describe(runner).StepText);
+
+        // Getting ready does not count as training.
+        runner.FinishEarly();
+        Assert.Equal(0, runner.ElapsedSeconds);
+    }
+
+    [Fact]
     public async Task The_next_session_continues_where_the_last_one_ended()
     {
         await equipment.AddAsync(EquipmentType.Dumbbell, 5, 2);

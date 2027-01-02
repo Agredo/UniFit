@@ -13,6 +13,7 @@ public sealed class AppSettings(IPreferences preferences, TimeProvider time) : I
     private const string HapticsKey = "UniFit.Settings.Haptics";
     private const string VoiceCuesKey = "UniFit.Settings.VoiceCues";
     private const string ReadExercisesKey = "UniFit.Settings.ReadExercises";
+    private const string ReadMistakesKey = "UniFit.Settings.ReadMistakes";
     private const string FigureKey = "UniFit.Settings.Figure";
     private const string GoldenFigureKey = "UniFit.Settings.GoldenFigure";
     private const string SharesWithUniTracksKey = "UniFit.Settings.SharesWithUniTracks";
@@ -46,6 +47,12 @@ public sealed class AppSettings(IPreferences preferences, TimeProvider time) : I
     {
         get => preferences.Get(ReadExercisesKey, false, Container);
         set => Change(ReadExercises, value, () => preferences.Set(ReadExercisesKey, value, Container));
+    }
+
+    public bool ReadMistakes
+    {
+        get => preferences.Get(ReadMistakesKey, true, Container);
+        set => Change(ReadMistakes, value, () => preferences.Set(ReadMistakesKey, value, Container));
     }
 
     public FigureStyle Figure

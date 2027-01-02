@@ -86,6 +86,7 @@ public sealed record BackupSettings
     public bool? Haptics { get; set; }
     public bool? VoiceCues { get; set; }
     public bool? ReadExercises { get; set; }
+    public bool? ReadMistakes { get; set; }
     public string? Figure { get; set; }
     public bool? GoldenFigure { get; set; }
 }

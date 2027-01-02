@@ -19,9 +19,10 @@
 		<MauiCommunityToolkitVersion>18.0.0</MauiCommunityToolkitVersion>
 		<CommunityToolkitMvvmVersion>8.4.2</CommunityToolkitMvvmVersion>
 		<MicrosoftExtensionsLoggingDebugVersion>11.0.1</MicrosoftExtensionsLoggingDebugVersion>
-		<!-- Same preview as UniTracks. The 6.0 previews ask for an explicit acknowledgement in code
-		     before they open a database (see LiteDbRepository). -->
-		<LiteDBVersion>6.0.0-prerelease.355</LiteDBVersion>
+		<!-- Do not update to another 6.0 preview. Since .355 they have to be told in code that broken databases and
+		     data loss are acceptable, and once they have opened a file, this version cannot read it any more.
+		     Wait for the final 6.0. Same version as UniTracks. -->
+		<LiteDBVersion>6.0.0-prerelease.81</LiteDBVersion>
 		<StrideVersion>4.6.3-nightly.20261230.756</StrideVersion>
 		<SkiaSharpVersion>4.159.0</SkiaSharpVersion>
 		<InAppBillingVersion>11.0.1</InAppBillingVersion>

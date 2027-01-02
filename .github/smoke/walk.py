@@ -3,7 +3,7 @@ from datetime import datetime, timedelta
 import sys
 import time
 
-from device import APP, adb, back, check, enter, find, finish, menu, nodes, shot, swipe, tap
+from device import APP, adb, back, begin, check, enter, find, finish, menu, nodes, shot, swipe, tap
 
 adb("install", "-r", "-g" if "--grant" in sys.argv else "-t", sys.argv[1])
 adb("shell", "am", "start", "-n", adb("shell", "cmd", "package", "resolve-activity", "--brief", APP).split()[-1])
@@ -42,6 +42,7 @@ for _ in range(4):
 time.sleep(1)
 shot("today-plan")
 tap("Start")
+begin("Let’s go", ["Next", "Next", "Done"])
 shot("workout")
 tap("Set done")
 shot("rest")

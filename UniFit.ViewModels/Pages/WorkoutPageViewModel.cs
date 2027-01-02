@@ -23,6 +23,7 @@ public partial class WorkoutPageViewModel : PageViewModel
     private readonly IDialogService dialogs;
     private readonly ILocalizationService localization;
     private readonly ITutorialEngine tutorial;
+    private int shownStep;
 
     public WorkoutPageViewModel(
         IWorkoutRunner runner,
@@ -73,10 +74,33 @@ public partial class WorkoutPageViewModel : PageViewModel
         runner.Changed -= OnRunnerChanged;
         runner.Changed += OnRunnerChanged;
         Show();
+        ReportStart();
         return Task.CompletedTask;
     }
 
+    /// <summary>The first workout in rounds gets an explanation.</summary>
+    private void ReportStart()
+    {
+        if (runner is { Phase: WorkoutPhase.Ready, StepIndex: 0, Workout: { IsCircuit: true } workout })
+        {
+            if (workout.Steps.Any(step => step.Side > 0))
+            {
+                tutorial.Report(GuidanceEvents.SidesPlanned);
+            }
+
+            tutorial.Report(GuidanceEvents.CircuitStarted);
+        }
+    }
+
     public override void Disappearing() => runner.Changed -= OnRunnerChanged;
+
+    /// <summary>Everything is laid out, the first set begins.</summary>
+    [RelayCommand]
+    private void Begin()
+    {
+        runner.Begin();
+        ReportStart();
+    }
 
     [RelayCommand]
     private void CompleteSet() => runner.CompleteSet(Amount);
@@ -128,6 +152,13 @@ public partial class WorkoutPageViewModel : PageViewModel
     [RelayCommand]
     private async Task CloseAsync()
     {
+        if (runner.Phase == WorkoutPhase.Preparing)
+        {
+            runner.Cancel();
+            await navigation.NavigateBack();
+            return;
+        }
+
         // The clock must not run on behind the question.
         var wasPaused = runner.IsPaused;
         runner.Pause();
@@ -183,9 +214,10 @@ public partial class WorkoutPageViewModel : PageViewModel
             SelectedWeight = Weights.FirstOrDefault(weight => weight.Kilograms == View.Kilograms);
         }
 
-        if (View.ShowAmount && (!previous.ShowAmount || previous.StepText != View.StepText))
+        if (View.ShowAmount && (!previous.ShowAmount || shownStep != runner.StepIndex))
         {
             Amount = View.SuggestedAmount;
+            shownStep = runner.StepIndex;
         }
     }
 }

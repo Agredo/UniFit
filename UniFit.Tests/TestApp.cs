@@ -100,13 +100,18 @@ internal sealed class TestApp
     public async Task<IReadOnlyList<ExerciseTarget>> TargetsAsync(TrainingPlan plan) => Planner.TargetsOf(plan, plan.Workouts[0], await Planner.LoadAsync());
 
     /// <summary>Starts the first workout of the plan the way the page does.</summary>
-    public async Task StartAsync(TrainingPlan plan) => await Starter.StartAsync(Planner.Build(plan, plan.Workouts[0], await Planner.LoadAsync()));
+    public async Task StartAsync(TrainingPlan plan)
+    {
+        await Starter.StartAsync(Planner.Build(plan, plan.Workouts[0], await Planner.LoadAsync()));
+        Runner.Begin();
+    }
 
     /// <summary>Goes through the running workout and saves it.</summary>
     /// <param name="effort">How it felt at the end.</param>
     /// <param name="perform">What the user does in a set. Null means exactly what was asked.</param>
     public async Task FinishAsync(Effort effort, Func<WorkoutStep, (int Amount, Effort? Feel)>? perform = null)
     {
+        Runner.Begin();
         while (Runner.Phase != WorkoutPhase.Finished)
         {
             if (Runner.Phase == WorkoutPhase.Resting)

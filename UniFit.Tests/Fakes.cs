@@ -18,6 +18,7 @@ internal sealed class FakeSettings : IAppSettings
     public bool Haptics { get; set; }
     public bool VoiceCues { get; set; }
     public bool ReadExercises { get; set; }
+    public bool ReadMistakes { get; set; } = true;
     public FigureStyle Figure { get; set; }
     public bool GoldenFigure { get; set; }
     public bool SharesWithUniTracks { get; set; }
@@ -64,10 +65,12 @@ internal sealed class FakeTicker : ITicker
 
 internal sealed class SilentCues : ICueService
 {
-    public void StepStarted(WorkoutStep step) { }
+    public void StepStarted(WorkoutStep step, bool isAnnounced) { }
+    public void RestStarted(WorkoutStep next) { }
     public void CountdownTick() { }
     public void SetFinished() { }
     public void WorkoutFinished() { }
+    public void Stop() { }
 }
 
 internal sealed class MemoryRepository : IRepository

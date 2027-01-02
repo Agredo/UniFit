@@ -106,9 +106,12 @@ public class GuidanceTests
         await welcome.ShowIfDueAsync();
         Assert.NotEmpty(await whatsNew.GetUnseenAsync());
 
+        // The page below can ask for them while the questions are still open.
         var fresh = new GuidanceTests();
         fresh.player.IsSkipping = true;
+        fresh.player.WhileOpen = async () => Assert.Empty(await fresh.whatsNew.GetUnseenAsync());
         await fresh.welcome.ShowIfDueAsync();
+        Assert.Equal(1, fresh.player.Shown);
         Assert.Empty(await fresh.whatsNew.GetUnseenAsync());
     }
 
@@ -121,6 +124,23 @@ public class GuidanceTests
         Assert.Null(tutorial.Active);
         Assert.NotNull(tutorial.GetChecklist(UniFitTutorials.FirstSteps));
         Assert.Null(await plans.GetActiveAsync());
+    }
+
+    [Fact]
+    public void The_first_workout_in_rounds_is_explained_once()
+    {
+        var page = new HashSet<string> { GuidanceTargets.Round };
+        tutorial.Look(page);
+        Assert.Null(tutorial.Active);
+
+        tutorial.Report(GuidanceEvents.CircuitStarted);
+        tutorial.Look(page);
+        Assert.Equal(("rounds", 2), (tutorial.Active!.Hint.Id, tutorial.Active.Count));
+        tutorial.Close();
+        tutorial.Report(GuidanceEvents.SidesPlanned);
+        tutorial.Report(GuidanceEvents.CircuitStarted);
+        tutorial.Look(page);
+        Assert.Null(tutorial.Active);
     }
 
     [Fact]
@@ -168,12 +188,19 @@ public class GuidanceTests
 
         public bool IsSkipping { get; set; }
 
+        public Func<Task>? WhileOpen { get; set; }
+
         public void Choose(string step, params string[] options) => choices[step] = options;
 
         public async Task<OnboardingResult> ShowAsync(OnboardingFlow flow, bool isRepeated = false)
         {
             Shown++;
             var session = await service.OpenAsync(flow, isRepeated);
+            if (WhileOpen is not null)
+            {
+                await WhileOpen();
+            }
+
             if (IsSkipping)
             {
                 await session.SkipAllAsync();

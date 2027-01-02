@@ -1,4 +1,5 @@
 using AgredoApplication.SportScience.Equipment;
+using UniFit.Models.Equipment;
 using UniFit.Models.Exercises;
 using UniFit.Models.Goals;
 using UniFit.Models.Plans;
@@ -24,6 +25,12 @@ public interface IDisplayTextService
 
     /// <summary>What to put on each end of the bar. Empty when there is nothing to load.</summary>
     string Plates(LoadOption option);
+
+    /// <summary>A weight to choose from, with the plates that belong on each side.</summary>
+    string WeightWithPlates(LoadOption option, LoadKind load);
+
+    /// <summary>The bar with its plates and how its weight comes about. Null for fixed weights.</summary>
+    BarPicture? Bar(LoadOption option);
 
     string Load(LoadKind load);
 

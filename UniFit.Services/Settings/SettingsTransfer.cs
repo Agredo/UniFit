@@ -12,6 +12,7 @@ public sealed class SettingsTransfer(IAppSettings settings, ILocalizationService
         Haptics = settings.Haptics,
         VoiceCues = settings.VoiceCues,
         ReadExercises = settings.ReadExercises,
+        ReadMistakes = settings.ReadMistakes,
         Figure = settings.Figure.ToString(),
         GoldenFigure = settings.GoldenFigure,
     };
@@ -22,6 +23,7 @@ public sealed class SettingsTransfer(IAppSettings settings, ILocalizationService
         settings.Haptics = saved.Haptics ?? settings.Haptics;
         settings.VoiceCues = saved.VoiceCues ?? settings.VoiceCues;
         settings.ReadExercises = saved.ReadExercises ?? settings.ReadExercises;
+        settings.ReadMistakes = saved.ReadMistakes ?? settings.ReadMistakes;
         settings.GoldenFigure = saved.GoldenFigure ?? settings.GoldenFigure;
         if (Enum.TryParse<FigureStyle>(saved.Figure, out var figure) && Enum.IsDefined(figure))
         {

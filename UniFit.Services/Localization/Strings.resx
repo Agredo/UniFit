@@ -1011,6 +1011,84 @@
   <data name="Amount_WithWeight" xml:space="preserve">
     <value>{0} with {1}</value>
   </data>
+  <data name="Workout_EmptyBar" xml:space="preserve">
+    <value>Only the bar, without plates</value>
+  </data>
+  <data name="Workout_ChangePlates" xml:space="preserve">
+    <value>Change the plates now. {0}</value>
+  </data>
+  <data name="Weight_WithPlates" xml:space="preserve">
+    <value>{0} (each side {1})</value>
+  </data>
+  <data name="Weight_Formula" xml:space="preserve">
+    <value>{0} bar + {1} = {2}</value>
+  </data>
+  <data name="Weight_EmptyBar" xml:space="preserve">
+    <value>{0} (only the bar)</value>
+  </data>
+  <data name="Workout_Round" xml:space="preserve">
+    <value>Round {0} of {1} · Exercise {2} of {3}</value>
+  </data>
+  <data name="Workout_NextSide" xml:space="preserve">
+    <value>Right after this: the same exercise with the other side</value>
+  </data>
+  <data name="Workout_ChangeSide" xml:space="preserve">
+    <value>Change sides. The other side comes next.</value>
+  </data>
+  <data name="Cue_FirstSide" xml:space="preserve">
+    <value>First side, the other one comes right after</value>
+  </data>
+  <data name="Cue_OtherSide" xml:space="preserve">
+    <value>Now the other side</value>
+  </data>
+  <data name="Cue_ChangeSide" xml:space="preserve">
+    <value>Change sides</value>
+  </data>
+  <data name="Cue_Next" xml:space="preserve">
+    <value>Coming up: {0}</value>
+  </data>
+  <data name="Prepare_Title" xml:space="preserve">
+    <value>Get everything ready</value>
+  </data>
+  <data name="Prepare_Rounds" xml:space="preserve">
+    <value>{0} rounds with {1} exercises. In every round you do one set of each exercise.</value>
+  </data>
+  <data name="Prepare_Needs" xml:space="preserve">
+    <value>Also: {0}</value>
+  </data>
+  <data name="Prepare_Changes" xml:space="preserve">
+    <value>If you have to change plates on the way, the break before will tell you.</value>
+  </data>
+  <data name="Prepare_Start" xml:space="preserve">
+    <value>Let’s go</value>
+  </data>
+  <data name="Settings_Mistakes" xml:space="preserve">
+    <value>Read common mistakes aloud</value>
+  </data>
+  <data name="Settings_MistakesText" xml:space="preserve">
+    <value>When an exercise is read aloud. With voice cues also in a workout, once before the first set.</value>
+  </data>
+  <data name="Tour_RoundsTitle" xml:space="preserve">
+    <value>How your workout goes</value>
+  </data>
+  <data name="Tour_RoundsText" xml:space="preserve">
+    <value>You train in rounds: one set of an exercise, then the next exercise. After the last one, the next round begins. This way one muscle recovers while another one works.</value>
+  </data>
+  <data name="Tour_SetTitle" xml:space="preserve">
+    <value>After every set</value>
+  </data>
+  <data name="Tour_SetText" xml:space="preserve">
+    <value>Tell UniFit how many you did. The break already shows the next exercise and its weight.</value>
+  </data>
+  <data name="Tour_SidesTitle" xml:space="preserve">
+    <value>One side after the other</value>
+  </data>
+  <data name="Tour_SidesText" xml:space="preserve">
+    <value>Some exercises train only one side, such as one-arm rows. The other side then comes right after.</value>
+  </data>
+  <data name="Equipment_How" xml:space="preserve">
+    <value>Both sides of a bar always carry the same plates. For two dumbbells you need four of each plate.</value>
+  </data>
   <data name="Workout_Plates" xml:space="preserve">
     <value>On each side: {0}</value>
   </data>

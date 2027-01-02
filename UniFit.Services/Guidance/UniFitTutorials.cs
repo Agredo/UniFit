@@ -7,6 +7,7 @@ namespace UniFit.Services.Guidance;
 public static class UniFitTutorials
 {
     public const string TodayTour = "today";
+    public const string WorkoutTour = "workout";
     public const string FirstSteps = "first-steps";
 
     private const int WorkoutsBeforeOwnPlan = 3;
@@ -33,6 +34,19 @@ public static class UniFitTutorials
                     new TourStep("menu") { Title = Text("Tour_MenuTitle"), Text = Text("Tour_MenuText") })
                 {
                     StartWhen = When.Happened(GuidanceEvents.WelcomeDone),
+                },
+                new Tour(
+                    WorkoutTour,
+                    new TourStep("rounds") { Target = GuidanceTargets.Round, Title = Text("Tour_RoundsTitle"), Text = Text("Tour_RoundsText") },
+                    new TourStep("set") { Title = Text("Tour_SetTitle"), Text = Text("Tour_SetText") },
+                    new TourStep("sides")
+                    {
+                        Title = Text("Tour_SidesTitle"),
+                        Text = Text("Tour_SidesText"),
+                        ShowWhen = When.Happened(GuidanceEvents.SidesPlanned),
+                    })
+                {
+                    StartWhen = When.Happened(GuidanceEvents.CircuitStarted),
                 },
             ],
             Tips =

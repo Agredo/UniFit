@@ -4,7 +4,8 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:ios="clr-namespace:Microsoft.Maui.Controls.PlatformConfiguration.iOSSpecific;assembly=Microsoft.Maui.Controls"
-    xmlns:cards="clr-namespace:UniFit.Services.Presentation;assembly=UniFit.Services">
+    xmlns:cards="clr-namespace:UniFit.Services.Presentation;assembly=UniFit.Services"
+    xmlns:controls="clr-namespace:UniFit.Maui.Controls;assembly=UniFit.Maui.Controls">
 
     <!--  ============ TEXT ============  -->
 
@@ -77,6 +78,12 @@
     <!--  ============ SURFACES ============  -->
 
     <!--  No shadows: they are repainted on every scroll frame on Android, see the UniTracks README.  -->
+    <Style TargetType="controls:BarView">
+        <Setter Property="PlateColor" Value="{StaticResource Accent}" />
+        <Setter Property="MetalColor" Value="{StaticResource TextMuted}" />
+        <Setter Property="TextColor" Value="{StaticResource TextSecondary}" />
+    </Style>
+
     <Style x:Key="Card" TargetType="Border">
         <Setter Property="BackgroundColor" Value="{StaticResource CardColor}" />
         <Setter Property="Stroke" Value="{StaticResource CardStroke}" />

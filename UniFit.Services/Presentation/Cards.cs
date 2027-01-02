@@ -1,3 +1,4 @@
+using UniFit.Models.Equipment;
 using UniFit.Models.Exercises;
 using UniFit.Models.Training;
 
@@ -110,6 +111,21 @@ public sealed record FilterOption(string? Key, string Name);
 /// <summary>A weight that can be picked during a workout.</summary>
 public sealed record WeightChoice(double Kilograms, string Text);
 
+/// <summary>One weight to put together before the workout.</summary>
+/// <param name="Weight">For example "2 × 10 kg".</param>
+/// <param name="Exercises">What it is for.</param>
+/// <param name="Bar">The bar to put together. Null for fixed weights.</param>
+public sealed record PreparedWeight(string Weight, string Exercises, BarPicture? Bar)
+{
+    public bool HasBar => Bar is not null;
+}
+
+/// <param name="Rounds">How the workout goes.</param>
+/// <param name="Weights">Everything to put together, in the order it is needed.</param>
+/// <param name="Needs">Bench, rack and so on, or an empty text.</param>
+/// <param name="Changes">Said when plates have to be changed on the way, otherwise empty.</param>
+public sealed record WorkoutPreparation(string Rounds, IReadOnlyList<PreparedWeight> Weights, string Needs, string Changes);
+
 public sealed record WorkoutView(
     string Title,
     string StepText,
@@ -133,9 +149,19 @@ public sealed record WorkoutView(
     bool IsFinished,
     IReadOnlyList<WeightChoice> Weights,
     double? Kilograms,
-    string PlateText)
+    string PlateText,
+    BarPicture? Bar = null,
+    WorkoutPreparation? Preparation = null)
 {
+    /// <summary>In a break there is time to change plates, so the drawing always has its place.</summary>
+    public bool ShowRestBar => Bar is not null && ShowRest;
+
+    /// <summary>During a set the figure is more important. The page shows the drawing only if there is room for both.</summary>
+    public bool ShowSetBar => Bar is not null && !ShowRest;
     public bool ShowWeight => Weights.Count > 0;
-    public bool IsRunning => !IsFinished;
+    public bool IsPreparing => Preparation is not null;
+    public bool IsRunning => !IsFinished && !IsPreparing;
+    public bool IsOpen => !IsFinished;
+    public bool ShowNumber => !IsPreparing;
     public bool ShowSetDone => ShowAmount && !ShowFeel;
 }

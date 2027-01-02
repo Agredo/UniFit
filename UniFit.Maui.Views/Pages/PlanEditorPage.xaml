@@ -173,6 +173,13 @@
                                                                 SelectedItem="{Binding KnownWeight}"
                                                                 SemanticProperties.Description="{loc:Translate Editor_Weight}" />
                                                         </VerticalStackLayout>
+                                                        <VerticalStackLayout IsVisible="{Binding HasBar}" Spacing="2">
+                                                            <controls:BarView Bar="{Binding Bar}" />
+                                                            <Label
+                                                                HorizontalTextAlignment="Center"
+                                                                Style="{StaticResource Secondary}"
+                                                                Text="{Binding Bar.Formula}" />
+                                                        </VerticalStackLayout>
                                                         <Grid
                                                             ColumnDefinitions="*,Auto"
                                                             ColumnSpacing="12"
