@@ -88,6 +88,7 @@ function OpenExercise($name, $shot) {
 
 function Choose($field, $option) {
     $box = Elements | Where-Object { $_.Current.Name -eq $field -and $_.Current.ControlType -eq [Windows.Automation.ControlType]::ComboBox } | Select-Object -First 1
+    if (!$box) { Shot 'missing'; throw "There is no choice '$field' on this page." }
     $box.GetCurrentPattern([Windows.Automation.ExpandCollapsePattern]::Pattern).Expand()
     Start-Sleep 2
     Tap $option
@@ -118,7 +119,7 @@ $window.GetCurrentPattern([Windows.Automation.WindowPattern]::Pattern).SetWindow
 Start-Sleep 2
 OpenMenu 2
 OpenExercise 'Push-up' '3d-male'
-OpenMenu 8
+OpenMenu 9
 Choose 'Figure' '3D, female'
 Shot 'settings'
 OpenMenu 2

@@ -84,6 +84,16 @@ def tap(text, scroll=True, instead=None):
     sys.exit(f"'{text}' is not on the screen. Visible: {[n[0] or n[1] for n in nodes() if n[0] or n[1]]}")
 
 
+def begin(go, steps):
+    """A workout with weights starts with a page to get ready, and the first one in rounds with a short tour."""
+    if find(go):
+        shot("workout-prepare")
+        tap(go, scroll=False)
+    for text in steps:
+        if find(text):
+            tap(text, scroll=False)
+
+
 def finish(done, buttons):
     """Presses whatever the running workout offers until it is over. Timed sets and breaks can end by themselves."""
     for _ in range(150):

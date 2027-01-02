@@ -1,26 +1,9 @@
 {
   "releases": [
     {
-      "version": "0.1.4",
-      "title": { "en": "Workouts count twice", "de": "Training zählt doppelt" },
+      "version": "0.1.5",
+      "title": { "en": "Everything at hand", "de": "Alles griffbereit" },
       "changes": [
-        {
-          "kind": "feature",
-          "platforms": ["ios", "windows"],
-          "title": { "en": "Points for UniTracks", "de": "Punkte für UniTracks" },
-          "text": {
-            "en": "If our app UniTracks is on the same device, your workouts earn coins and XP there too. Switch it on in the settings. You need UniTracks 0.6.1 or newer, opened at least once. Only date and duration are passed on, and everything stays on your device.",
-            "de": "Hast du unsere App UniTracks auf demselben Gerät, bringen dir deine Trainings dort auch Münzen und XP. Einschalten kannst du das in den Einstellungen. Du brauchst UniTracks ab Version 0.6.1, einmal geöffnet. Weitergegeben werden nur Datum und Dauer, und alles bleibt auf deinem Gerät."
-          }
-        },
-        {
-          "kind": "improvement",
-          "title": { "en": "Starting weight", "de": "Startgewicht" },
-          "text": {
-            "en": "In your plan you can now say which weight you want to begin with, even if you do not know yet how many repetitions you can do.",
-            "de": "Im Plan kannst du jetzt sagen, mit welchem Gewicht du beginnen willst, auch wenn du noch nicht weißt, wie viele Wiederholungen du schaffst."
-          }
-        },
         {
           "kind": "feature",
           "title": { "en": "How to load your dumbbells", "de": "So baust du deine Hanteln auf" },
@@ -43,6 +26,29 @@
           "text": {
             "en": "With voice cues you hear what to look out for before the first set of an exercise. You can switch it off in the settings.",
             "de": "Mit Sprachansagen hörst du vor dem ersten Satz einer Übung, worauf du achten musst. Abschalten kannst du das in den Einstellungen."
+          }
+        }
+      ]
+    },
+    {
+      "version": "0.1.4",
+      "title": { "en": "Workouts count twice", "de": "Training zählt doppelt" },
+      "changes": [
+        {
+          "kind": "feature",
+          "platforms": ["ios", "windows"],
+          "title": { "en": "Points for UniTracks", "de": "Punkte für UniTracks" },
+          "text": {
+            "en": "If our app UniTracks is on the same device, your workouts earn coins and XP there too. Switch it on in the settings. You need UniTracks 0.6.1 or newer, opened at least once. Only date and duration are passed on, and everything stays on your device.",
+            "de": "Hast du unsere App UniTracks auf demselben Gerät, bringen dir deine Trainings dort auch Münzen und XP. Einschalten kannst du das in den Einstellungen. Du brauchst UniTracks ab Version 0.6.1, einmal geöffnet. Weitergegeben werden nur Datum und Dauer, und alles bleibt auf deinem Gerät."
+          }
+        },
+        {
+          "kind": "improvement",
+          "title": { "en": "Starting weight", "de": "Startgewicht" },
+          "text": {
+            "en": "In your plan you can now say which weight you want to begin with, even if you do not know yet how many repetitions you can do.",
+            "de": "Im Plan kannst du jetzt sagen, mit welchem Gewicht du beginnen willst, auch wenn du noch nicht weißt, wie viele Wiederholungen du schaffst."
           }
         },
         {

@@ -37,10 +37,10 @@ public sealed class WelcomeService(
             return;
         }
 
-        await ShowAsync(isRepeated: false);
-
-        // For new users everything is new.
+        // For new users everything is new. This comes first: the page below appears again while the answers
+        // are still being applied, and it would show the release notes right away.
         await whatsNew.MarkAsSeenAsync();
+        await ShowAsync(isRepeated: false);
     }
 
     public Task ShowAgainAsync()

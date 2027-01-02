@@ -106,9 +106,12 @@ public class GuidanceTests
         await welcome.ShowIfDueAsync();
         Assert.NotEmpty(await whatsNew.GetUnseenAsync());
 
+        // The page below can ask for them while the questions are still open.
         var fresh = new GuidanceTests();
         fresh.player.IsSkipping = true;
+        fresh.player.WhileOpen = async () => Assert.Empty(await fresh.whatsNew.GetUnseenAsync());
         await fresh.welcome.ShowIfDueAsync();
+        Assert.Equal(1, fresh.player.Shown);
         Assert.Empty(await fresh.whatsNew.GetUnseenAsync());
     }
 
@@ -185,12 +188,19 @@ public class GuidanceTests
 
         public bool IsSkipping { get; set; }
 
+        public Func<Task>? WhileOpen { get; set; }
+
         public void Choose(string step, params string[] options) => choices[step] = options;
 
         public async Task<OnboardingResult> ShowAsync(OnboardingFlow flow, bool isRepeated = false)
         {
             Shown++;
             var session = await service.OpenAsync(flow, isRepeated);
+            if (WhileOpen is not null)
+            {
+                await WhileOpen();
+            }
+
             if (IsSkipping)
             {
                 await session.SkipAllAsync();
