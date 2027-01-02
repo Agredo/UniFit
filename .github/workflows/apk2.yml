@@ -1,0 +1,28 @@
+name: Android APK
+on: push
+permissions:
+  contents: read
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - run: dotnet workload install maui-android
+      # A key only for this run.
+      - shell: pwsh
+        run: |
+          $env:UNIFIT_KEYSTORE_PASSWORD = [guid]::NewGuid().ToString('N')
+          ./scripts/build-android.ps1 -CreateKeystore
+        env:
+          DOTNET_NUGET_SIGNATURE_VERIFICATION: false
+      - run: |
+          t=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          for a in dist/*.apk; do $t/apksigner verify --verbose --print-certs "$a" | grep -v "META-INF" | sed 's/^/CHECK /'; $t/aapt2 dump badging "$a" | grep -E "^package|dkVersion|native-code|label:" | sed 's/^/CHECK /'; $t/aapt2 dump xmltree --file AndroidManifest.xml "$a" | grep -i -A6 'appbridge' | sed 's/^/CHECK /'; ls -l "$a" | sed 's/^/CHECK /'; unzip -l "$a" | sort -k1 -n -r | grep -iE 'assets/|\.glb|bundle|animations' | head -40 | sed 's/^/CHECK /'; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: UniFit-Android-3D
+          path: dist/*.apk
